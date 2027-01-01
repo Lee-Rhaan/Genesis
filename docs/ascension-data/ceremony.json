@@ -1,0 +1,32 @@
+{
+  "tick": 1800,
+  "group": 5,
+  "meeting": {
+    "x": 84.54642312032027,
+    "z": -54.00681970865989,
+    "owner": 5,
+    "kind": "Family",
+    "key": "gather:5:1800",
+    "title": "Wedding gathering",
+    "detail": "Luraul & Ruaen",
+    "lift": 0,
+    "distance": 7,
+    "progress": 0
+  },
+  "pair": [
+    {
+      "id": 13,
+      "name": "Luraul",
+      "partner": 14,
+      "age": 37.068286978950084,
+      "visits": 6
+    },
+    {
+      "id": 14,
+      "name": "Ruaen",
+      "partner": 13,
+      "age": 28.120585530375443,
+      "visits": 6
+    }
+  ]
+}

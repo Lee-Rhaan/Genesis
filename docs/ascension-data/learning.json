@@ -1,0 +1,46 @@
+[
+  {
+    "learning": true,
+    "streams": 16,
+    "phases": [
+      {
+        "richerGround": "East",
+        "visits": 1135,
+        "foodPerAgent": 89.86,
+        "productiveShare": 0.894,
+        "early": 0.841,
+        "late": 0.913
+      },
+      {
+        "richerGround": "West",
+        "visits": 1214,
+        "foodPerAgent": 96.15,
+        "productiveShare": 0.89,
+        "early": 0.76,
+        "late": 0.913
+      }
+    ]
+  },
+  {
+    "learning": false,
+    "streams": 16,
+    "phases": [
+      {
+        "richerGround": "East",
+        "visits": 1208,
+        "foodPerAgent": 27.03,
+        "productiveShare": 0.173,
+        "early": 0.189,
+        "late": 0.182
+      },
+      {
+        "richerGround": "West",
+        "visits": 1213,
+        "foodPerAgent": 52.12,
+        "productiveShare": 0.436,
+        "early": 0.418,
+        "late": 0.426
+      }
+    ]
+  }
+]

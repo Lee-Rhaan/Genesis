@@ -1,5 +1,13 @@
 # Performance and evidence
 
+## Ascension development
+
+The [exported 72-second run](ascension-data/benchmark.json) is a functional software rendering baseline. Linux on a shared four-CPU quota, headless Chromium 156 with ANGLE SwiftShader, 844 × 390 touch viewport, 447 × 206 WebGL buffer, custom preset, no shadows or MSAA. Long history simulations ran concurrently. The 51 frames in 72.27 s averaged 0.71 FPS. Median frame time was 1,100 ms, p95 was 3,733 ms, worst was 8,066 ms. The route ended without recorded context loss or exception. The terminal sample had 23 calls, 164,312 submitted triangles and a 222,735-byte snapshot. Those are single samples. Neither an Android GPU nor sustained thermal stability was tested. The 30 and 60 FPS goals remain open.
+
+Fliers and controlled residents send body updates between full 60-tick civic snapshots. The view shares resident rig geometry, stage effects and instanced civic pieces. Household and mythology histories have retention limits. Reviewed media loads only through the separate review page. The JS entry still produces Vite's large chunk warning. See [reproduction steps and world timings](ASCENSION_VALIDATION.md).
+
+## Rebirth
+
 Rebirth retains adaptive resolution, pooled residents, shared geometry and worker scheduling. The search limit is 32 symbolic states. A weakly held read-only terrain survey may avoid repeated validation work. See [current measurements](REBIRTH_VALIDATION.md). The S26 Ultra targets remain unverified.
 
 ## Phase 2 development measurements

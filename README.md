@@ -1,5 +1,15 @@
 # Genesis
 
+**Genesis Ascension · Phase 5 development branch** brings a new experiment designer, individual control, families, witnessed magic and a crewed lunar outpost to Selene. This is an incomplete development build. The public Pages link below serves the last released version.
+
+[Start an experiment](docs/ASCENSION_VALIDATION.md) · [Review the captures](public/ascension/index.html) · [Requirements](docs/ASCENSION_REQUIREMENTS.md) · [By subsystem](docs/ASCENSION_STATUS.md) · [Open items](docs/ASCENSION_REMAINING.md)
+
+Run `npm ci`, then `npm run dev`. Open the Vite URL at `/Genesis/`. Choose Experiment Lab → The Giant. In Modify, grant Flight and Immortality, then Apply. Try Possess, release control and follow the witness accounts. A resident can refuse a plan or fail at a task. Magic stays off under default world laws.
+
+Use `npm run build` and then `npm run portable` for the standalone `dist/Genesis.html`. Review media is optional and loaded only when visiting `/Genesis/ascension/`. Preserve exported originals before moving between development and production. Version 6 exports require this branch or a compatible later build.
+
+## Earlier releases
+
 [Play Genesis](https://lee-rhaan.github.io/Genesis/) · [View recordings and screenshots](https://lee-rhaan.github.io/Genesis/rebirth/) · [Phase 4 acceptance](docs/PHASE_4_STATUS.md) · [Measured runs](docs/REBIRTH_VALIDATION.md)
 
 **Genesis Rebirth · Phase 4** is a browser simulation of small societies sharing a changing ecosystem. On Selene six independent founder bands seek water, construct shelters, discover skills and sometimes exchange goods or disappear. The world keeps moving as you look around.

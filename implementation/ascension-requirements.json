@@ -9506,7 +9506,10 @@
    "src/sim/lifeSocial.ts",
    "src/sim/lives.ts",
    "src/ui/family.ts",
-   "src/view/memorials.ts"
+   "src/view/memorials.ts",
+   "src/view/gesture.ts",
+   "src/view/actors.ts",
+   "src/presentation/phenomena.ts"
   ],
   "simulation": "Test weddings as part of this transition. Follow eligible adults from repeated meetings to a shared home and a child drawn from an actual birth.",
   "physical": "Show the pair and child at the household site.",
@@ -9514,16 +9517,27 @@
   "interface": "Navigate Family links both ways and compare age, bond and guardian.",
   "persistence": "Save and reopen the record by person ID. Check linked relatives, life status, location and outstanding activity across advancement.",
   "tests": [
-   "tests/lives.test.ts#mutual adult trust"
+   "tests/lives.test.ts#mutual adult trust",
+   "scripts/ceremony.ts#assert.deepEqual(match, meeting)",
+   "tests/resident.test.ts#sequences separate bows",
+   "scripts/rigcheck.mjs#wedding"
   ],
-  "visual": [],
+  "visual": [
+   "public/ascension/media/wedding0.jpg",
+   "public/ascension/media/wedding1.jpg",
+   "public/ascension/media/wedding2.jpg",
+   "public/ascension/media/wedding3.jpg"
+  ],
   "implementation": [
    "src/sim/lifeSocial.ts#encounter",
    "src/sim/lifeSocial.ts#compatible",
-   "src/view/memorials.ts#familyScenes"
+   "src/view/memorials.ts#familyScenes",
+   "src/view/gesture.ts#case 'Vows'",
+   "src/view/actors.ts#Wedding gathering",
+   "src/presentation/phenomena.ts#k?.ceremony"
   ],
-  "status": "Implemented, unverified",
-  "remaining": "Weddings — Check the ritual wedding variant separately from the ordinary household gathering.",
+  "status": "Verified",
+  "remaining": "",
   "needsCapture": true
  },
  {
@@ -16704,7 +16718,8 @@
   "modules": [
    "src/sim/ascension.ts",
    "src/sim/miracles.ts",
-   "src/view/village.ts"
+   "src/view/village.ts",
+   "src/sim/scenario.ts"
   ],
   "simulation": "Validate ownership and world law, enforce the relevant costs or conditions, resolve Flight against live state and retain observable consequences.",
   "physical": "Render the bearer, target and any changed site of Flight in the existing scene.",
@@ -16713,20 +16728,28 @@
   "persistence": "Verify Flight after reload, revocation and eligible inheritance. Keep the same owner through historical aggregation.",
   "tests": [
    "tests/ascension.test.ts#a working flight",
-   "scripts/ascension-play.mjs#await shot"
+   "scripts/ascension-play.mjs#await shot",
+   "scripts/forager.mjs#assert.equal(next.delivered",
+   "tests/ascension.test.ts#chooses a real flight"
   ],
   "visual": [
    "public/ascension/media/flight.jpg",
    "public/ascension/media/sequence.mp4",
-   "public/ascension/media/guide.jpg"
+   "public/ascension/media/guide.jpg",
+   "public/ascension/media/job-fly.jpg",
+   "public/ascension/media/job-collect.jpg",
+   "public/ascension/media/job-carry.jpg",
+   "public/ascension/media/job-next.jpg"
   ],
   "implementation": [
    "src/sim/ascension.ts#function bestow",
    "src/sim/miracles.ts#function cast",
-   "src/sim/miracles.ts#function advanceRealm"
+   "src/sim/miracles.ts#function advanceRealm",
+   "src/sim/scenario.ts#function airborne",
+   "src/sim/miracles.ts#Long journey to"
   ],
   "status": "In progress",
-  "remaining": "Production travel landing and pose sequence tested. Record autonomous takeoff, landing and resumed harvest together.",
+  "remaining": "The worker trial covers landing, resumed collection and deposit. Verify mid-flight terrain edits, interrupted journeys and inherited flight in a continuous capture.",
   "needsCapture": true
  },
  {
@@ -16907,7 +16930,9 @@
   "modules": [
    "src/sim/ascension.ts",
    "src/sim/miracles.ts",
-   "src/view/village.ts"
+   "src/view/village.ts",
+   "src/view/manifestations.ts",
+   "src/presentation/phenomena.ts"
   ],
   "simulation": "Validate ownership and world law, enforce the relevant costs or conditions, resolve Supernatural healing against live state and retain observable consequences.",
   "physical": "Render the bearer, target and any changed site of Supernatural healing in the existing scene.",
@@ -16915,16 +16940,27 @@
   "interface": "Life → Modify → Gifts, then Create → Gifts. Compare public witness accounts with a concealed activation.",
   "persistence": "Verify Supernatural healing after reload, revocation and eligible inheritance. Keep the same owner through historical aggregation.",
   "tests": [
-   "tests/ascension.test.ts#a healer intervenes"
+   "tests/ascension.test.ts#a healer intervenes",
+   "scripts/treatment.ts#effect?.patient",
+   "tests/ascension.test.ts#limits care decisions",
+   "scripts/rigcheck.mjs#treatment"
   ],
-  "visual": [],
+  "visual": [
+   "public/ascension/media/treatment0.jpg",
+   "public/ascension/media/treatment1.jpg",
+   "public/ascension/media/treatment2.jpg",
+   "public/ascension/media/treatment3.jpg"
+  ],
   "implementation": [
    "src/sim/ascension.ts#function bestow",
    "src/sim/miracles.ts#function cast",
-   "src/sim/miracles.ts#function advanceRealm"
+   "src/sim/miracles.ts#function advanceRealm",
+   "src/sim/miracles.ts#function patientInReach",
+   "src/view/manifestations.ts#const patient",
+   "src/presentation/phenomena.ts#health at treatment"
   ],
   "status": "In progress",
-  "remaining": "Individual recovery tested. Record visible treatment, failure and subsequent healing choices.",
+  "remaining": "An observed treatment, voluntary use and a blocked choice are covered. Verify inheritance, exposure and use by a descendant under each law.",
   "needsCapture": true
  },
  {
@@ -28048,7 +28084,9 @@
   "modules": [
    "src/sim/lifeSocial.ts",
    "src/presentation/phenomena.ts",
-   "src/view/memorials.ts"
+   "src/view/memorials.ts",
+   "src/view/gesture.ts",
+   "src/view/actors.ts"
   ],
   "simulation": "Adult trust creates a household with a real time-limited gathering for its partners.",
   "physical": "Locate the actual participants or their meeting venue.",
@@ -28056,19 +28094,29 @@
   "interface": "Open Life and a resident’s family. Inspect weddings against the affected subject.",
   "persistence": "Round-trip individual identities, social ties and sites through a save, then check weddings after continued play.",
   "tests": [
-   "tests/lives.test.ts#mutual adult trust"
+   "tests/lives.test.ts#mutual adult trust",
+   "scripts/ceremony.ts#assert.deepEqual(match, meeting)",
+   "tests/resident.test.ts#sequences separate bows",
+   "scripts/rigcheck.mjs#wedding"
   ],
   "visual": [
-   "public/ascension/media/marriage.jpg"
+   "public/ascension/media/marriage.jpg",
+   "public/ascension/media/wedding0.jpg",
+   "public/ascension/media/wedding1.jpg",
+   "public/ascension/media/wedding2.jpg",
+   "public/ascension/media/wedding3.jpg"
   ],
   "implementation": [
    "src/sim/lifeSocial.ts#function encounter",
    "src/sim/lifeSocial.ts#function gathering",
    "src/presentation/phenomena.ts#k.ceremony",
-   "src/view/memorials.ts#function familyScenes"
+   "src/view/memorials.ts#function familyScenes",
+   "src/view/gesture.ts#case 'Vows'",
+   "src/view/actors.ts#Wedding gathering",
+   "src/presentation/phenomena.ts#k?.ceremony"
   ],
   "status": "In progress",
-  "remaining": "A household gathering is visible. Capture an actual wedding ceremony and cultural variation separately.",
+  "remaining": "Ritual-dependent vows now differ from ordinary partnerships. Add and compare more than one ceremonial tradition.",
   "needsCapture": true
  },
  {
@@ -31477,8 +31525,9 @@
   ],
   "modules": [
    "src/sim/economy.ts",
-   "src/sim/economy.ts",
-   "src/sim/biosphere.ts"
+   "src/sim/biosphere.ts",
+   "src/sim/scenario.ts",
+   "src/sim/miracles.ts"
   ],
   "simulation": "Match worker yield to stock, farming, catch limits and storage.",
   "physical": "Gathering · Frame the active workplace and shipment.",
@@ -31488,16 +31537,25 @@
   "tests": [
    "tests/minds.test.ts#resources carried",
    "tests/planet.test.ts#planting",
-   "tests/age.test.ts#thermal divergence"
+   "tests/age.test.ts#thermal divergence",
+   "scripts/forager.mjs#assert.equal(next.delivered",
+   "tests/ascension.test.ts#chooses a real flight"
   ],
-  "visual": [],
+  "visual": [
+   "public/ascension/media/job-fly.jpg",
+   "public/ascension/media/job-collect.jpg",
+   "public/ascension/media/job-carry.jpg",
+   "public/ascension/media/job-next.jpg"
+  ],
   "implementation": [
    "src/sim/economy.ts#gather",
    "src/sim/economy.ts#labour",
-   "src/sim/biosphere.ts#catchFish"
+   "src/sim/biosphere.ts#catchFish",
+   "src/sim/scenario.ts#function airborne",
+   "src/sim/miracles.ts#Long journey to"
   ],
   "status": "Implemented, unverified",
-  "remaining": "Gathering — Capture a completed shift and updated stock.",
+  "remaining": "One worker deposited measured food. Inspect the community inventory across a second route with a changed food supply.",
   "needsCapture": true
  },
  {
@@ -44138,7 +44196,8 @@
   "modules": [
    "src/ui/ascension.ts",
    "src/sim/miracles.ts",
-   "src/sim/scenario.ts"
+   "src/sim/scenario.ts",
+   "src/sim/goals.ts"
   ],
   "simulation": "Exercise optional journal with the relevant resource, identity or site present, then repeat without that prerequisite.",
   "physical": "Trace the record to the corresponding individual, society or location.",
@@ -44146,18 +44205,24 @@
   "interface": "Open Discovery journal. Inspect optional journal against the affected subject.",
   "persistence": "Round-trip subject identifiers, dates and discovery records through a save, then check optional journal after continued play.",
   "tests": [
-   "scripts/ascension-play.mjs#beginStory"
+   "scripts/ascension-play.mjs#beginStory",
+   "scripts/ascension-goals.mjs#Custom target reached",
+   "tests/ascension.test.ts#optional watch goals"
   ],
   "visual": [
-   "public/ascension/media/home.jpg"
+   "public/ascension/media/home.jpg",
+   "public/ascension/media/target.jpg",
+   "public/ascension/media/ordinary.jpg",
+   "public/ascension/media/journal.jpg"
   ],
   "implementation": [
    "src/ui/ascension.ts#function journal",
    "src/sim/miracles.ts#function milestone",
-   "src/sim/scenario.ts#milestone(s, c"
+   "src/sim/scenario.ts#milestone(s, c",
+   "src/sim/goals.ts#function observe"
   ],
   "status": "Implemented, unverified",
-  "remaining": "Verify optional journal in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.",
+  "remaining": "The optional goal flow is verified. Follow a discovery after the selected individual leaves the living roster and after reload.",
   "needsCapture": true
  },
  {
@@ -45050,16 +45115,22 @@
   "interface": "Experiment Lab → World → Observe, or Discovery journal → Set an observation goal.",
   "persistence": "Round-trip subject identifiers, dates and discovery records through a save, then check custom goals after continued play.",
   "tests": [
-   "tests/ascension.test.ts#optional watch goals"
+   "tests/ascension.test.ts#optional watch goals",
+   "scripts/ascension-goals.mjs#Custom target reached"
   ],
-  "visual": [],
+  "visual": [
+   "public/ascension/media/target.jpg",
+   "public/ascension/media/ordinary.jpg",
+   "public/ascension/media/journal.jpg"
+  ],
   "implementation": [
    "src/sim/goals.ts#function evaluate",
    "src/ui/ascension.ts#Track goal",
-   "src/sim/goals.ts#function observe"
+   "src/sim/goals.ts#function observe",
+   "src/ui/ascension.ts#function journal"
   ],
-  "status": "Implemented, unverified",
-  "remaining": "Check in-game setup, completion and persistence. Choose one of nine measurements, set a positive integer threshold and record its first attainment. Observing must preserve the untouched designation.",
+  "status": "Verified",
+  "remaining": "",
   "needsCapture": true
  },
  {
@@ -48269,7 +48340,8 @@
   "modules": [
    "src/view/gesture.ts",
    "src/view/manifestations.ts",
-   "src/sim/scenario.ts"
+   "src/sim/scenario.ts",
+   "src/sim/miracles.ts"
   ],
   "simulation": "Match an active plan, mission, formation or ritual to its recorded participants and time.",
   "physical": "Observe articulated airborne travel and a changing simulated position.",
@@ -48278,18 +48350,25 @@
   "persistence": "Reload the same world and compare flying on the selected subject using persisted inputs.",
   "tests": [
    "tests/ascension.test.ts#controlled experiment establishes flight",
-   "scripts/rigcheck.mjs#sequence"
+   "scripts/rigcheck.mjs#sequence",
+   "scripts/forager.mjs#assert.equal(next.delivered",
+   "tests/ascension.test.ts#chooses a real flight"
   ],
   "visual": [
-   "public/ascension/media/flight.jpg"
+   "public/ascension/media/flight.jpg",
+   "public/ascension/media/job-fly.jpg",
+   "public/ascension/media/job-collect.jpg",
+   "public/ascension/media/job-carry.jpg",
+   "public/ascension/media/job-next.jpg"
   ],
   "implementation": [
    "src/view/gesture.ts#if (a.airborne)",
    "src/view/manifestations.ts#function mantle",
-   "src/sim/scenario.ts#function airborne"
+   "src/sim/scenario.ts#function airborne",
+   "src/sim/miracles.ts#Long journey to"
   ],
   "status": "Implemented, unverified",
-  "remaining": "Inspect a contiguous launch, flight and descent.",
+  "remaining": "Departure, arrival and cargo verified with worker samples. Record the full autonomous takeoff and descent continuously, including turns and terrain changes.",
   "needsCapture": true
  },
  {
@@ -52763,7 +52842,10 @@
   "experience": "Let a healer respond to observed need until autonomy is disabled.",
   "dependencies": [],
   "modules": [
-   "src/sim/miracles.ts"
+   "src/sim/miracles.ts",
+   "src/view/manifestations.ts",
+   "src/presentation/phenomena.ts",
+   "src/sim/scenario.ts"
   ],
   "simulation": "Reproduce autonomous power use from the matching seed, saved state and relevant IDs and check the underlying record.",
   "physical": "Let a healer respond to observed need until autonomy is disabled.",
@@ -52771,14 +52853,33 @@
   "interface": "Identify autonomous power use in the appropriate world, subject or review view and inspect the supporting evidence.",
   "persistence": "Retain the matching seed, saved state and relevant IDs so the observation can be checked again after reload.",
   "tests": [
-   "tests/ascension.test.ts#a healer intervenes"
+   "tests/ascension.test.ts#a healer intervenes",
+   "scripts/treatment.ts#effect?.patient",
+   "tests/ascension.test.ts#limits care decisions",
+   "scripts/rigcheck.mjs#treatment",
+   "scripts/forager.mjs#assert.equal(next.delivered",
+   "tests/ascension.test.ts#chooses a real flight"
   ],
-  "visual": [],
+  "visual": [
+   "public/ascension/media/treatment0.jpg",
+   "public/ascension/media/treatment1.jpg",
+   "public/ascension/media/treatment2.jpg",
+   "public/ascension/media/treatment3.jpg",
+   "public/ascension/media/job-fly.jpg",
+   "public/ascension/media/job-collect.jpg",
+   "public/ascension/media/job-carry.jpg",
+   "public/ascension/media/job-next.jpg"
+  ],
   "implementation": [
-   "src/sim/miracles.ts#function offer"
+   "src/sim/miracles.ts#function offer",
+   "src/sim/miracles.ts#function patientInReach",
+   "src/view/manifestations.ts#const patient",
+   "src/presentation/phenomena.ts#health at treatment",
+   "src/sim/scenario.ts#function airborne",
+   "src/sim/miracles.ts#Long journey to"
   ],
-  "status": "Implemented, unverified",
-  "remaining": "Capture a naturally selected treatment at the patient.",
+  "status": "Verified",
+  "remaining": "",
   "needsCapture": true
  },
  {
@@ -54421,7 +54522,9 @@
   "experience": "Frame a healer with the recipient during an actual treatment.",
   "dependencies": [],
   "modules": [
-   "src/sim/miracles.ts"
+   "src/sim/miracles.ts",
+   "src/view/manifestations.ts",
+   "src/presentation/phenomena.ts"
   ],
   "simulation": "Reproduce healing from the matching seed, saved state and relevant IDs and check the underlying record.",
   "physical": "Frame a healer with the recipient during an actual treatment.",
@@ -54429,14 +54532,25 @@
   "interface": "Identify healing in the appropriate world, subject or review view and inspect the supporting evidence.",
   "persistence": "Retain the matching seed, saved state and relevant IDs so the observation can be checked again after reload.",
   "tests": [
-   "tests/ascension.test.ts#a healer intervenes"
+   "tests/ascension.test.ts#a healer intervenes",
+   "scripts/treatment.ts#effect?.patient",
+   "tests/ascension.test.ts#limits care decisions",
+   "scripts/rigcheck.mjs#treatment"
   ],
-  "visual": [],
+  "visual": [
+   "public/ascension/media/treatment0.jpg",
+   "public/ascension/media/treatment1.jpg",
+   "public/ascension/media/treatment2.jpg",
+   "public/ascension/media/treatment3.jpg"
+  ],
   "implementation": [
-   "src/sim/miracles.ts#function offer"
+   "src/sim/miracles.ts#function offer",
+   "src/sim/miracles.ts#function patientInReach",
+   "src/view/manifestations.ts#const patient",
+   "src/presentation/phenomena.ts#health at treatment"
   ],
-  "status": "Implemented, unverified",
-  "remaining": "Obtain a paired treatment shot.",
+  "status": "Verified",
+  "remaining": "",
   "needsCapture": true
  },
  {
@@ -54479,7 +54593,10 @@
   "dependencies": [],
   "modules": [
    "src/sim/lifeSocial.ts",
-   "src/view/memorials.ts"
+   "src/view/memorials.ts",
+   "src/view/gesture.ts",
+   "src/view/actors.ts",
+   "src/presentation/phenomena.ts"
   ],
   "simulation": "Reproduce wedding from the saved event ID, participants, site and tick and check the underlying record.",
   "physical": "Identify a new couple at the ceremony.",
@@ -54489,17 +54606,27 @@
   "tests": [
    "scripts/household.ts#lifeScene",
    "tests/lives.test.ts#mutual adult trust",
-   "scripts/rigcheck.mjs#page.evaluate"
+   "scripts/rigcheck.mjs#page.evaluate",
+   "scripts/ceremony.ts#assert.deepEqual(match, meeting)",
+   "tests/resident.test.ts#sequences separate bows",
+   "scripts/rigcheck.mjs#wedding"
   ],
   "visual": [
-   "public/ascension/media/marriage.jpg"
+   "public/ascension/media/marriage.jpg",
+   "public/ascension/media/wedding0.jpg",
+   "public/ascension/media/wedding1.jpg",
+   "public/ascension/media/wedding2.jpg",
+   "public/ascension/media/wedding3.jpg"
   ],
   "implementation": [
    "src/sim/lifeSocial.ts#function gathering",
-   "src/view/memorials.ts#function familyScenes"
+   "src/view/memorials.ts#function familyScenes",
+   "src/view/gesture.ts#case 'Vows'",
+   "src/view/actors.ts#Wedding gathering",
+   "src/presentation/phenomena.ts#k?.ceremony"
   ],
-  "status": "Implemented, unverified",
-  "remaining": "Capture the event context as well as the two participants.",
+  "status": "Verified",
+  "remaining": "",
   "needsCapture": true
  },
  {

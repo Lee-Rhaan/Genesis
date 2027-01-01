@@ -57,6 +57,69 @@ const groups = [
     ],
   ],
   [
+    'Observe',
+    'An optional goal',
+    'The Immortal in Experiment Lab. Lurain receives an initial gift. A one-year head start runs the world model.',
+    [
+      [
+        'target',
+        'Record one year',
+        'The observation measures survival. It has no effect on the outcome.',
+      ],
+      [
+        'ordinary',
+        'Lurain at work',
+        'A resident of ordinary size with Immortality. Lurain has taken on a building assignment.',
+      ],
+      ['journal', 'The first year', 'The Discovery Journal links the completed goal to its subject.'],
+    ],
+  ],
+  [
+    'Gather',
+    'Why did Tirial fly?',
+    'A controlled start grants Flight to Tirial alone. The running simulation worker chose the journey to the south-east grove. No takeoff command was issued. These are four separate live packets from the same trip.',
+    [
+      ['job-fly', 'Chosen flight', 'Tick 81 · No cargo on departure.'],
+      [
+        'job-collect',
+        'Back on the ground',
+        'Tick 120 · Tirial reaches the planned destination and starts gathering.',
+      ],
+      ['job-carry', 'Carrying food', 'Tick 213 · 1.25 units collected from the grove and in transit.'],
+      [
+        'job-next',
+        'Another assignment',
+        'Tick 360 · 1.25 units deposited. Cargo is empty on the next trip.',
+      ],
+    ],
+  ],
+  [
+    'Vows',
+    'A ritual in Vaaru',
+    'Controlled starting condition with Fire, Joinery and Ritual already known. Luraul and Ruaen chose to form a household after six encounters. The bows and gestures follow the recorded ceremony clock.',
+    [
+      ['wedding0', 'Luraul bows', 'Tick 1,881 · Luraul, age 37.'],
+      ['wedding1', 'Ruaen replies', 'Tick 1,977 · Ruaen, age 28.'],
+      ['wedding2', 'An exchange', 'Tick 2,136 · Both partners reach forward.'],
+      ['wedding3', 'Celebration', 'Tick 2,316 · The ceremony ends at tick 2,400.'],
+    ],
+  ],
+  [
+    'Care',
+    'A healing witnessed',
+    'A controlled case gives Tirial the fictional condition Dusk haze and Lurain a healing gift. At tick 60 Lurain chooses to help. The change from 42% to full health happens at activation. Later frames show the short visual effect.',
+    [
+      ['treatment0', 'The response', 'Tick 65 · The recorded patient is Tirial.'],
+      ['treatment1', 'Connection', 'Tick 91 · The ribbon follows the actual participants.'],
+      ['treatment2', 'After the change', 'Tick 128 · The effect follows their movement.'],
+      [
+        'treatment3',
+        'Fading',
+        'Tick 172 · Foliage obscures one participant. The activation expires at tick 200.',
+      ],
+    ],
+  ],
+  [
     'Legacy',
     'A family in Shairi',
     'A separate Magical Bloodline run. A partnership and a birth precede a manual death. The return was triggered from the grave. No fabricated wedding or automatic resurrection.',

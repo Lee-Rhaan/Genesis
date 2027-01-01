@@ -264,7 +264,6 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A08-038 · Families / Future opportunities — In progress · Future opportunities — Link household choices to independent resources and test consequences across three generations.
 - A08-039 · Families / Family homes — Implemented, unverified · Family homes — Check the corresponding life stage or transition on screen, including after reload.
 - A08-040 · Families / Shared meals — Not started · No dedicated implementation or validation for shared meals.
-- A08-042 · Families / Weddings — Implemented, unverified · Weddings — Check the ritual wedding variant separately from the ordinary household gathering.
 - A08-043 · Families / Birth announcements — Implemented, unverified · Birth announcements — Check the corresponding life stage or transition on screen, including after reload.
 - A08-044 · Families / Celebrations — Implemented, unverified · Celebrations — Check the corresponding life stage or transition on screen, including after reload.
 - A08-045 · Families / Inheritance — Implemented, unverified · Inheritance — Check the visible estate transfer and next-generation use of inherited assets.
@@ -460,13 +459,13 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A13-008 · Abilities / Super speed — In progress · Check autonomous speed against route timing, controlled speed and foot placement.
 - A13-009 · Abilities / Enhanced intelligence — In progress · Currently improves skill. Verify distinct problem selection and teaching benefits.
 - A13-010 · Abilities / Exceptional memory — In progress · The current refreshes affect the age of remembered estimates. Verify retention and adaptation after a resource disappears.
-- A13-011 · Abilities / Flight — In progress · Production travel landing and pose sequence tested. Record autonomous takeoff, landing and resumed harvest together.
+- A13-011 · Abilities / Flight — In progress · The worker trial covers landing, resumed collection and deposit. Verify mid-flight terrain edits, interrupted journeys and inherited flight in a continuous capture.
 - A13-012 · Abilities / Teleportation — In progress · Manual short hops reject obstacles. Implement durable independent relocation, arrival and witness footage.
 - A13-013 · Abilities / Telekinesis — In progress · Construction assistance shares work logic. Add visible delivery of an actual material.
 - A13-014 · Abilities / Invisibility — In progress · Concealment affects accounts. Verify effective visibility against each other observer and duration.
 - A13-015 · Abilities / Shapeshifting — In progress · Changes appearance. Add alternative supported body plans, movement and reversion.
 - A13-016 · Abilities / Cloning — In progress · Copies a profile to a promoted cohort member. Verify distinct in-world visualisation and all owner and witness consequences.
-- A13-017 · Abilities / Supernatural healing — In progress · Individual recovery tested. Record visible treatment, failure and subsequent healing choices.
+- A13-017 · Abilities / Supernatural healing — In progress · An observed treatment, voluntary use and a blocked choice are covered. Verify inheritance, exposure and use by a descendant under each law.
 - A13-018 · Abilities / Protective barriers — In progress · Capture a contested defence and its effect on casualties during the barrier interval.
 - A13-019 · Abilities / Weather manipulation — In progress · Rain changes. Capture onset and ecological recovery after expiry.
 - A13-020 · Abilities / Elemental manipulation — In progress · Local regrowth works. Separate elements, costs and visible world effects.
@@ -803,7 +802,7 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A23-001 · Culture / Markets — Implemented, unverified · Verify markets in a saved, playable scene. Verify activity around a functioning exchange in a loaded town.
 - A23-002 · Culture / Social gatherings — Implemented, unverified · Verify social gatherings in a saved, playable scene. Confirm activities beyond family gatherings and rituals.
 - A23-003 · Culture / Festivals — Not started · Implement festivals in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
-- A23-004 · Culture / Weddings — In progress · A household gathering is visible. Capture an actual wedding ceremony and cultural variation separately.
+- A23-004 · Culture / Weddings — In progress · Ritual-dependent vows now differ from ordinary partnerships. Add and compare more than one ceremonial tradition.
 - A23-006 · Culture / Ceremonies — Implemented, unverified · Verify ceremonies in a saved, playable scene. Verify the recognised site and eligible participants across multiple gatherings.
 - A23-007 · Culture / Music — Not started · Implement music in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
 - A23-008 · Culture / Dancing — Not started · Implement dancing in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
@@ -912,7 +911,7 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A25-041 · War / Inspect causes — Implemented, unverified · Inspect causes — Capture changed map cells and historical consequences together.
 - A25-042 · War / Inspect aftermath — Implemented, unverified · Inspect aftermath — Capture changed map cells and historical consequences together.
 - A26-001 · Commerce / Extraction — Implemented, unverified · Extraction — Capture input, production and output on the same site.
-- A26-002 · Commerce / Gathering — Implemented, unverified · Gathering — Capture a completed shift and updated stock.
+- A26-002 · Commerce / Gathering — Implemented, unverified · One worker deposited measured food. Inspect the community inventory across a second route with a changed food supply.
 - A26-003 · Commerce / Hunting — Not started · Hunting — No dedicated hunting-party plan. References cover only the adjacent system.
 - A26-004 · Commerce / Farming — Implemented, unverified · Farming — Capture a completed shift and updated stock.
 - A26-005 · Commerce / Fishing — Implemented, unverified · Fishing — Capture a completed shift and updated stock.
@@ -1276,7 +1275,7 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A35-038 · Experiments / The Fallen Empire — Implemented, unverified · Verify the fallen empire in a saved, playable scene. Inspect the simulated head start and surviving societies. The outcome depends on settlement survival.
 - A35-039 · Experiments / Editable presets — Implemented, unverified · Verify editable presets in a saved, playable scene. Compare edited starting conditions and independent unscripted continuations.
 - A35-040 · Experiments / Unscripted outcomes — Implemented, unverified · Verify unscripted outcomes in a saved, playable scene. Compare edited starting conditions and independent unscripted continuations.
-- A36-001 · Journal / Optional journal — Implemented, unverified · Verify optional journal in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.
+- A36-001 · Journal / Optional journal — Implemented, unverified · The optional goal flow is verified. Follow a discovery after the selected individual leaves the living roster and after reload.
 - A36-002 · Journal / Individuals — Implemented, unverified · Verify individuals in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.
 - A36-003 · Journal / Families — In progress · Family details exist separately. Missing journal links to lineage events.
 - A36-004 · Journal / Biology — Not started · Implement biology in the simulation, presentation and saved state. No journal category connects observed species and evolutionary branching.
@@ -1304,7 +1303,6 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A36-026 · Journal / 100 generations — In progress · Check in-game setup, completion and persistence. Find the largest live generation depth along recorded parent edges. Earlier links can leave the bounded archive.
 - A36-027 · Journal / Empire fragmentation — Not started · Implement empire fragmentation in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
 - A36-028 · Journal / Rediscovered relic — In progress · Existing simulation mechanics lack a dedicated discovery trigger in the journal.
-- A36-029 · Journal / Custom goals — Implemented, unverified · Check in-game setup, completion and persistence. Choose one of nine measurements, set a positive integer threshold and record its first attainment. Observing must preserve the untouched designation.
 - A36-030 · Journal / Family millennium — Not started · Implement family millennium in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
 - A36-031 · Journal / Peaceful world — Implemented, unverified · Check in-game setup, completion and persistence. Track years after the last active war while at least two societies are present.
 - A36-032 · Journal / Energy milestone — Implemented, unverified · Check in-game setup, completion and persistence. Use the sum of modelled surface watts and convert to kW.
@@ -1393,7 +1391,7 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A38-060 · Graphics / Praying — Implemented, unverified · Capture the action after approach.
 - A38-061 · Graphics / Training magic — Implemented, unverified · Capture the latest practice effects on success and failure.
 - A38-062 · Graphics / Casting — Implemented, unverified · Record onset and release alongside a confirmed outcome.
-- A38-063 · Graphics / Flying — Implemented, unverified · Inspect a contiguous launch, flight and descent.
+- A38-063 · Graphics / Flying — Implemented, unverified · Departure, arrival and cargo verified with worker samples. Record the full autonomous takeoff and descent continuously, including turns and terrain changes.
 - A38-064 · Graphics / Travelling — Implemented, unverified · Check stride across speed changes.
 - A38-065 · Graphics / Fighting — In progress · Review each front and show identifiable withdrawals and consequences.
 - A38-066 · Graphics / Retreating — Implemented, unverified · Capture approach, settlement and retreat continuously.
@@ -1508,7 +1506,6 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A41-037 · Performance / Accurate reporting — Requires physical-device validation · Accurate reporting — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
 - A42-001 · Integration / Ordinary citizen becomes immortal — Implemented, unverified · Show the same resident’s earlier and later profile. The millennium test and editor use different subjects.
 - A42-002 · Integration / Giant size and navigation — In progress · Exercise narrow paths and autonomous rerouting at extreme sizes.
-- A42-004 · Integration / Autonomous power use — Implemented, unverified · Capture a naturally selected treatment at the patient.
 - A42-007 · Integration / Different interpretations — Implemented, unverified · Show contrasting readings of one event. Here the sampled reactions differ across events.
 - A42-010 · Integration / Correct likeness — Implemented, unverified · Compare the portrait against the subject at matching camera angles.
 - A42-014 · Integration / Hostile ambitions — In progress · Demonstrate sustained hostile goals and consequences beyond a breakaway.
@@ -1539,8 +1536,6 @@ Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited 
 - A42-048 · Integration / Failure tests — In progress · Complete failure and recovery trials for all remaining domains.
 - A43-004 · Visuals / Normal person — Implemented, unverified · Isolate a non-gifted subject in a neutral pose.
 - A43-008 · Visuals / Academy — Implemented, unverified · The academy shot shares an existing structure. Reframe its insignia and a teaching pair.
-- A43-010 · Visuals / Healing — Implemented, unverified · Obtain a paired treatment shot.
-- A43-012 · Visuals / Wedding — Implemented, unverified · Capture the event context as well as the two participants.
 - A43-014 · Visuals / Cemetery — Implemented, unverified · Capture several adjacent graves and a visitor.
 - A43-017 · Visuals / Temple — In progress · The named temple frame covers supplies. Verify and capture its completed form.
 - A43-019 · Visuals / Industry — Implemented, unverified · Capture the production facility itself during work.

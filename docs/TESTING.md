@@ -1,5 +1,7 @@
 # Validation
 
+Start with the [Ascension evidence and reproduction guide](ASCENSION_VALIDATION.md). Run `npm run ascension:contract` for negative register tests. Use `npm run ascension:review` after the build for the independent gallery. The release gate `npm run ascension:verify` is intentionally red while any requirement is open.
+
 The [Rebirth validation procedure](REBIRTH_VALIDATION.md) covers learning, contacts, year-scale comparisons, legacy imports, mobile screenshots, offline packaging and browser recovery. Long runs stay out of the deployment workflow.
 
 ## Phase 2 release exercises

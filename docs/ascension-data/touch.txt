@@ -1,0 +1,85 @@
+Worker http://127.0.0.1:5182/Genesis/assets/worker-CN_qhKBE.js
+Frame home
+lab
+Frame lab
+presetStory:3
+storytab:1
+Frame design
+beginStory
+Worker http://127.0.0.1:5182/Genesis/assets/worker-CN_qhKBE.js
+Frame giant
+edit:2
+Frame editor
+closer
+Frame zoom
+further
+edittab:3
+gift:0
+gift:9
+Frame gifts
+applyEdit
+Frame toolbox
+cast:2:9
+close
+Frame flight
+life
+person:2
+possess:2
+stride
+fly
+Frame guide
+releaseControl
+family:2:tree
+Frame family
+close
+creator
+shelf:2
+sign:2:sky
+Frame divine
+myth:accounts:0
+Frame accounts
+close
+life
+person:2
+edit:2
+edittab:1
+Frame edit800
+close
+Frame dock800
+life
+person:2
+edit:2
+edittab:1
+Frame edit900
+close
+Frame dock900
+life
+person:2
+edit:2
+edittab:1
+Frame edit915
+close
+Frame dock915
+life
+person:2
+edit:2
+edittab:1
+Frame edit960
+close
+Frame dock960
+life
+person:2
+edit:2
+edittab:1
+Frame edit1024
+close
+Frame dock1024
+life
+person:2
+edit:2
+edittab:1
+Frame edit390
+close
+Frame dock390
+Passed
+Frame last

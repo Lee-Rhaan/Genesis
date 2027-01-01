@@ -1,0 +1,52 @@
+
+> genesis@0.1.0 survey
+> node --import tsx scripts/survey.ts
+
+7421 { x: 0.7841680881101638, z: -0.19124287087470293 } 68 2793
+900 [ 105, 14 ] 22 { Hunted: 3 } food 0.99 gen 1 stuck 0 invalid 0
+1800 [ 99, 13 ] 39 { Hunted: 12, Starvation: 3, Dehydration: 12 } food 0.99 gen 2 stuck 0 invalid 0
+2700 [ 103, 13 ] 64 { Hunted: 19, Starvation: 5, Dehydration: 24 } food 0.96 gen 2 stuck 0 invalid 0
+3600 [ 105, 15 ] 77 { Hunted: 26, Dehydration: 26, Starvation: 5 } food 0.98 gen 3 stuck 0 invalid 0
+4500 [ 100, 15 ] 85 { Hunted: 37, Starvation: 6, Old: 1, Dehydration: 26 } food 0.99 gen 3 stuck 0 invalid 0
+5400 [ 99, 18 ] 95 { Hunted: 44, Old: 2, Starvation: 6, Dehydration: 26 } food 0.98 gen 4 stuck 1 invalid 0
+6300 [ 107, 18 ] 120 { Hunted: 54, Dehydration: 28, Old: 6, Starvation: 7 } food 0.89 gen 4 stuck 0 invalid 0
+7200 [ 89, 16 ] 135 { Hunted: 61, Starvation: 27, Dehydration: 34, Old: 8 } food 0.97 gen 4 stuck 0 invalid 0
+ms 32449.564234
+Inheritance Ridgehorn 102 1.0337275998563888 [ [ 51, 1.1497175121773033 ], [ 54, 1.0333945412002503 ] ]
+Inheritance Duskfang 110 1.1284117163716274 [ [ 90, 0.9017549205198884 ], [ 89, 1.1715191087964922 ] ]
+113 { x: 2.8701116733718663, z: 0.6453311108052731 } 60 2690
+900 [ 102, 13 ] 17 { Hunted: 2 } food 0.99 gen 1 stuck 9 invalid 0
+1800 [ 74, 15 ] 31 { Dehydration: 29, Hunted: 13 } food 0.93 gen 1 stuck 1 invalid 0
+2700 [ 74, 17 ] 53 { Hunted: 21, Dehydration: 41 } food 0.98 gen 2 stuck 0 invalid 0
+3600 [ 77, 15 ] 66 { Starvation: 3, Hunted: 30, Dehydration: 41 } food 0.99 gen 2 stuck 2 invalid 0
+4500 [ 80, 16 ] 84 { Starvation: 6, Dehydration: 45, Old: 1, Hunted: 36 } food 0.99 gen 3 stuck 3 invalid 0
+5400 [ 81, 16 ] 102 { Hunted: 45, Dehydration: 50, Starvation: 9, Old: 1 } food 0.99 gen 3 stuck 0 invalid 0
+6300 [ 81, 13 ] 114 { Dehydration: 53, Old: 4, Starvation: 11, Hunted: 52 } food 0.99 gen 3 stuck 0 invalid 0
+7200 [ 80, 12 ] 129 { Starvation: 18, Hunted: 60, Old: 5, Dehydration: 54 } food 0.98 gen 4 stuck 0 invalid 0
+ms 14217.000838
+Inheritance Ridgehorn 106 1.0984942492979932 [ [ 59, 1.1295151992700994 ], [ 33, 0.9071230134367942 ] ]
+Inheritance Duskfang 114 1.1719060286564968 [ [ 98, 1.1632263025455176 ], [ 91, 1.1741299909446388 ] ]
+1947 { x: 5.586932487320155, z: 5.265998229384422 } 63 3403
+900 [ 96, 14 ] 14 { Hunted: 4 } food 0.99 gen 1 stuck 0 invalid 0
+1800 [ 61, 14 ] 20 { Starvation: 1, Hunted: 8, Dehydration: 36 } food 0.99 gen 2 stuck 0 invalid 0
+2700 [ 76, 12 ] 43 { Starvation: 4, Hunted: 15, Dehydration: 36 } food 0.98 gen 2 stuck 0 invalid 0
+3600 [ 75, 10 ] 49 { Hunted: 19, Starvation: 8, Dehydration: 37 } food 0.99 gen 2 stuck 0 invalid 0
+4500 [ 70, 8 ] 57 { Dehydration: 43, Old: 2, Hunted: 24, Starvation: 10 } food 0.99 gen 3 stuck 1 invalid 0
+5400 [ 67, 8 ] 62 { Hunted: 28, Starvation: 11, Old: 5, Dehydration: 43 } food 0.99 gen 3 stuck 1 invalid 0
+6300 [ 70, 8 ] 74 { Hunted: 34, Old: 6, Dehydration: 44, Starvation: 12 } food 0.99 gen 4 stuck 0 invalid 0
+7200 [ 73, 8 ] 85 { Hunted: 38, Old: 10, Dehydration: 44, Starvation: 12 } food 0.98 gen 4 stuck 0 invalid 0
+ms 12519.202723000002
+Inheritance Ridgehorn 101 1.1190829107802656 [ [ 49, 1.072476111156866 ], [ 75, 1.2018784495163708 ] ]
+Inheritance Duskfang 113 1.1424858557017452 [ [ 89, 1.1219136074464768 ], [ 90, 1.147834285236895 ] ]
+53278 { x: -0.7608085013926029, z: -2.5723628234118223 } 74 3306
+900 [ 113, 14 ] 29 { Hunted: 2 } food 0.99 gen 1 stuck 1 invalid 0
+1800 [ 94, 16 ] 43 { Hunted: 8, Dehydration: 25 } food 0.99 gen 2 stuck 2 invalid 0
+2700 [ 98, 11 ] 62 { Hunted: 16, Starvation: 6, Dehydration: 31 } food 0.99 gen 2 stuck 1 invalid 0
+3600 [ 103, 13 ] 84 { Starvation: 14, Hunted: 22, Dehydration: 32 } food 0.98 gen 3 stuck 1 invalid 0
+4500 [ 110, 12 ] 100 { Dehydration: 33, Starvation: 17, Hunted: 27, Old: 1 } food 0.99 gen 3 stuck 3 invalid 0
+5400 [ 117, 12 ] 120 { Starvation: 22, Dehydration: 35, Old: 4, Hunted: 30 } food 0.99 gen 4 stuck 2 invalid 0
+6300 [ 102, 10 ] 133 { Old: 9, Starvation: 34, Hunted: 41, Dehydration: 37 } food 0.97 gen 4 stuck 2 invalid 0
+7200 [ 72, 10 ] 142 { Starvation: 63, Old: 13, Hunted: 47, Dehydration: 37 } food 0.99 gen 4 stuck 0 invalid 0
+ms 25331.842655
+Inheritance Ridgehorn 109 1.0355626017135213 [ [ 52, 1.0372599085513503 ], [ 51, 0.9482068396918476 ] ]
+Inheritance Duskfang 134 1.0553602203755446 [ [ 96, 1.202339540142566 ], [ 95, 0.8436469979863614 ] ]

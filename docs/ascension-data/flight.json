@@ -1,0 +1,98 @@
+[
+  {
+    "phase": "fly",
+    "tick": 81,
+    "id": 1,
+    "name": "Tirial",
+    "job": "Gather",
+    "op": "travel",
+    "site": 13014,
+    "flightTo": {
+      "x": -142.45169895734088,
+      "z": -69.75962522882658,
+      "site": 13014
+    },
+    "x": -149.68045525586078,
+    "z": -77.65115746802033,
+    "lift": 5.954194696096773,
+    "reason": "Long journey to South-east grove",
+    "location": "South-east grove",
+    "cargo": 0,
+    "delivered": 0,
+    "milestones": [
+      "Chose Flight"
+    ]
+  },
+  {
+    "phase": "collect",
+    "tick": 120,
+    "id": 1,
+    "name": "Tirial",
+    "job": "Gather",
+    "op": "collect",
+    "site": 13014,
+    "flightTo": {
+      "x": -142.45169895734088,
+      "z": -69.75962522882658,
+      "site": 13014
+    },
+    "x": -142.45169895734088,
+    "z": -69.75962522882658,
+    "lift": 0,
+    "reason": "Long journey to South-east grove",
+    "location": "South-east grove",
+    "cargo": 0,
+    "delivered": 0,
+    "milestones": [
+      "Chose Flight"
+    ]
+  },
+  {
+    "phase": "carry",
+    "tick": 213,
+    "id": 1,
+    "name": "Tirial",
+    "job": "Gather",
+    "op": "return",
+    "site": 13014,
+    "flightTo": {
+      "x": -142.45169895734088,
+      "z": -69.75962522882658,
+      "site": 13014
+    },
+    "x": -145.53648863733198,
+    "z": -72.49064681061984,
+    "lift": 0,
+    "reason": "Long journey to South-east grove",
+    "location": "South-east grove",
+    "cargo": 1.25,
+    "delivered": 0,
+    "milestones": [
+      "Chose Flight"
+    ]
+  },
+  {
+    "phase": "next",
+    "tick": 360,
+    "id": 1,
+    "name": "Tirial",
+    "job": "Gather",
+    "op": "travel",
+    "site": 13014,
+    "flightTo": {
+      "x": -142.45169895734088,
+      "z": -69.75962522882658,
+      "site": 13014
+    },
+    "x": -152.51610034755305,
+    "z": -80.74679159039114,
+    "lift": 0,
+    "reason": "Long journey to South-east grove",
+    "location": "South-east grove",
+    "cargo": 0,
+    "delivered": 1.25,
+    "milestones": [
+      "Chose Flight"
+    ]
+  }
+]

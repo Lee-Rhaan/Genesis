@@ -1,0 +1,72 @@
+{
+  year: 1,
+  person: 1,
+  name: 'Tirial',
+  present: true,
+  cause: '',
+  age: 44.45136487670237,
+  health: 1,
+  pop: 29,
+  alive: 174,
+  kinOK: true,
+  livesOK: true,
+  elapsed: 4940
+}
+{
+  year: 13,
+  person: 1,
+  name: 'Tirial',
+  present: true,
+  cause: '',
+  age: 56.45136487670271,
+  health: 1,
+  pop: 229,
+  alive: 976,
+  kinOK: true,
+  livesOK: true,
+  elapsed: 13182
+}
+{
+  year: 100,
+  person: 1,
+  name: 'Tirial',
+  present: true,
+  cause: '',
+  age: 143.4513648767027,
+  health: 1,
+  pop: 699,
+  alive: 2408,
+  kinOK: true,
+  livesOK: true,
+  elapsed: 36275
+}
+{
+  year: 500,
+  person: 1,
+  name: 'Tirial',
+  present: true,
+  cause: '',
+  age: 543.4513648767027,
+  health: 1,
+  pop: 699,
+  alive: 2346,
+  kinOK: true,
+  livesOK: true,
+  elapsed: 66903
+}
+{
+  year: 1000,
+  person: 1,
+  name: 'Tirial',
+  present: true,
+  cause: '',
+  age: 1043.4513648767027,
+  health: 1,
+  pop: 698,
+  alive: 2306,
+  kinOK: true,
+  livesOK: true,
+  elapsed: 110647
+}
+{ net: 162, founders: 162 }
+Save valid
