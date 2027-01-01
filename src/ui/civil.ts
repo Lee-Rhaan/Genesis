@@ -57,7 +57,7 @@ export const era = (s: State) =>
                   ? 'First journeys'
                   : 'Wild ecology'
 const pct = (x: number) => Math.round(100 * x) + '%'
-function groupRow(g: Society) {
+export function groupRow(g: Society) {
   return (
     '<button data-do="society:' +
     g.id +

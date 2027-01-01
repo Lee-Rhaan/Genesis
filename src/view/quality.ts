@@ -14,6 +14,8 @@ export function preset(i: number) {
 export const defaults = {
   ...preset(2),
   mode: 'Auto',
+  alerts: 'Major',
+  autoWatch: 'Off',
   target: 60,
   scale: 1,
   sensitivity: 1,

@@ -3,7 +3,11 @@ import { journey, type Journey } from './sim/deep'
 import { type Checkpoint, resolution } from './sim/passage'
 import { YEAR } from './sim/age'
 import { markers } from './ui/markers'
-import { worldName } from './ui/civil'
+import { scenes as activities, type Scene } from './presentation/activity'
+import { tool } from './ui/html'
+import { style } from './sim/urban'
+import { scaleOf } from './view/fabric'
+import { era, worldName } from './ui/civil'
 import { dateAt, importance, population } from './sim/society'
 import { dawn, classic, type Config } from './world/planet'
 import { Receiver, type Packet } from './sim/updates'
@@ -13,6 +17,7 @@ import './ui/observation.css'
 import './ui/panels.css'
 import './ui/responsive.css'
 import './ui/planet.css'
+import './ui/visible.css'
 import { DEFAULT } from './world/island'
 import type { Point } from './world/math'
 import { type Change, seconds, type State, stamp } from './sim/model'
@@ -140,6 +145,10 @@ function setSpeed(n: number) {
 }
 async function start(seed: number, load?: State, change?: Change, config: Config = dawn) {
   busy = true
+  nav.length = 0
+  watching = undefined
+  announcements.clear()
+  banner = undefined
   manual = false
   $('loading').style.display = 'grid'
   worker?.terminate()
@@ -246,7 +255,9 @@ function drawHUD() {
       : hud(
           speed,
           hidden,
-          menu === 'Layers' || menu === 'History' || menu === 'Intervene' ? menu : 'Observe',
+          menu === 'civs' || menu === 'Layers' || menu === 'History' || menu === 'Intervene'
+            ? menu
+            : 'Observe',
           view.lens.director,
           s.events.some((e) => e.id > seen && importance(e) >= 2),
           worldName(s),
@@ -256,6 +267,7 @@ function drawHUD() {
 }
 function updateHUD() {
   const s = snap.state
+  if ($('period')) $('period').textContent = era(s)
   if ($('time'))
     $('time').textContent =
       (s.config.groups || s.config.planet
@@ -284,6 +296,23 @@ ${view.visible}/${s.animals.length} animals · ${gpu.info.render.calls} draws
 ${snap.ms.toFixed(2)} ms/tick · ${(snap.tps / 10).toFixed(1)}×`
       : ''
 }
+function checkpointView() {
+  const { anchor, dive, space, longitude, latitude, globeScale } = view.lens
+  return {
+    menu,
+    subject: view.subject,
+    item: view.item,
+    layer: view.layer,
+    point,
+    selected,
+    position: { anchor: { ...anchor }, dive, space, longitude, latitude, globeScale },
+  }
+}
+const nav: ReturnType<typeof checkpointView>[] = []
+function remember() {
+  if (nav.length >= 20) nav.shift()
+  nav.push(checkpointView())
+}
 function open(name: string) {
   if (name === 'intelligence' && menu !== name) lastSeen = seen
   menu = name
@@ -308,13 +337,22 @@ function patchPanel(markup: string) {
 }
 function drawPanel() {
   panel.hidden = !menu || !!benchmark
+  view.lens.offsetX = view.lens.offsetY = 0
+  $('dispatch').hidden = !panel.hidden || isHome || !!benchmark || hidden
   if (panel.hidden) return
+  panel.dataset.page = menu
   const scroll = panel.scrollTop
   if (menu === 'intelligence') seen = snap.state.serial
   panel.toggleAttribute(
     'data-full',
     isHome ||
       [
+        'civs',
+        'regions',
+        'ledger',
+        'plot',
+        'tracked',
+        'live',
         'settings',
         'tree',
         'line',
@@ -362,6 +400,12 @@ function drawPanel() {
         }),
   )
   panel.scrollTop = scroll
+  if (!isHome) {
+    const rect = panel.getBoundingClientRect()
+    if (innerWidth > innerHeight)
+      view.lens.offsetX = Math.min(0.52, (innerWidth - rect.left) / innerWidth)
+    else view.lens.offsetY = -Math.min(0.58, (innerHeight - rect.top) / innerHeight)
+  }
 }
 async function save(key: string) {
   if (benchmark || busy || !started) return
@@ -403,7 +447,87 @@ async function action(key: string) {
   if (busy || (benchmark && cmd !== 'stop')) return
   const l = view.lens,
     s = snap.state
+  if (
+    [
+      'plot',
+      'society',
+      'relations',
+      'chronicle',
+      'ledger',
+      'cabinet',
+      'science',
+      'person',
+      'line',
+      'settlement',
+      'favour',
+      'site',
+      'tracked',
+      'civs',
+      'regions',
+      'live',
+      'leapMenu',
+      'front',
+      'show',
+      'trail',
+      'visit',
+      'followGroup',
+      'territory',
+      'event',
+      'inspect',
+      'layer',
+      'overview',
+      'outpost',
+      'harbour',
+    ].includes(cmd)
+  )
+    remember()
   switch (cmd) {
+    case 'previous': {
+      const prev = nav.pop()
+      if (!prev) {
+        open('')
+        break
+      }
+      stopWatch()
+      l.stop()
+      Object.assign(l, prev.position)
+      view.subject = prev.subject
+      view.item = prev.item
+      view.layer = prev.layer
+      selected = view.selected = prev.selected
+      point = prev.point
+      open(prev.menu)
+      break
+    }
+    case 'plot': {
+      const index = Number(key.split(':')[2]),
+        g = s.civic.societies.find((v) => v.id === id),
+        b = g?.plots[index]
+      if (g && b) {
+        view.subject = g.id
+        view.item = index
+        l.stop()
+        const rise = scaleOf(b.kind, style(s, g, b), 2)
+        l.focus(b, Math.max(12, 1.5 * rise), 0.44)
+        l.elevation = rise * 0.34
+        open(cmd)
+      }
+      break
+    }
+    case 'dismiss':
+      banner = undefined
+      $('dispatch').replaceChildren()
+      break
+    case 'release':
+      stopWatch()
+      break
+    case 'show':
+    case 'trail': {
+      const a = activities(s).find((a) => a.key === key.slice(cmd.length + 1))
+      if (a) watch(a, cmd === 'trail')
+      else notify('Activity ended')
+      break
+    }
     case 'enter':
       if (!started && s.config.groups) speed = 5
       started = true
@@ -433,6 +557,7 @@ async function action(key: string) {
       post({ speed: 0 })
       open('')
       break
+    case 'ledger':
     case 'relations':
     case 'cabinet':
     case 'science':
@@ -449,6 +574,13 @@ async function action(key: string) {
     case 'front':
     case 'outpost':
     case 'harbour': {
+      const activity =
+        cmd === 'front' &&
+        activities(s).find((a) => a.key.startsWith('battle:' + id + ':' + key.split(':')[2] + ':'))
+      if (activity) {
+        watch(activity, true)
+        break
+      }
       const route = s.civic.links.find((x) => x.a === id && x.b === Number(key.split(':')[2]))?.path
       const p = s.age.polities[id]
       const v =
@@ -545,10 +677,12 @@ async function action(key: string) {
       break
     }
     case 'close':
+      nav.length = 0
       view.selected = 0
       open('')
       break
     case 'pause':
+      if (watching) watching.restore = 0
       setSpeed(speed ? 0 : resume)
       break
     case 'speed':
@@ -868,7 +1002,7 @@ panel.onchange = (e) => {
       auto.level = q.mode === 'Auto' ? 2 : tiers.indexOf(q.mode)
       Object.assign(q, preset(auto.level))
     }
-  } else if (k === 'awayMode') q.awayMode = input.value
+  } else if (k === 'awayMode' || k === 'autoWatch' || k === 'alerts') q[k] = input.value
   else {
     Object.assign(q, { [k]: typeof q[k] === 'number' ? Number(input.value) : input.checked })
     if (k in preset(0)) q.mode = 'Custom'
@@ -920,6 +1054,7 @@ controls(
     }
     const hit = view.pick(x, y)
     if (context && hit.point && !view.lens.space) {
+      remember()
       point = { x: hit.point.x, z: hit.point.z }
       view.lens.stop()
       view.lens.focus(point, 32, 0.68)
@@ -951,8 +1086,7 @@ controls(
           view.lens.focus(point, 7, 0.21)
           open('')
         } else {
-          view.subject = group.id
-          open('settlement')
+          void action('society:' + group.id)
         }
       } else if (focus) {
         view.lens.stop()
@@ -994,6 +1128,109 @@ canvas.addEventListener('webglcontextlost', (e) => {
   fail('Graphics context lost. Restart to recover.')
 })
 window.addEventListener('error', (e) => fail(e.message))
+let watching: { key: string; restore: number; track: boolean } | undefined
+let banner: Scene | undefined
+let nextAlert = 0
+const announcements = new Set<string>()
+function stopWatch() {
+  const restored = watching?.restore
+  watching = undefined
+  if (view) view.lens.elevation = 0
+  $('dispatch').replaceChildren()
+  if (restored && speed === 1) setSpeed(restored)
+}
+function watch(a: Scene, track: boolean) {
+  stopWatch()
+  banner = undefined
+  const l = view.lens
+  l.stop()
+  view.layer = 0
+  view.subject = a.owner
+  watching = { key: a.key, restore: speed, track }
+  l.focus(a, a.distance, 0.45)
+  l.elevation = a.lift
+  if (speed > 1) setSpeed(1)
+  open('')
+  events()
+}
+function followScene() {
+  if (!watching?.track) return
+  const a = activities(snap.state).find((x) => x.key === watching?.key)
+  if (!a) return
+  const l = view.lens
+  l.anchor.x = a.x
+  l.anchor.z = a.z
+  l.elevation = a.lift
+  l.anchor.d = a.distance
+}
+canvas.addEventListener('pointerdown', () => {
+  if (watching) stopWatch()
+})
+function events() {
+  const box = $('dispatch')
+  if (benchmark || isHome || hidden || busy) {
+    box.replaceChildren()
+    return
+  }
+  const list = activities(snap.state)
+  if (watching) {
+    const a = list.find((a) => a.key === watching?.key)
+    if (!a) {
+      const war = watching.key.startsWith('battle:')
+      const pair = snap.state.age.pairs.find((p) =>
+        watching?.key.startsWith('battle:' + p.a + ':' + p.b + ':'),
+      )
+      stopWatch()
+      notify(
+        war && pair
+          ? pair.status + ' · ' + pair.losses + ' lost · ' + pair.transfer + ' cells transferred'
+          : 'Activity ended',
+      )
+      return
+    }
+    box.innerHTML =
+      '<small>' + a.title + '</small><b>' + a.detail + '</b>' + btn('release', 'End observation', 'X')
+    return
+  }
+  const tracked = (x: Scene) => snap.state.civic.societies.some((g) => g.id === x.owner && g.tracked)
+  if (banner && (!list.some((a) => a.key === banner?.key) || time > nextAlert - 9)) banner = undefined
+  if (!banner && !menu && time > nextAlert && !view.lens.director) {
+    const automatic = (a: Scene) =>
+      speed > 0 && (q.autoWatch === a.kind || (q.autoWatch === 'Tracked' && tracked(a)))
+    const eligible = list.filter((a) => !announcements.has(a.key))
+    banner =
+      eligible.find(automatic) ??
+      eligible.find(
+        (a) =>
+          q.alerts === 'All' ||
+          (q.alerts === 'Tracked' && tracked(a)) ||
+          (q.alerts === 'Major' &&
+            (a.kind === 'Conflict' ||
+              a.kind === 'Launch' ||
+              /Temple|Library|Dynamo|Airfield|Station|Train|Aircraft/.test(a.title))),
+      )
+    if (banner) {
+      if (announcements.size > 200) announcements.delete(announcements.values().next().value!)
+      announcements.add(banner.key)
+      nextAlert = time + 23
+      if (automatic(banner)) {
+        watch(banner, true)
+        return
+      }
+    }
+  }
+  const next = banner
+    ? '<small>Live · ' +
+      banner.kind +
+      '</small><b>' +
+      banner.title +
+      '</b>' +
+      btn('show:' + banner.key, 'Watch', 'Play', 'primary') +
+      btn('trail:' + banner.key, 'Follow', 'Focus') +
+      tool('dismiss', 'Dismiss', 'X')
+    : ''
+  if (box.innerHTML !== next) box.innerHTML = next
+}
 function frame(now: number) {
   requestAnimationFrame(frame)
   if (busy || manual || document.hidden || now - last < 1000 / q.target - 1) return
@@ -1007,6 +1244,7 @@ function frame(now: number) {
     view.resize(q)
     resizePending = false
   }
+  if (watching) followScene()
   view.draw(snap.state, q, dt, time, isHome ? 0 : speed, isHome, light)
   markers(view, snap.state, !hidden && !benchmark && !isHome)
   frames++
@@ -1023,8 +1261,15 @@ function frame(now: number) {
       }
     } else {
       updateHUD()
+      events()
       if (
         [
+          'live',
+          'civs',
+          'ledger',
+          'plot',
+          'relations',
+          'tracked',
           'person',
           'cabinet',
           'science',

@@ -2,7 +2,8 @@ import { type Animal, seconds, species, stamp, type State, traits } from '../sim
 import type { Report } from '../benchmark'
 import { type Settings, tiers } from '../view/quality'
 import { bar, btn, escapeHTML, line, tool } from './html'
-export const head = (name: string) => `<header><h2>${name}</h2>${tool('close', 'Close', 'X')}</header>`
+export const head = (name: string) =>
+  `<header>${tool('previous', 'Back', 'ArrowLeft')}<h2>${name}</h2>${tool('close', 'Close', 'X')}</header>`
 export const header = (name: string) => '<h3>' + name + '</h3>'
 export const number = (n: number) => n.toFixed(2)
 export function inspect(s: State, a: Animal, following: boolean, lineage = false) {
@@ -126,7 +127,19 @@ export function settings(q: Settings) {
     return `<label>${title}<input data-setting="${k}" type="range" min="${min}" max="${max}" step="${step}" value="${q[k]}"></label>`
   }
   return (
-    header('Rendering · WebGL 2') +
+    btn('benchmark', 'Benchmark', 'Gauge') +
+    '<details class="treaty"><summary>Live events</summary>' +
+    select('alerts', 'Alerts', ['Major', 'All', 'Tracked', 'Off']) +
+    select('autoWatch', 'Auto follow at 1×', [
+      'Off',
+      'Conflict',
+      'Launch',
+      'Exploration',
+      'Construction',
+      'Freight',
+      'Tracked',
+    ]) +
+    '</details><details class="treaty" open><summary>Rendering · WebGL 2</summary>' +
     select('mode', 'Quality', ['Auto', ...tiers, 'Custom']) +
     select('target', 'Target FPS', [30, 45, 60]) +
     slider('resolution', 'Resolution scale', 0.5, 1.5) +
@@ -138,18 +151,18 @@ export function settings(q: Settings) {
     slider('range', 'Detail distance', 0.55, 1.5) +
     slider('detail', 'Animal detail', 6, 60, 1) +
     toggle('aa', 'Anti-aliasing on next launch') +
-    header('While away') +
+    '</details><details class="treaty"><summary>While away</summary>' +
     select('awayMode', 'Progress', ['Selected speed', 'Separate speed', 'Pause']) +
     select('awaySpeed', 'Separate rate', [1, 5, 20, 80]) +
     select('awayLimit', 'Limit in years', [1, 10, 100, 1000]) +
     toggle('askAway', 'Confirm over 1 year') +
-    header('Controls') +
+    '</details><details class="treaty"><summary>Controls & diagnostics</summary>' +
     slider('sensitivity', 'Sensitivity', 0.4, 2) +
     slider('scale', 'Interface scale', 0.8, 1.2) +
     toggle('reduced', 'Reduce camera motion') +
     toggle('diagnostics', 'Live diagnostics') +
     (document.fullscreenEnabled ? btn('full', 'Toggle fullscreen', 'Maximize') : '') +
-    btn('benchmark', 'Benchmark', 'Gauge') +
+    '</details>' +
     btn('defaults', 'Restore defaults', 'RotateCcw')
   )
 }
