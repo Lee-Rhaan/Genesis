@@ -20,7 +20,7 @@ const parts = ['ascension', 'myth', 'lives', 'visuals']
       .trim()
       .split('\n'),
   )
-  .sort()
+  .sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10))
 const records = []
 const modules = [
   'scripts/ascension.mjs',

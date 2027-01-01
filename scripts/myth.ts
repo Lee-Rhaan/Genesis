@@ -1,12 +1,12 @@
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { closeSync, constants, openSync, writeFileSync } from 'node:fs'
+import { prepareMythOutput } from './mythOutput'
 import { World } from '../src/sim/world'
 import { dawn } from '../src/world/planet'
 import { block } from '../src/sim/deep'
 import { validMyth } from '../src/sim/myth'
 import { validate } from '../src/storage'
 import { YEAR } from '../src/sim/age'
-const directory = process.argv[3] ?? 'qa/v5'
-mkdirSync(directory, { recursive: true })
+const directory = prepareMythOutput(process.argv[3])
 const seed = Number(process.argv[2] ?? 7421)
 const w = new World(seed, undefined, undefined, dawn),
   s = w.s
@@ -18,7 +18,15 @@ function save(name: string, who: number, at: { x: number; z: number }, subject: 
   if (saved.has(name)) return
   saved.add(name)
   const filename = directory + '/myth-' + seed + '-' + name + '.json'
-  writeFileSync(filename, JSON.stringify(s))
+  const file = openSync(
+    filename,
+    constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | constants.O_NOFOLLOW,
+  )
+  try {
+    writeFileSync(file, JSON.stringify(s))
+  } finally {
+    closeSync(file)
+  }
   console.log(name, 'tick', s.tick, 'group', who, 'subject', subject, 'x', at.x, 'z', at.z)
 }
 for (const y of [0.07, 0.2, 0.4, 0.7, 1, 2, 5, 13]) {
