@@ -39,11 +39,12 @@ export class Island implements Terrain{
  // A freshwater basin, an inclined channel and a tidal estuary.
  const d=this.basin(x,z)
  const w=this.water(x,z)
- h=mix(h,w+clamp(d*.36,-4,6),smooth(23,0,d))
+ h=mix(h,w+clamp(d*.32,-4,6),smooth(23,0,d)*smooth(152,114,z))
  if(z>90)h=Math.min(h,Math.max(h*(1-smooth(90,155,z)),(d+3)*.46))
  // Southern promontory with a sheltered meadow.
  const point=Math.hypot((x-34)*.82,z-90)
- h=mix(h,15+.035*(x-34)+.08*(z-90)+.36*fb,smooth(41,7,point))
+ h=mix(h,15+.035*(x-34)+.08*(z-90)+.36*fb,smooth(41,7,point)*smooth(1,15,d))
+ if(z>=5&&z<128&&d<1)h=Math.min(h,w+d*.32)
  h=Math.max(h,-18)
  this.heights[k]=h;this.waters[k]=w
  this.moisture[k]=clamp(.49+.32*noise(x*.032,z*.032)+.19*fb+.5*smooth(32,0,d)-.008*h)
@@ -73,7 +74,7 @@ export class Island implements Terrain{
  height(x:number,z:number){return this.query(this.heights,x,z)}
  slope(x:number,z:number){return this.query(this.slopes,x,z)}
  wet(x:number,z:number){return this.query(this.moisture,x,z)}
- habitable(x:number,z:number){const h=this.height(x,z);return h>this.water(x,z)+.08&&h<38&&this.slope(x,z)<.65}
+ habitable(x:number,z:number){const h=this.height(x,z);return h>this.water(x,z)+.08&&h<38&&this.slope(x,z)<.78}
  biome(x:number,z:number){
  const h=this.height(x,z)
  if(h<this.water(x,z))return this.fresh(x,z)?'Freshwater':'Ocean'

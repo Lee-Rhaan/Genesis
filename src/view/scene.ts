@@ -1,0 +1,113 @@
+import {DoubleSide,Frustum,Material,Matrix4,Mesh,MeshBasicMaterial,Raycaster,RingGeometry,Scene,Vector2,Vector3,WebGLRenderer} from 'three'
+import {Island} from '../world/island'
+import type {State} from '../sim/model'
+import {hour} from '../sim/model'
+import {Lens} from './camera'
+import {ground} from './ground'
+import {atmosphere} from './sky'
+import {flora} from './flora'
+import {Creature} from './animal'
+import type {Settings} from './quality'
+export function renderer(canvas:HTMLCanvasElement,aa:boolean){
+ const context=canvas.getContext('webgl2',{alpha:false,antialias:aa,powerPreference:'high-performance'})
+ if(!context)throw Error('WebGL 2 is unavailable. Enable graphics acceleration or try a different browser.')
+ return new WebGLRenderer({canvas,context,antialias:aa})
+}
+export class View{
+ scene=new Scene()
+ actors=new Map<number,Creature>()
+ terrain
+ sky
+ plants
+ lens
+ map
+ ring=new Mesh(new RingGeometry(.98,1.02,64),new MeshBasicMaterial({color:0x83f5cc,side:DoubleSide}))
+ visible=0;selected=0;layer=0;frame=0;lastBatch=-1;lastPaint=-1;lastTime=-1
+ frustum=new Frustum()
+ constructor(readonly gpu:WebGLRenderer,s:State,progress:(name:string)=>void){
+ progress('Generating terrain')
+ this.map=new Island(s.seed)
+ this.lens=new Lens(this.map)
+ this.terrain=ground(this.map,this.scene)
+ progress('Growing forests and preparing water')
+ this.sky=atmosphere(gpu,this.scene,this.map)
+ this.plants=flora(this.map,this.scene,this.sky.uniforms.t,this.terrain.shade)
+ progress('Constructing creatures')
+ this.ring.rotation.x=-Math.PI/2
+ this.scene.add(this.ring)
+ }
+ resize(q:Settings){
+ const {camera}=this.lens
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
+ this.gpu.setPixelRatio(Math.min(1.6,devicePixelRatio**.5)*q.resolution)
+ this.gpu.setSize(innerWidth,innerHeight,false)
+ this.lastBatch=-1
+ }
+ draw(s:State,q:Settings,dt:number,t:number,speed:number,home:boolean,light=hour(s),snap=false){
+ const {gpu,lens,scene}=this,{camera}=lens
+ lens.sensitivity=q.sensitivity;lens.reduced=q.reduced
+ lens.update(s,dt,t,home,snap||this.frame===0)
+ const eye=camera.position
+ this.sky.uniforms.quality.value=Number(q.water)
+ this.terrain.lod(lens.current.d)
+ this.sky.update(light,t,s.rain,lens.center,lens.current.d,q.shadowSize)
+ if(q.shadows!==gpu.shadowMap.enabled){
+ gpu.shadowMap.enabled=q.shadows
+ scene.traverse(o=>{if(o instanceof Mesh)o.material.needsUpdate=true})
+ }
+ if(t-this.lastBatch>.31||snap){this.plants(eye,lens.center,this.layer?.13:q.vegetation,this.layer?0:q.grass,q.range,s);this.lastBatch=t}
+ if(this.lastPaint!==this.layer||this.layer>2&&this.lastTime!==Math.floor(t*2)){
+ this.terrain.paint(this.layer,s);this.lastPaint=this.layer;this.lastTime=Math.floor(t*2)
+ }
+ this.frustum.setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+ this.visible=0;this.frame++
+ this.ring.visible=false
+ const p=new Vector3()
+ for(const a of s.animals){
+ p.set(a.x,this.map.height(a.x,a.z)+1,a.z)
+ const distance=p.distanceTo(eye),fine=distance<q.detail||this.selected===a.id
+ let actor=this.actors.get(a.id)
+ if(!actor||actor.fine!==fine){
+ actor?.dispose(scene)
+ actor=new Creature(a,fine,scene);this.actors.set(a.id,actor)
+ }
+ actor.a=a
+ const seen=this.frustum.containsPoint(p)
+ actor.mesh.visible=seen
+ if(!seen)continue
+ this.visible++
+ if(fine||this.frame%4===a.id%4||actor.mesh.position.y===0)actor.animate(this.map,dt*(fine?1:4),t,speed,home)
+ if(this.selected===a.id){
+ this.ring.visible=true;this.ring.position.copy(actor.mesh.position);this.ring.position.y+=.09
+ this.ring.scale.setScalar(Math.max(1.32,distance*.012));this.ring.rotation.order='YXZ';this.ring.rotation.y=actor.mesh.rotation.y;this.ring.rotation.x=actor.mesh.rotation.x-Math.PI/2
+ }
+ }
+ if(this.actors.size>s.animals.length)for(const [id,actor] of this.actors){
+ if(s.animals.includes(actor.a))continue
+ actor.a.health=0;actor.animate(this.map,dt,t,1,false)
+ if(actor.roll>.985){actor.dispose(scene);this.actors.delete(id)}
+ }
+ gpu.render(scene,camera)
+ }
+ pick(x:number,y:number){
+ const ray=new Raycaster()
+ ray.setFromCamera(new Vector2(x/innerWidth*2-1,1-y/innerHeight*2),this.lens.camera)
+ let best=26,id=0
+ for(const [k,actor] of this.actors){
+ if(!actor.mesh.visible)continue
+ const p=actor.mesh.position.clone();p.y+=.92;p.project(this.lens.camera)
+ const d=Math.hypot((p.x+1)*innerWidth*.5-x,(1-p.y)*innerHeight*.5-y)
+ if(d<best){best=d;id=k}
+ }
+ const direct=ray.intersectObjects([...this.actors.values()].filter(a=>a.mesh.visible).map(a=>a.mesh),false)[0]
+ return {id:direct?.object.userData.id??id,point:ray.intersectObject(this.terrain.mesh)[0]?.point}
+ }
+ dispose(){
+ const materials=new Set<Material>()
+ this.scene.traverse(o=>{if(o instanceof Mesh){o.geometry.dispose();materials.add(o.material);if('isInstancedMesh' in o)(o as import('three').InstancedMesh).dispose()}
+ if('shadow' in o)(o as import('three').DirectionalLight).shadow.dispose()})
+ this.terrain.dispose()
+ for(const m of materials){if('map' in m)(m as MeshBasicMaterial).map?.dispose();m.dispose()}
+ this.scene.clear()
+ }
+}

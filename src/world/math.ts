@@ -6,7 +6,7 @@ export interface Point{x:number;z:number}
 export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z)
 export class Random{
  constructor(public state:number){}
- next=()=>{let x=this.state=(this.state+0x6d2b79f5)>>>0;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return ((x^(x>>>14))>>>0)/4294967296}
+ next=()=>{this.state=(this.state+0x6d2b79f5)>>>0;let x=this.state;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return ((x^(x>>>14))>>>0)/4294967296}
  range=(a:number,b:number)=>mix(a,b,this.next())
 }
 export function noiseField(seed:number){

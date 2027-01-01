@@ -31,7 +31,7 @@ export class Habitat{
  this.bank[k+d]=k;edge.push(k+d)
  }
  }
- const n=this.n=map.half*2/cell
+ this.n=map.half*2/cell;const n=this.n
  this.dirs=[1,-1,n,-n,n-1,n+1,-n+1,-n-1]
  for(const rock of map.rocks)this.obstacles.add(this.key(rock))
  for(let i=0;i<n*n;i++){
@@ -69,7 +69,7 @@ export class Habitat{
  key(p:Point){return Math.floor((p.x+this.map.half)/cell)+this.n*Math.floor((p.z+this.map.half)/cell)}
  center(i:number){return {x:(i%this.n+.5)*cell-this.map.half,z:(Math.floor(i/this.n)+.5)*cell-this.map.half}}
  walk(x:number,z:number){return this.map.habitable(x,z)&&!this.obstacles.has(this.key({x,z}))}
- insert(a:Animal){const k=this.key(a);let list=this.bins.get(k);if(!list)this.bins.set(k,list=[]);list.push(a)}
+ insert(a:Animal){const k=this.key(a);let list=this.bins.get(k);if(!list){list=[];this.bins.set(k,list)};list.push(a)}
  rebuild(animals:Animal[]){
  for(const list of this.bins.values())list.length=0
  for(const a of animals)this.insert(a)
