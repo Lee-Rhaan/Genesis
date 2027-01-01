@@ -224,6 +224,23 @@ function clone(s: State, g: Society, c: Person) {
   milestone(s, other, 'A shared likeness')
   return true
 }
+// Both deliberation and execution use the same visible set. An injury beyond
+// the caster's reach cannot cause a cast on a healthy bystander.
+function patientInReach(s: State, g: Society, c: Person) {
+  const at = locate(s, c)
+  let patient: Person | undefined
+  for (const q of s.age.polities[g.id].people) {
+    if (
+      q.id === c.id ||
+      q.died !== undefined ||
+      !q.life ||
+      q.life.health >= (patient?.life?.health ?? 1)
+    )
+      continue
+    if (dist(locate(s, q), at) < 24) patient = q
+  }
+  return patient
+}
 function heal(c: Person) {
   const f = gift(c)
   f.health = 1
@@ -249,9 +266,8 @@ export function cast(
     at = locate(s, c)
   if (!manual && f.cooldown > s.tick) return false
   const work = g.plots.find((b) => !complete(b))
-  const friend = p.people
-    .filter((x) => dist(locate(s, x), at) < 24)
-    .sort((x, y) => (x.life?.health ?? 1) - (y.life?.health ?? 1))[0]
+  const friend = kind === 'Supernatural healing' ? patientInReach(s, g, c) : undefined
+  const before = friend?.life?.health
   const grave = p.kin?.graves.find((x) => x.stage === 'Buried')
   const personal = c.life!
   let landing: Point | undefined
@@ -275,6 +291,8 @@ export function cast(
       if (!friend) return false
       heal(friend)
       remember(friend, 'Healed by ' + c.name)
+      remember(c, 'Healed ' + friend.name + ' · ' + Math.round(before! * 100) + '% to full health')
+      if (manual) reason += ' · ' + friend.name
       break
     case 'Regeneration':
       heal(c)
@@ -391,6 +409,7 @@ export function cast(
   }
   f.active = {
     ...(landing ? { landing } : {}),
+    ...(friend ? { patient: friend.id, before } : {}),
     kind,
     start: s.tick,
     end: s.tick + duration,
@@ -427,8 +446,8 @@ export function advanceRealm(s: State, h: Habitat, years: number) {
       function offer(a: Ability, need: number, reason: string) {
         if (need > 0.25 && f?.powers.includes(a)) candidates.push([a, need, reason])
       }
-      const injured = p.people.find((v) => (v.life?.health ?? 1) < 0.76)
-      if (injured)
+      const injured = f.powers.includes('Supernatural healing') ? patientInReach(s, g, c) : undefined
+      if (injured && injured.life!.health < 0.76)
         offer(
           'Supernatural healing',
           0.6 + c.empathy,

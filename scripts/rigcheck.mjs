@@ -52,7 +52,7 @@ try {
   for (const key of list) {
     if (!/^[\w-]+$/.test(key)) throw Error('Unknown subject')
     const frames =
-      key === 'wedding'
+      key === 'wedding' || key === 'treatment'
         ? 4
         : key === 'duel'
           ? 30

@@ -363,7 +363,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         return
       }
       if (c?.gift && look?.mode !== form.undead && look?.mode !== form.spirit)
-        abilityFX(stage, c, m, y + lift, size, width)
+        abilityFX(stage, s, c, m, y + lift, size, width)
       if (!far && a.working && (a.job === 'Study' || a.job === 'Teaching' || a.job === 'Discovery'))
         book(stage, m, y + lift, size, width)
       if (!far && c && look?.mode === form.living)

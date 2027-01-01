@@ -59,7 +59,14 @@ export interface Gift {
   last: string
   origin?: Point
   uses: number
-  active?: Point & { landing?: Point; kind: Ability; start: number; end: number }
+  active?: Point & {
+    patient?: number
+    before?: number
+    landing?: Point
+    kind: Ability
+    start: number
+    end: number
+  }
   body?: Point & { yaw: number; lift: number; moving: boolean }
 }
 export function realm() {
@@ -187,6 +194,13 @@ export function validGift(f: Gift) {
         abilities.includes(f.active.kind) &&
         Number.isSafeInteger(f.active.start) &&
         Number.isSafeInteger(f.active.end) &&
+        ((f.active.patient === undefined && f.active.before === undefined) ||
+          (f.active.kind === 'Supernatural healing' &&
+            Number.isSafeInteger(f.active.patient) &&
+            f.active.patient! > 0 &&
+            Number.isFinite(f.active.before) &&
+            f.active.before! >= 0 &&
+            f.active.before! < 1)) &&
         (!f.active.landing || (f.active.kind === 'Flight' && point(f.active.landing))) &&
         f.active.end > f.active.start))
   )

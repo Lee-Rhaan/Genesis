@@ -1,5 +1,7 @@
 import { Vector3 } from 'three'
 import type { Person } from '../sim/age'
+import type { State } from '../sim/model'
+import { actor, locate } from '../sim/miracles'
 import type { Ability } from '../sim/ascension'
 import { clamp } from '../world/math'
 import { beam } from './architecture'
@@ -129,7 +131,15 @@ export function halo(
     )
   }
 }
-export function abilityFX(k: Stagecraft, c: Person, m: Motion, y: number, size: number, width: number) {
+export function abilityFX(
+  k: Stagecraft,
+  s: State,
+  c: Person,
+  m: Motion,
+  y: number,
+  size: number,
+  width: number,
+) {
   const { x, z, yaw } = m,
     t = k.t
   const cast = c.gift?.active
@@ -171,8 +181,11 @@ export function abilityFX(k: Stagecraft, c: Person, m: Motion, y: number, size: 
   const color = hues[cast.kind]
   const a = t * 0.71
   const h = hand(m, y, size, false, width)
-  const tx = cast.x,
-    tz = cast.z
+  const patient = cast.patient ? actor(s, cast.patient) : undefined
+  if (cast.patient && !patient) return
+  const target = patient ? locate(s, patient) : cast
+  const tx = target.x,
+    tz = target.z
   const floor = Math.max(k.height(tx, tz), k.terrain.water(tx, tz))
   const p = 1 + 0.043 * Math.sin(t * 4.78),
     center = y + size
@@ -208,7 +221,28 @@ export function abilityFX(k: Stagecraft, c: Person, m: Motion, y: number, size: 
     case 'Supernatural resurrection': {
       const r = cast.kind === 'Regeneration' ? 0.51 : 1.36
       k.band(tx, floor + 0.108, tz, color, r * p, t, 0, 0, true)
-      k.tracer(h.x, h.y, h.z, tx, floor + 0.58, tz, color, 0.044)
+      if (patient) {
+        // A moving ribbon leads from the actual palm to the treated
+        // resident. Its travelling lights fade with the recorded effect.
+        const endY = floor + 1 + (patient.gift?.body?.lift ?? 0)
+        const fade = Math.sin(Math.PI * pct)
+        let x0 = h.x,
+          y0 = h.y,
+          z0 = h.z
+        for (let i = 1; i <= 12; i++) {
+          const u = i / 12
+          const bend = Math.sin(Math.PI * u)
+          const x1 = h.x + (tx - h.x) * u
+          const y1 = h.y + (endY - h.y) * u + 0.45 * bend
+          const z1 = h.z + (tz - h.z) * u + 0.18 * bend * Math.sin(8 * u - 3 * t)
+          k.tracer(x0, y0, z0, x1, y1, z1, color, 0.018 * fade)
+          k.spark(x1, y1, z1, 0xd8fff1, (0.032 + 0.028 * Math.sin(11 * u - 4 * t)) * fade, 2.4)
+          x0 = x1
+          y0 = y1
+          z0 = z1
+        }
+        k.band(tx, endY - 0.6 + 0.9 * ((pct * 3) % 1), tz, color, 0.43 * fade, a, 0.06, 0.13, true)
+      } else k.tracer(h.x, h.y, h.z, tx, floor + 0.58, tz, color, 0.044)
       halo(k, tx, floor + 0.048, tz, color, r, a * 0.68)
       if (cast.kind === 'Supernatural resurrection')
         for (let i = 0; i < 3; i++)

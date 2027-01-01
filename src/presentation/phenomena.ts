@@ -1,5 +1,5 @@
 import type { State } from '../sim/model'
-import { clamp } from '../world/math'
+import { clamp, dist } from '../world/math'
 import { lifeScene } from '../sim/lives'
 import { locate } from '../sim/miracles'
 import { scaleOfPerson } from '../sim/ascension'
@@ -49,16 +49,21 @@ export function phenomena(s: State, out: Scene[]) {
       const a = c.gift?.active
       if (!a || a.end <= s.tick || (c.gift?.hidden && !r.reveal)) continue
       const at = locate(s, c)
+      const patient = a.patient && p.people.find((q) => q.id === a.patient)
+      const other = patient ? locate(s, patient) : at
       out.push({
-        x: at.x,
-        z: at.z,
+        x: (at.x + other.x) * 0.5,
+        z: (at.z + other.z) * 0.5,
         owner: g.id,
         kind: 'Magic',
         key: 'gift:' + c.id + ':' + a.start,
         title: c.name + ' · ' + a.kind,
-        detail: c.gift?.last ?? '',
+        detail:
+          patient && a.before !== undefined
+            ? patient.name + ' · ' + Math.round(a.before * 100) + '% → 100% health at treatment'
+            : (c.gift?.last ?? ''),
         lift: (c.gift?.body?.lift ?? 0) + scaleOfPerson(c) - 1,
-        distance: Math.max(6, 6 * scaleOfPerson(c)),
+        distance: Math.max(6, 6 * scaleOfPerson(c), dist(at, other) * 1.2),
         progress: clamp((s.tick - a.start) / (a.end - a.start)),
       })
     }

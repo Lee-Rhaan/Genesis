@@ -346,3 +346,28 @@ it('chooses a real flight, takes off from ground level, lands and banks only the
   expect(resident.mind!.delivered).toBe(cargo)
   expect(resident.mind!.cargo).toBe(0)
 }, 30000)
+
+it('limits care decisions to nearby patients and connects the actual recipient to the watched event', async () => {
+  const { scenes } = await import('../src/presentation/activity')
+  const { s, h, c, p, g } = world()
+  const [far, , near] = p.people
+  s.age.realm.magic = true
+  bestow(c, 'Supernatural healing')
+  gift(far).body = { x: g.x + 42, z: g.z, yaw: 0, lift: 0, moving: false }
+  far.life!.health = 0.2
+  advanceRealm(s, h, 1 / 360)
+  expect(c.gift!.uses).toBe(0)
+  near.life!.health = 0.44
+  near.life!.condition = 'Dusk haze'
+  advanceRealm(s, h, 1 / 360)
+  expect(c.gift!.last).toContain(near.name)
+  expect(c.gift!.active?.patient).toEqual(near.id)
+  expect(near.life!.health).toEqual(1)
+  expect(far.life!.health).toBe(0.2)
+  const event = scenes(s).find((a) => a.key.startsWith('gift:' + c.id + ':'))
+  expect(event?.detail).toContain(near.name + ' · 44%')
+  const saved = JSON.parse(JSON.stringify(s))
+  expect(validate(saved).age.polities[g.id].people[1].gift!.active).toEqual(c.gift!.active)
+  saved.age.polities[g.id].people[1].gift.active.patient = -1
+  expect(() => validate(saved)).toThrow()
+}, 30000)

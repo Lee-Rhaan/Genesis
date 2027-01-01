@@ -95,6 +95,19 @@ window.capture=(key,n,i)=>{
     return key.endsWith('Build')?look(a,6.3,.86,.45,a.yaw+2.19):look(a,4.1,.1,.24,a.yaw-.97)
   }
   const g=s.civic.societies.find(x=>x.id===n)
+  if(key==='treatment'){
+    const c=s.age.polities[1].people[1]
+    const a=c.gift.active
+    const target=a.start+[5,31,68,112][i]
+    while(s.tick<target)w.step()
+    const scene=scenes(s).find(x=>x.key==='gift:'+c.id+':'+a.start)
+    if(!scene)throw Error('No active treatment')
+    const other=s.age.polities[1].people.find(p=>p.id===a.patient)
+    const positions=[c,other].map(p=>readAgent(p,s.tick)??s.civic.societies[0])
+    const [p,q]=positions
+    const yaw=Math.atan2(q.x-p.x,q.z-p.z)+1.57
+    return look(scene,Math.max(4.6,scene.distance*.89),.21,.24,yaw,17.4)
+  }
   if(key==='wedding'){
     const start=s.age.polities[g.id].kin.ceremony.since
     const target=start+[81,177,336,516][i]

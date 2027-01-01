@@ -1,5 +1,6 @@
 import type { Person } from '../sim/age'
 import type { LifeMark } from '../sim/lives'
+import { locate } from '../sim/miracles'
 import { readAgent } from '../sim/minds'
 import type { State } from '../sim/model'
 import type { Society } from '../sim/society'
@@ -72,6 +73,22 @@ export function assignment(
   const social = mythPose(s, c.id, tick)
   if (social) return social
   const a = readAgent(c, tick)
+  if (casting && effect?.patient && !a?.carrying) {
+    const patient = s.age.polities[g.id].people.find((p) => p.id === effect.patient)
+    if (patient) {
+      const to = locate(s, patient)
+      const at = a ?? locate(s, c)
+      return {
+        x: at.x,
+        z: at.z,
+        moving: !!a?.moving,
+        carrying: false,
+        working: true,
+        yaw: a?.moving ? a.yaw : Math.atan2(to.x - at.x, to.z - at.z),
+        job: 'Cast',
+      }
+    }
+  }
   if (a) {
     if (casting && !a.moving && !a.carrying) return { ...a, working: true, job: 'Cast' }
     return a
