@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process'
+import { isAbsolute } from 'node:path'
 import { readFileSync as read, writeFileSync as write, existsSync as exists, statSync } from 'node:fs'
 const labels =
   'Contract|Loop|Research|Regression|Intelligence|Individuals|Personality|Families|Legacy|Undead|Health|Editor|Abilities|Magic|Orders|Academies|Belief|Divinity|Bloodlines|Afterlife|Artefacts|Justice|Culture|Politics|War|Commerce|Architecture|Monuments|Wildlife|Marine|Technology|Space|Creator|Possession|Experiments|Journal|Director|Graphics|Interface|Continuity|Performance|Integration|Visuals|Organisation|Release|Delivery'.split(
@@ -238,6 +239,9 @@ console.log(lines.join('\n'))
 // A reviewed record is necessary but insufficient for release. Do not run
 // heavy suites for an already failing gate, and propagate all failures.
 if (process.argv.includes('--verify') && !problems.length && !pending.length) {
+  // Reuse the running Node and npm executables. Never search PATH for a second npm.
+  const cli = process.env.npm_execpath
+  if (!cli || !isAbsolute(cli)) throw new Error('Run the gate via npm run ascension:verify')
   for (const args of [
     ['run', 'check'],
     ['run', 'lint'],
@@ -246,7 +250,7 @@ if (process.argv.includes('--verify') && !problems.length && !pending.length) {
     ['run', 'smoke'],
     ['run', 'ascension:review'],
   ]) {
-    const result = spawnSync('npm', args, { stdio: 'inherit' })
+    const result = spawnSync(process.execPath, [cli, ...args], { stdio: 'inherit' })
     if (result.status !== 0) {
       problems.push('Failed release check npm ' + args.join(' '))
       break

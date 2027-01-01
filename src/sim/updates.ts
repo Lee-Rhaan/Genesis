@@ -7,7 +7,7 @@ export interface Metrics {
   civicMs: number
 }
 export interface Packet extends Metrics {
-  bodies?: { group: number; id: number; body?: import('./ascension').Gift['body'] }[]
+  bodies?: { group: number; id: number; body: import('./ascension').Gift['body'] }[]
   result?: string
   fence?: number
   committedRate?: number

@@ -773,7 +773,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           for (let j = 0; j < count; j++) {
             const column = ((j % 5) - 0.5 * (Math.min(5, count) - 1)) * 0.89,
               row = Math.floor(j / 5) * 0.92
-            const hit = u.stage === 'Engagement' && row === 0
+            const hit = u.stage === 'Engagement' && j < 5
             const x = v.x + Math.cos(yaw) * column - Math.sin(yaw) * row,
               z = v.z - Math.sin(yaw) * column - Math.cos(yaw) * row
             if (!map.habitable(x, z) || u.blocked.some((t) => Math.hypot(x - t.x, z - t.z) < 2.6))

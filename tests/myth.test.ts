@@ -48,6 +48,14 @@ function fixture(kind: Structure = 'Camp') {
   }
   return { s, g, p, m, hero, student, neighbour, step }
 }
+it('accepts a legacy myth without signs but rejects a malformed sign collection', () => {
+  const { m } = fixture()
+  const legacy = structuredClone(m)
+  Reflect.deleteProperty(legacy, 'signs')
+  expect(validMyth(legacy)).toBe(true)
+  expect(validMyth(Object.assign(legacy, { signs: 'broken' }))).toBe(false)
+})
+
 describe('Study and social evidence', () => {
   it('respects world rules, local visibility, independent occasions and retellings', () => {
     const { s, g, m, hero, step } = fixture()

@@ -14,7 +14,10 @@ const color = (n: number) => count(n) && n <= 0xffffff
 const path = (a: Point[]) => Array.isArray(a) && a.length <= 48 && a.every(point)
 const art = (k: string) => typeof k === 'string' && Object.hasOwn(disciplines, k)
 
-export function validMyth(m: Myth): boolean {
+// Early saves predate transient sky signs. The runtime model always creates an array.
+type SavedMyth = Omit<Myth, 'signs'> & Partial<Pick<Myth, 'signs'>>
+
+export function validMyth(m: SavedMyth): boolean {
   const seen = new Set<number>()
   const site = (x: Site) => {
     if (

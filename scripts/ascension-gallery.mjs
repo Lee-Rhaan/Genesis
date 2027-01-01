@@ -1,7 +1,7 @@
 // Keep the review independent of the main game. Publish only genuine captures.
 // Run after the browser suite and clip encoding. Missing clips fail the build
 // of the evidence page without preventing a playable development build.
-import { existsSync, writeFileSync, readFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 const base = 'public/ascension/'
 const groups = [
   [

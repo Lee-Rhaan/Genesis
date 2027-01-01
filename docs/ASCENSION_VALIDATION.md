@@ -1,6 +1,6 @@
 # Ascension · development evidence
 
-**Incomplete. Keep the pull request in draft.** The [status matrix](ASCENSION_STATUS.md) and [individual open items](ASCENSION_REMAINING.md) are generated from [reviewed records](../implementation/ascension-requirements.json). Passing CI does not close the Ascension gate.
+**Incomplete. The owner authorised merging PR #8 as a development checkpoint.** The [status matrix](ASCENSION_STATUS.md) and [individual open items](ASCENSION_REMAINING.md) are generated from [reviewed records](../implementation/ascension-requirements.json). Passing CI does not close the Ascension gate.
 
 The current register covers 1,795 leaves. 200 are verified and 1,595 are open. The open set includes 773 implemented with outstanding checks, 25 needing a physical device, 535 in progress and 262 without implementations. The last contract test found zero invalid evidence references and rejected deliberately broken copies. The completeness command exits 1 because mandatory work remains. Do not remove unresolved requirements from the register.
 
@@ -8,7 +8,7 @@ The local isolated Vitest run passed 108 tests in 13 files. One concurrent run e
 
 ## Play on a phone
 
-Use the standalone Genesis.html in a browser that permits local HTML and WebGL2, or serve the Vite build at /Genesis/. Export important saves before testing another version. The original public site is a separate origin from a local file. The production version cannot load a v6 export.
+Use the standalone Genesis.html in a browser that permits local HTML and WebGL2, or serve the Vite build at /Genesis/. Export important saves before testing another version. The original public site is a separate origin from a local file. Rebirth cannot load a v6 export.
 
 1. In landscape, open **Experiment Lab → The Giant → Begin experiment**. The resident starts with Gigantism. Choose Modify, rotate the model, zoom and choose Gifts. Add Immortality and Flight. Apply to one resident. From Create choose Flight, then Possess. Use the movement pad, Run, Fly, Land and Release. A flight needs a clear landing place. Open Life and return to that resident's plan. Immortality protects against age-related death only.
 2. For an independent observation, choose **The Immortal**. Under World select “Survive with immortality · years” and a target. Set a head start or use the time controls. Inspect the discovery journal under Create → World. The goal records actual sampled progress. It does not keep the person alive.
@@ -101,4 +101,4 @@ See also [seven-day histories](ascension-data/history-final.json) and the [Class
 
 Start with A13-011. Add a player terrain edit partway through a flight using the worker case in scripts/forager.mjs. Cover changed landing validity, interrupted missions, an inherited power and visible recovery without creating food. For A13-017 and A42-024 follow a second generation healer and compare ordinary care, no training and magical healing. For A42-015 and A42-017 follow a named child through enrolment, apprenticeship and adulthood. Keep the separate wedding evidence and the exact remaining list intact.
 
-Production remains on Rebirth. The standard validation workflow checks development builds. Do not merge or label the draft as the complete release while the mandatory Ascension gate reports work.
+The standard validation workflow checks development builds before publishing main. Keep the complete release pending while the mandatory Ascension gate reports work.

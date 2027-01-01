@@ -2,7 +2,7 @@
 // Use a fresh qa/two directory for every run. The optional originals are Phase 2 saves.
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
-import { mkdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, existsSync } from 'node:fs'
 const dir = 'qa/v5/frames/'
 mkdirSync(dir, { recursive: true })
 const browser = await chromium.launch({

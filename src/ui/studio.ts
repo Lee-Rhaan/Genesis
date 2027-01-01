@@ -237,7 +237,7 @@ export class Studio {
     const { s, post, open, remember, notify, speedTo, speed, view, enter, menu } = this.client()
     const c = actor(s, id)
     const send = (op: Intervention['op'], value?: string) => post({ act: { op, id, value } })
-    if (cmd === 'visit' && b !== undefined && Number.isFinite(id) && Number.isFinite(Number(b))) {
+    if (cmd === 'visit' && a?.trim() && b?.trim() && Number.isFinite(id) && Number.isFinite(Number(b))) {
       remember()
       view.lens.stop()
       view.lens.focus({ x: id, z: Number(b) }, 10, 0.43)
