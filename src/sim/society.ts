@@ -63,6 +63,9 @@ export interface Contact {
   sea?: boolean
 }
 export interface Cargo {
+  departed?: number
+  rail?: boolean
+  cart?: boolean
   from: number
   to: number
   good: Good

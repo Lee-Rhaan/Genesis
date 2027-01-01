@@ -269,12 +269,14 @@ export function industry(s: State, g: Society, p: Polity, years: number) {
     b.stone >= 25 &&
     b.tools >= 1 &&
     p.orbit < 3 &&
+    (p.launched === undefined || s.tick - p.launched > 360) &&
     p.ore >= 7
   ) {
     p.ore -= 7
     b.stone -= 25
     b.tools--
     p.orbit++
+    p.launched = s.tick
     a.stats.space++
     milestone(s, 'First satellite', g.id)
     news(

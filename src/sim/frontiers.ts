@@ -326,6 +326,8 @@ export function council(s: State, l: Contact, r: Random, years: number) {
   const trust = Math.min(p.trustA, p.trustB)
   l.trust = trust
   if (p.war) {
+    // A normal observer sees the muster and the approach before the first loss.
+    if (s.tick - p.war < 600) return
     const left = fight(s, p, a, b, r),
       right = fight(s, p, b, a, r)
     const winner = left > right ? a : b,
@@ -338,7 +340,10 @@ export function council(s: State, l: Contact, r: Random, years: number) {
     }
     loser.cohesion = clamp(loser.cohesion - 0.06)
     const damaged = loser.plots.find((q) => q.kind === 'Bastion' || q.kind === 'House')
-    if (damaged) damaged.work = Math.max(0, damaged.work - 18)
+    if (damaged) {
+      damaged.work = Math.max(0, damaged.work - 18)
+      damaged.damage = (damaged.damage ?? 0) + 18
+    }
     if (p.rounds >= 6 || Math.min(left, right) < 1 || Math.min(a.cohesion, b.cohesion) < 0.32) {
       p.winner = winner.id
       p.transfer = 0
@@ -363,8 +368,11 @@ export function council(s: State, l: Contact, r: Random, years: number) {
           ' rounds',
       )
       s.age.conflicts.unshift({
-        x: loser.x,
-        z: loser.z,
+        x: l.path[p.front ?? 0]?.x ?? loser.x,
+        z: l.path[p.front ?? 0]?.z ?? loser.z,
+        front: p.front,
+        taken: p.transfer,
+        road: l.path.length <= 256 ? l.path.map(({ x, z }) => ({ x, z })) : undefined,
         a: a.id,
         b: b.id,
         start: p.war,
@@ -374,14 +382,27 @@ export function council(s: State, l: Contact, r: Random, years: number) {
       })
       s.age.conflicts = s.age.conflicts.slice(0, 96)
       p.war = 0
-      p.cooldown = s.tick + YEAR * (3 + p.losses)
+      // Reconstruction ties up the same people and stores needed for renewed attacks.
+      p.fatigue = Math.min(
+        48,
+        (p.fatigue ?? 0) * 0.65 +
+          3 +
+          p.losses * 2 +
+          (6 - Math.min(6, p.rounds)) * 0.6 +
+          p.transfer * 0.14,
+      )
+      p.cooldown = s.tick + Math.ceil(YEAR * (p.fatigue + 4 + 6 * (2 - a.cohesion - b.cohesion)))
       p.grievance *= 0.35
       p.trustA = p.trustB = l.trust = 0.34
       ra.defense = rb.defense = 0
     }
     return
   }
-  if (s.tick < p.cooldown) return
+  if (s.tick < p.cooldown) {
+    p.grievance = Math.max(0, p.grievance - factor * 0.23)
+    return
+  }
+  if (p.fatigue) p.fatigue *= Math.exp(-years * 0.025)
   if (trust > 0.8 && rivalry < 0.36 && l.trades > 0) {
     if (p.status !== 'Alliance') {
       s.age.stats.alliances++
@@ -412,12 +433,19 @@ export function council(s: State, l: Contact, r: Random, years: number) {
     if (
       !l.sea &&
       p.grievance > 0.58 &&
-      rivalry > 0.49 &&
+      rivalry > 0.49 + (p.fatigue ?? 0) * 0.007 &&
+      (p.status !== 'Embargo' ||
+        !p.fatigue ||
+        (Math.min(a.cohesion, b.cohesion) > 0.49 && Math.min(a.stock.food, b.stock.food) > 3)) &&
       Math.min(a.adults, b.adults) >= 5 &&
       Math.max(a.stock.food, b.stock.food) > 4 &&
       Math.max(leader(ra)?.courage ?? 0, leader(rb)?.courage ?? 0) + rivalry > 0.95
     ) {
       p.war = Math.max(1, s.tick)
+      const strength = (g: Society) => Math.sqrt(Math.max(1, g.adults)) * g.cohesion + 1
+      p.front = Math.floor(
+        Math.max(0, l.path.length - 1) * clamp(strength(a) / (strength(a) + strength(b)), 0.29, 0.71),
+      )
       p.rounds = p.losses = p.aid = 0
       s.age.stats.wars++
       milestone(s, 'First war', a.id)

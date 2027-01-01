@@ -58,6 +58,9 @@ it('competition and grievances cause armed losses, truce, displacement and finit
   council(s, l, r, 0.08)
   expect(p.status).toBe('War')
   expect(reached(s, j)).toBe(true)
+  s.tick += 300
+  council(s, l, r, 0.08)
+  expect(p.rounds).toBe(0)
   for (let i = 0; i < 6; i++) {
     s.tick += 300
     council(s, l, r, 0.08)

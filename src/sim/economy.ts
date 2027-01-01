@@ -236,16 +236,27 @@ export function dispatch(
       )
     }
   }
-  s.civic.cargo.push({ air, sea, from: from.id, to: to.id, good, amount, path, index: 0 })
+  const rail = !air && !sea && [from, to].every((g) => has(g, 'Station') && developed(s, g, 'Rail'))
+  const cart = !air && !sea && !rail && developed(s, from, 'Cartage')
+  s.civic.cargo.push({
+    departed: s.tick,
+    rail,
+    cart,
+    air,
+    sea,
+    from: from.id,
+    to: to.id,
+    good,
+    amount,
+    path,
+    index: 0,
+  })
   return true
 }
 export function deliver(s: State, steps = 1) {
   const c = s.civic
   c.cargo = c.cargo.filter((load) => {
-    const owner = s.civic.societies.find((g) => g.id === load.from)!
-    load.index +=
-      steps *
-      (load.air ? 8 : load.sea ? 3 : has(owner, 'Station') ? 5 : developed(s, owner, 'Cartage') ? 2 : 1)
+    load.index += steps * (load.air ? 8 : load.sea ? 3 : load.rail ? 5 : load.cart ? 2 : 1)
     if (load.index < load.path.length) return true
     const dest = c.societies.find((g) => g.id === load.to)!,
       source = c.societies.find((g) => g.id === load.from)!

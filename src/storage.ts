@@ -224,7 +224,9 @@ export function validate(data: unknown): State {
     )
   for (const t of c.cargo)
     require(
-      (t.air === undefined || typeof t.air === 'boolean') &&
+      (t.departed === undefined || id(t.departed)) &&
+        [t.cart, t.rail].every((v) => v === undefined || typeof v === 'boolean') &&
+        (t.air === undefined || typeof t.air === 'boolean') &&
         (t.sea === undefined || typeof t.sea === 'boolean') &&
         group(t.from) &&
         group(t.to) &&
@@ -279,7 +281,8 @@ export function validate(data: unknown): State {
   for (const g of c.societies) {
     const p = a.polities[g.id]
     require(
-      p.id === g.id &&
+      (p.launched === undefined || id(p.launched)) &&
+        p.id === g.id &&
         list(p.people, 6) &&
         list(p.colony, 4) &&
         p.colony.every((v) => point(v) && list(v.road, 2400) && v.road.every(point) && ok(v.work)) &&
@@ -353,6 +356,8 @@ export function validate(data: unknown): State {
       (t) =>
         group(t.a) &&
         group(t.b) &&
+        (t.front === undefined || id(t.front)) &&
+        (t.fatigue === undefined || ok(t.fatigue)) &&
         list(t.journal, 8) &&
         [t.trustA, t.trustB, t.grievance, t.rivalry].every((n) => number(n)),
     ),
@@ -379,7 +384,14 @@ export function validate(data: unknown): State {
   )
   for (const k of Object.keys(template.stats) as (keyof typeof a.stats)[]) require(id(a.stats[k]))
   for (const entry of a.past) require(id(entry.id) && id(entry.home) && list(entry.memories, 6))
-  for (const item of a.conflicts) require(point(item) && id(item.start) && id(item.end))
+  for (const item of a.conflicts)
+    require(
+      point(item) &&
+        id(item.start) &&
+        id(item.end) &&
+        (item.road === undefined || (list(item.road, 256) && item.road.every(point))) &&
+        (item.front === undefined || id(item.front)),
+    )
   for (const t of a.pairs)
     require(
       [
