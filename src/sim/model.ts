@@ -156,7 +156,7 @@ export const stamp = (s: number) =>
   'Day ' +
   (1 + Math.floor((s + (rules.day * 9) / 24) / rules.day)) +
   ' · ' +
-  new Date(((s / rules.day) * 24 + 9) * 3600000).toISOString().slice(11, 16)
+  new Date((((s / rules.day) * 24 + 9)%24) * 3600000).toISOString().slice(11, 16)
 export const active = (a: Animal) =>
   a.age > 0.85 * a.genes.maturity &&
   a.ready <= 0 &&

@@ -128,7 +128,7 @@ export function block(w: World, target: number) {
   const stream = new Random(a.rng)
   evolve(s, stream, years)
   a.rng = stream.state
-  if (dt > 60) herds(w, years)
+  herds(w, years)
   if (a.cycles % 6 === 0 || s.tick === target) census(s, w.total)
   s.rng = r.state
 }

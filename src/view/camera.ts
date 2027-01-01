@@ -15,6 +15,7 @@ export class Lens {
   center = new Vector3()
   anchor = { x: 0, z: 0, d: 340, tilt: 0.87, yaw: 0 }
   current = { ...this.anchor }
+  dive=false
   space = false
   longitude = -1.19
   latitude = 0.39
@@ -26,6 +27,7 @@ export class Lens {
   lastGroup = 0
   globe(p: Point = this.center) {
     this.stop()
+    this.dive=false
     this.space = true
     this.globeScale = 1
     const a = coordinates(p.x, p.z, this.map.half)
@@ -48,6 +50,7 @@ export class Lens {
     this.orbit = false
   }
   focus(p: Point, d = 8, tilt = 0.18, yaw = this.anchor.yaw) {
+    this.dive=false
     if (this.space) {
       this.space = false
       this.current = { x: p.x, z: p.z, d: 525, yaw, tilt: 1.42 }
@@ -107,7 +110,8 @@ export class Lens {
   }
   update(s: State, dt: number, t: number, home = false, snap = false) {
     if (home && this.map.atlas) {
-      this.space = true
+      this.dive=false
+    this.space = true
       return
     }
     if (home) {
@@ -184,7 +188,7 @@ export class Lens {
     c.d = mix(c.d, b.d, k)
     c.tilt = mix(c.tilt, b.tilt, k)
     c.yaw += angle(b.yaw - c.yaw) * k
-    const level = (x: number, z: number) => Math.max(this.map.height(x, z), this.map.water(x, z))
+    const level = (x: number, z: number) =>this.dive?Math.max(-5.4,this.map.height(x,z)): Math.max(this.map.height(x, z), this.map.water(x, z))
     this.center.set(c.x, level(c.x, c.z) + (home ? 1.43 : c.d < 14 ? 1 : 1.35), c.z)
     const span = c.d * Math.cos(c.tilt)
     const p = this.camera.position

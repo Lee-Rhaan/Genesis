@@ -1,3 +1,7 @@
+import {claim,checkpoint,protect,returnJob,travel,compare} from './passport'
+import {journey,type Journey} from './sim/deep'
+import {type Checkpoint,resolution} from './sim/passage'
+import {YEAR} from './sim/age'
 import { markers } from './ui/markers'
 import { worldName } from './ui/civil'
 import { dateAt, importance, population } from './sim/society'
@@ -56,6 +60,40 @@ try {
 if (q.mode === 'Low') q.mode = 'Performance'
 if (q.mode === 'Medium') q.mode = 'Balanced'
 const auto = new Auto()
+let suspended:Checkpoint|undefined,returning:Checkpoint|undefined,summary='',writable=false
+let memoryWrite=Promise.resolve()
+function persist(key:string,state:State,clock?:Checkpoint){
+ if(!writable)return Promise.reject(Error('Local storage unavailable. Export your save.'))
+ const next=memoryWrite.then(async()=>{await storage('put',key,state,clock)})
+ memoryWrite=next.catch(()=>{})
+ return next
+}
+async function advance(job:Journey,fork=false){
+ if(busy||benchmark||!writable)return
+ busy=true
+ const original=snap.state
+ post({speed:0})
+ $('loading').style.display='grid'
+ progress('Saving a recovery copy')
+ try{
+  await memoryWrite
+  const result=await travel(original,job,q,speed,$('stage'),fork)
+  if(!result.cancelled)summary=compare(result.state,job,result.elapsed)
+  await persist('Autosave',result.state,checkpoint(result.state,q,speed))
+  await start(result.state.seed,result.state)
+  if(!result.cancelled)open('passage')
+  else notify('Advancement cancelled')
+ }catch(e){
+  busy=false;$('loading').style.display='none'
+  post({speed:document.hidden?0:speed})
+  notify('Advancement stopped. '+String(e))
+ }
+}
+async function recover(c:Checkpoint){
+ const task=returnJob(snap.state,c)
+ if(task)await advance(task)
+ else {post({speed});backgroundSave()}
+}
 let view: View, gpu: ReturnType<typeof renderer>, worker: Worker, snap: Snapshot
 let isHome = true,
   started = false,
@@ -84,6 +122,7 @@ const post = (cmd: Command) => worker.postMessage(cmd)
 function setSpeed(n: number) {
   if (n) resume = n
   speed = n
+  backgroundSave()
   post({ speed: isHome || document.hidden ? 0 : speed })
   drawHUD()
 }
@@ -261,6 +300,7 @@ function drawPanel() {
     isHome ||
       [
         'settings',
+        'tree','line','cabinet','person','cosmos','relations','records','science','leapMenu','favour','passage',
         'benchmark',
         'results',
         'load',
@@ -280,13 +320,13 @@ function drawPanel() {
       ].includes(menu),
   )
   patchPanel(
-    menuContents(menu, { view, q, point, speed, slots, snap, report, selected, filter, last: lastSeen }),
+    menu==='passage'?'<div class="row"><b>Timeline report</b>'+btn('close','Close','X')+'</div>'+summary:menuContents(menu, { view, q, point, speed, slots, snap, report, selected, filter, last: lastSeen }),
   )
   panel.scrollTop = scroll
 }
 async function save(key: string) {
   if (benchmark || busy || !started) return
-  await storage('put', key, snap.state)
+  await persist(key,snap.state,checkpoint(snap.state,q,isHome?0:speed))
 }
 async function replace(
   seed: number,
@@ -295,12 +335,13 @@ async function replace(
   config: Config = state?.config ?? dawn,
   pace = 1,
 ) {
-  if (started) await save('Recovery')
+  if (started&&writable) await save('Recovery')
+  returning=suspended=undefined
   started = true
   isHome = false
   speed = pace
   await start(seed, state, reset ? 'Reset' : undefined, config)
-  await save('Autosave')
+  if(writable)await save('Autosave')
 }
 function inspectId(id: number, focus = true) {
   selected = view.selected = id
@@ -334,10 +375,16 @@ async function action(key: string) {
         l.focus(g ?? view.map.lake, g ? 83 : 267, 0.61, 0.27)
       }
       open('')
-      setSpeed(speed)
+      if(returning){
+       const stamp=returning
+       returning=undefined
+       speed=stamp.speed
+       await recover(stamp)
+       drawHUD()
+      }else{setSpeed(speed);backgroundSave()}
       break
     case 'home':
-      await save('Autosave')
+      if(writable)await persist('Autosave',s,checkpoint(s,q,0))
       view.layer = 0
       view.lens.globeScale = 1
       isHome = true
@@ -345,6 +392,50 @@ async function action(key: string) {
       post({ speed: 0 })
       open('')
       break
+    case 'relations':case 'cabinet':case 'science':case 'favour':
+      view.subject=id||0;open(cmd);break
+    case 'line':case 'person':
+      view.item=id;open(cmd);break
+    case 'battle':case 'front':case 'outpost':case 'harbour':{
+      const route=s.civic.links.find(x=>x.a===id&&x.b===Number(key.split(':')[2]))?.path
+      const p=s.age.polities[id]
+      const v=cmd==='battle'?s.age.conflicts[id]:cmd==='front'?route?.[Math.floor(route.length/2)]:cmd==='outpost'?p?.colony[Number(key.split(':')[2])]:p?.coast.at(-1)
+      if(v){l.stop();l.focus(v,cmd==='harbour'?12:24,.43);open('')}
+      break
+    }
+    case 'dive':case 'habitat':{
+      const life=s.age.lines.find(x=>x.count&&(arg?x.id===id:x.family===0))
+      if(!life){notify('No living school located');break}
+      view.item=life.id;l.stop();l.focus(life,life.family===1?22:8,.12,0)
+      l.dive=life.family===0||life.family===2;view.layer=0;open('')
+      break
+    }
+    case 'leap':{
+     const years=Number(($('years') as HTMLInputElement).value)
+     if(!Number.isSafeInteger(years)||years<1||years>10000000){notify('Choose 1 to 10 million whole years');break}
+     const stop=($('stopAt') as HTMLSelectElement).value
+     if(confirm('Jump '+years.toLocaleString()+' years? '+resolution(years*YEAR)+' A recovery save will be kept.'))
+      await advance(journey(s,years*YEAR,'Jump through time',stop),($('fork') as HTMLInputElement).checked)
+     break
+    }
+    case 'span':
+     ;($('years') as HTMLInputElement).value=arg
+     $('model').textContent=resolution(id*YEAR)
+     break
+    case 'fork':
+     await persist('Branch '+(1+Math.floor(Date.now()/1000)%5),s)
+     notify('Separate timeline saved in Load World')
+     break
+    case 'original':
+     download('genesis-v'+slots[id].state.version+'-'+slots[id].state.seed+'.json',slots[id].state)
+     break
+    case 'power':{
+     const target=Number(key.split(':')[2])||0
+     if(arg==='signal'&&!confirm('Introduce radio-capable inhabitants on Neris? This changes the untouched status.'))break
+     post({power:arg,subject:target})
+     if(arg!=='bookmark')notify('Observer action sent')
+     break
+    }
     case 'close':
       view.selected = 0
       open('')
@@ -433,9 +524,11 @@ async function action(key: string) {
       l.zoom(cmd === 'in' ? -0.46 : 0.46)
       break
     case 'layer':
+      if(id&&l.space)l.focus(s.civic.societies.find(g=>g.id===view.subject)??s.civic.societies[0]??view.map.lake,282,1.25)
       view.layer = id
+      view.lastPaint=-1
       view.lastBatch = -1
-      drawPanel()
+      if(menu!=='Layers')open('');else drawPanel()
       break
     case 'hide':
       hidden = !hidden
@@ -536,6 +629,7 @@ async function action(key: string) {
       open('load')
       break
     case 'slot': {
+      await protect(slots[id])
       const state = validate(slots[id].state)
       await replace(state.seed, state)
       break
@@ -558,7 +652,9 @@ async function action(key: string) {
         if (!file) return
         try {
           if (file.size > 12e6) throw Error('Save too large')
-          const state = validate(JSON.parse(await file.text()))
+          const raw=JSON.parse(await file.text())
+          const state=validate(raw)
+          if(writable)await protect({key:'Import '+Date.now(),date:0,state:raw})
           await replace(state.seed, state)
         } catch {
           notify('Save rejected. Check file and version.')
@@ -630,6 +726,7 @@ function applySettings() {
 panel.onchange = (e) => {
   const input = e.target as HTMLInputElement,
     k = input.dataset.setting as keyof Settings
+  if(input.id==='years')$('model').textContent=resolution(Number(input.value)*YEAR)
   if (menu === 'create') {
     if (input.id === 'worldType') {
       ;($('founding') as HTMLSelectElement).value = input.value
@@ -652,7 +749,8 @@ panel.onchange = (e) => {
       auto.level = q.mode === 'Auto' ? 2 : tiers.indexOf(q.mode)
       Object.assign(q, preset(auto.level))
     }
-  } else {
+  } else if(k==='awayMode')q.awayMode=input.value
+  else {
     Object.assign(q, { [k]: typeof q[k] === 'number' ? Number(input.value) : input.checked })
     if (k in preset(0)) q.mode = 'Custom'
   }
@@ -729,17 +827,29 @@ controls(
   },
 )
 function backgroundSave() {
-  save('Autosave').catch(() => notify('Autosave unavailable. Export your world.'))
+ if(!writable||busy||isHome||!started||benchmark||suspended)return
+ save('Autosave').catch(() => notify('Autosave unavailable. Export your world.'))
 }
-setInterval(() => {
-  if (!isHome) backgroundSave()
-}, 60000)
-document.addEventListener('visibilitychange', () => {
-  if (!worker || busy) return
-  post({ speed: document.hidden || isHome ? 0 : speed })
-  if (document.hidden) backgroundSave()
-  last = performance.now()
-})
+setInterval(backgroundSave,30000)
+function hiddenPage(){
+ if(!worker||busy||isHome||benchmark||suspended||!started)return
+ post({speed:0})
+ suspended=checkpoint(snap.state,q,speed)
+ if(writable)persist('Autosave',snap.state,suspended).catch(()=>notify('Could not save on suspend'))
+}
+function visiblePage(){
+ if(document.hidden||!suspended||busy)return
+ const stamp=suspended
+ suspended=undefined
+ last=performance.now()
+ if(writable)void recover(stamp).catch(fail)
+ else post({speed})
+}
+document.addEventListener('visibilitychange',()=>document.hidden?hiddenPage():visiblePage())
+document.addEventListener('freeze',hiddenPage)
+document.addEventListener('resume',visiblePage)
+window.addEventListener('pagehide',hiddenPage)
+window.addEventListener('pageshow',visiblePage)
 canvas.addEventListener('webglcontextlost', (e) => {
   e.preventDefault()
   losses++
@@ -778,6 +888,7 @@ function frame(now: number) {
       updateHUD()
       if (
         [
+          'person','cabinet','science','line','cosmos',
           'animal',
           'History',
           'intelligence',
@@ -805,6 +916,8 @@ function frame(now: number) {
   if (benchmark && benchmark.elapsed >= benchmark.duration) void finish(false).catch(fail)
 }
 async function boot() {
+  writable=await claim()
+  if(!writable&&navigator.locks)throw Error('This world is open in another Genesis tab. Close that tab and restart to keep one timeline.')
   gpu = renderer(canvas, q.aa)
   if (q.mode === 'Auto' && gpu.capabilities.maxTextureSize < 4096) {
     auto.level = 1
@@ -814,9 +927,11 @@ async function boot() {
   let state: State | undefined
   try {
     slots = await storage('list')
+    if(writable)try{for(const slot of slots)await protect(slot)}catch{writable=false;notify('Backup failed. Local writes disabled. Export your world.')}
     for (const slot of slots)
       try {
         state = validate(slot.state)
+        if(writable)returning=slot.clock
         break
       } catch {
         notify('Invalid local save skipped')

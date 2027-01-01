@@ -12,6 +12,7 @@ import { layers } from '../view/ground'
 import { btn, line, speedRow, tool, escapeHTML } from './html'
 import { header, head, history, inspect, results, settings } from './panels'
 
+import {ageMenu} from './age'
 interface Context {
   view: View
   q: Settings
@@ -34,7 +35,10 @@ export function menuContents(
     body = ''
   const a =
     s.animals.find((v) => v.id === selected) ?? s.dead.find((d) => d.animal.id === selected)?.animal
-  switch (menu) {
+  const titles:Record<string,string>={relations:'Diplomacy',cabinet:'Clan & council',science:'Industry & ideas',favour:'Patron',person:'Life story',leapMenu:'Time',line:'Lineage',tree:'Evolution',cosmos:'Space observation',records:'World records'}
+  if(Object.hasOwn(titles,menu)){
+    title=titles[menu];body=ageMenu(s,menu,view.subject,view.item)
+  }else switch (menu) {
     case 'world':
       title = 'Worlds'
       body =
@@ -126,19 +130,23 @@ export function menuContents(
           )
           .join('') +
         (view.layer === 12
-          ? s.civic.societies
+          ? '<p>Amber marks contested ground</p>'+s.civic.societies
               .map((g) => '<span style="color:' + hex(g) + '"> ● ' + g.name + ' </span>')
               .join('')
           : view.layer
             ? '<p>Low to high</p><div style="height:7px;background:linear-gradient(90deg,#162951,#1bd8b7,#ffb836)"></div>'
-            : '')
+            : '')+(view.layer===18?'<p>Surveys by '+(s.civic.societies.find(g=>g.id===view.subject)??s.civic.societies[0])?.name+'</p>':view.layer===17?'<p>Active routes and previous battle sites</p>':'')
       break
     case 'History':
       body =
-        journal(s) + btn('intelligence', 'Global timeline', 'Activity') + header('Wildlife') + history(s)
+        '<div class="row">'+btn('leapMenu','Jump','Clock3')+btn('records','Records','History')+'</div>'+journal(s) + btn('intelligence', 'Global timeline', 'Activity') + header('Wildlife') + history(s)
       break
     case 'Intervene':
-      body =
+      title='Powers'
+      body =btn('fork','Branch this timeline','Save')+header('Patron · choose a community')+
+      '<div class="clans">'+s.civic.societies.filter(g=>g.adults+g.children>0).map(g=>btn('favour:'+g.id,g.name)).join('')+'</div>'+
+      btn('power:detail','Citizen detail · '+s.age.detail+' roles','Users')+
+      header('Environment')+
         line('World', s.interventions ? 'Altered' : 'Untouched World') +
         btn('change:Rainfall', 'Trigger rainfall', 'CloudRain') +
         btn('change:Dry period', 'Start dry period', 'Sun') +
@@ -166,7 +174,7 @@ export function menuContents(
         line('Soil moisture', Math.round(view.map.wet(x, z) * 100) + '%') +
         line('Forage', (s.food[k] ?? 0).toFixed(2)) +
         line('Water', fresh ? 'Fresh' : h < view.map.water(x, z) ? 'Salt' : 'Land') +
-        btn('siteFocus', 'Focus here', 'Focus') +
+        btn('Intervene','Powers here','Sparkles')+btn('siteFocus', 'Focus here', 'Focus') +
         btn('restore', 'Restore local vegetation', 'TreePine')
       break
     }
@@ -190,8 +198,8 @@ export function menuContents(
     case 'speed':
       title = 'Simulation speed'
       body =
-        speedRow(speed) +
-        '<p>12 days per year. At 1× a day lasts three minutes. Seasonal 20× · Historical 50× · Maximum 80×. Effective speed ' +
+        btn('leapMenu','Jump through time','Clock3','primary')+speedRow(speed) +btn('speed:240','240× · Demographic steps')+
+        '<p>12 days per year. At 1× a day lasts three minutes. Seasonal 20× · Historical 50× · Detailed limit 80×. 240× uses sampled wildlife and aggregate production. Effective speed ' +
         (snap.tps / 10).toFixed(1) +
         '×.</p>'
       break

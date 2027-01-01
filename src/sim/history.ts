@@ -35,7 +35,7 @@ export function record(
         !e.text.startsWith('First'),
     )
     s.events.splice(
-      i >= 0 ? i : s.events.findLastIndex((e) => !e.groups && e.category !== 'intervention'),
+      i > 0 ? i : (s.events.findLastIndex((e,j) => j>0 && e.category !== 'intervention' && e.severity==='info')),
       1,
     )
   }

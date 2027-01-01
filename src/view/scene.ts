@@ -47,6 +47,7 @@ export class View {
   globe
   towns
   subject = 0
+  item=0
   motion = 0
   sky!: ReturnType<typeof atmosphere>
   plants!: ReturnType<typeof flora>
@@ -108,7 +109,7 @@ export class View {
     lens.reduced = q.reduced
     lens.update(s, dt, t, home, snap || this.frame === 0)
     if (this.lastPaint !== this.layer || (this.layer > 2 && this.lastTime !== Math.floor(t))) {
-      this.terrain.paint(this.layer, s)
+      this.terrain.paint(this.layer,s,this.subject)
       this.lastPaint = this.layer
       this.lastTime = Math.floor(t)
     }

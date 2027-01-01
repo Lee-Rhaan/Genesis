@@ -1,4 +1,4 @@
-import { population, radius, complete } from '../sim/society'
+import { population, complete } from '../sim/society'
 import { detail } from './detail'
 import {
   BufferAttribute,
@@ -34,7 +34,7 @@ export const layers = [
   'Settlements',
   'Trade',
   'Knowledge',
-  'Migration',
+  'Migration', 'Conflicts','Scouting',
 ]
 export function ground(map: Island, scene: Scene) {
   const n = map.n,
@@ -153,7 +153,7 @@ export function ground(map: Island, scene: Scene) {
           for (let c = 0; c < 3; c++) colors[k + c] *= f
         }
     },
-    paint(layer: number, s: State) {
+    paint(layer: number, s: State, subject=0) {
       if (layer === 0 && prev === 0) return
       prev = layer
       if (!layer) {
@@ -187,10 +187,32 @@ export function ground(map: Island, scene: Scene) {
         for (const g of s.civic.societies) {
           if (!population(g)) continue
           if (layer === 11) signal(g.x, g.z, 35, population(g) / 40)
-          if (layer === 12) signal(g.x, g.z, Math.floor(radius(g)), g.color)
+
           if (layer === 13) for (const b of g.plots) if (complete(b)) signal(b.x, b.z, 11, 1)
-          if (layer === 15) signal(g.x, g.z, 39, g.crafts.length / 7)
+          if (layer === 15) signal(g.x, g.z, 39, (g.crafts.length+s.age.polities[g.id].adopted.length)/27)
           if (layer === 16) for (const p of g.route) signal(p.x, p.z, 8, 1)
+        }
+        if(layer===12||layer===18){
+          const side=map.half*2/cell,paint=(k:number,c:number)=>{
+            const j=(k%side)*cell+Math.floor(k/side)*cell*n
+            for(let z=0;z<cell;z++) recent.fill(c,j+z*n,j+z*n+cell)
+          }
+          if(layer===12){
+           const colors=new Map(s.civic.societies.map(g=>[g.id,g.color]))
+           const a=s.age.claims
+           for(let i=0;i<a.length;i+=2)paint(a[i],colors.get(a[i+1])??0)
+           for(const k of s.age.borders)paint(k,0xf19152)
+          }else{
+           const g=s.age.polities[subject]??Object.values(s.age.polities)[0]
+           if(g)for(const k of g.known)paint(k,1)
+          }
+        }
+        if(layer===17){
+          for(const c of s.age.conflicts)signal(c.x,c.z,14,.6)
+          for(const t of s.age.pairs)if(t.war){
+            const route=s.civic.links.find(l=>l.a===t.a&&l.b===t.b)
+            if(route)for(const k of route.path)signal(k.x,k.z,10,1)
+          }
         }
         if (layer === 14)
           for (const l of s.civic.links) if (l.trades) for (const p of l.path) signal(p.x, p.z, 7, 1)

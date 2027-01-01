@@ -36,7 +36,11 @@ export function emblem(g: Society) {
 export const living = (s: State) => s.civic.societies.filter((g) => population(g))
 export const people = (s: State) => living(s).reduce((a, g) => a + population(g), 0)
 export const worldName = (s: State) => (s.config.planet ? 'Selene' : 'Aurelia')
+import {dash,profile} from './age'
 export const era = (s: State) =>
+ living(s).some(g=>s.age.polities[g.id].orbit)?'Orbital networks':
+ living(s).some(g=>s.age.polities[g.id].power>1000)?'Electric societies':
+ living(s).some(g=>s.age.polities[g.id].fleet)?'Age of sail':
   living(s).some((g) => has(g, 'Hall'))
     ? 'Town societies'
     : living(s).some((g) => has(g, 'Field'))
@@ -83,7 +87,7 @@ export function overview(s: State, region: number) {
         new Set(s.animals.map((a) => a.kind)).size +
         ' wildlife species',
     ) +
-    header('Civilisations') +
+    dash(s)+header('Civilisations') +
     (groups.map(groupRow).join('') || '<p>No intelligent populations present.</p>') +
     header('Regions') +
     s.civic.climates
@@ -248,7 +252,7 @@ export function inspectSociety(s: State, g: Society) {
     btn('followGroup:' + g.id, 'Follow', 'ScanEye') +
     btn('territory:' + g.id, 'Territory', 'Layers') +
     '</div>' +
-    line('Founded', dateAt(g.since)) +
+    profile(s,g)+line('Founded', dateAt(g.since)) +
     line('Recent change', population(g) - past) +
     line('Priority', population(g) ? escapeHTML(g.priority) : 'Lost') +
     line('Reach', Math.round(radius(g)) + ' m') +

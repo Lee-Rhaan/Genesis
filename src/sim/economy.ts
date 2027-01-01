@@ -351,16 +351,16 @@ export function civilStep(s: State, h: Habitat, years = 1 / 360) {
   const c = s.civic,
     r = new Random(c.rng)
   deliver(s, Math.max(1, Math.floor(years * 360)))
-  const detailed = years <= 1 / 360
+  const detailed = years <= 1 / 360, due = Math.floor(s.tick / 300) !== Math.floor((s.tick-years*21600)/300)
   for (const g of c.societies.slice()) {
     if (detailed) work(s, h, g, r)
     else aggregateWork(s, h, g, r, years)
-    if (detailed && s.tick % 300 !== 0) continue
+    if (detailed && !due) continue
     const interval = detailed ? 5 / 360 : years
     survey(s, h, g, r, interval)
     develop(s, h, g, r, interval)
   }
-  if (!detailed || s.tick % 300 === 0) contact(s, h, r, detailed ? 5 / 360 : years)
+  if (!detailed || due) contact(s, h, r, detailed ? 5 / 360 : years)
   if (
     !s.age.claims.length ||
     (Math.floor(s.tick / 3600) !== Math.floor((s.tick - years * 21600) / 3600) &&
