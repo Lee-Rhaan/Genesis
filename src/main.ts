@@ -54,6 +54,7 @@ let isHome = true,
   hidden = false,
   busy = false,
   manual = false,
+  resizePending = false,
   speed = 1,
   resume = 1,
   seen = 0
@@ -133,6 +134,23 @@ async function start(seed: number, load?: State, change?: Change) {
   await repaint()
   view.draw(snap.state, q, 0, time, 0, isHome, undefined, true)
   await gpu.compileAsync(view.scene, view.lens.camera)
+  // A compiled program can still have a pending first draw on a slow GPU.
+  const gl = gpu.getContext() as WebGL2RenderingContext
+  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
+  if (fence) {
+    gl.flush()
+    const deadline = performance.now() + 60000
+    try {
+      while (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) {
+        if (performance.now() > deadline)
+          throw Error('The first frame could not finish. Restart the graphics engine.')
+        await repaint()
+      }
+    } finally {
+      gl.deleteSync(fence)
+    }
+  }
+  await repaint()
   post({ speed: isHome || document.hidden ? 0 : speed })
   $('loading').style.display = 'none'
   busy = false
@@ -484,7 +502,7 @@ async function finish(stopped: boolean) {
 }
 function applySettings() {
   document.documentElement.style.setProperty('--size', String(q.scale))
-  view.resize(q)
+  resizePending = true
   try {
     localStorage.setItem('genesis-settings', JSON.stringify(q))
   } catch {
@@ -532,7 +550,9 @@ window.onkeydown = (e) => {
   if (['a', 'd', 's', 'w'].includes(e.key))
     l.pan(e.key === 'a' ? 50 : e.key === 'd' ? -50 : 0, e.key === 'w' ? 50 : e.key === 's' ? -50 : 0)
 }
-window.onresize = () => view?.resize(q)
+window.onresize = () => {
+  resizePending = true
+}
 controls(
   canvas,
   () => view.lens,
@@ -581,8 +601,12 @@ function frame(now: number) {
   last = now
   time += dt
   const light = benchmark?.run(ms, view, snap, setSpeed)
+  // setSize clears WebGL's drawing buffer, so apply every resize before submission.
+  if (auto.frame(ms, time, q) || resizePending) {
+    view.resize(q)
+    resizePending = false
+  }
   view.draw(snap.state, q, dt, time, isHome ? 0 : speed, isHome, light)
-  if (auto.frame(ms, time, q)) view.resize(q)
   frames++
   if (now - lastHUD > 680) {
     fps = (frames * 1000) / (now - lastHUD)

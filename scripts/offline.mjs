@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { mkdirSync } from 'node:fs'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 const server = await preview({ preview: { host: '127.0.0.1', port: 4182, strictPort: true } })
@@ -25,6 +26,30 @@ try {
   await page.goto(url)
   await page.waitForSelector('[data-do=enter]')
   await page.context().setOffline(true)
+  mkdirSync('qa', { recursive: true })
+  await page.screenshot({ path: 'qa/initial.png' })
+  await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const canvas = document.querySelector('canvas')
+        const sample = document.createElement('canvas')
+        sample.width = 16
+        sample.height = 9
+        const context = sample.getContext('2d', { willReadFrequently: true })
+        let checks = 0
+        function measure() {
+          context.drawImage(canvas, 0, 0, 16, 9)
+          const data = context.getImageData(0, 0, 16, 9).data
+          let visible = 0
+          for (let i = 0; i < data.length; i += 4)
+            if (data[i] + data[i + 1] + data[i + 2] > 90) visible++
+          if (visible > 30) resolve()
+          else if (++checks > 20) reject(Error('The island did not draw'))
+          else requestAnimationFrame(measure)
+        }
+        requestAnimationFrame(measure)
+      }),
+  )
   await page.screenshot({ path: 'qa/portable.png' })
   await page.locator('[data-do=enter]').first().click()
   await page.waitForSelector('[data-do=Observe]')
