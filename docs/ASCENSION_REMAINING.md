@@ -2,1798 +2,1603 @@
 
 Follow the next action in ASCENSION_VALIDATION.md. This list includes inherited capabilities awaiting revalidation.
 
-- A01-001 · Contract / Leaf register — Not started · Implement or audit inherited behaviour and verify Contract / Leaf register.
-- A01-002 · Contract / Stable IDs — Not started · Implement or audit inherited behaviour and verify Contract / Stable IDs.
-- A01-003 · Contract / Requirements guide — Not started · Implement or audit inherited behaviour and verify Contract / Requirements guide.
-- A01-004 · Contract / Status — Not started · Implement or audit inherited behaviour and verify Contract / Status.
-- A01-005 · Contract / Validation — Not started · Implement or audit inherited behaviour and verify Contract / Validation.
-- A01-006 · Contract / Remaining work — Not started · Implement or audit inherited behaviour and verify Contract / Remaining work.
-- A01-007 · Contract / Machine-readable contract — Not started · Implement or audit inherited behaviour and verify Contract / Machine-readable contract.
-- A01-008 · Contract / Per-leaf experience — Not started · Implement or audit inherited behaviour and verify Contract / Per-leaf experience.
-- A01-009 · Contract / Dependencies — Not started · Implement or audit inherited behaviour and verify Contract / Dependencies.
-- A01-010 · Contract / Source references — Not started · Implement or audit inherited behaviour and verify Contract / Source references.
-- A01-011 · Contract / Simulation criteria — Not started · Implement or audit inherited behaviour and verify Contract / Simulation criteria.
-- A01-012 · Contract / Representation criteria — Not started · Implement or audit inherited behaviour and verify Contract / Representation criteria.
-- A01-013 · Contract / Animation criteria — Not started · Implement or audit inherited behaviour and verify Contract / Animation criteria.
-- A01-014 · Contract / Interaction criteria — Not started · Implement or audit inherited behaviour and verify Contract / Interaction criteria.
-- A01-015 · Contract / Persistence criteria — Not started · Implement or audit inherited behaviour and verify Contract / Persistence criteria.
-- A01-016 · Contract / Test references — Not started · Implement or audit inherited behaviour and verify Contract / Test references.
-- A01-017 · Contract / Visual references — Not started · Implement or audit inherited behaviour and verify Contract / Visual references.
-- A01-018 · Contract / Allowed statuses — Not started · Implement or audit inherited behaviour and verify Contract / Allowed statuses.
-- A01-019 · Contract / Remainders — Not started · Implement or audit inherited behaviour and verify Contract / Remainders.
-- A01-020 · Contract / Status CLI — Not started · Implement or audit inherited behaviour and verify Contract / Status CLI.
-- A01-021 · Contract / Total count — Not started · Implement or audit inherited behaviour and verify Contract / Total count.
-- A01-022 · Contract / Verified count — Not started · Implement or audit inherited behaviour and verify Contract / Verified count.
-- A01-023 · Contract / Unverified count — Not started · Implement or audit inherited behaviour and verify Contract / Unverified count.
-- A01-024 · Contract / Outstanding count — Not started · Implement or audit inherited behaviour and verify Contract / Outstanding count.
-- A01-025 · Contract / Blocked count — Not started · Implement or audit inherited behaviour and verify Contract / Blocked count.
-- A01-026 · Contract / Subsystem counts — Not started · Implement or audit inherited behaviour and verify Contract / Subsystem counts.
-- A01-027 · Contract / Explicit incomplete names — Not started · Implement or audit inherited behaviour and verify Contract / Explicit incomplete names.
-- A01-028 · Contract / Verify CLI — Not started · Implement or audit inherited behaviour and verify Contract / Verify CLI.
-- A01-029 · Contract / Source checks — Not started · Implement or audit inherited behaviour and verify Contract / Source checks.
-- A01-030 · Contract / Test checks — Not started · Implement or audit inherited behaviour and verify Contract / Test checks.
-- A01-031 · Contract / Evidence checks — Not started · Implement or audit inherited behaviour and verify Contract / Evidence checks.
-- A01-032 · Contract / Fail closed release gate — Not started · Implement or audit inherited behaviour and verify Contract / Fail closed release gate.
-- A01-033 · Contract / Development build independent — Not started · Implement or audit inherited behaviour and verify Contract / Development build independent.
-- A01-034 · Contract / No superficial completions — Not started · Implement or audit inherited behaviour and verify Contract / No superficial completions.
-- A01-035 · Contract / Working checkpoint — Not started · Implement or audit inherited behaviour and verify Contract / Working checkpoint.
-- A01-036 · Contract / Next action — Not started · Implement or audit inherited behaviour and verify Contract / Next action.
-- A02-001 · Loop / Autonomous societies — Not started · Implement or audit inherited behaviour and verify Loop / Autonomous societies.
-- A02-002 · Loop / Biological inheritance — Not started · Implement or audit inherited behaviour and verify Loop / Biological inheritance.
-- A02-003 · Loop / Adaptation — Not started · Implement or audit inherited behaviour and verify Loop / Adaptation.
-- A02-004 · Loop / Evolutionary divergence — Not started · Implement or audit inherited behaviour and verify Loop / Evolutionary divergence.
-- A02-005 · Loop / Ecological competition — Not started · Implement or audit inherited behaviour and verify Loop / Ecological competition.
-- A02-006 · Loop / Behaviour development — Not started · Implement or audit inherited behaviour and verify Loop / Behaviour development.
-- A02-007 · Loop / Persistent lives — Not started · Implement or audit inherited behaviour and verify Loop / Persistent lives.
-- A02-008 · Loop / Families — Not started · Implement or audit inherited behaviour and verify Loop / Families.
-- A02-009 · Loop / Organisations — Not started · Implement or audit inherited behaviour and verify Loop / Organisations.
-- A02-010 · Loop / Politics — Not started · Implement or audit inherited behaviour and verify Loop / Politics.
-- A02-011 · Loop / Religion — Not started · Implement or audit inherited behaviour and verify Loop / Religion.
-- A02-012 · Loop / Economies — Not started · Implement or audit inherited behaviour and verify Loop / Economies.
-- A02-013 · Loop / Discoveries — Not started · Implement or audit inherited behaviour and verify Loop / Discoveries.
-- A02-014 · Loop / Supernatural phenomena — Not started · Implement or audit inherited behaviour and verify Loop / Supernatural phenomena.
-- A02-015 · Loop / Historical consequences — Not started · Implement or audit inherited behaviour and verify Loop / Historical consequences.
-- A02-016 · Loop / Observation — Not started · Implement or audit inherited behaviour and verify Loop / Observation.
-- A02-017 · Loop / Exploration — Not started · Implement or audit inherited behaviour and verify Loop / Exploration.
-- A02-018 · Loop / Experiments — Not started · Implement or audit inherited behaviour and verify Loop / Experiments.
-- A02-019 · Loop / Divine manipulation — Not started · Implement or audit inherited behaviour and verify Loop / Divine manipulation.
-- A02-020 · Loop / Create world — Not started · Implement or audit inherited behaviour and verify Loop / Create world.
-- A02-021 · Loop / Discover events — Not started · Implement or audit inherited behaviour and verify Loop / Discover events.
-- A02-022 · Loop / Modify individuals — Not started · Implement or audit inherited behaviour and verify Loop / Modify individuals.
-- A02-023 · Loop / Modify environments — Not started · Implement or audit inherited behaviour and verify Loop / Modify environments.
-- A02-024 · Loop / Observe reactions — Not started · Implement or audit inherited behaviour and verify Loop / Observe reactions.
-- A02-025 · Loop / Unscripted consequences — Not started · Implement or audit inherited behaviour and verify Loop / Unscripted consequences.
-- A02-026 · Loop / Investigate history — Not started · Implement or audit inherited behaviour and verify Loop / Investigate history.
-- A02-027 · Loop / Repeated interventions — Not started · Implement or audit inherited behaviour and verify Loop / Repeated interventions.
-- A02-028 · Loop / Branch — Not started · Implement or audit inherited behaviour and verify Loop / Branch.
-- A02-029 · Loop / Compare — Not started · Implement or audit inherited behaviour and verify Loop / Compare.
-- A02-030 · Loop / Autonomous play — Not started · Implement or audit inherited behaviour and verify Loop / Autonomous play.
-- A02-031 · Loop / Interactive play — Not started · Implement or audit inherited behaviour and verify Loop / Interactive play.
-- A02-032 · Loop / Replayability — Not started · Implement or audit inherited behaviour and verify Loop / Replayability.
-- A03-001 · Research / Research attachment — Not started · Implement or audit inherited behaviour and verify Research / Research attachment.
-- A03-002 · Research / WorldBox inspiration — Not started · Implement or audit inherited behaviour and verify Research / WorldBox inspiration.
-- A03-003 · Research / Black and White — Not started · Implement or audit inherited behaviour and verify Research / Black and White.
-- A03-004 · Research / The Sims — Not started · Implement or audit inherited behaviour and verify Research / The Sims.
-- A03-005 · Research / Spore — Not started · Implement or audit inherited behaviour and verify Research / Spore.
-- A03-006 · Research / Dwarf Fortress — Not started · Implement or audit inherited behaviour and verify Research / Dwarf Fortress.
-- A03-007 · Research / RimWorld — Not started · Implement or audit inherited behaviour and verify Research / RimWorld.
-- A03-008 · Research / Crusader Kings — Not started · Implement or audit inherited behaviour and verify Research / Crusader Kings.
-- A03-009 · Research / Civilization — Not started · Implement or audit inherited behaviour and verify Research / Civilization.
-- A03-010 · Research / Stellaris — Not started · Implement or audit inherited behaviour and verify Research / Stellaris.
-- A03-011 · Research / Cities Skylines — Not started · Implement or audit inherited behaviour and verify Research / Cities Skylines.
-- A03-012 · Research / The Sapling — Not started · Implement or audit inherited behaviour and verify Research / The Sapling.
-- A03-013 · Research / Universe Sandbox — Not started · Implement or audit inherited behaviour and verify Research / Universe Sandbox.
-- A03-014 · Research / SimEarth — Not started · Implement or audit inherited behaviour and verify Research / SimEarth.
-- A03-015 · Research / Age of Empires — Not started · Implement or audit inherited behaviour and verify Research / Age of Empires.
-- A03-016 · Research / Populous — Not started · Implement or audit inherited behaviour and verify Research / Populous.
-- A03-017 · Research / Anno — Not started · Implement or audit inherited behaviour and verify Research / Anno.
-- A03-018 · Research / Godus — Not started · Implement or audit inherited behaviour and verify Research / Godus.
-- A03-019 · Research / Original mechanics — Not started · Implement or audit inherited behaviour and verify Research / Original mechanics.
-- A03-020 · Research / Original creatures — Not started · Implement or audit inherited behaviour and verify Research / Original creatures.
-- A03-021 · Research / Original abilities — Not started · Implement or audit inherited behaviour and verify Research / Original abilities.
-- A03-022 · Research / Original art — Not started · Implement or audit inherited behaviour and verify Research / Original art.
-- A03-023 · Research / Original architecture — Not started · Implement or audit inherited behaviour and verify Research / Original architecture.
-- A03-024 · Research / Original cultures — Not started · Implement or audit inherited behaviour and verify Research / Original cultures.
-- A03-025 · Research / Original environments — Not started · Implement or audit inherited behaviour and verify Research / Original environments.
-- A03-026 · Research / Additional emergent mechanic — Not started · Implement or audit inherited behaviour and verify Research / Additional emergent mechanic.
-- A04-001 · Regression / Inspect repository — Not started · Implement or audit inherited behaviour and verify Regression / Inspect repository.
-- A04-002 · Regression / Inspect production — Not started · Implement or audit inherited behaviour and verify Regression / Inspect production.
-- A04-003 · Regression / Review Phase 0 — Not started · Implement or audit inherited behaviour and verify Regression / Review Phase 0.
-- A04-004 · Regression / Review Phase 1 — Not started · Implement or audit inherited behaviour and verify Regression / Review Phase 1.
-- A04-005 · Regression / Review Phase 2 — Not started · Implement or audit inherited behaviour and verify Regression / Review Phase 2.
-- A04-006 · Regression / Review Phase 3 — Not started · Implement or audit inherited behaviour and verify Regression / Review Phase 3.
-- A04-007 · Regression / Review Phase 4 — Not started · Implement or audit inherited behaviour and verify Regression / Review Phase 4.
-- A04-008 · Regression / Known limitations — Not started · Implement or audit inherited behaviour and verify Regression / Known limitations.
-- A04-009 · Regression / Simulation review — Not started · Implement or audit inherited behaviour and verify Regression / Simulation review.
-- A04-010 · Regression / Rendering review — Not started · Implement or audit inherited behaviour and verify Regression / Rendering review.
-- A04-011 · Regression / Worker review — Not started · Implement or audit inherited behaviour and verify Regression / Worker review.
-- A04-012 · Regression / Persistence review — Not started · Implement or audit inherited behaviour and verify Regression / Persistence review.
-- A04-013 · Regression / UI review — Not started · Implement or audit inherited behaviour and verify Regression / UI review.
-- A04-014 · Regression / Genetics review — Not started · Implement or audit inherited behaviour and verify Regression / Genetics review.
-- A04-015 · Regression / Planning review — Not started · Implement or audit inherited behaviour and verify Regression / Planning review.
-- A04-016 · Regression / Society review — Not started · Implement or audit inherited behaviour and verify Regression / Society review.
-- A04-017 · Regression / History review — Not started · Implement or audit inherited behaviour and verify Regression / History review.
-- A04-018 · Regression / Architecture review — Not started · Implement or audit inherited behaviour and verify Regression / Architecture review.
-- A04-019 · Regression / Presentation review — Not started · Implement or audit inherited behaviour and verify Regression / Presentation review.
-- A04-020 · Regression / Regression protection — Not started · Implement or audit inherited behaviour and verify Regression / Regression protection.
-- A04-021 · Regression / Millennium regression — Not started · Implement or audit inherited behaviour and verify Regression / Millennium regression.
-- A04-022 · Regression / Clan development loss — Not started · Implement or audit inherited behaviour and verify Regression / Clan development loss.
-- A04-023 · Regression / Infrastructure loss — Not started · Implement or audit inherited behaviour and verify Regression / Infrastructure loss.
-- A04-024 · Regression / Repetitive settlements — Not started · Implement or audit inherited behaviour and verify Regression / Repetitive settlements.
-- A04-025 · Regression / Repetitive inhabitants — Not started · Implement or audit inherited behaviour and verify Regression / Repetitive inhabitants.
-- A04-026 · Regression / Tech plateaus — Not started · Implement or audit inherited behaviour and verify Regression / Tech plateaus.
-- A04-027 · Regression / Invisible warfare — Not started · Implement or audit inherited behaviour and verify Regression / Invisible warfare.
-- A04-028 · Regression / Battle motion — Not started · Implement or audit inherited behaviour and verify Regression / Battle motion.
-- A04-029 · Regression / Urban wildlife — Not started · Implement or audit inherited behaviour and verify Regression / Urban wildlife.
-- A04-030 · Regression / Population discrepancies — Not started · Implement or audit inherited behaviour and verify Regression / Population discrepancies.
-- A04-031 · Regression / Repetitive climate notifications — Not started · Implement or audit inherited behaviour and verify Regression / Repetitive climate notifications.
-- A04-032 · Regression / Civic stagnation — Not started · Implement or audit inherited behaviour and verify Regression / Civic stagnation.
-- A04-033 · Regression / Inaccessible buildings — Not started · Implement or audit inherited behaviour and verify Regression / Inaccessible buildings.
-- A04-034 · Regression / Stuck citizens — Not started · Implement or audit inherited behaviour and verify Regression / Stuck citizens.
-- A04-035 · Regression / Hidden accelerated activity — Not started · Implement or audit inherited behaviour and verify Regression / Hidden accelerated activity.
-- A04-036 · Regression / Camera framing — Not started · Implement or audit inherited behaviour and verify Regression / Camera framing.
-- A04-037 · Regression / Information navigation — Not started · Implement or audit inherited behaviour and verify Regression / Information navigation.
-- A04-038 · Regression / Supported saves — Not started · Implement or audit inherited behaviour and verify Regression / Supported saves.
-- A04-039 · Regression / Versioned migration — Not started · Implement or audit inherited behaviour and verify Regression / Versioned migration.
-- A04-040 · Regression / Original backup — Not started · Implement or audit inherited behaviour and verify Regression / Original backup.
-- A04-041 · Regression / Protect only world — Not started · Implement or audit inherited behaviour and verify Regression / Protect only world.
-- A04-042 · Regression / Historical identity — Not started · Implement or audit inherited behaviour and verify Regression / Historical identity.
-- A04-043 · Regression / Discoveries — Not started · Implement or audit inherited behaviour and verify Regression / Discoveries.
-- A04-044 · Regression / Culture — Not started · Implement or audit inherited behaviour and verify Regression / Culture.
-- A04-045 · Regression / Tracked identity — Not started · Implement or audit inherited behaviour and verify Regression / Tracked identity.
-- A04-046 · Regression / Genuine collapse distinction — Not started · Implement or audit inherited behaviour and verify Regression / Genuine collapse distinction.
-- A04-047 · Regression / Record causes — Not started · Implement or audit inherited behaviour and verify Regression / Record causes.
-- A05-001 · Intelligence / Perception — Not started · Implement or audit inherited behaviour and verify Intelligence / Perception.
-- A05-002 · Intelligence / Personal knowledge — Not started · Implement or audit inherited behaviour and verify Intelligence / Personal knowledge.
-- A05-003 · Intelligence / Needs — Not started · Implement or audit inherited behaviour and verify Intelligence / Needs.
-- A05-004 · Intelligence / Personality — Not started · Implement or audit inherited behaviour and verify Intelligence / Personality.
-- A05-005 · Intelligence / Memories — Not started · Implement or audit inherited behaviour and verify Intelligence / Memories.
-- A05-006 · Intelligence / Relationships — Not started · Implement or audit inherited behaviour and verify Intelligence / Relationships.
-- A05-007 · Intelligence / Beliefs — Not started · Implement or audit inherited behaviour and verify Intelligence / Beliefs.
-- A05-008 · Intelligence / Emotions — Not started · Implement or audit inherited behaviour and verify Intelligence / Emotions.
-- A05-009 · Intelligence / Goals — Not started · Implement or audit inherited behaviour and verify Intelligence / Goals.
-- A05-010 · Intelligence / Planning — Not started · Implement or audit inherited behaviour and verify Intelligence / Planning.
-- A05-011 · Intelligence / Learning — Not started · Implement or audit inherited behaviour and verify Intelligence / Learning.
-- A05-012 · Intelligence / Execution — Not started · Implement or audit inherited behaviour and verify Intelligence / Execution.
-- A05-013 · Intelligence / Reflection — Not started · Implement or audit inherited behaviour and verify Intelligence / Reflection.
-- A05-014 · Intelligence / Adaptation — Not started · Implement or audit inherited behaviour and verify Intelligence / Adaptation.
-- A05-015 · Intelligence / Utility — Not started · Implement or audit inherited behaviour and verify Intelligence / Utility.
-- A05-016 · Intelligence / Bounded goal search — Not started · Implement or audit inherited behaviour and verify Intelligence / Bounded goal search.
-- A05-017 · Intelligence / Contextual learning — Not started · Implement or audit inherited behaviour and verify Intelligence / Contextual learning.
-- A05-018 · Intelligence / Reinforcement — Not started · Implement or audit inherited behaviour and verify Intelligence / Reinforcement.
-- A05-019 · Intelligence / Episodic memory — Not started · Implement or audit inherited behaviour and verify Intelligence / Episodic memory.
-- A05-020 · Intelligence / Social learning — Not started · Implement or audit inherited behaviour and verify Intelligence / Social learning.
-- A05-021 · Intelligence / Shared knowledge — Not started · Implement or audit inherited behaviour and verify Intelligence / Shared knowledge.
-- A05-022 · Intelligence / Cooperation — Not started · Implement or audit inherited behaviour and verify Intelligence / Cooperation.
-- A05-023 · Intelligence / Probabilistic choices — Not started · Implement or audit inherited behaviour and verify Intelligence / Probabilistic choices.
-- A05-024 · Intelligence / Varied plans — Not started · Implement or audit inherited behaviour and verify Intelligence / Varied plans.
-- A05-025 · Intelligence / Preconditions — Not started · Implement or audit inherited behaviour and verify Intelligence / Preconditions.
-- A05-026 · Intelligence / Action costs — Not started · Implement or audit inherited behaviour and verify Intelligence / Action costs.
-- A05-027 · Intelligence / Expected effects — Not started · Implement or audit inherited behaviour and verify Intelligence / Expected effects.
-- A05-028 · Intelligence / Locations — Not started · Implement or audit inherited behaviour and verify Intelligence / Locations.
-- A05-029 · Intelligence / Requirements — Not started · Implement or audit inherited behaviour and verify Intelligence / Requirements.
-- A05-030 · Intelligence / Failure conditions — Not started · Implement or audit inherited behaviour and verify Intelligence / Failure conditions.
-- A05-031 · Intelligence / Outcomes — Not started · Implement or audit inherited behaviour and verify Intelligence / Outcomes.
-- A05-032 · Intelligence / Animation bindings — Not started · Implement or audit inherited behaviour and verify Intelligence / Animation bindings.
-- A05-033 · Intelligence / Action composition — Not started · Implement or audit inherited behaviour and verify Intelligence / Action composition.
-- A05-034 · Intelligence / Replanning — Not started · Implement or audit inherited behaviour and verify Intelligence / Replanning.
-- A05-035 · Intelligence / Local knowledge — Not started · Implement or audit inherited behaviour and verify Intelligence / Local knowledge.
-- A05-036 · Intelligence / Communication — Not started · Implement or audit inherited behaviour and verify Intelligence / Communication.
-- A05-037 · Intelligence / Learned choice change — Not started · Implement or audit inherited behaviour and verify Intelligence / Learned choice change.
-- A05-038 · Intelligence / Learning ablation — Not started · Implement or audit inherited behaviour and verify Intelligence / Learning ablation.
-- A05-039 · Intelligence / Truthful intelligence scope — Not started · Implement or audit inherited behaviour and verify Intelligence / Truthful intelligence scope.
-- A06-001 · Individuals / Selectable persistent inhabitants — Not started · Implement or audit inherited behaviour and verify Individuals / Selectable persistent inhabitants.
-- A06-002 · Individuals / Promote a cohort member without adding population — Not started · Implement or audit inherited behaviour and verify Individuals / Promote a cohort member without adding population.
-- A06-003 · Individuals / Stable identity — Not started · Implement or audit inherited behaviour and verify Individuals / Stable identity.
-- A06-004 · Individuals / Original name — Not started · Implement or audit inherited behaviour and verify Individuals / Original name.
-- A06-005 · Individuals / Age — Not started · Implement or audit inherited behaviour and verify Individuals / Age.
-- A06-006 · Individuals / Biological appearance — Not started · Implement or audit inherited behaviour and verify Individuals / Biological appearance.
-- A06-007 · Individuals / Personality — Not started · Implement or audit inherited behaviour and verify Individuals / Personality.
-- A06-008 · Individuals / Parents — Not started · Implement or audit inherited behaviour and verify Individuals / Parents.
-- A06-009 · Individuals / Siblings — Not started · Implement or audit inherited behaviour and verify Individuals / Siblings.
-- A06-010 · Individuals / Descendants — Not started · Implement or audit inherited behaviour and verify Individuals / Descendants.
-- A06-011 · Individuals / Family relationships — Not started · Implement or audit inherited behaviour and verify Individuals / Family relationships.
-- A06-012 · Individuals / Birthplace — Not started · Implement or audit inherited behaviour and verify Individuals / Birthplace.
-- A06-013 · Individuals / Residence — Not started · Implement or audit inherited behaviour and verify Individuals / Residence.
-- A06-014 · Individuals / Citizenship — Not started · Implement or audit inherited behaviour and verify Individuals / Citizenship.
-- A06-015 · Individuals / Clan — Not started · Implement or audit inherited behaviour and verify Individuals / Clan.
-- A06-016 · Individuals / Culture — Not started · Implement or audit inherited behaviour and verify Individuals / Culture.
-- A06-017 · Individuals / Occupation — Not started · Implement or audit inherited behaviour and verify Individuals / Occupation.
-- A06-018 · Individuals / Education — Not started · Implement or audit inherited behaviour and verify Individuals / Education.
-- A06-019 · Individuals / Skills — Not started · Implement or audit inherited behaviour and verify Individuals / Skills.
-- A06-020 · Individuals / Memories — Not started · Implement or audit inherited behaviour and verify Individuals / Memories.
-- A06-021 · Individuals / Experiences — Not started · Implement or audit inherited behaviour and verify Individuals / Experiences.
-- A06-022 · Individuals / Wealth — Not started · Implement or audit inherited behaviour and verify Individuals / Wealth.
-- A06-023 · Individuals / Possessions — Not started · Implement or audit inherited behaviour and verify Individuals / Possessions.
-- A06-024 · Individuals / Ambitions — Not started · Implement or audit inherited behaviour and verify Individuals / Ambitions.
-- A06-025 · Individuals / Friendships — Not started · Implement or audit inherited behaviour and verify Individuals / Friendships.
-- A06-026 · Individuals / Rivalries — Not started · Implement or audit inherited behaviour and verify Individuals / Rivalries.
-- A06-027 · Individuals / Beliefs — Not started · Implement or audit inherited behaviour and verify Individuals / Beliefs.
-- A06-028 · Individuals / Reputation — Not started · Implement or audit inherited behaviour and verify Individuals / Reputation.
-- A06-029 · Individuals / Current objective — Not started · Implement or audit inherited behaviour and verify Individuals / Current objective.
-- A06-030 · Individuals / Current plan — Not started · Implement or audit inherited behaviour and verify Individuals / Current plan.
-- A06-031 · Individuals / Special traits — Not started · Implement or audit inherited behaviour and verify Individuals / Special traits.
-- A06-032 · Individuals / Supernatural abilities — Not started · Implement or audit inherited behaviour and verify Individuals / Supernatural abilities.
-- A06-033 · Individuals / Historical achievements — Not started · Implement or audit inherited behaviour and verify Individuals / Historical achievements.
-- A06-034 · Individuals / Cause of death — Not started · Implement or audit inherited behaviour and verify Individuals / Cause of death.
-- A06-035 · Individuals / Tracked and extraordinary identity through aggregation — Not started · Implement or audit inherited behaviour and verify Individuals / Tracked and extraordinary identity through aggregation.
-- A06-036 · Individuals / Identity across camera movement — Not started · Implement or audit inherited behaviour and verify Individuals / Identity across camera movement.
-- A06-037 · Individuals / Identity across jumps — Not started · Implement or audit inherited behaviour and verify Individuals / Identity across jumps.
-- A06-038 · Individuals / Identity across catch-up — Not started · Implement or audit inherited behaviour and verify Individuals / Identity across catch-up.
-- A06-039 · Individuals / Identity through relocation — Not started · Implement or audit inherited behaviour and verify Individuals / Identity through relocation.
-- A06-040 · Individuals / Demographic cohorts — Not started · Implement or audit inherited behaviour and verify Individuals / Demographic cohorts.
-- A06-041 · Individuals / Honest temporary crowd labelling — Not started · Implement or audit inherited behaviour and verify Individuals / Honest temporary crowd labelling.
-- A07-001 · Personality / Curiosity — Not started · Implement or audit inherited behaviour and verify Personality / Curiosity.
-- A07-002 · Personality / Ambition — Not started · Implement or audit inherited behaviour and verify Personality / Ambition.
-- A07-003 · Personality / Courage — Not started · Implement or audit inherited behaviour and verify Personality / Courage.
-- A07-004 · Personality / Fearfulness — Not started · Implement or audit inherited behaviour and verify Personality / Fearfulness.
-- A07-005 · Personality / Compassion — Not started · Implement or audit inherited behaviour and verify Personality / Compassion.
-- A07-006 · Personality / Loyalty — Not started · Implement or audit inherited behaviour and verify Personality / Loyalty.
-- A07-007 · Personality / Creativity — Not started · Implement or audit inherited behaviour and verify Personality / Creativity.
-- A07-008 · Personality / Sociability — Not started · Implement or audit inherited behaviour and verify Personality / Sociability.
-- A07-009 · Personality / Independence — Not started · Implement or audit inherited behaviour and verify Personality / Independence.
-- A07-010 · Personality / Intelligence — Not started · Implement or audit inherited behaviour and verify Personality / Intelligence.
-- A07-011 · Personality / Patience — Not started · Implement or audit inherited behaviour and verify Personality / Patience.
-- A07-012 · Personality / Generosity — Not started · Implement or audit inherited behaviour and verify Personality / Generosity.
-- A07-013 · Personality / Jealousy — Not started · Implement or audit inherited behaviour and verify Personality / Jealousy.
-- A07-014 · Personality / Confidence — Not started · Implement or audit inherited behaviour and verify Personality / Confidence.
-- A07-015 · Personality / Risk tolerance — Not started · Implement or audit inherited behaviour and verify Personality / Risk tolerance.
-- A07-016 · Personality / Leadership — Not started · Implement or audit inherited behaviour and verify Personality / Leadership.
-- A07-017 · Personality / Revenge — Not started · Implement or audit inherited behaviour and verify Personality / Revenge.
-- A07-018 · Personality / Forgiveness — Not started · Implement or audit inherited behaviour and verify Personality / Forgiveness.
-- A07-019 · Personality / Recognition seeking — Not started · Implement or audit inherited behaviour and verify Personality / Recognition seeking.
-- A07-020 · Personality / Knowledge seeking — Not started · Implement or audit inherited behaviour and verify Personality / Knowledge seeking.
-- A07-021 · Personality / Supernatural interest — Not started · Implement or audit inherited behaviour and verify Personality / Supernatural interest.
-- A07-022 · Personality / Happiness — Not started · Implement or audit inherited behaviour and verify Personality / Happiness.
-- A07-023 · Personality / Sadness — Not started · Implement or audit inherited behaviour and verify Personality / Sadness.
-- A07-024 · Personality / Grief — Not started · Implement or audit inherited behaviour and verify Personality / Grief.
-- A07-025 · Personality / Anger — Not started · Implement or audit inherited behaviour and verify Personality / Anger.
-- A07-026 · Personality / Hope — Not started · Implement or audit inherited behaviour and verify Personality / Hope.
-- A07-027 · Personality / Fear — Not started · Implement or audit inherited behaviour and verify Personality / Fear.
-- A07-028 · Personality / Affection — Not started · Implement or audit inherited behaviour and verify Personality / Affection.
-- A07-029 · Personality / Loneliness — Not started · Implement or audit inherited behaviour and verify Personality / Loneliness.
-- A07-030 · Personality / Gratitude — Not started · Implement or audit inherited behaviour and verify Personality / Gratitude.
-- A07-031 · Personality / Awe — Not started · Implement or audit inherited behaviour and verify Personality / Awe.
-- A07-032 · Personality / Suspicion — Not started · Implement or audit inherited behaviour and verify Personality / Suspicion.
-- A07-033 · Personality / Pride — Not started · Implement or audit inherited behaviour and verify Personality / Pride.
-- A07-034 · Personality / Emotion-driven choices — Not started · Implement or audit inherited behaviour and verify Personality / Emotion-driven choices.
-- A07-035 · Personality / Emotion-driven relationships — Not started · Implement or audit inherited behaviour and verify Personality / Emotion-driven relationships.
-- A07-036 · Personality / Experience effects — Not started · Implement or audit inherited behaviour and verify Personality / Experience effects.
-- A07-037 · Personality / Emotional recovery — Not started · Implement or audit inherited behaviour and verify Personality / Emotional recovery.
-- A07-038 · Personality / Seeking support — Not started · Implement or audit inherited behaviour and verify Personality / Seeking support.
-- A07-039 · Personality / Remembrance — Not started · Implement or audit inherited behaviour and verify Personality / Remembrance.
-- A07-040 · Personality / Gratitude to benefactors — Not started · Implement or audit inherited behaviour and verify Personality / Gratitude to benefactors.
-- A07-041 · Personality / Varied reactions — Not started · Implement or audit inherited behaviour and verify Personality / Varied reactions.
-- A08-001 · Families / Adult encounters — Not started · Implement or audit inherited behaviour and verify Families / Adult encounters.
-- A08-002 · Families / Friendship — Not started · Implement or audit inherited behaviour and verify Families / Friendship.
-- A08-003 · Families / Mutual interest — Not started · Implement or audit inherited behaviour and verify Families / Mutual interest.
-- A08-004 · Families / Love — Not started · Implement or audit inherited behaviour and verify Families / Love.
-- A08-005 · Families / Partnerships — Not started · Implement or audit inherited behaviour and verify Families / Partnerships.
-- A08-006 · Families / Cultural marriages — Not started · Implement or audit inherited behaviour and verify Families / Cultural marriages.
-- A08-007 · Families / Household formation — Not started · Implement or audit inherited behaviour and verify Families / Household formation.
-- A08-008 · Families / Non-graphic births — Not started · Implement or audit inherited behaviour and verify Families / Non-graphic births.
-- A08-009 · Families / Raising children — Not started · Implement or audit inherited behaviour and verify Families / Raising children.
-- A08-010 · Families / Teaching children — Not started · Implement or audit inherited behaviour and verify Families / Teaching children.
-- A08-011 · Families / Adoption — Not started · Implement or audit inherited behaviour and verify Families / Adoption.
-- A08-012 · Families / Separation — Not started · Implement or audit inherited behaviour and verify Families / Separation.
-- A08-013 · Families / Remarriage — Not started · Implement or audit inherited behaviour and verify Families / Remarriage.
-- A08-014 · Families / Guardianship — Not started · Implement or audit inherited behaviour and verify Families / Guardianship.
-- A08-015 · Families / Multigenerational families — Not started · Implement or audit inherited behaviour and verify Families / Multigenerational families.
-- A08-016 · Families / Consenting compatible adults only — Not started · Implement or audit inherited behaviour and verify Families / Consenting compatible adults only.
-- A08-017 · Families / Family-friendly presentation — Not started · Implement or audit inherited behaviour and verify Families / Family-friendly presentation.
-- A08-018 · Families / Infancy — Not started · Implement or audit inherited behaviour and verify Families / Infancy.
-- A08-019 · Families / Childhood — Not started · Implement or audit inherited behaviour and verify Families / Childhood.
-- A08-020 · Families / Adolescence — Not started · Implement or audit inherited behaviour and verify Families / Adolescence.
-- A08-021 · Families / Adulthood — Not started · Implement or audit inherited behaviour and verify Families / Adulthood.
-- A08-022 · Families / Elders — Not started · Implement or audit inherited behaviour and verify Families / Elders.
-- A08-023 · Families / Physical growth — Not started · Implement or audit inherited behaviour and verify Families / Physical growth.
-- A08-024 · Families / Personality development — Not started · Implement or audit inherited behaviour and verify Families / Personality development.
-- A08-025 · Families / Caregiver learning — Not started · Implement or audit inherited behaviour and verify Families / Caregiver learning.
-- A08-026 · Families / Education — Not started · Implement or audit inherited behaviour and verify Families / Education.
-- A08-027 · Families / Cultural learning — Not started · Implement or audit inherited behaviour and verify Families / Cultural learning.
-- A08-028 · Families / Age-appropriate friends — Not started · Implement or audit inherited behaviour and verify Families / Age-appropriate friends.
-- A08-029 · Families / Skill acquisition — Not started · Implement or audit inherited behaviour and verify Families / Skill acquisition.
-- A08-030 · Families / Independence — Not started · Implement or audit inherited behaviour and verify Families / Independence.
-- A08-031 · Families / Family food — Not started · Implement or audit inherited behaviour and verify Families / Family food.
-- A08-032 · Families / Safety — Not started · Implement or audit inherited behaviour and verify Families / Safety.
-- A08-033 · Families / Shelter — Not started · Implement or audit inherited behaviour and verify Families / Shelter.
-- A08-034 · Families / Educational planning — Not started · Implement or audit inherited behaviour and verify Families / Educational planning.
-- A08-035 · Families / Household resources — Not started · Implement or audit inherited behaviour and verify Families / Household resources.
-- A08-036 · Families / Childcare — Not started · Implement or audit inherited behaviour and verify Families / Childcare.
-- A08-037 · Families / Migration — Not started · Implement or audit inherited behaviour and verify Families / Migration.
-- A08-038 · Families / Future opportunities — Not started · Implement or audit inherited behaviour and verify Families / Future opportunities.
-- A08-039 · Families / Family homes — Not started · Implement or audit inherited behaviour and verify Families / Family homes.
-- A08-040 · Families / Shared meals — Not started · Implement or audit inherited behaviour and verify Families / Shared meals.
-- A08-041 · Families / Family gatherings — Not started · Implement or audit inherited behaviour and verify Families / Family gatherings.
-- A08-042 · Families / Weddings — Not started · Implement or audit inherited behaviour and verify Families / Weddings.
-- A08-043 · Families / Birth announcements — Not started · Implement or audit inherited behaviour and verify Families / Birth announcements.
-- A08-044 · Families / Celebrations — Not started · Implement or audit inherited behaviour and verify Families / Celebrations.
-- A08-045 · Families / Inheritance — Not started · Implement or audit inherited behaviour and verify Families / Inheritance.
-- A08-046 · Families / Household possessions — Not started · Implement or audit inherited behaviour and verify Families / Household possessions.
-- A08-047 · Families / Family names — Not started · Implement or audit inherited behaviour and verify Families / Family names.
-- A08-048 · Families / Family history — Not started · Implement or audit inherited behaviour and verify Families / Family history.
-- A08-049 · Families / Family trees — Not started · Implement or audit inherited behaviour and verify Families / Family trees.
-- A08-050 · Families / Dynasties — Not started · Implement or audit inherited behaviour and verify Families / Dynasties.
-- A08-051 · Families / Physical family activities — Not started · Implement or audit inherited behaviour and verify Families / Physical family activities.
-- A08-052 · Families / Interclan relationships — Not started · Implement or audit inherited behaviour and verify Families / Interclan relationships.
-- A08-053 · Families / Diplomatic influence — Not started · Implement or audit inherited behaviour and verify Families / Diplomatic influence.
-- A08-054 · Families / Trade influence — Not started · Implement or audit inherited behaviour and verify Families / Trade influence.
-- A08-055 · Families / Cultural exchange — Not started · Implement or audit inherited behaviour and verify Families / Cultural exchange.
-- A08-056 · Families / Unscripted family consequences — Not started · Implement or audit inherited behaviour and verify Families / Unscripted family consequences.
-- A09-001 · Legacy / Death identity — Not started · Implement or audit inherited behaviour and verify Legacy / Death identity.
-- A09-002 · Legacy / Age at death — Not started · Implement or audit inherited behaviour and verify Legacy / Age at death.
-- A09-003 · Legacy / Date of death — Not started · Implement or audit inherited behaviour and verify Legacy / Date of death.
-- A09-004 · Legacy / Death location — Not started · Implement or audit inherited behaviour and verify Legacy / Death location.
-- A09-005 · Legacy / Cause — Not started · Implement or audit inherited behaviour and verify Legacy / Cause.
-- A09-006 · Legacy / Family record — Not started · Implement or audit inherited behaviour and verify Legacy / Family record.
-- A09-007 · Legacy / Occupation record — Not started · Implement or audit inherited behaviour and verify Legacy / Occupation record.
-- A09-008 · Legacy / Achievements — Not started · Implement or audit inherited behaviour and verify Legacy / Achievements.
-- A09-009 · Legacy / Witnesses — Not started · Implement or audit inherited behaviour and verify Legacy / Witnesses.
-- A09-010 · Legacy / Significant memories — Not started · Implement or audit inherited behaviour and verify Legacy / Significant memories.
-- A09-011 · Legacy / Inheritance record — Not started · Implement or audit inherited behaviour and verify Legacy / Inheritance record.
-- A09-012 · Legacy / Preserve deceased — Not started · Implement or audit inherited behaviour and verify Legacy / Preserve deceased.
-- A09-013 · Legacy / Discovery of death — Not started · Implement or audit inherited behaviour and verify Legacy / Discovery of death.
-- A09-014 · Legacy / Relative notification — Not started · Implement or audit inherited behaviour and verify Legacy / Relative notification.
-- A09-015 · Legacy / Mourning — Not started · Implement or audit inherited behaviour and verify Legacy / Mourning.
-- A09-016 · Legacy / Funeral planning — Not started · Implement or audit inherited behaviour and verify Legacy / Funeral planning.
-- A09-017 · Legacy / Gathering mourners — Not started · Implement or audit inherited behaviour and verify Legacy / Gathering mourners.
-- A09-018 · Legacy / Procession — Not started · Implement or audit inherited behaviour and verify Legacy / Procession.
-- A09-019 · Legacy / Burial — Not started · Implement or audit inherited behaviour and verify Legacy / Burial.
-- A09-020 · Legacy / Graves — Not started · Implement or audit inherited behaviour and verify Legacy / Graves.
-- A09-021 · Legacy / Headstones — Not started · Implement or audit inherited behaviour and verify Legacy / Headstones.
-- A09-022 · Legacy / Memorials — Not started · Implement or audit inherited behaviour and verify Legacy / Memorials.
-- A09-023 · Legacy / Grave visits — Not started · Implement or audit inherited behaviour and verify Legacy / Grave visits.
-- A09-024 · Legacy / Anniversary remembrance — Not started · Implement or audit inherited behaviour and verify Legacy / Anniversary remembrance.
-- A09-025 · Legacy / Visible funeral — Not started · Implement or audit inherited behaviour and verify Legacy / Visible funeral.
-- A09-026 · Legacy / Mourner travel — Not started · Implement or audit inherited behaviour and verify Legacy / Mourner travel.
-- A09-027 · Legacy / Visible procession — Not started · Implement or audit inherited behaviour and verify Legacy / Visible procession.
-- A09-028 · Legacy / Burial ceremony — Not started · Implement or audit inherited behaviour and verify Legacy / Burial ceremony.
-- A09-029 · Legacy / Local cemeteries — Not started · Implement or audit inherited behaviour and verify Legacy / Local cemeteries.
-- A09-030 · Legacy / Cultural funeral differences — Not started · Implement or audit inherited behaviour and verify Legacy / Cultural funeral differences.
-- A09-031 · Legacy / Memorial traditions — Not started · Implement or audit inherited behaviour and verify Legacy / Memorial traditions.
-- A09-032 · Legacy / Cremation traditions — Not started · Implement or audit inherited behaviour and verify Legacy / Cremation traditions.
-- A09-033 · Legacy / Public funerals — Not started · Implement or audit inherited behaviour and verify Legacy / Public funerals.
-- A09-034 · Legacy / Monuments — Not started · Implement or audit inherited behaviour and verify Legacy / Monuments.
-- A09-035 · Legacy / Grand tombs — Not started · Implement or audit inherited behaviour and verify Legacy / Grand tombs.
-- A09-036 · Legacy / Commemorative buildings — Not started · Implement or audit inherited behaviour and verify Legacy / Commemorative buildings.
-- A09-037 · Legacy / Historical remembrance — Not started · Implement or audit inherited behaviour and verify Legacy / Historical remembrance.
-- A09-038 · Legacy / Memorial festivals — Not started · Implement or audit inherited behaviour and verify Legacy / Memorial festivals.
-- A09-039 · Legacy / Select grave — Not started · Implement or audit inherited behaviour and verify Legacy / Select grave.
-- A09-040 · Legacy / Inspect biography — Not started · Implement or audit inherited behaviour and verify Legacy / Inspect biography.
-- A09-041 · Legacy / Inspect family — Not started · Implement or audit inherited behaviour and verify Legacy / Inspect family.
-- A09-042 · Legacy / Inspect cause — Not started · Implement or audit inherited behaviour and verify Legacy / Inspect cause.
-- A09-043 · Legacy / Inspect achievements — Not started · Implement or audit inherited behaviour and verify Legacy / Inspect achievements.
-- A09-044 · Legacy / Inspect related history — Not started · Implement or audit inherited behaviour and verify Legacy / Inspect related history.
-- A09-045 · Legacy / Persistent grave locations — Not started · Implement or audit inherited behaviour and verify Legacy / Persistent grave locations.
-- A09-046 · Legacy / Cemetery expansion — Not started · Implement or audit inherited behaviour and verify Legacy / Cemetery expansion.
-- A09-047 · Legacy / Ageing — Not started · Implement or audit inherited behaviour and verify Legacy / Ageing.
-- A09-048 · Legacy / Abandonment — Not started · Implement or audit inherited behaviour and verify Legacy / Abandonment.
-- A09-049 · Legacy / Restoration — Not started · Implement or audit inherited behaviour and verify Legacy / Restoration.
-- A09-050 · Legacy / Archaeological discovery — Not started · Implement or audit inherited behaviour and verify Legacy / Archaeological discovery.
-- A09-051 · Legacy / Aggregate historical deaths — Not started · Implement or audit inherited behaviour and verify Legacy / Aggregate historical deaths.
-- A09-052 · Legacy / Important tracked exceptional graves — Not started · Implement or audit inherited behaviour and verify Legacy / Important tracked exceptional graves.
-- A10-001 · Undead / Optional undead — Not started · Implement or audit inherited behaviour and verify Undead / Optional undead.
-- A10-002 · Undead / Supernatural curse — Not started · Implement or audit inherited behaviour and verify Undead / Supernatural curse.
-- A10-003 · Undead / Forbidden magic — Not started · Implement or audit inherited behaviour and verify Undead / Forbidden magic.
-- A10-004 · Undead / Artefact origin — Not started · Implement or audit inherited behaviour and verify Undead / Artefact origin.
-- A10-005 · Undead / Lunar event — Not started · Implement or audit inherited behaviour and verify Undead / Lunar event.
-- A10-006 · Undead / Disturbed grave — Not started · Implement or audit inherited behaviour and verify Undead / Disturbed grave.
-- A10-007 · Undead / Player return — Not started · Implement or audit inherited behaviour and verify Undead / Player return.
-- A10-008 · Undead / Latent trait — Not started · Implement or audit inherited behaviour and verify Undead / Latent trait.
-- A10-009 · Undead / Rare spontaneous option — Not started · Implement or audit inherited behaviour and verify Undead / Rare spontaneous option.
-- A10-010 · Undead / Changing grave — Not started · Implement or audit inherited behaviour and verify Undead / Changing grave.
-- A10-011 · Undead / Moving soil — Not started · Implement or audit inherited behaviour and verify Undead / Moving soil.
-- A10-012 · Undead / Emerging silhouette — Not started · Implement or audit inherited behaviour and verify Undead / Emerging silhouette.
-- A10-013 · Undead / Visible rising — Not started · Implement or audit inherited behaviour and verify Undead / Visible rising.
-- A10-014 · Undead / Witness reaction — Not started · Implement or audit inherited behaviour and verify Undead / Witness reaction.
-- A10-015 · Undead / Autonomous return — Not started · Implement or audit inherited behaviour and verify Undead / Autonomous return.
-- A10-016 · Undead / Preserved identity — Not started · Implement or audit inherited behaviour and verify Undead / Preserved identity.
-- A10-017 · Undead / Wandering — Not started · Implement or audit inherited behaviour and verify Undead / Wandering.
-- A10-018 · Undead / Seeking home — Not started · Implement or audit inherited behaviour and verify Undead / Seeking home.
-- A10-019 · Undead / Former relatives — Not started · Implement or audit inherited behaviour and verify Undead / Former relatives.
-- A10-020 · Undead / Pursuit — Not started · Implement or audit inherited behaviour and verify Undead / Pursuit.
-- A10-021 · Undead / Supernatural gatherings — Not started · Implement or audit inherited behaviour and verify Undead / Supernatural gatherings.
-- A10-022 · Undead / Magical commands — Not started · Implement or audit inherited behaviour and verify Undead / Magical commands.
-- A10-023 · Undead / Panic — Not started · Implement or audit inherited behaviour and verify Undead / Panic.
-- A10-024 · Undead / Memory fragments — Not started · Implement or audit inherited behaviour and verify Undead / Memory fragments.
-- A10-025 · Undead / Evacuation — Not started · Implement or audit inherited behaviour and verify Undead / Evacuation.
-- A10-026 · Undead / Investigation — Not started · Implement or audit inherited behaviour and verify Undead / Investigation.
-- A10-027 · Undead / Protection — Not started · Implement or audit inherited behaviour and verify Undead / Protection.
-- A10-028 · Undead / Research — Not started · Implement or audit inherited behaviour and verify Undead / Research.
-- A10-029 · Undead / Healing rituals — Not started · Implement or audit inherited behaviour and verify Undead / Healing rituals.
-- A10-030 · Undead / Containment — Not started · Implement or audit inherited behaviour and verify Undead / Containment.
-- A10-031 · Undead / Restoration — Not started · Implement or audit inherited behaviour and verify Undead / Restoration.
-- A10-032 · Undead / Breaking curses — Not started · Implement or audit inherited behaviour and verify Undead / Breaking curses.
-- A10-033 · Undead / Peaceful outcomes — Not started · Implement or audit inherited behaviour and verify Undead / Peaceful outcomes.
-- A10-034 · Undead / Tragic outcomes — Not started · Implement or audit inherited behaviour and verify Undead / Tragic outcomes.
-- A10-035 · Undead / Hostile outcomes — Not started · Implement or audit inherited behaviour and verify Undead / Hostile outcomes.
-- A10-036 · Undead / Fictional magic only — Not started · Implement or audit inherited behaviour and verify Undead / Fictional magic only.
-- A10-037 · Undead / Undead toggle — Not started · Implement or audit inherited behaviour and verify Undead / Undead toggle.
-- A10-038 · Undead / Rarity control — Not started · Implement or audit inherited behaviour and verify Undead / Rarity control.
-- A10-039 · Undead / Restore deceased — Not started · Implement or audit inherited behaviour and verify Undead / Restore deceased.
-- A10-040 · Undead / Remove curse — Not started · Implement or audit inherited behaviour and verify Undead / Remove curse.
-- A10-041 · Undead / Haunt place — Not started · Implement or audit inherited behaviour and verify Undead / Haunt place.
-- A10-042 · Undead / Undead scenario — Not started · Implement or audit inherited behaviour and verify Undead / Undead scenario.
-- A10-043 · Undead / Bounded deep time rarity — Not started · Implement or audit inherited behaviour and verify Undead / Bounded deep time rarity.
-- A10-044 · Undead / Runaway prevention — Not started · Implement or audit inherited behaviour and verify Undead / Runaway prevention.
-- A11-001 · Health / Personal health — Not started · Implement or audit inherited behaviour and verify Health / Personal health.
-- A11-002 · Health / Injuries — Not started · Implement or audit inherited behaviour and verify Health / Injuries.
-- A11-003 · Health / Invented illness — Not started · Implement or audit inherited behaviour and verify Health / Invented illness.
-- A11-004 · Health / Recovery — Not started · Implement or audit inherited behaviour and verify Health / Recovery.
-- A11-005 · Health / Nutrition — Not started · Implement or audit inherited behaviour and verify Health / Nutrition.
-- A11-006 · Health / Exhaustion — Not started · Implement or audit inherited behaviour and verify Health / Exhaustion.
-- A11-007 · Health / Disability — Not started · Implement or audit inherited behaviour and verify Health / Disability.
-- A11-008 · Health / Wellbeing — Not started · Implement or audit inherited behaviour and verify Health / Wellbeing.
-- A11-009 · Health / Access — Not started · Implement or audit inherited behaviour and verify Health / Access.
-- A11-010 · Health / Life expectancy — Not started · Implement or audit inherited behaviour and verify Health / Life expectancy.
-- A11-011 · Health / Sanitation — Not started · Implement or audit inherited behaviour and verify Health / Sanitation.
-- A11-012 · Health / Medical knowledge — Not started · Implement or audit inherited behaviour and verify Health / Medical knowledge.
-- A11-013 · Health / Age vulnerability — Not started · Implement or audit inherited behaviour and verify Health / Age vulnerability.
-- A11-014 · Health / Abstract household effects — Not started · Implement or audit inherited behaviour and verify Health / Abstract household effects.
-- A11-015 · Health / Settlement effects — Not started · Implement or audit inherited behaviour and verify Health / Settlement effects.
-- A11-016 · Health / Neighbour effects — Not started · Implement or audit inherited behaviour and verify Health / Neighbour effects.
-- A11-017 · Health / Healer — Not started · Implement or audit inherited behaviour and verify Health / Healer.
-- A11-018 · Health / Herbalist — Not started · Implement or audit inherited behaviour and verify Health / Herbalist.
-- A11-019 · Health / Caregiver — Not started · Implement or audit inherited behaviour and verify Health / Caregiver.
-- A11-020 · Health / Nurse — Not started · Implement or audit inherited behaviour and verify Health / Nurse.
-- A11-021 · Health / Physician — Not started · Implement or audit inherited behaviour and verify Health / Physician.
-- A11-022 · Health / Surgeon — Not started · Implement or audit inherited behaviour and verify Health / Surgeon.
-- A11-023 · Health / Medical scholar — Not started · Implement or audit inherited behaviour and verify Health / Medical scholar.
-- A11-024 · Health / Public health administrator — Not started · Implement or audit inherited behaviour and verify Health / Public health administrator.
-- A11-025 · Health / Traditional remedies — Not started · Implement or audit inherited behaviour and verify Health / Traditional remedies.
-- A11-026 · Health / Healing knowledge — Not started · Implement or audit inherited behaviour and verify Health / Healing knowledge.
-- A11-027 · Health / Clinics — Not started · Implement or audit inherited behaviour and verify Health / Clinics.
-- A11-028 · Health / Hospitals — Not started · Implement or audit inherited behaviour and verify Health / Hospitals.
-- A11-029 · Health / Medical schools — Not started · Implement or audit inherited behaviour and verify Health / Medical schools.
-- A11-030 · Health / Healthcare infrastructure — Not started · Implement or audit inherited behaviour and verify Health / Healthcare infrastructure.
-- A11-031 · Health / Sanitation advances — Not started · Implement or audit inherited behaviour and verify Health / Sanitation advances.
-- A11-032 · Health / Fictional treatments — Not started · Implement or audit inherited behaviour and verify Health / Fictional treatments.
-- A11-033 · Health / Discoveries — Not started · Implement or audit inherited behaviour and verify Health / Discoveries.
-- A11-034 · Health / Prevention — Not started · Implement or audit inherited behaviour and verify Health / Prevention.
-- A11-035 · Health / Advanced healthcare — Not started · Implement or audit inherited behaviour and verify Health / Advanced healthcare.
-- A11-036 · Health / Voluntary study — Not started · Implement or audit inherited behaviour and verify Health / Voluntary study.
-- A11-037 · Health / Healer learning — Not started · Implement or audit inherited behaviour and verify Health / Healer learning.
-- A11-038 · Health / Research funding competition — Not started · Implement or audit inherited behaviour and verify Health / Research funding competition.
-- A11-039 · Health / Patients seeking help — Not started · Implement or audit inherited behaviour and verify Health / Patients seeking help.
-- A11-040 · Health / Travelling healers — Not started · Implement or audit inherited behaviour and verify Health / Travelling healers.
-- A11-041 · Health / Clinic activity — Not started · Implement or audit inherited behaviour and verify Health / Clinic activity.
-- A11-042 · Health / Hospital activity — Not started · Implement or audit inherited behaviour and verify Health / Hospital activity.
-- A11-043 · Health / Visible public health — Not started · Implement or audit inherited behaviour and verify Health / Visible public health.
-- A11-044 · Health / Visible recovery — Not started · Implement or audit inherited behaviour and verify Health / Visible recovery.
-- A11-045 · Health / Supernatural healing interaction — Not started · Implement or audit inherited behaviour and verify Health / Supernatural healing interaction.
-- A11-046 · Health / Research unusual recoveries — Not started · Implement or audit inherited behaviour and verify Health / Research unusual recoveries.
-- A11-047 · Health / Competing interpretations — Not started · Implement or audit inherited behaviour and verify Health / Competing interpretations.
-- A11-048 · Health / No real protocols — Not started · Implement or audit inherited behaviour and verify Health / No real protocols.
-- A12-001 · Editor / Live 3D preview — Not started · Implement or audit inherited behaviour and verify Editor / Live 3D preview.
-- A12-002 · Editor / Rotate — Not started · Implement or audit inherited behaviour and verify Editor / Rotate.
-- A12-003 · Editor / Zoom — Not started · Implement or audit inherited behaviour and verify Editor / Zoom.
-- A12-004 · Editor / Immediate updates — Not started · Implement or audit inherited behaviour and verify Editor / Immediate updates.
-- A12-005 · Editor / Identity tab — Not started · Implement or audit inherited behaviour and verify Editor / Identity tab.
-- A12-006 · Editor / Appearance tab — Not started · Implement or audit inherited behaviour and verify Editor / Appearance tab.
-- A12-007 · Editor / Body tab — Not started · Implement or audit inherited behaviour and verify Editor / Body tab.
-- A12-008 · Editor / Mind tab — Not started · Implement or audit inherited behaviour and verify Editor / Mind tab.
-- A12-009 · Editor / Personality tab — Not started · Implement or audit inherited behaviour and verify Editor / Personality tab.
-- A12-010 · Editor / Skills tab — Not started · Implement or audit inherited behaviour and verify Editor / Skills tab.
-- A12-011 · Editor / Relationships tab — Not started · Implement or audit inherited behaviour and verify Editor / Relationships tab.
-- A12-012 · Editor / Fictional genetics tab — Not started · Implement or audit inherited behaviour and verify Editor / Fictional genetics tab.
-- A12-013 · Editor / Powers tab — Not started · Implement or audit inherited behaviour and verify Editor / Powers tab.
-- A12-014 · Editor / Affinity tab — Not started · Implement or audit inherited behaviour and verify Editor / Affinity tab.
-- A12-015 · Editor / Beliefs tab — Not started · Implement or audit inherited behaviour and verify Editor / Beliefs tab.
-- A12-016 · Editor / Inheritance tab — Not started · Implement or audit inherited behaviour and verify Editor / Inheritance tab.
-- A12-017 · Editor / Behaviour tab — Not started · Implement or audit inherited behaviour and verify Editor / Behaviour tab.
-- A12-018 · Editor / History tab — Not started · Implement or audit inherited behaviour and verify Editor / History tab.
-- A12-019 · Editor / Age — Not started · Implement or audit inherited behaviour and verify Editor / Age.
-- A12-020 · Editor / Maximum lifespan — Not started · Implement or audit inherited behaviour and verify Editor / Maximum lifespan.
-- A12-021 · Editor / Ageing speed — Not started · Implement or audit inherited behaviour and verify Editor / Ageing speed.
-- A12-022 · Editor / Height — Not started · Implement or audit inherited behaviour and verify Editor / Height.
-- A12-023 · Editor / Proportions — Not started · Implement or audit inherited behaviour and verify Editor / Proportions.
-- A12-024 · Editor / Strength — Not started · Implement or audit inherited behaviour and verify Editor / Strength.
-- A12-025 · Editor / Speed — Not started · Implement or audit inherited behaviour and verify Editor / Speed.
-- A12-026 · Editor / Endurance — Not started · Implement or audit inherited behaviour and verify Editor / Endurance.
-- A12-027 · Editor / Durability — Not started · Implement or audit inherited behaviour and verify Editor / Durability.
-- A12-028 · Editor / Health — Not started · Implement or audit inherited behaviour and verify Editor / Health.
-- A12-029 · Editor / Recovery — Not started · Implement or audit inherited behaviour and verify Editor / Recovery.
-- A12-030 · Editor / Metabolism — Not started · Implement or audit inherited behaviour and verify Editor / Metabolism.
-- A12-031 · Editor / Awareness — Not started · Implement or audit inherited behaviour and verify Editor / Awareness.
-- A12-032 · Editor / Memory — Not started · Implement or audit inherited behaviour and verify Editor / Memory.
-- A12-033 · Editor / Learning ability — Not started · Implement or audit inherited behaviour and verify Editor / Learning ability.
-- A12-034 · Editor / Intelligence — Not started · Implement or audit inherited behaviour and verify Editor / Intelligence.
-- A12-035 · Editor / Creativity — Not started · Implement or audit inherited behaviour and verify Editor / Creativity.
-- A12-036 · Editor / Ambition — Not started · Implement or audit inherited behaviour and verify Editor / Ambition.
-- A12-037 · Editor / Courage — Not started · Implement or audit inherited behaviour and verify Editor / Courage.
-- A12-038 · Editor / Compassion — Not started · Implement or audit inherited behaviour and verify Editor / Compassion.
-- A12-039 · Editor / Loyalty — Not started · Implement or audit inherited behaviour and verify Editor / Loyalty.
-- A12-040 · Editor / Leadership — Not started · Implement or audit inherited behaviour and verify Editor / Leadership.
-- A12-041 · Editor / Charisma — Not started · Implement or audit inherited behaviour and verify Editor / Charisma.
-- A12-042 · Editor / Magical potential — Not started · Implement or audit inherited behaviour and verify Editor / Magical potential.
-- A12-043 · Editor / Power control — Not started · Implement or audit inherited behaviour and verify Editor / Power control.
-- A12-044 · Editor / Sensitivity — Not started · Implement or audit inherited behaviour and verify Editor / Sensitivity.
-- A12-045 · Editor / Normal — Not started · Implement or audit inherited behaviour and verify Editor / Normal.
-- A12-046 · Editor / Enhanced — Not started · Implement or audit inherited behaviour and verify Editor / Enhanced.
-- A12-047 · Editor / Extreme — Not started · Implement or audit inherited behaviour and verify Editor / Extreme.
-- A12-048 · Editor / Supernatural — Not started · Implement or audit inherited behaviour and verify Editor / Supernatural.
-- A12-049 · Editor / Bounded infinity — Not started · Implement or audit inherited behaviour and verify Editor / Bounded infinity.
-- A12-050 · Editor / Trait cloning — Not started · Implement or audit inherited behaviour and verify Editor / Trait cloning.
-- A12-051 · Editor / Single target — Not started · Implement or audit inherited behaviour and verify Editor / Single target.
-- A12-052 · Editor / Family scope — Not started · Implement or audit inherited behaviour and verify Editor / Family scope.
-- A12-053 · Editor / Bloodline scope — Not started · Implement or audit inherited behaviour and verify Editor / Bloodline scope.
-- A12-054 · Editor / Clan scope — Not started · Implement or audit inherited behaviour and verify Editor / Clan scope.
-- A12-055 · Editor / Population scope — Not started · Implement or audit inherited behaviour and verify Editor / Population scope.
-- A12-056 · Editor / Species scope — Not started · Implement or audit inherited behaviour and verify Editor / Species scope.
-- A12-057 · Editor / Large preview — Not started · Implement or audit inherited behaviour and verify Editor / Large preview.
-- A12-058 · Editor / Confirmation — Not started · Implement or audit inherited behaviour and verify Editor / Confirmation.
-- A13-001 · Abilities / Composable engine — Not started · Implement or audit inherited behaviour and verify Abilities / Composable engine.
-- A13-002 · Abilities / Immortality — Not started · Implement or audit inherited behaviour and verify Abilities / Immortality.
-- A13-003 · Abilities / Invulnerability — Not started · Implement or audit inherited behaviour and verify Abilities / Invulnerability.
-- A13-004 · Abilities / Regeneration — Not started · Implement or audit inherited behaviour and verify Abilities / Regeneration.
-- A13-005 · Abilities / Gigantism — Not started · Implement or audit inherited behaviour and verify Abilities / Gigantism.
-- A13-006 · Abilities / Miniaturisation — Not started · Implement or audit inherited behaviour and verify Abilities / Miniaturisation.
-- A13-007 · Abilities / Super strength — Not started · Implement or audit inherited behaviour and verify Abilities / Super strength.
-- A13-008 · Abilities / Super speed — Not started · Implement or audit inherited behaviour and verify Abilities / Super speed.
-- A13-009 · Abilities / Enhanced intelligence — Not started · Implement or audit inherited behaviour and verify Abilities / Enhanced intelligence.
-- A13-010 · Abilities / Exceptional memory — Not started · Implement or audit inherited behaviour and verify Abilities / Exceptional memory.
-- A13-011 · Abilities / Flight — Not started · Implement or audit inherited behaviour and verify Abilities / Flight.
-- A13-012 · Abilities / Teleportation — Not started · Implement or audit inherited behaviour and verify Abilities / Teleportation.
-- A13-013 · Abilities / Telekinesis — Not started · Implement or audit inherited behaviour and verify Abilities / Telekinesis.
-- A13-014 · Abilities / Invisibility — Not started · Implement or audit inherited behaviour and verify Abilities / Invisibility.
-- A13-015 · Abilities / Shapeshifting — Not started · Implement or audit inherited behaviour and verify Abilities / Shapeshifting.
-- A13-016 · Abilities / Cloning — Not started · Implement or audit inherited behaviour and verify Abilities / Cloning.
-- A13-017 · Abilities / Supernatural healing — Not started · Implement or audit inherited behaviour and verify Abilities / Supernatural healing.
-- A13-018 · Abilities / Protective barriers — Not started · Implement or audit inherited behaviour and verify Abilities / Protective barriers.
-- A13-019 · Abilities / Weather manipulation — Not started · Implement or audit inherited behaviour and verify Abilities / Weather manipulation.
-- A13-020 · Abilities / Elemental manipulation — Not started · Implement or audit inherited behaviour and verify Abilities / Elemental manipulation.
-- A13-021 · Abilities / Gravity manipulation — Not started · Implement or audit inherited behaviour and verify Abilities / Gravity manipulation.
-- A13-022 · Abilities / Energy projection — Not started · Implement or audit inherited behaviour and verify Abilities / Energy projection.
-- A13-023 · Abilities / Magical transformation — Not started · Implement or audit inherited behaviour and verify Abilities / Magical transformation.
-- A13-024 · Abilities / Time manipulation — Not started · Implement or audit inherited behaviour and verify Abilities / Time manipulation.
-- A13-025 · Abilities / Supernatural resurrection — Not started · Implement or audit inherited behaviour and verify Abilities / Supernatural resurrection.
-- A13-026 · Abilities / Dream manipulation — Not started · Implement or audit inherited behaviour and verify Abilities / Dream manipulation.
-- A13-027 · Abilities / Reality alteration — Not started · Implement or audit inherited behaviour and verify Abilities / Reality alteration.
-- A13-028 · Abilities / Supernatural perception — Not started · Implement or audit inherited behaviour and verify Abilities / Supernatural perception.
-- A13-029 · Abilities / Spirit communication — Not started · Implement or audit inherited behaviour and verify Abilities / Spirit communication.
-- A13-030 · Abilities / Voluntary activation — Not started · Implement or audit inherited behaviour and verify Abilities / Voluntary activation.
-- A13-031 · Abilities / Involuntary activation — Not started · Implement or audit inherited behaviour and verify Abilities / Involuntary activation.
-- A13-032 · Abilities / Hidden powers — Not started · Implement or audit inherited behaviour and verify Abilities / Hidden powers.
-- A13-033 · Abilities / Public powers — Not started · Implement or audit inherited behaviour and verify Abilities / Public powers.
-- A13-034 · Abilities / Awakening conditions — Not started · Implement or audit inherited behaviour and verify Abilities / Awakening conditions.
-- A13-035 · Abilities / Limited duration — Not started · Implement or audit inherited behaviour and verify Abilities / Limited duration.
-- A13-036 · Abilities / Unlimited duration — Not started · Implement or audit inherited behaviour and verify Abilities / Unlimited duration.
-- A13-037 · Abilities / Restrictions — Not started · Implement or audit inherited behaviour and verify Abilities / Restrictions.
-- A13-038 · Abilities / Inheritance probability — Not started · Implement or audit inherited behaviour and verify Abilities / Inheritance probability.
-- A13-039 · Abilities / Combination — Not started · Implement or audit inherited behaviour and verify Abilities / Combination.
-- A13-040 · Abilities / Immortality separate from immunity — Not started · Implement or audit inherited behaviour and verify Abilities / Immortality separate from immunity.
-- A13-041 · Abilities / Giant scale — Not started · Implement or audit inherited behaviour and verify Abilities / Giant scale.
-- A13-042 · Abilities / Giant motion — Not started · Implement or audit inherited behaviour and verify Abilities / Giant motion.
-- A13-043 · Abilities / Giant navigation — Not started · Implement or audit inherited behaviour and verify Abilities / Giant navigation.
-- A13-044 · Abilities / Giant reactions — Not started · Implement or audit inherited behaviour and verify Abilities / Giant reactions.
-- A13-045 · Abilities / Animal powers — Not started · Implement or audit inherited behaviour and verify Abilities / Animal powers.
-- A13-046 · Abilities / Other eligible entities — Not started · Implement or audit inherited behaviour and verify Abilities / Other eligible entities.
-- A14-001 · Magic / Coexistence with science — Not started · Implement or audit inherited behaviour and verify Magic / Coexistence with science.
-- A14-002 · Magic / Independent interest — Not started · Implement or audit inherited behaviour and verify Magic / Independent interest.
-- A14-003 · Magic / Curiosity — Not started · Implement or audit inherited behaviour and verify Magic / Curiosity.
-- A14-004 · Magic / Ambition — Not started · Implement or audit inherited behaviour and verify Magic / Ambition.
-- A14-005 · Magic / Fear — Not started · Implement or audit inherited behaviour and verify Magic / Fear.
-- A14-006 · Magic / Grief — Not started · Implement or audit inherited behaviour and verify Magic / Grief.
-- A14-007 · Magic / Helping — Not started · Implement or audit inherited behaviour and verify Magic / Helping.
-- A14-008 · Magic / Power seeking — Not started · Implement or audit inherited behaviour and verify Magic / Power seeking.
-- A14-009 · Magic / Exposure — Not started · Implement or audit inherited behaviour and verify Magic / Exposure.
-- A14-010 · Magic / Artefact encounter — Not started · Implement or audit inherited behaviour and verify Magic / Artefact encounter.
-- A14-011 · Magic / Magical encounter — Not started · Implement or audit inherited behaviour and verify Magic / Magical encounter.
-- A14-012 · Magic / Experiments — Not started · Implement or audit inherited behaviour and verify Magic / Experiments.
-- A14-013 · Magic / Study — Not started · Implement or audit inherited behaviour and verify Magic / Study.
-- A14-014 · Magic / Practice — Not started · Implement or audit inherited behaviour and verify Magic / Practice.
-- A14-015 · Magic / Teaching — Not started · Implement or audit inherited behaviour and verify Magic / Teaching.
-- A14-016 · Magic / Apprenticeship — Not started · Implement or audit inherited behaviour and verify Magic / Apprenticeship.
-- A14-017 · Magic / Sharing — Not started · Implement or audit inherited behaviour and verify Magic / Sharing.
-- A14-018 · Magic / Secret research — Not started · Implement or audit inherited behaviour and verify Magic / Secret research.
-- A14-019 · Magic / Specialisation — Not started · Implement or audit inherited behaviour and verify Magic / Specialisation.
-- A14-020 · Magic / Combination discovery — Not started · Implement or audit inherited behaviour and verify Magic / Combination discovery.
-- A14-021 · Magic / Failed experiments — Not started · Implement or audit inherited behaviour and verify Magic / Failed experiments.
-- A14-022 · Magic / Mastery — Not started · Implement or audit inherited behaviour and verify Magic / Mastery.
-- A14-023 · Magic / Elemental — Not started · Implement or audit inherited behaviour and verify Magic / Elemental.
-- A14-024 · Magic / Healing — Not started · Implement or audit inherited behaviour and verify Magic / Healing.
-- A14-025 · Magic / Protective — Not started · Implement or audit inherited behaviour and verify Magic / Protective.
-- A14-026 · Magic / Transformation — Not started · Implement or audit inherited behaviour and verify Magic / Transformation.
-- A14-027 · Magic / Enchantment — Not started · Implement or audit inherited behaviour and verify Magic / Enchantment.
-- A14-028 · Magic / Illusion — Not started · Implement or audit inherited behaviour and verify Magic / Illusion.
-- A14-029 · Magic / Summoning — Not started · Implement or audit inherited behaviour and verify Magic / Summoning.
-- A14-030 · Magic / Divination — Not started · Implement or audit inherited behaviour and verify Magic / Divination.
-- A14-031 · Magic / Nature — Not started · Implement or audit inherited behaviour and verify Magic / Nature.
-- A14-032 · Magic / Spatial — Not started · Implement or audit inherited behaviour and verify Magic / Spatial.
-- A14-033 · Magic / Temporal — Not started · Implement or audit inherited behaviour and verify Magic / Temporal.
-- A14-034 · Magic / Spirit — Not started · Implement or audit inherited behaviour and verify Magic / Spirit.
-- A14-035 · Magic / Forbidden — Not started · Implement or audit inherited behaviour and verify Magic / Forbidden.
-- A14-036 · Magic / Necromancy — Not started · Implement or audit inherited behaviour and verify Magic / Necromancy.
-- A14-037 · Magic / Dark arts — Not started · Implement or audit inherited behaviour and verify Magic / Dark arts.
-- A14-038 · Magic / Distinct discipline abilities — Not started · Implement or audit inherited behaviour and verify Magic / Distinct discipline abilities.
-- A14-039 · Magic / Distinct visual effects — Not started · Implement or audit inherited behaviour and verify Magic / Distinct visual effects.
-- A14-040 · Magic / Costs — Not started · Implement or audit inherited behaviour and verify Magic / Costs.
-- A14-041 · Magic / Learning paths — Not started · Implement or audit inherited behaviour and verify Magic / Learning paths.
-- A14-042 · Magic / Magical energy — Not started · Implement or audit inherited behaviour and verify Magic / Magical energy.
-- A14-043 · Magic / Scarcity — Not started · Implement or audit inherited behaviour and verify Magic / Scarcity.
-- A14-044 · Magic / Talent — Not started · Implement or audit inherited behaviour and verify Magic / Talent.
-- A14-045 · Magic / Education — Not started · Implement or audit inherited behaviour and verify Magic / Education.
-- A14-046 · Magic / Artefacts — Not started · Implement or audit inherited behaviour and verify Magic / Artefacts.
-- A14-047 · Magic / Abundance settings — Not started · Implement or audit inherited behaviour and verify Magic / Abundance settings.
-- A14-048 · Magic / Magic-free worlds — Not started · Implement or audit inherited behaviour and verify Magic / Magic-free worlds.
-- A14-049 · Magic / Discovery origin — Not started · Implement or audit inherited behaviour and verify Magic / Discovery origin.
-- A14-050 · Magic / Player origin — Not started · Implement or audit inherited behaviour and verify Magic / Player origin.
-- A14-051 · Magic / Uneven discovery — Not started · Implement or audit inherited behaviour and verify Magic / Uneven discovery.
-- A15-001 · Orders / Voluntary formation — Not started · Implement or audit inherited behaviour and verify Orders / Voluntary formation.
-- A15-002 · Orders / Secret orders — Not started · Implement or audit inherited behaviour and verify Orders / Secret orders.
-- A15-003 · Orders / Forbidden societies — Not started · Implement or audit inherited behaviour and verify Orders / Forbidden societies.
-- A15-004 · Orders / Research circles — Not started · Implement or audit inherited behaviour and verify Orders / Research circles.
-- A15-005 · Orders / Sects — Not started · Implement or audit inherited behaviour and verify Orders / Sects.
-- A15-006 · Orders / Investigators — Not started · Implement or audit inherited behaviour and verify Orders / Investigators.
-- A15-007 · Orders / Underground political groups — Not started · Implement or audit inherited behaviour and verify Orders / Underground political groups.
-- A15-008 · Orders / Magical clans — Not started · Implement or audit inherited behaviour and verify Orders / Magical clans.
-- A15-009 · Orders / Artefact keepers — Not started · Implement or audit inherited behaviour and verify Orders / Artefact keepers.
-- A15-010 · Orders / Immortality seekers — Not started · Implement or audit inherited behaviour and verify Orders / Immortality seekers.
-- A15-011 · Orders / Name — Not started · Implement or audit inherited behaviour and verify Orders / Name.
-- A15-012 · Orders / Symbol — Not started · Implement or audit inherited behaviour and verify Orders / Symbol.
-- A15-013 · Orders / Founder — Not started · Implement or audit inherited behaviour and verify Orders / Founder.
-- A15-014 · Orders / Members — Not started · Implement or audit inherited behaviour and verify Orders / Members.
-- A15-015 · Orders / Leadership — Not started · Implement or audit inherited behaviour and verify Orders / Leadership.
-- A15-016 · Orders / Headquarters — Not started · Implement or audit inherited behaviour and verify Orders / Headquarters.
-- A15-017 · Orders / Resources — Not started · Implement or audit inherited behaviour and verify Orders / Resources.
-- A15-018 · Orders / Objectives — Not started · Implement or audit inherited behaviour and verify Orders / Objectives.
-- A15-019 · Orders / Knowledge — Not started · Implement or audit inherited behaviour and verify Orders / Knowledge.
-- A15-020 · Orders / Reputation — Not started · Implement or audit inherited behaviour and verify Orders / Reputation.
-- A15-021 · Orders / Secrecy — Not started · Implement or audit inherited behaviour and verify Orders / Secrecy.
-- A15-022 · Orders / Recruitment — Not started · Implement or audit inherited behaviour and verify Orders / Recruitment.
-- A15-023 · Orders / Internal relationships — Not started · Implement or audit inherited behaviour and verify Orders / Internal relationships.
-- A15-024 · Orders / History — Not started · Implement or audit inherited behaviour and verify Orders / History.
-- A15-025 · Orders / Individual personality — Not started · Implement or audit inherited behaviour and verify Orders / Individual personality.
-- A15-026 · Orders / No moral determinism — Not started · Implement or audit inherited behaviour and verify Orders / No moral determinism.
-- A15-027 · Orders / Farming aid — Not started · Implement or audit inherited behaviour and verify Orders / Farming aid.
-- A15-028 · Orders / Immortality study — Not started · Implement or audit inherited behaviour and verify Orders / Immortality study.
-- A15-029 · Orders / Magical transport — Not started · Implement or audit inherited behaviour and verify Orders / Magical transport.
-- A15-030 · Orders / Healing — Not started · Implement or audit inherited behaviour and verify Orders / Healing.
-- A15-031 · Orders / Summoning — Not started · Implement or audit inherited behaviour and verify Orders / Summoning.
-- A15-032 · Orders / Influence — Not started · Implement or audit inherited behaviour and verify Orders / Influence.
-- A15-033 · Orders / Disagreement — Not started · Implement or audit inherited behaviour and verify Orders / Disagreement.
-- A15-034 · Orders / Splinter orders — Not started · Implement or audit inherited behaviour and verify Orders / Splinter orders.
-- A15-035 · Orders / Independence — Not started · Implement or audit inherited behaviour and verify Orders / Independence.
-- A15-036 · Orders / Wartime aid — Not started · Implement or audit inherited behaviour and verify Orders / Wartime aid.
-- A15-037 · Orders / Kingdom founding — Not started · Implement or audit inherited behaviour and verify Orders / Kingdom founding.
-- A15-038 · Orders / Betrayal — Not started · Implement or audit inherited behaviour and verify Orders / Betrayal.
-- A15-039 · Orders / Defection — Not started · Implement or audit inherited behaviour and verify Orders / Defection.
-- A15-040 · Orders / Reform — Not started · Implement or audit inherited behaviour and verify Orders / Reform.
-- A15-041 · Orders / Rivalry — Not started · Implement or audit inherited behaviour and verify Orders / Rivalry.
-- A15-042 · Orders / Cooperation — Not started · Implement or audit inherited behaviour and verify Orders / Cooperation.
-- A15-043 · Orders / Political influence — Not started · Implement or audit inherited behaviour and verify Orders / Political influence.
-- A15-044 · Orders / Exposure — Not started · Implement or audit inherited behaviour and verify Orders / Exposure.
-- A15-045 · Orders / Acceptance — Not started · Implement or audit inherited behaviour and verify Orders / Acceptance.
-- A15-046 · Orders / Rejection — Not started · Implement or audit inherited behaviour and verify Orders / Rejection.
-- A15-047 · Orders / Disbandment — Not started · Implement or audit inherited behaviour and verify Orders / Disbandment.
-- A15-048 · Orders / Visible meetings — Not started · Implement or audit inherited behaviour and verify Orders / Visible meetings.
-- A15-049 · Orders / Visible headquarters — Not started · Implement or audit inherited behaviour and verify Orders / Visible headquarters.
-- A15-050 · Orders / Rituals — Not started · Implement or audit inherited behaviour and verify Orders / Rituals.
-- A15-051 · Orders / Clothing — Not started · Implement or audit inherited behaviour and verify Orders / Clothing.
-- A15-052 · Orders / History inspection — Not started · Implement or audit inherited behaviour and verify Orders / History inspection.
-- A15-053 · Orders / Hidden information setting — Not started · Implement or audit inherited behaviour and verify Orders / Hidden information setting.
-- A16-001 · Academies / Schools — Not started · Implement or audit inherited behaviour and verify Academies / Schools.
-- A16-002 · Academies / Academies — Not started · Implement or audit inherited behaviour and verify Academies / Academies.
-- A16-003 · Academies / Libraries — Not started · Implement or audit inherited behaviour and verify Academies / Libraries.
-- A16-004 · Academies / Research towers — Not started · Implement or audit inherited behaviour and verify Academies / Research towers.
-- A16-005 · Academies / Enchantment workshops — Not started · Implement or audit inherited behaviour and verify Academies / Enchantment workshops.
-- A16-006 · Academies / Temples — Not started · Implement or audit inherited behaviour and verify Academies / Temples.
-- A16-007 · Academies / Archives — Not started · Implement or audit inherited behaviour and verify Academies / Archives.
-- A16-008 · Academies / Sanctuaries — Not started · Implement or audit inherited behaviour and verify Academies / Sanctuaries.
-- A16-009 · Academies / Research centres — Not started · Implement or audit inherited behaviour and verify Academies / Research centres.
-- A16-010 · Academies / Teachers — Not started · Implement or audit inherited behaviour and verify Academies / Teachers.
-- A16-011 · Academies / Students — Not started · Implement or audit inherited behaviour and verify Academies / Students.
-- A16-012 · Academies / Apprentices — Not started · Implement or audit inherited behaviour and verify Academies / Apprentices.
-- A16-013 · Academies / Graduates — Not started · Implement or audit inherited behaviour and verify Academies / Graduates.
-- A16-014 · Academies / Competing disciplines — Not started · Implement or audit inherited behaviour and verify Academies / Competing disciplines.
-- A16-015 · Academies / Training — Not started · Implement or audit inherited behaviour and verify Academies / Training.
-- A16-016 · Academies / Research — Not started · Implement or audit inherited behaviour and verify Academies / Research.
-- A16-017 · Academies / Reputation — Not started · Implement or audit inherited behaviour and verify Academies / Reputation.
-- A16-018 · Academies / Preservation — Not started · Implement or audit inherited behaviour and verify Academies / Preservation.
-- A16-019 · Academies / Artefact creation — Not started · Implement or audit inherited behaviour and verify Academies / Artefact creation.
-- A16-020 · Academies / Institutional cooperation — Not started · Implement or audit inherited behaviour and verify Academies / Institutional cooperation.
-- A16-021 · Academies / Competition — Not started · Implement or audit inherited behaviour and verify Academies / Competition.
-- A16-022 · Academies / Knowledge exchange — Not started · Implement or audit inherited behaviour and verify Academies / Knowledge exchange.
-- A16-023 · Academies / Hybrid technology — Not started · Implement or audit inherited behaviour and verify Academies / Hybrid technology.
-- A16-024 · Academies / Government influence — Not started · Implement or audit inherited behaviour and verify Academies / Government influence.
-- A16-025 · Academies / Independent settlements — Not started · Implement or audit inherited behaviour and verify Academies / Independent settlements.
-- A16-026 · Academies / Transport integration — Not started · Implement or audit inherited behaviour and verify Academies / Transport integration.
-- A16-027 · Academies / Energy integration — Not started · Implement or audit inherited behaviour and verify Academies / Energy integration.
-- A16-028 · Academies / Construction integration — Not started · Implement or audit inherited behaviour and verify Academies / Construction integration.
-- A16-029 · Academies / Healthcare integration — Not started · Implement or audit inherited behaviour and verify Academies / Healthcare integration.
-- A16-030 · Academies / Rejection of magic — Not started · Implement or audit inherited behaviour and verify Academies / Rejection of magic.
-- A16-031 · Academies / Visual differences — Not started · Implement or audit inherited behaviour and verify Academies / Visual differences.
-- A17-001 · Belief / Nearby witnesses — Not started · Implement or audit inherited behaviour and verify Belief / Nearby witnesses.
-- A17-002 · Belief / Visibility — Not started · Implement or audit inherited behaviour and verify Belief / Visibility.
-- A17-003 · Belief / Knowledge — Not started · Implement or audit inherited behaviour and verify Belief / Knowledge.
-- A17-004 · Belief / Beliefs — Not started · Implement or audit inherited behaviour and verify Belief / Beliefs.
-- A17-005 · Belief / Previous experiences — Not started · Implement or audit inherited behaviour and verify Belief / Previous experiences.
-- A17-006 · Belief / Trust — Not started · Implement or audit inherited behaviour and verify Belief / Trust.
-- A17-007 · Belief / Fear — Not started · Implement or audit inherited behaviour and verify Belief / Fear.
-- A17-008 · Belief / Gratitude — Not started · Implement or audit inherited behaviour and verify Belief / Gratitude.
-- A17-009 · Belief / Evidence — Not started · Implement or audit inherited behaviour and verify Belief / Evidence.
-- A17-010 · Belief / Social communication — Not started · Implement or audit inherited behaviour and verify Belief / Social communication.
-- A17-011 · Belief / Divergent interpretation — Not started · Implement or audit inherited behaviour and verify Belief / Divergent interpretation.
-- A17-012 · Belief / Direct observation — Not started · Implement or audit inherited behaviour and verify Belief / Direct observation.
-- A17-013 · Belief / Rumour — Not started · Implement or audit inherited behaviour and verify Belief / Rumour.
-- A17-014 · Belief / Testimony — Not started · Implement or audit inherited behaviour and verify Belief / Testimony.
-- A17-015 · Belief / Shared beliefs — Not started · Implement or audit inherited behaviour and verify Belief / Shared beliefs.
-- A17-016 · Belief / Myths — Not started · Implement or audit inherited behaviour and verify Belief / Myths.
-- A17-017 · Belief / Scientific investigation — Not started · Implement or audit inherited behaviour and verify Belief / Scientific investigation.
-- A17-018 · Belief / Historical distortion — Not started · Implement or audit inherited behaviour and verify Belief / Historical distortion.
-- A17-019 · Belief / Reputation — Not started · Implement or audit inherited behaviour and verify Belief / Reputation.
-- A17-020 · Belief / Cultural transmission — Not started · Implement or audit inherited behaviour and verify Belief / Cultural transmission.
-- A17-021 · Belief / Emergent religion — Not started · Implement or audit inherited behaviour and verify Belief / Emergent religion.
-- A17-022 · Belief / Names — Not started · Implement or audit inherited behaviour and verify Belief / Names.
-- A17-023 · Belief / Symbols — Not started · Implement or audit inherited behaviour and verify Belief / Symbols.
-- A17-024 · Belief / Sacred stories — Not started · Implement or audit inherited behaviour and verify Belief / Sacred stories.
-- A17-025 · Belief / Followers — Not started · Implement or audit inherited behaviour and verify Belief / Followers.
-- A17-026 · Belief / Priests — Not started · Implement or audit inherited behaviour and verify Belief / Priests.
-- A17-027 · Belief / Leaders — Not started · Implement or audit inherited behaviour and verify Belief / Leaders.
-- A17-028 · Belief / Sacred artefacts — Not started · Implement or audit inherited behaviour and verify Belief / Sacred artefacts.
-- A17-029 · Belief / Temples — Not started · Implement or audit inherited behaviour and verify Belief / Temples.
-- A17-030 · Belief / Statues — Not started · Implement or audit inherited behaviour and verify Belief / Statues.
-- A17-031 · Belief / Pilgrimage — Not started · Implement or audit inherited behaviour and verify Belief / Pilgrimage.
-- A17-032 · Belief / Prayer — Not started · Implement or audit inherited behaviour and verify Belief / Prayer.
-- A17-033 · Belief / Ceremonies — Not started · Implement or audit inherited behaviour and verify Belief / Ceremonies.
-- A17-034 · Belief / Festivals — Not started · Implement or audit inherited behaviour and verify Belief / Festivals.
-- A17-035 · Belief / Divisions — Not started · Implement or audit inherited behaviour and verify Belief / Divisions.
-- A17-036 · Belief / Reform — Not started · Implement or audit inherited behaviour and verify Belief / Reform.
-- A17-037 · Belief / Decline — Not started · Implement or audit inherited behaviour and verify Belief / Decline.
-- A17-038 · Belief / Worship of individuals — Not started · Implement or audit inherited behaviour and verify Belief / Worship of individuals.
-- A17-039 · Belief / Fear response — Not started · Implement or audit inherited behaviour and verify Belief / Fear response.
-- A17-040 · Belief / Investigation — Not started · Implement or audit inherited behaviour and verify Belief / Investigation.
-- A17-041 · Belief / Repeated social evidence before formation — Not started · Implement or audit inherited behaviour and verify Belief / Repeated social evidence before formation.
-- A17-042 · Belief / Persistence beyond founder — Not started · Implement or audit inherited behaviour and verify Belief / Persistence beyond founder.
-- A18-001 · Divinity / Belief in player — Not started · Implement or audit inherited behaviour and verify Divinity / Belief in player.
-- A18-002 · Divinity / Hidden player — Not started · Implement or audit inherited behaviour and verify Divinity / Hidden player.
-- A18-003 · Divinity / Divine avatar — Not started · Implement or audit inherited behaviour and verify Divinity / Divine avatar.
-- A18-004 · Divinity / Dreams — Not started · Implement or audit inherited behaviour and verify Divinity / Dreams.
-- A18-005 · Divinity / Visions — Not started · Implement or audit inherited behaviour and verify Divinity / Visions.
-- A18-006 · Divinity / Sky signs — Not started · Implement or audit inherited behaviour and verify Divinity / Sky signs.
-- A18-007 · Divinity / Individual blessings — Not started · Implement or audit inherited behaviour and verify Divinity / Individual blessings.
-- A18-008 · Divinity / Location blessings — Not started · Implement or audit inherited behaviour and verify Divinity / Location blessings.
-- A18-009 · Divinity / Miracles — Not started · Implement or audit inherited behaviour and verify Divinity / Miracles.
-- A18-010 · Divinity / Answer requests — Not started · Implement or audit inherited behaviour and verify Divinity / Answer requests.
-- A18-011 · Divinity / Community protection — Not started · Implement or audit inherited behaviour and verify Divinity / Community protection.
-- A18-012 · Divinity / Sacred artefact — Not started · Implement or audit inherited behaviour and verify Divinity / Sacred artefact.
-- A18-013 · Divinity / Revoke gift — Not started · Implement or audit inherited behaviour and verify Divinity / Revoke gift.
-- A18-014 · Divinity / Restore extraordinary individual — Not started · Implement or audit inherited behaviour and verify Divinity / Restore extraordinary individual.
-- A18-015 · Divinity / Champion — Not started · Implement or audit inherited behaviour and verify Divinity / Champion.
-- A18-016 · Divinity / Event interpretation — Not started · Implement or audit inherited behaviour and verify Divinity / Event interpretation.
-- A18-017 · Divinity / Beliefs — Not started · Implement or audit inherited behaviour and verify Divinity / Beliefs.
-- A18-018 · Divinity / Prayers — Not started · Implement or audit inherited behaviour and verify Divinity / Prayers.
-- A18-019 · Divinity / Requests — Not started · Implement or audit inherited behaviour and verify Divinity / Requests.
-- A18-020 · Divinity / Temple building — Not started · Implement or audit inherited behaviour and verify Divinity / Temple building.
-- A18-021 · Divinity / Miracle celebrations — Not started · Implement or audit inherited behaviour and verify Divinity / Miracle celebrations.
-- A18-022 · Divinity / Doubt — Not started · Implement or audit inherited behaviour and verify Divinity / Doubt.
-- A18-023 · Divinity / Rejection — Not started · Implement or audit inherited behaviour and verify Divinity / Rejection.
-- A18-024 · Divinity / Competing accounts — Not started · Implement or audit inherited behaviour and verify Divinity / Competing accounts.
-- A18-025 · Divinity / Optional request inbox — Not started · Implement or audit inherited behaviour and verify Divinity / Optional request inbox.
-- A18-026 · Divinity / Drought plea — Not started · Implement or audit inherited behaviour and verify Divinity / Drought plea.
-- A18-027 · Divinity / Protection plea — Not started · Implement or audit inherited behaviour and verify Divinity / Protection plea.
-- A18-028 · Divinity / Restoration plea — Not started · Implement or audit inherited behaviour and verify Divinity / Restoration plea.
-- A18-029 · Divinity / Healing plea — Not started · Implement or audit inherited behaviour and verify Divinity / Healing plea.
-- A18-030 · Divinity / Expedition plea — Not started · Implement or audit inherited behaviour and verify Divinity / Expedition plea.
-- A18-031 · Divinity / Disturbance plea — Not started · Implement or audit inherited behaviour and verify Divinity / Disturbance plea.
-- A18-032 · Divinity / Accept — Not started · Implement or audit inherited behaviour and verify Divinity / Accept.
-- A18-033 · Divinity / Ignore — Not started · Implement or audit inherited behaviour and verify Divinity / Ignore.
-- A18-034 · Divinity / Respond differently — Not started · Implement or audit inherited behaviour and verify Divinity / Respond differently.
-- A18-035 · Divinity / Outcome reactions — Not started · Implement or audit inherited behaviour and verify Divinity / Outcome reactions.
-- A18-036 · Divinity / No guaranteed worship — Not started · Implement or audit inherited behaviour and verify Divinity / No guaranteed worship.
-- A19-001 · Bloodlines / Action-based recognition — Not started · Implement or audit inherited behaviour and verify Bloodlines / Action-based recognition.
-- A19-002 · Bloodlines / Heroes — Not started · Implement or audit inherited behaviour and verify Bloodlines / Heroes.
-- A19-003 · Bloodlines / Explorers — Not started · Implement or audit inherited behaviour and verify Bloodlines / Explorers.
-- A19-004 · Bloodlines / Scholars — Not started · Implement or audit inherited behaviour and verify Bloodlines / Scholars.
-- A19-005 · Bloodlines / Inventors — Not started · Implement or audit inherited behaviour and verify Bloodlines / Inventors.
-- A19-006 · Bloodlines / Healers — Not started · Implement or audit inherited behaviour and verify Bloodlines / Healers.
-- A19-007 · Bloodlines / Founders — Not started · Implement or audit inherited behaviour and verify Bloodlines / Founders.
-- A19-008 · Bloodlines / Magic masters — Not started · Implement or audit inherited behaviour and verify Bloodlines / Magic masters.
-- A19-009 · Bloodlines / Religious figures — Not started · Implement or audit inherited behaviour and verify Bloodlines / Religious figures.
-- A19-010 · Bloodlines / Monarchs — Not started · Implement or audit inherited behaviour and verify Bloodlines / Monarchs.
-- A19-011 · Bloodlines / Protectors — Not started · Implement or audit inherited behaviour and verify Bloodlines / Protectors.
-- A19-012 · Bloodlines / Villains — Not started · Implement or audit inherited behaviour and verify Bloodlines / Villains.
-- A19-013 · Bloodlines / Immortals — Not started · Implement or audit inherited behaviour and verify Bloodlines / Immortals.
-- A19-014 · Bloodlines / Supernatural bloodlines — Not started · Implement or audit inherited behaviour and verify Bloodlines / Supernatural bloodlines.
-- A19-015 · Bloodlines / Inherited abilities — Not started · Implement or audit inherited behaviour and verify Bloodlines / Inherited abilities.
-- A19-016 · Bloodlines / Dormancy — Not started · Implement or audit inherited behaviour and verify Bloodlines / Dormancy.
-- A19-017 · Bloodlines / Skipped generations — Not started · Implement or audit inherited behaviour and verify Bloodlines / Skipped generations.
-- A19-018 · Bloodlines / Power combinations — Not started · Implement or audit inherited behaviour and verify Bloodlines / Power combinations.
-- A19-019 · Bloodlines / Unexpected manifestations — Not started · Implement or audit inherited behaviour and verify Bloodlines / Unexpected manifestations.
-- A19-020 · Bloodlines / Family traditions — Not started · Implement or audit inherited behaviour and verify Bloodlines / Family traditions.
-- A19-021 · Bloodlines / Famous dynasties — Not started · Implement or audit inherited behaviour and verify Bloodlines / Famous dynasties.
-- A19-022 · Bloodlines / Lost bloodlines — Not started · Implement or audit inherited behaviour and verify Bloodlines / Lost bloodlines.
-- A19-023 · Bloodlines / Rediscovered ancestry — Not started · Implement or audit inherited behaviour and verify Bloodlines / Rediscovered ancestry.
-- A19-024 · Bloodlines / Interactive family tree — Not started · Implement or audit inherited behaviour and verify Bloodlines / Interactive family tree.
-- A19-025 · Bloodlines / Follow descendants — Not started · Implement or audit inherited behaviour and verify Bloodlines / Follow descendants.
-- A19-026 · Bloodlines / Inheritance settings — Not started · Implement or audit inherited behaviour and verify Bloodlines / Inheritance settings.
-- A19-027 · Bloodlines / Family continuity through jumps — Not started · Implement or audit inherited behaviour and verify Bloodlines / Family continuity through jumps.
-- A20-001 · Afterlife / Optional spirits — Not started · Implement or audit inherited behaviour and verify Afterlife / Optional spirits.
-- A20-002 · Afterlife / Hauntings — Not started · Implement or audit inherited behaviour and verify Afterlife / Hauntings.
-- A20-003 · Afterlife / Ancestral guardians — Not started · Implement or audit inherited behaviour and verify Afterlife / Ancestral guardians.
-- A20-004 · Afterlife / Restless spirits — Not started · Implement or audit inherited behaviour and verify Afterlife / Restless spirits.
-- A20-005 · Afterlife / Communicating with deceased — Not started · Implement or audit inherited behaviour and verify Afterlife / Communicating with deceased.
-- A20-006 · Afterlife / Reincarnation — Not started · Implement or audit inherited behaviour and verify Afterlife / Reincarnation.
-- A20-007 · Afterlife / Memory fragments — Not started · Implement or audit inherited behaviour and verify Afterlife / Memory fragments.
-- A20-008 · Afterlife / Sacred burials — Not started · Implement or audit inherited behaviour and verify Afterlife / Sacred burials.
-- A20-009 · Afterlife / Cursed objects — Not started · Implement or audit inherited behaviour and verify Afterlife / Cursed objects.
-- A20-010 · Afterlife / Spirit realms — Not started · Implement or audit inherited behaviour and verify Afterlife / Spirit realms.
-- A20-011 · Afterlife / Supernatural legacy — Not started · Implement or audit inherited behaviour and verify Afterlife / Supernatural legacy.
-- A20-012 · Afterlife / New reincarnated identity — Not started · Implement or audit inherited behaviour and verify Afterlife / New reincarnated identity.
-- A20-013 · Afterlife / Preserve old records — Not started · Implement or audit inherited behaviour and verify Afterlife / Preserve old records.
-- A20-014 · Afterlife / Realistic default off — Not started · Implement or audit inherited behaviour and verify Afterlife / Realistic default off.
-- A20-015 · Afterlife / Configurable afterlife — Not started · Implement or audit inherited behaviour and verify Afterlife / Configurable afterlife.
-- A21-001 · Artefacts / Persistent unique objects — Not started · Implement or audit inherited behaviour and verify Artefacts / Persistent unique objects.
-- A21-002 · Artefacts / Crown — Not started · Implement or audit inherited behaviour and verify Artefacts / Crown.
-- A21-003 · Artefacts / Enchanted book — Not started · Implement or audit inherited behaviour and verify Artefacts / Enchanted book.
-- A21-004 · Artefacts / Healing crystal — Not started · Implement or audit inherited behaviour and verify Artefacts / Healing crystal.
-- A21-005 · Artefacts / Alien device — Not started · Implement or audit inherited behaviour and verify Artefacts / Alien device.
-- A21-006 · Artefacts / Ring — Not started · Implement or audit inherited behaviour and verify Artefacts / Ring.
-- A21-007 · Artefacts / Blueprint — Not started · Implement or audit inherited behaviour and verify Artefacts / Blueprint.
-- A21-008 · Artefacts / Cursed statue — Not started · Implement or audit inherited behaviour and verify Artefacts / Cursed statue.
-- A21-009 · Artefacts / Portal key — Not started · Implement or audit inherited behaviour and verify Artefacts / Portal key.
-- A21-010 · Artefacts / Relic — Not started · Implement or audit inherited behaviour and verify Artefacts / Relic.
-- A21-011 · Artefacts / Stable ID — Not started · Implement or audit inherited behaviour and verify Artefacts / Stable ID.
-- A21-012 · Artefacts / Generated appearance — Not started · Implement or audit inherited behaviour and verify Artefacts / Generated appearance.
-- A21-013 · Artefacts / Creator — Not started · Implement or audit inherited behaviour and verify Artefacts / Creator.
-- A21-014 · Artefacts / Date — Not started · Implement or audit inherited behaviour and verify Artefacts / Date.
-- A21-015 · Artefacts / Abilities — Not started · Implement or audit inherited behaviour and verify Artefacts / Abilities.
-- A21-016 · Artefacts / Ownership history — Not started · Implement or audit inherited behaviour and verify Artefacts / Ownership history.
-- A21-017 · Artefacts / Location — Not started · Implement or audit inherited behaviour and verify Artefacts / Location.
-- A21-018 · Artefacts / Cultural significance — Not started · Implement or audit inherited behaviour and verify Artefacts / Cultural significance.
-- A21-019 · Artefacts / Legends — Not started · Implement or audit inherited behaviour and verify Artefacts / Legends.
-- A21-020 · Artefacts / Discovery — Not started · Implement or audit inherited behaviour and verify Artefacts / Discovery.
-- A21-021 · Artefacts / Study — Not started · Implement or audit inherited behaviour and verify Artefacts / Study.
-- A21-022 · Artefacts / Loss — Not started · Implement or audit inherited behaviour and verify Artefacts / Loss.
-- A21-023 · Artefacts / Theft — Not started · Implement or audit inherited behaviour and verify Artefacts / Theft.
-- A21-024 · Artefacts / Trade — Not started · Implement or audit inherited behaviour and verify Artefacts / Trade.
-- A21-025 · Artefacts / Inheritance — Not started · Implement or audit inherited behaviour and verify Artefacts / Inheritance.
-- A21-026 · Artefacts / Worship — Not started · Implement or audit inherited behaviour and verify Artefacts / Worship.
-- A21-027 · Artefacts / Concealment — Not started · Implement or audit inherited behaviour and verify Artefacts / Concealment.
-- A21-028 · Artefacts / Museum display — Not started · Implement or audit inherited behaviour and verify Artefacts / Museum display.
-- A21-029 · Artefacts / Destruction — Not started · Implement or audit inherited behaviour and verify Artefacts / Destruction.
-- A21-030 · Artefacts / Divergent interpretation — Not started · Implement or audit inherited behaviour and verify Artefacts / Divergent interpretation.
-- A21-031 · Artefacts / Physical representation — Not started · Implement or audit inherited behaviour and verify Artefacts / Physical representation.
-- A21-032 · Artefacts / Selectable history — Not started · Implement or audit inherited behaviour and verify Artefacts / Selectable history.
-- A22-001 · Justice / Theft — Not started · Implement or audit inherited behaviour and verify Justice / Theft.
-- A22-002 · Justice / Dishonesty — Not started · Implement or audit inherited behaviour and verify Justice / Dishonesty.
-- A22-003 · Justice / Corruption — Not started · Implement or audit inherited behaviour and verify Justice / Corruption.
-- A22-004 · Justice / Political betrayal — Not started · Implement or audit inherited behaviour and verify Justice / Political betrayal.
-- A22-005 · Justice / Abstract smuggling — Not started · Implement or audit inherited behaviour and verify Justice / Abstract smuggling.
-- A22-006 · Justice / Property disputes — Not started · Implement or audit inherited behaviour and verify Justice / Property disputes.
-- A22-007 · Justice / Investigations — Not started · Implement or audit inherited behaviour and verify Justice / Investigations.
-- A22-008 · Justice / Witness testimony — Not started · Implement or audit inherited behaviour and verify Justice / Witness testimony.
-- A22-009 · Justice / Courts — Not started · Implement or audit inherited behaviour and verify Justice / Courts.
-- A22-010 · Justice / Laws — Not started · Implement or audit inherited behaviour and verify Justice / Laws.
-- A22-011 · Justice / Imprisonment — Not started · Implement or audit inherited behaviour and verify Justice / Imprisonment.
-- A22-012 · Justice / Rehabilitation — Not started · Implement or audit inherited behaviour and verify Justice / Rehabilitation.
-- A22-013 · Justice / Pardons — Not started · Implement or audit inherited behaviour and verify Justice / Pardons.
-- A22-014 · Justice / Exile — Not started · Implement or audit inherited behaviour and verify Justice / Exile.
-- A22-015 · Justice / Need and opportunity decisions — Not started · Implement or audit inherited behaviour and verify Justice / Need and opportunity decisions.
-- A22-016 · Justice / Personality and risk decisions — Not started · Implement or audit inherited behaviour and verify Justice / Personality and risk decisions.
-- A22-017 · Justice / Different legal systems — Not started · Implement or audit inherited behaviour and verify Justice / Different legal systems.
-- A22-018 · Justice / Reputation effects — Not started · Implement or audit inherited behaviour and verify Justice / Reputation effects.
-- A22-019 · Justice / Justice buildings — Not started · Implement or audit inherited behaviour and verify Justice / Justice buildings.
-- A22-020 · Justice / Visible activities — Not started · Implement or audit inherited behaviour and verify Justice / Visible activities.
-- A22-021 · Justice / Wrongful accusations — Not started · Implement or audit inherited behaviour and verify Justice / Wrongful accusations.
-- A22-022 · Justice / Non-instructional presentation — Not started · Implement or audit inherited behaviour and verify Justice / Non-instructional presentation.
-- A23-001 · Culture / Markets — Not started · Implement or audit inherited behaviour and verify Culture / Markets.
-- A23-002 · Culture / Social gatherings — Not started · Implement or audit inherited behaviour and verify Culture / Social gatherings.
-- A23-003 · Culture / Festivals — Not started · Implement or audit inherited behaviour and verify Culture / Festivals.
-- A23-004 · Culture / Weddings — Not started · Implement or audit inherited behaviour and verify Culture / Weddings.
-- A23-005 · Culture / Funerals — Not started · Implement or audit inherited behaviour and verify Culture / Funerals.
-- A23-006 · Culture / Ceremonies — Not started · Implement or audit inherited behaviour and verify Culture / Ceremonies.
-- A23-007 · Culture / Music — Not started · Implement or audit inherited behaviour and verify Culture / Music.
-- A23-008 · Culture / Dancing — Not started · Implement or audit inherited behaviour and verify Culture / Dancing.
-- A23-009 · Culture / Games — Not started · Implement or audit inherited behaviour and verify Culture / Games.
-- A23-010 · Culture / Sports — Not started · Implement or audit inherited behaviour and verify Culture / Sports.
-- A23-011 · Culture / Celebrations — Not started · Implement or audit inherited behaviour and verify Culture / Celebrations.
-- A23-012 · Culture / Schools — Not started · Implement or audit inherited behaviour and verify Culture / Schools.
-- A23-013 · Culture / Libraries — Not started · Implement or audit inherited behaviour and verify Culture / Libraries.
-- A23-014 · Culture / Debates — Not started · Implement or audit inherited behaviour and verify Culture / Debates.
-- A23-015 · Culture / Dining — Not started · Implement or audit inherited behaviour and verify Culture / Dining.
-- A23-016 · Culture / Theatres — Not started · Implement or audit inherited behaviour and verify Culture / Theatres.
-- A23-017 · Culture / Taverns — Not started · Implement or audit inherited behaviour and verify Culture / Taverns.
-- A23-018 · Culture / Parks — Not started · Implement or audit inherited behaviour and verify Culture / Parks.
-- A23-019 · Culture / Squares — Not started · Implement or audit inherited behaviour and verify Culture / Squares.
-- A23-020 · Culture / Museums — Not started · Implement or audit inherited behaviour and verify Culture / Museums.
-- A23-021 · Culture / Musical identity — Not started · Implement or audit inherited behaviour and verify Culture / Musical identity.
-- A23-022 · Culture / Engineering identity — Not started · Implement or audit inherited behaviour and verify Culture / Engineering identity.
-- A23-023 · Culture / Philosophy identity — Not started · Implement or audit inherited behaviour and verify Culture / Philosophy identity.
-- A23-024 · Culture / Magical identity — Not started · Implement or audit inherited behaviour and verify Culture / Magical identity.
-- A23-025 · Culture / Art identity — Not started · Implement or audit inherited behaviour and verify Culture / Art identity.
-- A23-026 · Culture / Architecture identity — Not started · Implement or audit inherited behaviour and verify Culture / Architecture identity.
-- A23-027 · Culture / Trading identity — Not started · Implement or audit inherited behaviour and verify Culture / Trading identity.
-- A23-028 · Culture / Exploration identity — Not started · Implement or audit inherited behaviour and verify Culture / Exploration identity.
-- A23-029 · Culture / Storytelling identity — Not started · Implement or audit inherited behaviour and verify Culture / Storytelling identity.
-- A23-030 · Culture / Scientific identity — Not started · Implement or audit inherited behaviour and verify Culture / Scientific identity.
-- A23-031 · Culture / Activity schedules — Not started · Implement or audit inherited behaviour and verify Culture / Activity schedules.
-- A23-032 · Culture / Leisure — Not started · Implement or audit inherited behaviour and verify Culture / Leisure.
-- A23-033 · Culture / Rest — Not started · Implement or audit inherited behaviour and verify Culture / Rest.
-- A23-034 · Culture / Community interaction — Not started · Implement or audit inherited behaviour and verify Culture / Community interaction.
-- A24-001 · Politics / Clans — Not started · Implement or audit inherited behaviour and verify Politics / Clans.
-- A24-002 · Politics / Tribes — Not started · Implement or audit inherited behaviour and verify Politics / Tribes.
-- A24-003 · Politics / Councils — Not started · Implement or audit inherited behaviour and verify Politics / Councils.
-- A24-004 · Politics / Kingdoms — Not started · Implement or audit inherited behaviour and verify Politics / Kingdoms.
-- A24-005 · Politics / Republics — Not started · Implement or audit inherited behaviour and verify Politics / Republics.
-- A24-006 · Politics / Confederations — Not started · Implement or audit inherited behaviour and verify Politics / Confederations.
-- A24-007 · Politics / Empires — Not started · Implement or audit inherited behaviour and verify Politics / Empires.
-- A24-008 · Politics / Independent cities — Not started · Implement or audit inherited behaviour and verify Politics / Independent cities.
-- A24-009 · Politics / Magical societies — Not started · Implement or audit inherited behaviour and verify Politics / Magical societies.
-- A24-010 · Politics / Religious states — Not started · Implement or audit inherited behaviour and verify Politics / Religious states.
-- A24-011 · Politics / Scientific institutions — Not started · Implement or audit inherited behaviour and verify Politics / Scientific institutions.
-- A24-012 · Politics / Commercial powers — Not started · Implement or audit inherited behaviour and verify Politics / Commercial powers.
-- A24-013 · Politics / Expansion ambition — Not started · Implement or audit inherited behaviour and verify Politics / Expansion ambition.
-- A24-014 · Politics / Prosperity ambition — Not started · Implement or audit inherited behaviour and verify Politics / Prosperity ambition.
-- A24-015 · Politics / Exploration ambition — Not started · Implement or audit inherited behaviour and verify Politics / Exploration ambition.
-- A24-016 · Politics / Security ambition — Not started · Implement or audit inherited behaviour and verify Politics / Security ambition.
-- A24-017 · Politics / Scientific ambition — Not started · Implement or audit inherited behaviour and verify Politics / Scientific ambition.
-- A24-018 · Politics / Religious ambition — Not started · Implement or audit inherited behaviour and verify Politics / Religious ambition.
-- A24-019 · Politics / Cultural preservation — Not started · Implement or audit inherited behaviour and verify Politics / Cultural preservation.
-- A24-020 · Politics / Magical mastery — Not started · Implement or audit inherited behaviour and verify Politics / Magical mastery.
-- A24-021 · Politics / Healthcare — Not started · Implement or audit inherited behaviour and verify Politics / Healthcare.
-- A24-022 · Politics / Maritime ambition — Not started · Implement or audit inherited behaviour and verify Politics / Maritime ambition.
-- A24-023 · Politics / Energy independence — Not started · Implement or audit inherited behaviour and verify Politics / Energy independence.
-- A24-024 · Politics / Space ambition — Not started · Implement or audit inherited behaviour and verify Politics / Space ambition.
-- A24-025 · Politics / Changing leadership and circumstance effects — Not started · Implement or audit inherited behaviour and verify Politics / Changing leadership and circumstance effects.
-- A24-026 · Politics / Elections — Not started · Implement or audit inherited behaviour and verify Politics / Elections.
-- A24-027 · Politics / Succession — Not started · Implement or audit inherited behaviour and verify Politics / Succession.
-- A24-028 · Politics / Dynasties — Not started · Implement or audit inherited behaviour and verify Politics / Dynasties.
-- A24-029 · Politics / Political reform — Not started · Implement or audit inherited behaviour and verify Politics / Political reform.
-- A24-030 · Politics / Unrest — Not started · Implement or audit inherited behaviour and verify Politics / Unrest.
-- A24-031 · Politics / Rebellion — Not started · Implement or audit inherited behaviour and verify Politics / Rebellion.
-- A24-032 · Politics / Independence — Not started · Implement or audit inherited behaviour and verify Politics / Independence.
-- A24-033 · Politics / Political union — Not started · Implement or audit inherited behaviour and verify Politics / Political union.
-- A24-034 · Politics / Territorial integration — Not started · Implement or audit inherited behaviour and verify Politics / Territorial integration.
-- A24-035 · Politics / Leadership disputes — Not started · Implement or audit inherited behaviour and verify Politics / Leadership disputes.
-- A24-036 · Politics / Resource consequences — Not started · Implement or audit inherited behaviour and verify Politics / Resource consequences.
-- A25-001 · War / Friendship — Not started · Implement or audit inherited behaviour and verify War / Friendship.
-- A25-002 · War / Trade agreements — Not started · Implement or audit inherited behaviour and verify War / Trade agreements.
-- A25-003 · War / Alliances — Not started · Implement or audit inherited behaviour and verify War / Alliances.
-- A25-004 · War / Neutrality — Not started · Implement or audit inherited behaviour and verify War / Neutrality.
-- A25-005 · War / Cultural exchange — Not started · Implement or audit inherited behaviour and verify War / Cultural exchange.
-- A25-006 · War / Shared research — Not started · Implement or audit inherited behaviour and verify War / Shared research.
-- A25-007 · War / Rivalries — Not started · Implement or audit inherited behaviour and verify War / Rivalries.
-- A25-008 · War / Territorial disputes — Not started · Implement or audit inherited behaviour and verify War / Territorial disputes.
-- A25-009 · War / Embargoes — Not started · Implement or audit inherited behaviour and verify War / Embargoes.
-- A25-010 · War / Treaty violations — Not started · Implement or audit inherited behaviour and verify War / Treaty violations.
-- A25-011 · War / Peace negotiations — Not started · Implement or audit inherited behaviour and verify War / Peace negotiations.
-- A25-012 · War / Reconciliation — Not started · Implement or audit inherited behaviour and verify War / Reconciliation.
-- A25-013 · War / Observable war — Not started · Implement or audit inherited behaviour and verify War / Observable war.
-- A25-014 · War / Mobilisation — Not started · Implement or audit inherited behaviour and verify War / Mobilisation.
-- A25-015 · War / Departure — Not started · Implement or audit inherited behaviour and verify War / Departure.
-- A25-016 · War / Travel — Not started · Implement or audit inherited behaviour and verify War / Travel.
-- A25-017 · War / Facing — Not started · Implement or audit inherited behaviour and verify War / Facing.
-- A25-018 · War / Engagement — Not started · Implement or audit inherited behaviour and verify War / Engagement.
-- A25-019 · War / Attack — Not started · Implement or audit inherited behaviour and verify War / Attack.
-- A25-020 · War / Defence — Not started · Implement or audit inherited behaviour and verify War / Defence.
-- A25-021 · War / Movement — Not started · Implement or audit inherited behaviour and verify War / Movement.
-- A25-022 · War / Reaction — Not started · Implement or audit inherited behaviour and verify War / Reaction.
-- A25-023 · War / Avoidance — Not started · Implement or audit inherited behaviour and verify War / Avoidance.
-- A25-024 · War / Retreat — Not started · Implement or audit inherited behaviour and verify War / Retreat.
-- A25-025 · War / Reinforcements — Not started · Implement or audit inherited behaviour and verify War / Reinforcements.
-- A25-026 · War / Territory transfer — Not started · Implement or audit inherited behaviour and verify War / Territory transfer.
-- A25-027 · War / Occupation — Not started · Implement or audit inherited behaviour and verify War / Occupation.
-- A25-028 · War / Reconstruction — Not started · Implement or audit inherited behaviour and verify War / Reconstruction.
-- A25-029 · War / Supernatural conflict — Not started · Implement or audit inherited behaviour and verify War / Supernatural conflict.
-- A25-030 · War / Settlement defence — Not started · Implement or audit inherited behaviour and verify War / Settlement defence.
-- A25-031 · War / Barriers — Not started · Implement or audit inherited behaviour and verify War / Barriers.
-- A25-032 · War / Independent political objectives — Not started · Implement or audit inherited behaviour and verify War / Independent political objectives.
-- A25-033 · War / Nonmandatory hostility — Not started · Implement or audit inherited behaviour and verify War / Nonmandatory hostility.
-- A25-034 · War / Costs — Not started · Implement or audit inherited behaviour and verify War / Costs.
-- A25-035 · War / Conflict memory — Not started · Implement or audit inherited behaviour and verify War / Conflict memory.
-- A25-036 · War / Watch battle — Not started · Implement or audit inherited behaviour and verify War / Watch battle.
-- A25-037 · War / Follow participant — Not started · Implement or audit inherited behaviour and verify War / Follow participant.
-- A25-038 · War / Slow observation — Not started · Implement or audit inherited behaviour and verify War / Slow observation.
-- A25-039 · War / Observe magic — Not started · Implement or audit inherited behaviour and verify War / Observe magic.
-- A25-040 · War / Territorial aftermath — Not started · Implement or audit inherited behaviour and verify War / Territorial aftermath.
-- A25-041 · War / Inspect causes — Not started · Implement or audit inherited behaviour and verify War / Inspect causes.
-- A25-042 · War / Inspect aftermath — Not started · Implement or audit inherited behaviour and verify War / Inspect aftermath.
-- A26-001 · Commerce / Extraction — Not started · Implement or audit inherited behaviour and verify Commerce / Extraction.
-- A26-002 · Commerce / Gathering — Not started · Implement or audit inherited behaviour and verify Commerce / Gathering.
-- A26-003 · Commerce / Hunting — Not started · Implement or audit inherited behaviour and verify Commerce / Hunting.
-- A26-004 · Commerce / Farming — Not started · Implement or audit inherited behaviour and verify Commerce / Farming.
-- A26-005 · Commerce / Fishing — Not started · Implement or audit inherited behaviour and verify Commerce / Fishing.
-- A26-006 · Commerce / Production — Not started · Implement or audit inherited behaviour and verify Commerce / Production.
-- A26-007 · Commerce / Manufacturing — Not started · Implement or audit inherited behaviour and verify Commerce / Manufacturing.
-- A26-008 · Commerce / Crafting — Not started · Implement or audit inherited behaviour and verify Commerce / Crafting.
-- A26-009 · Commerce / Storage — Not started · Implement or audit inherited behaviour and verify Commerce / Storage.
-- A26-010 · Commerce / Labour — Not started · Implement or audit inherited behaviour and verify Commerce / Labour.
-- A26-011 · Commerce / Employment — Not started · Implement or audit inherited behaviour and verify Commerce / Employment.
-- A26-012 · Commerce / Bartering — Not started · Implement or audit inherited behaviour and verify Commerce / Bartering.
-- A26-013 · Commerce / Money — Not started · Implement or audit inherited behaviour and verify Commerce / Money.
-- A26-014 · Commerce / Prices — Not started · Implement or audit inherited behaviour and verify Commerce / Prices.
-- A26-015 · Commerce / Businesses — Not started · Implement or audit inherited behaviour and verify Commerce / Businesses.
-- A26-016 · Commerce / Markets — Not started · Implement or audit inherited behaviour and verify Commerce / Markets.
-- A26-017 · Commerce / Banking — Not started · Implement or audit inherited behaviour and verify Commerce / Banking.
-- A26-018 · Commerce / Taxation — Not started · Implement or audit inherited behaviour and verify Commerce / Taxation.
-- A26-019 · Commerce / Public investment — Not started · Implement or audit inherited behaviour and verify Commerce / Public investment.
-- A26-020 · Commerce / Trade — Not started · Implement or audit inherited behaviour and verify Commerce / Trade.
-- A26-021 · Commerce / Shipping — Not started · Implement or audit inherited behaviour and verify Commerce / Shipping.
-- A26-022 · Commerce / Transportation — Not started · Implement or audit inherited behaviour and verify Commerce / Transportation.
-- A26-023 · Commerce / Wealth distribution — Not started · Implement or audit inherited behaviour and verify Commerce / Wealth distribution.
-- A26-024 · Commerce / Recessions — Not started · Implement or audit inherited behaviour and verify Commerce / Recessions.
-- A26-025 · Commerce / Recovery — Not started · Implement or audit inherited behaviour and verify Commerce / Recovery.
-- A26-026 · Commerce / Business competition — Not started · Implement or audit inherited behaviour and verify Commerce / Business competition.
-- A26-027 · Commerce / Entrepreneurs — Not started · Implement or audit inherited behaviour and verify Commerce / Entrepreneurs.
-- A26-028 · Commerce / Merchant learning — Not started · Implement or audit inherited behaviour and verify Commerce / Merchant learning.
-- A26-029 · Commerce / Supply chain buildings — Not started · Implement or audit inherited behaviour and verify Commerce / Supply chain buildings.
-- A26-030 · Commerce / Physical economy — Not started · Implement or audit inherited behaviour and verify Commerce / Physical economy.
-- A26-031 · Commerce / Visible prosperity contrast — Not started · Implement or audit inherited behaviour and verify Commerce / Visible prosperity contrast.
-- A27-001 · Architecture / Geography — Not started · Implement or audit inherited behaviour and verify Architecture / Geography.
-- A27-002 · Architecture / Climate — Not started · Implement or audit inherited behaviour and verify Architecture / Climate.
-- A27-003 · Architecture / Materials — Not started · Implement or audit inherited behaviour and verify Architecture / Materials.
-- A27-004 · Architecture / Culture — Not started · Implement or audit inherited behaviour and verify Architecture / Culture.
-- A27-005 · Architecture / Wealth — Not started · Implement or audit inherited behaviour and verify Architecture / Wealth.
-- A27-006 · Architecture / Era — Not started · Implement or audit inherited behaviour and verify Architecture / Era.
-- A27-007 · Architecture / Religion — Not started · Implement or audit inherited behaviour and verify Architecture / Religion.
-- A27-008 · Architecture / Technology — Not started · Implement or audit inherited behaviour and verify Architecture / Technology.
-- A27-009 · Architecture / Magic — Not started · Implement or audit inherited behaviour and verify Architecture / Magic.
-- A27-010 · Architecture / Density — Not started · Implement or audit inherited behaviour and verify Architecture / Density.
-- A27-011 · Architecture / Politics — Not started · Implement or audit inherited behaviour and verify Architecture / Politics.
-- A27-012 · Architecture / Forest community — Not started · Implement or audit inherited behaviour and verify Architecture / Forest community.
-- A27-013 · Architecture / Coastal trading — Not started · Implement or audit inherited behaviour and verify Architecture / Coastal trading.
-- A27-014 · Architecture / Desert masonry — Not started · Implement or audit inherited behaviour and verify Architecture / Desert masonry.
-- A27-015 · Architecture / Mountain settlements — Not started · Implement or audit inherited behaviour and verify Architecture / Mountain settlements.
-- A27-016 · Architecture / Religious capitals — Not started · Implement or audit inherited behaviour and verify Architecture / Religious capitals.
-- A27-017 · Architecture / Nomadic cultures — Not started · Implement or audit inherited behaviour and verify Architecture / Nomadic cultures.
-- A27-018 · Architecture / Magical cities — Not started · Implement or audit inherited behaviour and verify Architecture / Magical cities.
-- A27-019 · Architecture / Temple complexes — Not started · Implement or audit inherited behaviour and verify Architecture / Temple complexes.
-- A27-020 · Architecture / Fortified kingdoms — Not started · Implement or audit inherited behaviour and verify Architecture / Fortified kingdoms.
-- A27-021 · Architecture / Industrial manufacturing — Not started · Implement or audit inherited behaviour and verify Architecture / Industrial manufacturing.
-- A27-022 · Architecture / Modern metropolis — Not started · Implement or audit inherited behaviour and verify Architecture / Modern metropolis.
-- A27-023 · Architecture / Advanced city — Not started · Implement or audit inherited behaviour and verify Architecture / Advanced city.
-- A27-024 · Architecture / Ecological settlement — Not started · Implement or audit inherited behaviour and verify Architecture / Ecological settlement.
-- A27-025 · Architecture / Space-age society — Not started · Implement or audit inherited behaviour and verify Architecture / Space-age society.
-- A27-026 · Architecture / Footprints — Not started · Implement or audit inherited behaviour and verify Architecture / Footprints.
-- A27-027 · Architecture / Roofs — Not started · Implement or audit inherited behaviour and verify Architecture / Roofs.
-- A27-028 · Architecture / Floors — Not started · Implement or audit inherited behaviour and verify Architecture / Floors.
-- A27-029 · Architecture / Windows — Not started · Implement or audit inherited behaviour and verify Architecture / Windows.
-- A27-030 · Architecture / Walls — Not started · Implement or audit inherited behaviour and verify Architecture / Walls.
-- A27-031 · Architecture / Doors — Not started · Implement or audit inherited behaviour and verify Architecture / Doors.
-- A27-032 · Architecture / Towers — Not started · Implement or audit inherited behaviour and verify Architecture / Towers.
-- A27-033 · Architecture / Balconies — Not started · Implement or audit inherited behaviour and verify Architecture / Balconies.
-- A27-034 · Architecture / Facades — Not started · Implement or audit inherited behaviour and verify Architecture / Facades.
-- A27-035 · Architecture / Courtyards — Not started · Implement or audit inherited behaviour and verify Architecture / Courtyards.
-- A27-036 · Architecture / Decorations — Not started · Implement or audit inherited behaviour and verify Architecture / Decorations.
-- A27-037 · Architecture / Materials variation — Not started · Implement or audit inherited behaviour and verify Architecture / Materials variation.
-- A27-038 · Architecture / Streets — Not started · Implement or audit inherited behaviour and verify Architecture / Streets.
-- A27-039 · Architecture / Public spaces — Not started · Implement or audit inherited behaviour and verify Architecture / Public spaces.
-- A27-040 · Architecture / Foundations — Not started · Implement or audit inherited behaviour and verify Architecture / Foundations.
-- A27-041 · Architecture / Deliveries — Not started · Implement or audit inherited behaviour and verify Architecture / Deliveries.
-- A27-042 · Architecture / Scaffolding — Not started · Implement or audit inherited behaviour and verify Architecture / Scaffolding.
-- A27-043 · Architecture / Construction — Not started · Implement or audit inherited behaviour and verify Architecture / Construction.
-- A27-044 · Architecture / Renovation — Not started · Implement or audit inherited behaviour and verify Architecture / Renovation.
-- A27-045 · Architecture / Expansion — Not started · Implement or audit inherited behaviour and verify Architecture / Expansion.
-- A27-046 · Architecture / Replacement — Not started · Implement or audit inherited behaviour and verify Architecture / Replacement.
-- A27-047 · Architecture / Damage — Not started · Implement or audit inherited behaviour and verify Architecture / Damage.
-- A27-048 · Architecture / Abandonment — Not started · Implement or audit inherited behaviour and verify Architecture / Abandonment.
-- A27-049 · Architecture / Restoration — Not started · Implement or audit inherited behaviour and verify Architecture / Restoration.
-- A27-050 · Architecture / Ruins — Not started · Implement or audit inherited behaviour and verify Architecture / Ruins.
-- A27-051 · Architecture / Operational redevelopment — Not started · Implement or audit inherited behaviour and verify Architecture / Operational redevelopment.
-- A27-052 · Architecture / Advanced silhouette — Not started · Implement or audit inherited behaviour and verify Architecture / Advanced silhouette.
-- A27-053 · Architecture / Scalable districts — Not started · Implement or audit inherited behaviour and verify Architecture / Scalable districts.
-- A27-054 · Architecture / Historic preservation — Not started · Implement or audit inherited behaviour and verify Architecture / Historic preservation.
-- A28-001 · Monuments / Statues — Not started · Implement or audit inherited behaviour and verify Monuments / Statues.
-- A28-002 · Monuments / Pyramids — Not started · Implement or audit inherited behaviour and verify Monuments / Pyramids.
-- A28-003 · Monuments / Temples — Not started · Implement or audit inherited behaviour and verify Monuments / Temples.
-- A28-004 · Monuments / Tombs — Not started · Implement or audit inherited behaviour and verify Monuments / Tombs.
-- A28-005 · Monuments / Palaces — Not started · Implement or audit inherited behaviour and verify Monuments / Palaces.
-- A28-006 · Monuments / Ancient observatories — Not started · Implement or audit inherited behaviour and verify Monuments / Ancient observatories.
-- A28-007 · Monuments / Great libraries — Not started · Implement or audit inherited behaviour and verify Monuments / Great libraries.
-- A28-008 · Monuments / Grand bridges — Not started · Implement or audit inherited behaviour and verify Monuments / Grand bridges.
-- A28-009 · Monuments / Historical monuments — Not started · Implement or audit inherited behaviour and verify Monuments / Historical monuments.
-- A28-010 · Monuments / Magical towers — Not started · Implement or audit inherited behaviour and verify Monuments / Magical towers.
-- A28-011 · Monuments / Memorials — Not started · Implement or audit inherited behaviour and verify Monuments / Memorials.
-- A28-012 · Monuments / Scientific megastructures — Not started · Implement or audit inherited behaviour and verify Monuments / Scientific megastructures.
-- A28-013 · Monuments / Community proposals — Not started · Implement or audit inherited behaviour and verify Monuments / Community proposals.
-- A28-014 · Monuments / Funding — Not started · Implement or audit inherited behaviour and verify Monuments / Funding.
-- A28-015 · Monuments / Construction — Not started · Implement or audit inherited behaviour and verify Monuments / Construction.
-- A28-016 · Monuments / Actual sculpture likeness — Not started · Implement or audit inherited behaviour and verify Monuments / Actual sculpture likeness.
-- A28-017 · Monuments / Honour leaders — Not started · Implement or audit inherited behaviour and verify Monuments / Honour leaders.
-- A28-018 · Monuments / Heroes — Not started · Implement or audit inherited behaviour and verify Monuments / Heroes.
-- A28-019 · Monuments / Immortals — Not started · Implement or audit inherited behaviour and verify Monuments / Immortals.
-- A28-020 · Monuments / Healers — Not started · Implement or audit inherited behaviour and verify Monuments / Healers.
-- A28-021 · Monuments / Scientists — Not started · Implement or audit inherited behaviour and verify Monuments / Scientists.
-- A28-022 · Monuments / Explorers — Not started · Implement or audit inherited behaviour and verify Monuments / Explorers.
-- A28-023 · Monuments / Magic figures — Not started · Implement or audit inherited behaviour and verify Monuments / Magic figures.
-- A28-024 · Monuments / Divine manifestations — Not started · Implement or audit inherited behaviour and verify Monuments / Divine manifestations.
-- A28-025 · Monuments / Monument survival — Not started · Implement or audit inherited behaviour and verify Monuments / Monument survival.
-- A28-026 · Monuments / Archaeology — Not started · Implement or audit inherited behaviour and verify Monuments / Archaeology.
-- A28-027 · Monuments / Ruins — Not started · Implement or audit inherited behaviour and verify Monuments / Ruins.
-- A28-028 · Monuments / Graves — Not started · Implement or audit inherited behaviour and verify Monuments / Graves.
-- A28-029 · Monuments / Artefacts — Not started · Implement or audit inherited behaviour and verify Monuments / Artefacts.
-- A28-030 · Monuments / Buried settlements — Not started · Implement or audit inherited behaviour and verify Monuments / Buried settlements.
-- A28-031 · Monuments / Writings — Not started · Implement or audit inherited behaviour and verify Monuments / Writings.
-- A28-032 · Monuments / Abandoned temples — Not started · Implement or audit inherited behaviour and verify Monuments / Abandoned temples.
-- A28-033 · Monuments / Forgotten technology — Not started · Implement or audit inherited behaviour and verify Monuments / Forgotten technology.
-- A28-034 · Monuments / Genuine historical provenance — Not started · Implement or audit inherited behaviour and verify Monuments / Genuine historical provenance.
-- A29-001 · Wildlife / Habitat preference — Not started · Implement or audit inherited behaviour and verify Wildlife / Habitat preference.
-- A29-002 · Wildlife / Home ranges — Not started · Implement or audit inherited behaviour and verify Wildlife / Home ranges.
-- A29-003 · Wildlife / Dens — Not started · Implement or audit inherited behaviour and verify Wildlife / Dens.
-- A29-004 · Wildlife / Nests — Not started · Implement or audit inherited behaviour and verify Wildlife / Nests.
-- A29-005 · Wildlife / Rest — Not started · Implement or audit inherited behaviour and verify Wildlife / Rest.
-- A29-006 · Wildlife / Feeding — Not started · Implement or audit inherited behaviour and verify Wildlife / Feeding.
-- A29-007 · Wildlife / Grazing — Not started · Implement or audit inherited behaviour and verify Wildlife / Grazing.
-- A29-008 · Wildlife / Hunting — Not started · Implement or audit inherited behaviour and verify Wildlife / Hunting.
-- A29-009 · Wildlife / Herds — Not started · Implement or audit inherited behaviour and verify Wildlife / Herds.
-- A29-010 · Wildlife / Migration — Not started · Implement or audit inherited behaviour and verify Wildlife / Migration.
-- A29-011 · Wildlife / Breeding — Not started · Implement or audit inherited behaviour and verify Wildlife / Breeding.
-- A29-012 · Wildlife / Offspring care — Not started · Implement or audit inherited behaviour and verify Wildlife / Offspring care.
-- A29-013 · Wildlife / Seasonality — Not started · Implement or audit inherited behaviour and verify Wildlife / Seasonality.
-- A29-014 · Wildlife / Memory — Not started · Implement or audit inherited behaviour and verify Wildlife / Memory.
-- A29-015 · Wildlife / Urban avoidance — Not started · Implement or audit inherited behaviour and verify Wildlife / Urban avoidance.
-- A29-016 · Wildlife / Avoid roads — Not started · Implement or audit inherited behaviour and verify Wildlife / Avoid roads.
-- A29-017 · Wildlife / Block buildings — Not started · Implement or audit inherited behaviour and verify Wildlife / Block buildings.
-- A29-018 · Wildlife / Avoid crowds — Not started · Implement or audit inherited behaviour and verify Wildlife / Avoid crowds.
-- A29-019 · Wildlife / Small mammals — Not started · Implement or audit inherited behaviour and verify Wildlife / Small mammals.
-- A29-020 · Wildlife / Large grazers — Not started · Implement or audit inherited behaviour and verify Wildlife / Large grazers.
-- A29-021 · Wildlife / Herd animals — Not started · Implement or audit inherited behaviour and verify Wildlife / Herd animals.
-- A29-022 · Wildlife / Large predators — Not started · Implement or audit inherited behaviour and verify Wildlife / Large predators.
-- A29-023 · Wildlife / Scavengers — Not started · Implement or audit inherited behaviour and verify Wildlife / Scavengers.
-- A29-024 · Wildlife / Birds — Not started · Implement or audit inherited behaviour and verify Wildlife / Birds.
-- A29-025 · Wildlife / Insects — Not started · Implement or audit inherited behaviour and verify Wildlife / Insects.
-- A29-026 · Wildlife / Amphibious — Not started · Implement or audit inherited behaviour and verify Wildlife / Amphibious.
-- A29-027 · Wildlife / Reptilian — Not started · Implement or audit inherited behaviour and verify Wildlife / Reptilian.
-- A29-028 · Wildlife / Fish — Not started · Implement or audit inherited behaviour and verify Wildlife / Fish.
-- A29-029 · Wildlife / Large marine — Not started · Implement or audit inherited behaviour and verify Wildlife / Large marine.
-- A29-030 · Wildlife / Marine predators — Not started · Implement or audit inherited behaviour and verify Wildlife / Marine predators.
-- A29-031 · Wildlife / Domestication — Not started · Implement or audit inherited behaviour and verify Wildlife / Domestication.
-- A29-032 · Wildlife / Agricultural husbandry — Not started · Implement or audit inherited behaviour and verify Wildlife / Agricultural husbandry.
-- A29-033 · Wildlife / Dragons — Not started · Implement or audit inherited behaviour and verify Wildlife / Dragons.
-- A29-034 · Wildlife / Giants — Not started · Implement or audit inherited behaviour and verify Wildlife / Giants.
-- A29-035 · Wildlife / Winged creatures — Not started · Implement or audit inherited behaviour and verify Wildlife / Winged creatures.
-- A29-036 · Wildlife / Forest guardians — Not started · Implement or audit inherited behaviour and verify Wildlife / Forest guardians.
-- A29-037 · Wildlife / Elementals — Not started · Implement or audit inherited behaviour and verify Wildlife / Elementals.
-- A29-038 · Wildlife / Spirits — Not started · Implement or audit inherited behaviour and verify Wildlife / Spirits.
-- A29-039 · Wildlife / Leviathans — Not started · Implement or audit inherited behaviour and verify Wildlife / Leviathans.
-- A29-040 · Wildlife / Shapeshifters — Not started · Implement or audit inherited behaviour and verify Wildlife / Shapeshifters.
-- A29-041 · Wildlife / Magical companions — Not started · Implement or audit inherited behaviour and verify Wildlife / Magical companions.
-- A29-042 · Wildlife / Locomotion by family — Not started · Implement or audit inherited behaviour and verify Wildlife / Locomotion by family.
-- A29-043 · Wildlife / Ecological consequences by family — Not started · Implement or audit inherited behaviour and verify Wildlife / Ecological consequences by family.
-- A30-001 · Marine / Seabed — Not started · Implement or audit inherited behaviour and verify Marine / Seabed.
-- A30-002 · Marine / Reefs — Not started · Implement or audit inherited behaviour and verify Marine / Reefs.
-- A30-003 · Marine / Caves — Not started · Implement or audit inherited behaviour and verify Marine / Caves.
-- A30-004 · Marine / Vegetation — Not started · Implement or audit inherited behaviour and verify Marine / Vegetation.
-- A30-005 · Marine / Attenuation — Not started · Implement or audit inherited behaviour and verify Marine / Attenuation.
-- A30-006 · Marine / Particles — Not started · Implement or audit inherited behaviour and verify Marine / Particles.
-- A30-007 · Marine / Colour gradients — Not started · Implement or audit inherited behaviour and verify Marine / Colour gradients.
-- A30-008 · Marine / Fish schools — Not started · Implement or audit inherited behaviour and verify Marine / Fish schools.
-- A30-009 · Marine / Predators — Not started · Implement or audit inherited behaviour and verify Marine / Predators.
-- A30-010 · Marine / Currents — Not started · Implement or audit inherited behaviour and verify Marine / Currents.
-- A30-011 · Marine / Food webs — Not started · Implement or audit inherited behaviour and verify Marine / Food webs.
-- A30-012 · Marine / Coastal habitat — Not started · Implement or audit inherited behaviour and verify Marine / Coastal habitat.
-- A30-013 · Marine / Deep habitat — Not started · Implement or audit inherited behaviour and verify Marine / Deep habitat.
-- A30-014 · Marine / Fishing — Not started · Implement or audit inherited behaviour and verify Marine / Fishing.
-- A30-015 · Marine / Maritime exploration — Not started · Implement or audit inherited behaviour and verify Marine / Maritime exploration.
-- A30-016 · Marine / Shipping — Not started · Implement or audit inherited behaviour and verify Marine / Shipping.
-- A30-017 · Marine / Archaeology — Not started · Implement or audit inherited behaviour and verify Marine / Archaeology.
-- A30-018 · Marine / Shipwrecks — Not started · Implement or audit inherited behaviour and verify Marine / Shipwrecks.
-- A30-019 · Marine / Research — Not started · Implement or audit inherited behaviour and verify Marine / Research.
-- A30-020 · Marine / Underwater settlements — Not started · Implement or audit inherited behaviour and verify Marine / Underwater settlements.
-- A30-021 · Marine / Intelligent aquatic populations — Not started · Implement or audit inherited behaviour and verify Marine / Intelligent aquatic populations.
-- A30-022 · Marine / Independent evolution — Not started · Implement or audit inherited behaviour and verify Marine / Independent evolution.
-- A30-023 · Marine / Smooth camera transitions — Not started · Implement or audit inherited behaviour and verify Marine / Smooth camera transitions.
-- A31-001 · Technology / Branching development — Not started · Implement or audit inherited behaviour and verify Technology / Branching development.
-- A31-002 · Technology / Primitive tools — Not started · Implement or audit inherited behaviour and verify Technology / Primitive tools.
-- A31-003 · Technology / Agriculture — Not started · Implement or audit inherited behaviour and verify Technology / Agriculture.
-- A31-004 · Technology / Irrigation — Not started · Implement or audit inherited behaviour and verify Technology / Irrigation.
-- A31-005 · Technology / Construction — Not started · Implement or audit inherited behaviour and verify Technology / Construction.
-- A31-006 · Technology / Writing — Not started · Implement or audit inherited behaviour and verify Technology / Writing.
-- A31-007 · Technology / Mathematics — Not started · Implement or audit inherited behaviour and verify Technology / Mathematics.
-- A31-008 · Technology / Medicine — Not started · Implement or audit inherited behaviour and verify Technology / Medicine.
-- A31-009 · Technology / Navigation — Not started · Implement or audit inherited behaviour and verify Technology / Navigation.
-- A31-010 · Technology / Astronomy — Not started · Implement or audit inherited behaviour and verify Technology / Astronomy.
-- A31-011 · Technology / Education — Not started · Implement or audit inherited behaviour and verify Technology / Education.
-- A31-012 · Technology / Printing — Not started · Implement or audit inherited behaviour and verify Technology / Printing.
-- A31-013 · Technology / Energy — Not started · Implement or audit inherited behaviour and verify Technology / Energy.
-- A31-014 · Technology / Manufacturing — Not started · Implement or audit inherited behaviour and verify Technology / Manufacturing.
-- A31-015 · Technology / Communications — Not started · Implement or audit inherited behaviour and verify Technology / Communications.
-- A31-016 · Technology / Computing — Not started · Implement or audit inherited behaviour and verify Technology / Computing.
-- A31-017 · Technology / Automation — Not started · Implement or audit inherited behaviour and verify Technology / Automation.
-- A31-018 · Technology / AI populations — Not started · Implement or audit inherited behaviour and verify Technology / AI populations.
-- A31-019 · Technology / Space — Not started · Implement or audit inherited behaviour and verify Technology / Space.
-- A31-020 · Technology / Tangible technology consequences — Not started · Implement or audit inherited behaviour and verify Technology / Tangible technology consequences.
-- A31-021 · Technology / Walking — Not started · Implement or audit inherited behaviour and verify Technology / Walking.
-- A31-022 · Technology / Pack animals — Not started · Implement or audit inherited behaviour and verify Technology / Pack animals.
-- A31-023 · Technology / Carts — Not started · Implement or audit inherited behaviour and verify Technology / Carts.
-- A31-024 · Technology / Boats — Not started · Implement or audit inherited behaviour and verify Technology / Boats.
-- A31-025 · Technology / Sailboats — Not started · Implement or audit inherited behaviour and verify Technology / Sailboats.
-- A31-026 · Technology / Merchant ships — Not started · Implement or audit inherited behaviour and verify Technology / Merchant ships.
-- A31-027 · Technology / Trains — Not started · Implement or audit inherited behaviour and verify Technology / Trains.
-- A31-028 · Technology / Cars — Not started · Implement or audit inherited behaviour and verify Technology / Cars.
-- A31-029 · Technology / Public transit — Not started · Implement or audit inherited behaviour and verify Technology / Public transit.
-- A31-030 · Technology / Aircraft — Not started · Implement or audit inherited behaviour and verify Technology / Aircraft.
-- A31-031 · Technology / Spacecraft — Not started · Implement or audit inherited behaviour and verify Technology / Spacecraft.
-- A31-032 · Technology / Portals — Not started · Implement or audit inherited behaviour and verify Technology / Portals.
-- A31-033 · Technology / Connected routes — Not started · Implement or audit inherited behaviour and verify Technology / Connected routes.
-- A31-034 · Technology / Infrastructure — Not started · Implement or audit inherited behaviour and verify Technology / Infrastructure.
-- A31-035 · Technology / Departure — Not started · Implement or audit inherited behaviour and verify Technology / Departure.
-- A31-036 · Technology / Travel — Not started · Implement or audit inherited behaviour and verify Technology / Travel.
-- A31-037 · Technology / Arrival — Not started · Implement or audit inherited behaviour and verify Technology / Arrival.
-- A31-038 · Technology / Follow journeys — Not started · Implement or audit inherited behaviour and verify Technology / Follow journeys.
-- A32-001 · Space / Ia integration — Not started · Implement or audit inherited behaviour and verify Space / Ia integration.
-- A32-002 · Space / Research — Not started · Implement or audit inherited behaviour and verify Space / Research.
-- A32-003 · Space / Space agencies — Not started · Implement or audit inherited behaviour and verify Space / Space agencies.
-- A32-004 · Space / Observatories — Not started · Implement or audit inherited behaviour and verify Space / Observatories.
-- A32-005 · Space / Satellites — Not started · Implement or audit inherited behaviour and verify Space / Satellites.
-- A32-006 · Space / Spaceports — Not started · Implement or audit inherited behaviour and verify Space / Spaceports.
-- A32-007 · Space / Rocket construction — Not started · Implement or audit inherited behaviour and verify Space / Rocket construction.
-- A32-008 · Space / Launch — Not started · Implement or audit inherited behaviour and verify Space / Launch.
-- A32-009 · Space / Orbital travel — Not started · Implement or audit inherited behaviour and verify Space / Orbital travel.
-- A32-010 · Space / Moon exploration — Not started · Implement or audit inherited behaviour and verify Space / Moon exploration.
-- A32-011 · Space / Off-world settlements — Not started · Implement or audit inherited behaviour and verify Space / Off-world settlements.
-- A32-012 · Space / Resource dependency — Not started · Implement or audit inherited behaviour and verify Space / Resource dependency.
-- A32-013 · Space / Communication — Not started · Implement or audit inherited behaviour and verify Space / Communication.
-- A32-014 · Space / Supply missions — Not started · Implement or audit inherited behaviour and verify Space / Supply missions.
-- A32-015 · Space / Independent populations — Not started · Implement or audit inherited behaviour and verify Space / Independent populations.
-- A32-016 · Space / Political divergence — Not started · Implement or audit inherited behaviour and verify Space / Political divergence.
-- A32-017 · Space / Navigable overview — Not started · Implement or audit inherited behaviour and verify Space / Navigable overview.
-- A32-018 · Space / Additional planets — Not started · Implement or audit inherited behaviour and verify Space / Additional planets.
-- A32-019 · Space / Optional aliens — Not started · Implement or audit inherited behaviour and verify Space / Optional aliens.
-- A32-020 · Space / Signals — Not started · Implement or audit inherited behaviour and verify Space / Signals.
-- A32-021 · Space / Observations — Not started · Implement or audit inherited behaviour and verify Space / Observations.
-- A32-022 · Space / Artefacts — Not started · Implement or audit inherited behaviour and verify Space / Artefacts.
-- A32-023 · Space / First contact — Not started · Implement or audit inherited behaviour and verify Space / First contact.
-- A32-024 · Space / Communication with aliens — Not started · Implement or audit inherited behaviour and verify Space / Communication with aliens.
-- A32-025 · Space / Knowledge exchange — Not started · Implement or audit inherited behaviour and verify Space / Knowledge exchange.
-- A32-026 · Space / Diplomacy — Not started · Implement or audit inherited behaviour and verify Space / Diplomacy.
-- A32-027 · Space / Cultural consequences — Not started · Implement or audit inherited behaviour and verify Space / Cultural consequences.
-- A32-028 · Space / Independent alien development — Not started · Implement or audit inherited behaviour and verify Space / Independent alien development.
-- A32-029 · Space / Interplanetary migration — Not started · Implement or audit inherited behaviour and verify Space / Interplanetary migration.
-- A32-030 · Space / Interpretation by context — Not started · Implement or audit inherited behaviour and verify Space / Interpretation by context.
-- A32-031 · Space / Magic coexistence — Not started · Implement or audit inherited behaviour and verify Space / Magic coexistence.
-- A32-032 · Space / Kardashev power — Not started · Implement or audit inherited behaviour and verify Space / Kardashev power.
-- A32-033 · Space / Documented convention — Not started · Implement or audit inherited behaviour and verify Space / Documented convention.
-- A32-034 · Space / Operational classification — Not started · Implement or audit inherited behaviour and verify Space / Operational classification.
-- A33-001 · Creator / Creator toolbox — Not started · Implement or audit inherited behaviour and verify Creator / Creator toolbox.
-- A33-002 · Creator / Spawn inhabitants — Not started · Implement or audit inherited behaviour and verify Creator / Spawn inhabitants.
-- A33-003 · Creator / Spawn animals — Not started · Implement or audit inherited behaviour and verify Creator / Spawn animals.
-- A33-004 · Creator / Introduce species — Not started · Implement or audit inherited behaviour and verify Creator / Introduce species.
-- A33-005 · Creator / Clone — Not started · Implement or audit inherited behaviour and verify Creator / Clone.
-- A33-006 · Creator / Restore — Not started · Implement or audit inherited behaviour and verify Creator / Restore.
-- A33-007 · Creator / Individual traits — Not started · Implement or audit inherited behaviour and verify Creator / Individual traits.
-- A33-008 · Creator / Population traits — Not started · Implement or audit inherited behaviour and verify Creator / Population traits.
-- A33-009 · Creator / Create families — Not started · Implement or audit inherited behaviour and verify Creator / Create families.
-- A33-010 · Creator / Extraordinary people — Not started · Implement or audit inherited behaviour and verify Creator / Extraordinary people.
-- A33-011 · Creator / Create clans — Not started · Implement or audit inherited behaviour and verify Creator / Create clans.
-- A33-012 · Creator / Introduce populations — Not started · Implement or audit inherited behaviour and verify Creator / Introduce populations.
-- A33-013 · Creator / Resources — Not started · Implement or audit inherited behaviour and verify Creator / Resources.
-- A33-014 · Creator / Knowledge — Not started · Implement or audit inherited behaviour and verify Creator / Knowledge.
-- A33-015 · Creator / Diplomatic attitudes — Not started · Implement or audit inherited behaviour and verify Creator / Diplomatic attitudes.
-- A33-016 · Creator / Construction support — Not started · Implement or audit inherited behaviour and verify Creator / Construction support.
-- A33-017 · Creator / Favoured societies — Not started · Implement or audit inherited behaviour and verify Creator / Favoured societies.
-- A33-018 · Creator / Cultural influence — Not started · Implement or audit inherited behaviour and verify Creator / Cultural influence.
-- A33-019 · Creator / Raise land — Not started · Implement or audit inherited behaviour and verify Creator / Raise land.
-- A33-020 · Creator / Lower land — Not started · Implement or audit inherited behaviour and verify Creator / Lower land.
-- A33-021 · Creator / Mountains — Not started · Implement or audit inherited behaviour and verify Creator / Mountains.
-- A33-022 · Creator / Islands — Not started · Implement or audit inherited behaviour and verify Creator / Islands.
-- A33-023 · Creator / Land bridges — Not started · Implement or audit inherited behaviour and verify Creator / Land bridges.
-- A33-024 · Creator / Freshwater — Not started · Implement or audit inherited behaviour and verify Creator / Freshwater.
-- A33-025 · Creator / Lakes — Not started · Implement or audit inherited behaviour and verify Creator / Lakes.
-- A33-026 · Creator / Restore terrain — Not started · Implement or audit inherited behaviour and verify Creator / Restore terrain.
-- A33-027 · Creator / Plant forests — Not started · Implement or audit inherited behaviour and verify Creator / Plant forests.
-- A33-028 · Creator / Fertility — Not started · Implement or audit inherited behaviour and verify Creator / Fertility.
-- A33-029 · Creator / Temperature — Not started · Implement or audit inherited behaviour and verify Creator / Temperature.
-- A33-030 · Creator / Rainfall — Not started · Implement or audit inherited behaviour and verify Creator / Rainfall.
-- A33-031 · Creator / Seasons — Not started · Implement or audit inherited behaviour and verify Creator / Seasons.
-- A33-032 · Creator / Drought — Not started · Implement or audit inherited behaviour and verify Creator / Drought.
-- A33-033 · Creator / Ecosystem restoration — Not started · Implement or audit inherited behaviour and verify Creator / Ecosystem restoration.
-- A33-034 · Creator / Natural events — Not started · Implement or audit inherited behaviour and verify Creator / Natural events.
-- A33-035 · Creator / Sea level — Not started · Implement or audit inherited behaviour and verify Creator / Sea level.
-- A33-036 · Creator / Grant powers — Not started · Implement or audit inherited behaviour and verify Creator / Grant powers.
-- A33-037 · Creator / Remove powers — Not started · Implement or audit inherited behaviour and verify Creator / Remove powers.
-- A33-038 · Creator / Magic — Not started · Implement or audit inherited behaviour and verify Creator / Magic.
-- A33-039 · Creator / Artefacts — Not started · Implement or audit inherited behaviour and verify Creator / Artefacts.
-- A33-040 · Creator / Avatar — Not started · Implement or audit inherited behaviour and verify Creator / Avatar.
-- A33-041 · Creator / Miracles — Not started · Implement or audit inherited behaviour and verify Creator / Miracles.
-- A33-042 · Creator / Restore spirits — Not started · Implement or audit inherited behaviour and verify Creator / Restore spirits.
-- A33-043 · Creator / Mythical creatures — Not started · Implement or audit inherited behaviour and verify Creator / Mythical creatures.
-- A33-044 · Creator / Sacred sites — Not started · Implement or audit inherited behaviour and verify Creator / Sacred sites.
-- A33-045 · Creator / Hauntings — Not started · Implement or audit inherited behaviour and verify Creator / Hauntings.
-- A33-046 · Creator / Pause — Not started · Implement or audit inherited behaviour and verify Creator / Pause.
-- A33-047 · Creator / Accelerate — Not started · Implement or audit inherited behaviour and verify Creator / Accelerate.
-- A33-048 · Creator / Slow — Not started · Implement or audit inherited behaviour and verify Creator / Slow.
-- A33-049 · Creator / Entity freeze — Not started · Implement or audit inherited behaviour and verify Creator / Entity freeze.
-- A33-050 · Creator / Snapshots — Not started · Implement or audit inherited behaviour and verify Creator / Snapshots.
-- A33-051 · Creator / Branches — Not started · Implement or audit inherited behaviour and verify Creator / Branches.
-- A33-052 · Creator / Jump — Not started · Implement or audit inherited behaviour and verify Creator / Jump.
-- A33-053 · Creator / Gravity — Not started · Implement or audit inherited behaviour and verify Creator / Gravity.
-- A33-054 · Creator / Day duration — Not started · Implement or audit inherited behaviour and verify Creator / Day duration.
-- A33-055 · Creator / Season duration — Not started · Implement or audit inherited behaviour and verify Creator / Season duration.
-- A33-056 · Creator / Supernatural laws — Not started · Implement or audit inherited behaviour and verify Creator / Supernatural laws.
-- A33-057 · Creator / Lifespan — Not started · Implement or audit inherited behaviour and verify Creator / Lifespan.
-- A33-058 · Creator / Inheritance — Not started · Implement or audit inherited behaviour and verify Creator / Inheritance.
-- A33-059 · Creator / Abundance — Not started · Implement or audit inherited behaviour and verify Creator / Abundance.
-- A33-060 · Creator / Tech development — Not started · Implement or audit inherited behaviour and verify Creator / Tech development.
-- A33-061 · Creator / Biological progression — Not started · Implement or audit inherited behaviour and verify Creator / Biological progression.
-- A33-062 · Creator / Alien encounters — Not started · Implement or audit inherited behaviour and verify Creator / Alien encounters.
-- A33-063 · Creator / Brush — Not started · Implement or audit inherited behaviour and verify Creator / Brush.
-- A33-064 · Creator / Radius — Not started · Implement or audit inherited behaviour and verify Creator / Radius.
-- A33-065 · Creator / Strength — Not started · Implement or audit inherited behaviour and verify Creator / Strength.
-- A33-066 · Creator / Preview — Not started · Implement or audit inherited behaviour and verify Creator / Preview.
-- A33-067 · Creator / Affected population — Not started · Implement or audit inherited behaviour and verify Creator / Affected population.
-- A33-068 · Creator / Undo — Not started · Implement or audit inherited behaviour and verify Creator / Undo.
-- A33-069 · Creator / Checkpoints — Not started · Implement or audit inherited behaviour and verify Creator / Checkpoints.
-- A33-070 · Creator / Recent powers — Not started · Implement or audit inherited behaviour and verify Creator / Recent powers.
-- A33-071 · Creator / Favourite powers — Not started · Implement or audit inherited behaviour and verify Creator / Favourite powers.
-- A33-072 · Creator / Custom configuration — Not started · Implement or audit inherited behaviour and verify Creator / Custom configuration.
-- A33-073 · Creator / Functional tools only — Not started · Implement or audit inherited behaviour and verify Creator / Functional tools only.
-- A33-074 · Creator / Safe large actions — Not started · Implement or audit inherited behaviour and verify Creator / Safe large actions.
-- A34-001 · Possession / Possession — Not started · Implement or audit inherited behaviour and verify Possession / Possession.
-- A34-002 · Possession / Custom avatar — Not started · Implement or audit inherited behaviour and verify Possession / Custom avatar.
-- A34-003 · Possession / Third person — Not started · Implement or audit inherited behaviour and verify Possession / Third person.
-- A34-004 · Possession / First person — Not started · Implement or audit inherited behaviour and verify Possession / First person.
-- A34-005 · Possession / Touch controls — Not started · Implement or audit inherited behaviour and verify Possession / Touch controls.
-- A34-006 · Possession / Walking — Not started · Implement or audit inherited behaviour and verify Possession / Walking.
-- A34-007 · Possession / Running — Not started · Implement or audit inherited behaviour and verify Possession / Running.
-- A34-008 · Possession / Jumping — Not started · Implement or audit inherited behaviour and verify Possession / Jumping.
-- A34-009 · Possession / Flying — Not started · Implement or audit inherited behaviour and verify Possession / Flying.
-- A34-010 · Possession / Object interaction — Not started · Implement or audit inherited behaviour and verify Possession / Object interaction.
-- A34-011 · Possession / Contextual speech — Not started · Implement or audit inherited behaviour and verify Possession / Contextual speech.
-- A34-012 · Possession / Granted powers — Not started · Implement or audit inherited behaviour and verify Possession / Granted powers.
-- A34-013 · Possession / Buildings — Not started · Implement or audit inherited behaviour and verify Possession / Buildings.
-- A34-014 · Possession / Ride transport — Not started · Implement or audit inherited behaviour and verify Possession / Ride transport.
-- A34-015 · Possession / Settlement exploration — Not started · Implement or audit inherited behaviour and verify Possession / Settlement exploration.
-- A34-016 · Possession / Swimming — Not started · Implement or audit inherited behaviour and verify Possession / Swimming.
-- A34-017 · Possession / Diving — Not started · Implement or audit inherited behaviour and verify Possession / Diving.
-- A34-018 · Possession / Identity preservation — Not started · Implement or audit inherited behaviour and verify Possession / Identity preservation.
-- A34-019 · Possession / Autonomy resumes — Not started · Implement or audit inherited behaviour and verify Possession / Autonomy resumes.
-- A34-020 · Possession / Observable reactions — Not started · Implement or audit inherited behaviour and verify Possession / Observable reactions.
-- A34-021 · Possession / Optional control — Not started · Implement or audit inherited behaviour and verify Possession / Optional control.
-- A35-001 · Experiments / Mobile designer — Not started · Implement or audit inherited behaviour and verify Experiments / Mobile designer.
-- A35-002 · Experiments / World seed — Not started · Implement or audit inherited behaviour and verify Experiments / World seed.
-- A35-003 · Experiments / Population — Not started · Implement or audit inherited behaviour and verify Experiments / Population.
-- A35-004 · Experiments / Technologies — Not started · Implement or audit inherited behaviour and verify Experiments / Technologies.
-- A35-005 · Experiments / Species — Not started · Implement or audit inherited behaviour and verify Experiments / Species.
-- A35-006 · Experiments / Resources — Not started · Implement or audit inherited behaviour and verify Experiments / Resources.
-- A35-007 · Experiments / Environment — Not started · Implement or audit inherited behaviour and verify Experiments / Environment.
-- A35-008 · Experiments / Magic — Not started · Implement or audit inherited behaviour and verify Experiments / Magic.
-- A35-009 · Experiments / Laws — Not started · Implement or audit inherited behaviour and verify Experiments / Laws.
-- A35-010 · Experiments / Starting characters — Not started · Implement or audit inherited behaviour and verify Experiments / Starting characters.
-- A35-011 · Experiments / Traits — Not started · Implement or audit inherited behaviour and verify Experiments / Traits.
-- A35-012 · Experiments / Ability inheritance — Not started · Implement or audit inherited behaviour and verify Experiments / Ability inheritance.
-- A35-013 · Experiments / Culture — Not started · Implement or audit inherited behaviour and verify Experiments / Culture.
-- A35-014 · Experiments / Aliens — Not started · Implement or audit inherited behaviour and verify Experiments / Aliens.
-- A35-015 · Experiments / Duration — Not started · Implement or audit inherited behaviour and verify Experiments / Duration.
-- A35-016 · Experiments / Goals — Not started · Implement or audit inherited behaviour and verify Experiments / Goals.
-- A35-017 · Experiments / Stop conditions — Not started · Implement or audit inherited behaviour and verify Experiments / Stop conditions.
-- A35-018 · Experiments / Safe export — Not started · Implement or audit inherited behaviour and verify Experiments / Safe export.
-- A35-019 · Experiments / Validated import — Not started · Implement or audit inherited behaviour and verify Experiments / Validated import.
-- A35-020 · Experiments / Library — Not started · Implement or audit inherited behaviour and verify Experiments / Library.
-- A35-021 · Experiments / The Immortal — Not started · Implement or audit inherited behaviour and verify Experiments / The Immortal.
-- A35-022 · Experiments / The Dark Academy — Not started · Implement or audit inherited behaviour and verify Experiments / The Dark Academy.
-- A35-023 · Experiments / The Forgotten God — Not started · Implement or audit inherited behaviour and verify Experiments / The Forgotten God.
-- A35-024 · Experiments / The First Undead — Not started · Implement or audit inherited behaviour and verify Experiments / The First Undead.
-- A35-025 · Experiments / The Giant — Not started · Implement or audit inherited behaviour and verify Experiments / The Giant.
-- A35-026 · Experiments / The Magical Bloodline — Not started · Implement or audit inherited behaviour and verify Experiments / The Magical Bloodline.
-- A35-027 · Experiments / The Rival Brothers — Not started · Implement or audit inherited behaviour and verify Experiments / The Rival Brothers.
-- A35-028 · Experiments / The Last Survivor — Not started · Implement or audit inherited behaviour and verify Experiments / The Last Survivor.
-- A35-029 · Experiments / The Lost Technology — Not started · Implement or audit inherited behaviour and verify Experiments / The Lost Technology.
-- A35-030 · Experiments / The Two Continents — Not started · Implement or audit inherited behaviour and verify Experiments / The Two Continents.
-- A35-031 · Experiments / The Scientist and the Sorcerer — Not started · Implement or audit inherited behaviour and verify Experiments / The Scientist and the Sorcerer.
-- A35-032 · Experiments / The Ocean World — Not started · Implement or audit inherited behaviour and verify Experiments / The Ocean World.
-- A35-033 · Experiments / The Ancient Visitor — Not started · Implement or audit inherited behaviour and verify Experiments / The Ancient Visitor.
-- A35-034 · Experiments / The Space Race — Not started · Implement or audit inherited behaviour and verify Experiments / The Space Race.
-- A35-035 · Experiments / The Reborn King — Not started · Implement or audit inherited behaviour and verify Experiments / The Reborn King.
-- A35-036 · Experiments / The Silent World — Not started · Implement or audit inherited behaviour and verify Experiments / The Silent World.
-- A35-037 · Experiments / The Perfect Civilisation — Not started · Implement or audit inherited behaviour and verify Experiments / The Perfect Civilisation.
-- A35-038 · Experiments / The Fallen Empire — Not started · Implement or audit inherited behaviour and verify Experiments / The Fallen Empire.
-- A35-039 · Experiments / Editable presets — Not started · Implement or audit inherited behaviour and verify Experiments / Editable presets.
-- A35-040 · Experiments / Unscripted outcomes — Not started · Implement or audit inherited behaviour and verify Experiments / Unscripted outcomes.
-- A36-001 · Journal / Optional journal — Not started · Implement or audit inherited behaviour and verify Journal / Optional journal.
-- A36-002 · Journal / Individuals — Not started · Implement or audit inherited behaviour and verify Journal / Individuals.
-- A36-003 · Journal / Families — Not started · Implement or audit inherited behaviour and verify Journal / Families.
-- A36-004 · Journal / Biology — Not started · Implement or audit inherited behaviour and verify Journal / Biology.
-- A36-005 · Journal / Evolution — Not started · Implement or audit inherited behaviour and verify Journal / Evolution.
-- A36-006 · Journal / Magic — Not started · Implement or audit inherited behaviour and verify Journal / Magic.
-- A36-007 · Journal / Religion — Not started · Implement or audit inherited behaviour and verify Journal / Religion.
-- A36-008 · Journal / Civilisations — Not started · Implement or audit inherited behaviour and verify Journal / Civilisations.
-- A36-009 · Journal / Technology — Not started · Implement or audit inherited behaviour and verify Journal / Technology.
-- A36-010 · Journal / Monuments — Not started · Implement or audit inherited behaviour and verify Journal / Monuments.
-- A36-011 · Journal / Exploration — Not started · Implement or audit inherited behaviour and verify Journal / Exploration.
-- A36-012 · Journal / Politics — Not started · Implement or audit inherited behaviour and verify Journal / Politics.
-- A36-013 · Journal / History — Not started · Implement or audit inherited behaviour and verify Journal / History.
-- A36-014 · Journal / Space — Not started · Implement or audit inherited behaviour and verify Journal / Space.
-- A36-015 · Journal / Experiments — Not started · Implement or audit inherited behaviour and verify Journal / Experiments.
-- A36-016 · Journal / Witness religious founding — Not started · Implement or audit inherited behaviour and verify Journal / Witness religious founding.
-- A36-017 · Journal / Follow immortal 1000 years — Not started · Implement or audit inherited behaviour and verify Journal / Follow immortal 1000 years.
-- A36-018 · Journal / Living statue — Not started · Implement or audit inherited behaviour and verify Journal / Living statue.
-- A36-019 · Journal / Power inheritance — Not started · Implement or audit inherited behaviour and verify Journal / Power inheritance.
-- A36-020 · Journal / Successful academy — Not started · Implement or audit inherited behaviour and verify Journal / Successful academy.
-- A36-021 · Journal / Peaceful technology — Not started · Implement or audit inherited behaviour and verify Journal / Peaceful technology.
-- A36-022 · Journal / Discover abandoned city — Not started · Implement or audit inherited behaviour and verify Journal / Discover abandoned city.
-- A36-023 · Journal / Undead return — Not started · Implement or audit inherited behaviour and verify Journal / Undead return.
-- A36-024 · Journal / First colony — Not started · Implement or audit inherited behaviour and verify Journal / First colony.
-- A36-025 · Journal / Competing intelligences — Not started · Implement or audit inherited behaviour and verify Journal / Competing intelligences.
-- A36-026 · Journal / 100 generations — Not started · Implement or audit inherited behaviour and verify Journal / 100 generations.
-- A36-027 · Journal / Empire fragmentation — Not started · Implement or audit inherited behaviour and verify Journal / Empire fragmentation.
-- A36-028 · Journal / Rediscovered relic — Not started · Implement or audit inherited behaviour and verify Journal / Rediscovered relic.
-- A36-029 · Journal / Custom goals — Not started · Implement or audit inherited behaviour and verify Journal / Custom goals.
-- A36-030 · Journal / Family millennium — Not started · Implement or audit inherited behaviour and verify Journal / Family millennium.
-- A36-031 · Journal / Peaceful world — Not started · Implement or audit inherited behaviour and verify Journal / Peaceful world.
-- A36-032 · Journal / Energy milestone — Not started · Implement or audit inherited behaviour and verify Journal / Energy milestone.
-- A36-033 · Journal / Magic space travel — Not started · Implement or audit inherited behaviour and verify Journal / Magic space travel.
-- A36-034 · Journal / Immortal survives extinction — Not started · Implement or audit inherited behaviour and verify Journal / Immortal survives extinction.
-- A36-035 · Journal / Optional challenges — Not started · Implement or audit inherited behaviour and verify Journal / Optional challenges.
-- A36-036 · Journal / No forced progression — Not started · Implement or audit inherited behaviour and verify Journal / No forced progression.
-- A36-037 · Journal / No monetisation — Not started · Implement or audit inherited behaviour and verify Journal / No monetisation.
-- A36-038 · Journal / No waits — Not started · Implement or audit inherited behaviour and verify Journal / No waits.
-- A36-039 · Journal / No login — Not started · Implement or audit inherited behaviour and verify Journal / No login.
-- A36-040 · Journal / No coercive retention — Not started · Implement or audit inherited behaviour and verify Journal / No coercive retention.
-- A37-001 · Director / Director selection — Not started · Implement or audit inherited behaviour and verify Director / Director selection.
-- A37-002 · Director / Awakening — Not started · Implement or audit inherited behaviour and verify Director / Awakening.
-- A37-003 · Director / Order founding — Not started · Implement or audit inherited behaviour and verify Director / Order founding.
-- A37-004 · Director / Apprentice learning — Not started · Implement or audit inherited behaviour and verify Director / Apprentice learning.
-- A37-005 · Director / Funeral — Not started · Implement or audit inherited behaviour and verify Director / Funeral.
-- A37-006 · Director / Marriage — Not started · Implement or audit inherited behaviour and verify Director / Marriage.
-- A37-007 · Director / Birth — Not started · Implement or audit inherited behaviour and verify Director / Birth.
-- A37-008 · Director / Magical incident — Not started · Implement or audit inherited behaviour and verify Director / Magical incident.
-- A37-009 · Director / Traveller return — Not started · Implement or audit inherited behaviour and verify Director / Traveller return.
-- A37-010 · Director / Religious gathering — Not started · Implement or audit inherited behaviour and verify Director / Religious gathering.
-- A37-011 · Director / Statue construction — Not started · Implement or audit inherited behaviour and verify Director / Statue construction.
-- A37-012 · Director / Rebellion — Not started · Implement or audit inherited behaviour and verify Director / Rebellion.
-- A37-013 · Director / Battle — Not started · Implement or audit inherited behaviour and verify Director / Battle.
-- A37-014 · Director / Urban change — Not started · Implement or audit inherited behaviour and verify Director / Urban change.
-- A37-015 · Director / Expedition — Not started · Implement or audit inherited behaviour and verify Director / Expedition.
-- A37-016 · Director / Alien encounter — Not started · Implement or audit inherited behaviour and verify Director / Alien encounter.
-- A37-017 · Director / Launch — Not started · Implement or audit inherited behaviour and verify Director / Launch.
-- A37-018 · Director / Watch now — Not started · Implement or audit inherited behaviour and verify Director / Watch now.
-- A37-019 · Director / Follow — Not started · Implement or audit inherited behaviour and verify Director / Follow.
-- A37-020 · Director / Bookmark — Not started · Implement or audit inherited behaviour and verify Director / Bookmark.
-- A37-021 · Director / Slow observation — Not started · Implement or audit inherited behaviour and verify Director / Slow observation.
-- A37-022 · Director / Related stories — Not started · Implement or audit inherited behaviour and verify Director / Related stories.
-- A37-023 · Director / Evidence-based replay — Not started · Implement or audit inherited behaviour and verify Director / Evidence-based replay.
-- A37-024 · Director / Framing — Not started · Implement or audit inherited behaviour and verify Director / Framing.
-- A37-025 · Director / Narrative sequences — Not started · Implement or audit inherited behaviour and verify Director / Narrative sequences.
-- A37-026 · Director / Pacing — Not started · Implement or audit inherited behaviour and verify Director / Pacing.
-- A37-027 · Director / Real scenes only — Not started · Implement or audit inherited behaviour and verify Director / Real scenes only.
-- A38-001 · Graphics / Custom procedural meshes — Not started · Implement or audit inherited behaviour and verify Graphics / Custom procedural meshes.
-- A38-002 · Graphics / Offline modelling — Not started · Implement or audit inherited behaviour and verify Graphics / Offline modelling.
-- A38-003 · Graphics / Evaluate Blender — Not started · Implement or audit inherited behaviour and verify Graphics / Evaluate Blender.
-- A38-004 · Graphics / Generated GLB — Not started · Implement or audit inherited behaviour and verify Graphics / Generated GLB.
-- A38-005 · Graphics / Texture generation — Not started · Implement or audit inherited behaviour and verify Graphics / Texture generation.
-- A38-006 · Graphics / Normal maps — Not started · Implement or audit inherited behaviour and verify Graphics / Normal maps.
-- A38-007 · Graphics / Material variation — Not started · Implement or audit inherited behaviour and verify Graphics / Material variation.
-- A38-008 · Graphics / Shared rigs — Not started · Implement or audit inherited behaviour and verify Graphics / Shared rigs.
-- A38-009 · Graphics / Mesh simplification — Not started · Implement or audit inherited behaviour and verify Graphics / Mesh simplification.
-- A38-010 · Graphics / Instancing — Not started · Implement or audit inherited behaviour and verify Graphics / Instancing.
-- A38-011 · Graphics / GPU animation — Not started · Implement or audit inherited behaviour and verify Graphics / GPU animation.
-- A38-012 · Graphics / Original free assets — Not started · Implement or audit inherited behaviour and verify Graphics / Original free assets.
-- A38-013 · Graphics / Automated owner workflow — Not started · Implement or audit inherited behaviour and verify Graphics / Automated owner workflow.
-- A38-014 · Graphics / Character anatomy — Not started · Implement or audit inherited behaviour and verify Graphics / Character anatomy.
-- A38-015 · Graphics / Facial geometry — Not started · Implement or audit inherited behaviour and verify Graphics / Facial geometry.
-- A38-016 · Graphics / Hair — Not started · Implement or audit inherited behaviour and verify Graphics / Hair.
-- A38-017 · Graphics / Clothing — Not started · Implement or audit inherited behaviour and verify Graphics / Clothing.
-- A38-018 · Graphics / Silhouettes — Not started · Implement or audit inherited behaviour and verify Graphics / Silhouettes.
-- A38-019 · Graphics / Age variation — Not started · Implement or audit inherited behaviour and verify Graphics / Age variation.
-- A38-020 · Graphics / Building geometry — Not started · Implement or audit inherited behaviour and verify Graphics / Building geometry.
-- A38-021 · Graphics / Windows — Not started · Implement or audit inherited behaviour and verify Graphics / Windows.
-- A38-022 · Graphics / Roofs — Not started · Implement or audit inherited behaviour and verify Graphics / Roofs.
-- A38-023 · Graphics / Architecture materials — Not started · Implement or audit inherited behaviour and verify Graphics / Architecture materials.
-- A38-024 · Graphics / Trees — Not started · Implement or audit inherited behaviour and verify Graphics / Trees.
-- A38-025 · Graphics / Forests — Not started · Implement or audit inherited behaviour and verify Graphics / Forests.
-- A38-026 · Graphics / Grass — Not started · Implement or audit inherited behaviour and verify Graphics / Grass.
-- A38-027 · Graphics / Rocks — Not started · Implement or audit inherited behaviour and verify Graphics / Rocks.
-- A38-028 · Graphics / Mountains — Not started · Implement or audit inherited behaviour and verify Graphics / Mountains.
-- A38-029 · Graphics / Rivers — Not started · Implement or audit inherited behaviour and verify Graphics / Rivers.
-- A38-030 · Graphics / Waterfalls — Not started · Implement or audit inherited behaviour and verify Graphics / Waterfalls.
-- A38-031 · Graphics / Oceans — Not started · Implement or audit inherited behaviour and verify Graphics / Oceans.
-- A38-032 · Graphics / Beaches — Not started · Implement or audit inherited behaviour and verify Graphics / Beaches.
-- A38-033 · Graphics / Shadows — Not started · Implement or audit inherited behaviour and verify Graphics / Shadows.
-- A38-034 · Graphics / Atmosphere — Not started · Implement or audit inherited behaviour and verify Graphics / Atmosphere.
-- A38-035 · Graphics / Weather — Not started · Implement or audit inherited behaviour and verify Graphics / Weather.
-- A38-036 · Graphics / Lighting — Not started · Implement or audit inherited behaviour and verify Graphics / Lighting.
-- A38-037 · Graphics / Night — Not started · Implement or audit inherited behaviour and verify Graphics / Night.
-- A38-038 · Graphics / Magic effects — Not started · Implement or audit inherited behaviour and verify Graphics / Magic effects.
-- A38-039 · Graphics / Environment motion — Not started · Implement or audit inherited behaviour and verify Graphics / Environment motion.
-- A38-040 · Graphics / Location art direction — Not started · Implement or audit inherited behaviour and verify Graphics / Location art direction.
-- A38-041 · Graphics / Facial variation — Not started · Implement or audit inherited behaviour and verify Graphics / Facial variation.
-- A38-042 · Graphics / Body variation — Not started · Implement or audit inherited behaviour and verify Graphics / Body variation.
-- A38-043 · Graphics / Blending — Not started · Implement or audit inherited behaviour and verify Graphics / Blending.
-- A38-044 · Graphics / Terrain alignment — Not started · Implement or audit inherited behaviour and verify Graphics / Terrain alignment.
-- A38-045 · Graphics / Ground contact — Not started · Implement or audit inherited behaviour and verify Graphics / Ground contact.
-- A38-046 · Graphics / Idle — Not started · Implement or audit inherited behaviour and verify Graphics / Idle.
-- A38-047 · Graphics / Working — Not started · Implement or audit inherited behaviour and verify Graphics / Working.
-- A38-048 · Graphics / Building — Not started · Implement or audit inherited behaviour and verify Graphics / Building.
-- A38-049 · Graphics / Carrying — Not started · Implement or audit inherited behaviour and verify Graphics / Carrying.
-- A38-050 · Graphics / Trading — Not started · Implement or audit inherited behaviour and verify Graphics / Trading.
-- A38-051 · Graphics / Farming — Not started · Implement or audit inherited behaviour and verify Graphics / Farming.
-- A38-052 · Graphics / Fishing — Not started · Implement or audit inherited behaviour and verify Graphics / Fishing.
-- A38-053 · Graphics / Hunting — Not started · Implement or audit inherited behaviour and verify Graphics / Hunting.
-- A38-054 · Graphics / Studying — Not started · Implement or audit inherited behaviour and verify Graphics / Studying.
-- A38-055 · Graphics / Teaching — Not started · Implement or audit inherited behaviour and verify Graphics / Teaching.
-- A38-056 · Graphics / Parenting — Not started · Implement or audit inherited behaviour and verify Graphics / Parenting.
-- A38-057 · Graphics / Socialising — Not started · Implement or audit inherited behaviour and verify Graphics / Socialising.
-- A38-058 · Graphics / Mourning — Not started · Implement or audit inherited behaviour and verify Graphics / Mourning.
-- A38-059 · Graphics / Celebrating — Not started · Implement or audit inherited behaviour and verify Graphics / Celebrating.
-- A38-060 · Graphics / Praying — Not started · Implement or audit inherited behaviour and verify Graphics / Praying.
-- A38-061 · Graphics / Training magic — Not started · Implement or audit inherited behaviour and verify Graphics / Training magic.
-- A38-062 · Graphics / Casting — Not started · Implement or audit inherited behaviour and verify Graphics / Casting.
-- A38-063 · Graphics / Flying — Not started · Implement or audit inherited behaviour and verify Graphics / Flying.
-- A38-064 · Graphics / Travelling — Not started · Implement or audit inherited behaviour and verify Graphics / Travelling.
-- A38-065 · Graphics / Fighting — Not started · Implement or audit inherited behaviour and verify Graphics / Fighting.
-- A38-066 · Graphics / Retreating — Not started · Implement or audit inherited behaviour and verify Graphics / Retreating.
-- A38-067 · Graphics / Avoid structures — Not started · Implement or audit inherited behaviour and verify Graphics / Avoid structures.
-- A38-068 · Graphics / Purposeful routes — Not started · Implement or audit inherited behaviour and verify Graphics / Purposeful routes.
-- A39-001 · Interface / Mobile landscape — Not started · Implement or audit inherited behaviour and verify Interface / Mobile landscape.
-- A39-002 · Interface / Typography — Not started · Implement or audit inherited behaviour and verify Interface / Typography.
-- A39-003 · Interface / Original icons — Not started · Implement or audit inherited behaviour and verify Interface / Original icons.
-- A39-004 · Interface / Thumbnails — Not started · Implement or audit inherited behaviour and verify Interface / Thumbnails.
-- A39-005 · Interface / Graphite — Not started · Implement or audit inherited behaviour and verify Interface / Graphite.
-- A39-006 · Interface / Navy — Not started · Implement or audit inherited behaviour and verify Interface / Navy.
-- A39-007 · Interface / Mint — Not started · Implement or audit inherited behaviour and verify Interface / Mint.
-- A39-008 · Interface / Gold — Not started · Implement or audit inherited behaviour and verify Interface / Gold.
-- A39-009 · Interface / Violet — Not started · Implement or audit inherited behaviour and verify Interface / Violet.
-- A39-010 · Interface / Contextual colours — Not started · Implement or audit inherited behaviour and verify Interface / Contextual colours.
-- A39-011 · Interface / Transparency — Not started · Implement or audit inherited behaviour and verify Interface / Transparency.
-- A39-012 · Interface / Transitions — Not started · Implement or audit inherited behaviour and verify Interface / Transitions.
-- A39-013 · Interface / Touch targets — Not started · Implement or audit inherited behaviour and verify Interface / Touch targets.
-- A39-014 · Interface / Continue — Not started · Implement or audit inherited behaviour and verify Interface / Continue.
-- A39-015 · Interface / Create world — Not started · Implement or audit inherited behaviour and verify Interface / Create world.
-- A39-016 · Interface / Experiment Lab — Not started · Implement or audit inherited behaviour and verify Interface / Experiment Lab.
-- A39-017 · Interface / Discovery Journal — Not started · Implement or audit inherited behaviour and verify Interface / Discovery Journal.
-- A39-018 · Interface / Saved Worlds — Not started · Implement or audit inherited behaviour and verify Interface / Saved Worlds.
-- A39-019 · Interface / Settings — Not started · Implement or audit inherited behaviour and verify Interface / Settings.
-- A39-020 · Interface / Explore dock — Not started · Implement or audit inherited behaviour and verify Interface / Explore dock.
-- A39-021 · Interface / Life dock — Not started · Implement or audit inherited behaviour and verify Interface / Life dock.
-- A39-022 · Interface / Civilisations dock — Not started · Implement or audit inherited behaviour and verify Interface / Civilisations dock.
-- A39-023 · Interface / Create dock — Not started · Implement or audit inherited behaviour and verify Interface / Create dock.
-- A39-024 · Interface / Powers dock — Not started · Implement or audit inherited behaviour and verify Interface / Powers dock.
-- A39-025 · Interface / History dock — Not started · Implement or audit inherited behaviour and verify Interface / History dock.
-- A39-026 · Interface / World identity — Not started · Implement or audit inherited behaviour and verify Interface / World identity.
-- A39-027 · Interface / Current year — Not started · Implement or audit inherited behaviour and verify Interface / Current year.
-- A39-028 · Interface / Time controls — Not started · Implement or audit inherited behaviour and verify Interface / Time controls.
-- A39-029 · Interface / Search — Not started · Implement or audit inherited behaviour and verify Interface / Search.
-- A39-030 · Interface / Favourites — Not started · Implement or audit inherited behaviour and verify Interface / Favourites.
-- A39-031 · Interface / Live events — Not started · Implement or audit inherited behaviour and verify Interface / Live events.
-- A39-032 · Interface / Settings shortcut — Not started · Implement or audit inherited behaviour and verify Interface / Settings shortcut.
-- A39-033 · Interface / Select — Not started · Implement or audit inherited behaviour and verify Interface / Select.
-- A39-034 · Interface / Inspect — Not started · Implement or audit inherited behaviour and verify Interface / Inspect.
-- A39-035 · Interface / Follow — Not started · Implement or audit inherited behaviour and verify Interface / Follow.
-- A39-036 · Interface / Modify — Not started · Implement or audit inherited behaviour and verify Interface / Modify.
-- A39-037 · Interface / Possess — Not started · Implement or audit inherited behaviour and verify Interface / Possess.
-- A39-038 · Interface / Track — Not started · Implement or audit inherited behaviour and verify Interface / Track.
-- A39-039 · Interface / Clone — Not started · Implement or audit inherited behaviour and verify Interface / Clone.
-- A39-040 · Interface / History — Not started · Implement or audit inherited behaviour and verify Interface / History.
-- A39-041 · Interface / Relationships — Not started · Implement or audit inherited behaviour and verify Interface / Relationships.
-- A39-042 · Interface / Apply power — Not started · Implement or audit inherited behaviour and verify Interface / Apply power.
-- A39-043 · Interface / Tabs — Not started · Implement or audit inherited behaviour and verify Interface / Tabs.
-- A39-044 · Interface / Cards — Not started · Implement or audit inherited behaviour and verify Interface / Cards.
-- A39-045 · Interface / Diagrams — Not started · Implement or audit inherited behaviour and verify Interface / Diagrams.
-- A39-046 · Interface / Summaries — Not started · Implement or audit inherited behaviour and verify Interface / Summaries.
-- A39-047 · Interface / Editor — Not started · Implement or audit inherited behaviour and verify Interface / Editor.
-- A39-048 · Interface / Family tree — Not started · Implement or audit inherited behaviour and verify Interface / Family tree.
-- A39-049 · Interface / Power panel — Not started · Implement or audit inherited behaviour and verify Interface / Power panel.
-- A39-050 · Interface / Organisation inspector — Not started · Implement or audit inherited behaviour and verify Interface / Organisation inspector.
-- A39-051 · Interface / Magical knowledge — Not started · Implement or audit inherited behaviour and verify Interface / Magical knowledge.
-- A39-052 · Interface / Religion panel — Not started · Implement or audit inherited behaviour and verify Interface / Religion panel.
-- A39-053 · Interface / Civilisation profile — Not started · Implement or audit inherited behaviour and verify Interface / Civilisation profile.
-- A39-054 · Interface / Economy panel — Not started · Implement or audit inherited behaviour and verify Interface / Economy panel.
-- A39-055 · Interface / Diplomacy panel — Not started · Implement or audit inherited behaviour and verify Interface / Diplomacy panel.
-- A39-056 · Interface / Technology panel — Not started · Implement or audit inherited behaviour and verify Interface / Technology panel.
-- A39-057 · Interface / History panel — Not started · Implement or audit inherited behaviour and verify Interface / History panel.
-- A39-058 · Interface / Lineages — Not started · Implement or audit inherited behaviour and verify Interface / Lineages.
-- A39-059 · Interface / Space panel — Not started · Implement or audit inherited behaviour and verify Interface / Space panel.
-- A39-060 · Interface / Universal search — Not started · Implement or audit inherited behaviour and verify Interface / Universal search.
-- A39-061 · Interface / Camera history — Not started · Implement or audit inherited behaviour and verify Interface / Camera history.
-- A39-062 · Interface / Back — Not started · Implement or audit inherited behaviour and verify Interface / Back.
-- A39-063 · Interface / Subject visibility — Not started · Implement or audit inherited behaviour and verify Interface / Subject visibility.
-- A39-064 · Interface / Fullscreen — Not started · Implement or audit inherited behaviour and verify Interface / Fullscreen.
-- A39-065 · Interface / Landscape matrix — Not started · Implement or audit inherited behaviour and verify Interface / Landscape matrix.
-- A40-001 · Continuity / Observation — Not started · Implement or audit inherited behaviour and verify Continuity / Observation.
-- A40-002 · Continuity / Accelerated — Not started · Implement or audit inherited behaviour and verify Continuity / Accelerated.
-- A40-003 · Continuity / Historical — Not started · Implement or audit inherited behaviour and verify Continuity / Historical.
-- A40-004 · Continuity / Evolutionary — Not started · Implement or audit inherited behaviour and verify Continuity / Evolutionary.
-- A40-005 · Continuity / Geological — Not started · Implement or audit inherited behaviour and verify Continuity / Geological.
-- A40-006 · Continuity / Custom jumps — Not started · Implement or audit inherited behaviour and verify Continuity / Custom jumps.
-- A40-007 · Continuity / Million-year model — Not started · Implement or audit inherited behaviour and verify Continuity / Million-year model.
-- A40-008 · Continuity / Immortal continuity — Not started · Implement or audit inherited behaviour and verify Continuity / Immortal continuity.
-- A40-009 · Continuity / Extraordinary continuity — Not started · Implement or audit inherited behaviour and verify Continuity / Extraordinary continuity.
-- A40-010 · Continuity / Family continuity — Not started · Implement or audit inherited behaviour and verify Continuity / Family continuity.
-- A40-011 · Continuity / Figures — Not started · Implement or audit inherited behaviour and verify Continuity / Figures.
-- A40-012 · Continuity / Religion — Not started · Implement or audit inherited behaviour and verify Continuity / Religion.
-- A40-013 · Continuity / Orders — Not started · Implement or audit inherited behaviour and verify Continuity / Orders.
-- A40-014 · Continuity / Monuments — Not started · Implement or audit inherited behaviour and verify Continuity / Monuments.
-- A40-015 · Continuity / Artefacts — Not started · Implement or audit inherited behaviour and verify Continuity / Artefacts.
-- A40-016 · Continuity / Discoveries — Not started · Implement or audit inherited behaviour and verify Continuity / Discoveries.
-- A40-017 · Continuity / Off-world societies — Not started · Implement or audit inherited behaviour and verify Continuity / Off-world societies.
-- A40-018 · Continuity / Records — Not started · Implement or audit inherited behaviour and verify Continuity / Records.
-- A40-019 · Continuity / Checkpoints — Not started · Implement or audit inherited behaviour and verify Continuity / Checkpoints.
-- A40-020 · Continuity / Time-lapse — Not started · Implement or audit inherited behaviour and verify Continuity / Time-lapse.
-- A40-021 · Continuity / Comparison — Not started · Implement or audit inherited behaviour and verify Continuity / Comparison.
-- A40-022 · Continuity / App switching — Not started · Implement or audit inherited behaviour and verify Continuity / App switching.
-- A40-023 · Continuity / Suspension recovery — Not started · Implement or audit inherited behaviour and verify Continuity / Suspension recovery.
-- A40-024 · Continuity / Logical catch-up — Not started · Implement or audit inherited behaviour and verify Continuity / Logical catch-up.
-- A40-025 · Continuity / Idempotency — Not started · Implement or audit inherited behaviour and verify Continuity / Idempotency.
-- A40-026 · Continuity / Away summary — Not started · Implement or audit inherited behaviour and verify Continuity / Away summary.
-- A40-027 · Continuity / Selectable events — Not started · Implement or audit inherited behaviour and verify Continuity / Selectable events.
-- A40-028 · Continuity / Visual evidence — Not started · Implement or audit inherited behaviour and verify Continuity / Visual evidence.
-- A41-001 · Performance / Genesis repository — Not started · Implement or audit inherited behaviour and verify Performance / Genesis repository.
-- A41-002 · Performance / Pages — Not started · Implement or audit inherited behaviour and verify Performance / Pages.
-- A41-003 · Performance / Standard runners — Not started · Implement or audit inherited behaviour and verify Performance / Standard runners.
-- A41-004 · Performance / Local computation — Not started · Implement or audit inherited behaviour and verify Performance / Local computation.
-- A41-005 · Performance / IndexedDB — Not started · Implement or audit inherited behaviour and verify Performance / IndexedDB.
-- A41-006 · Performance / Portable saves — Not started · Implement or audit inherited behaviour and verify Performance / Portable saves.
-- A41-007 · Performance / Mobile ownership — Not started · Implement or audit inherited behaviour and verify Performance / Mobile ownership.
-- A41-008 · Performance / Benchmark — Not started · Implement or audit inherited behaviour and verify Performance / Benchmark.
-- A41-009 · Performance / No paid APIs — Not started · Implement or audit inherited behaviour and verify Performance / No paid APIs.
-- A41-010 · Performance / No inference — Not started · Implement or audit inherited behaviour and verify Performance / No inference.
-- A41-011 · Performance / No paid hosting — Not started · Implement or audit inherited behaviour and verify Performance / No paid hosting.
-- A41-012 · Performance / No paid assets — Not started · Implement or audit inherited behaviour and verify Performance / No paid assets.
-- A41-013 · Performance / No paid servers — Not started · Implement or audit inherited behaviour and verify Performance / No paid servers.
-- A41-014 · Performance / No billing — Not started · Implement or audit inherited behaviour and verify Performance / No billing.
-- A41-015 · Performance / No paid rendering — Not started · Implement or audit inherited behaviour and verify Performance / No paid rendering.
-- A41-016 · Performance / No subscriptions — Not started · Implement or audit inherited behaviour and verify Performance / No subscriptions.
-- A41-017 · Performance / No unrelated changes — Not started · Implement or audit inherited behaviour and verify Performance / No unrelated changes.
-- A41-018 · Performance / Workers — Not started · Implement or audit inherited behaviour and verify Performance / Workers.
-- A41-019 · Performance / Data orientation — Not started · Implement or audit inherited behaviour and verify Performance / Data orientation.
-- A41-020 · Performance / Spatial indexing — Not started · Implement or audit inherited behaviour and verify Performance / Spatial indexing.
-- A41-021 · Performance / Bounded intelligence — Not started · Implement or audit inherited behaviour and verify Performance / Bounded intelligence.
-- A41-022 · Performance / Cohorts — Not started · Implement or audit inherited behaviour and verify Performance / Cohorts.
-- A41-023 · Performance / Typed arrays — Not started · Implement or audit inherited behaviour and verify Performance / Typed arrays.
-- A41-024 · Performance / GPU instancing — Not started · Implement or audit inherited behaviour and verify Performance / GPU instancing.
-- A41-025 · Performance / Shared geometry — Not started · Implement or audit inherited behaviour and verify Performance / Shared geometry.
-- A41-026 · Performance / Animation LOD — Not started · Implement or audit inherited behaviour and verify Performance / Animation LOD.
-- A41-027 · Performance / Building LOD — Not started · Implement or audit inherited behaviour and verify Performance / Building LOD.
-- A41-028 · Performance / Adaptive resolution — Not started · Implement or audit inherited behaviour and verify Performance / Adaptive resolution.
-- A41-029 · Performance / Incremental updates — Not started · Implement or audit inherited behaviour and verify Performance / Incremental updates.
-- A41-030 · Performance / Bounded archives — Not started · Implement or audit inherited behaviour and verify Performance / Bounded archives.
-- A41-031 · Performance / Memory control — Not started · Implement or audit inherited behaviour and verify Performance / Memory control.
-- A41-032 · Performance / 60 FPS — Not started · Implement or audit inherited behaviour and verify Performance / 60 FPS.
-- A41-033 · Performance / 30 FPS — Not started · Implement or audit inherited behaviour and verify Performance / 30 FPS.
-- A41-034 · Performance / High ceiling — Not started · Implement or audit inherited behaviour and verify Performance / High ceiling.
-- A41-035 · Performance / Device-neutral quality — Not started · Implement or audit inherited behaviour and verify Performance / Device-neutral quality.
-- A41-036 · Performance / Crisp UI — Not started · Implement or audit inherited behaviour and verify Performance / Crisp UI.
-- A41-037 · Performance / Accurate reporting — Not started · Implement or audit inherited behaviour and verify Performance / Accurate reporting.
-- A42-001 · Integration / Ordinary citizen becomes immortal — Not started · Implement or audit inherited behaviour and verify Integration / Ordinary citizen becomes immortal.
-- A42-002 · Integration / Giant size and navigation — Not started · Implement or audit inherited behaviour and verify Integration / Giant size and navigation.
-- A42-003 · Integration / Flight crosses terrain — Not started · Implement or audit inherited behaviour and verify Integration / Flight crosses terrain.
-- A42-004 · Integration / Autonomous power use — Not started · Implement or audit inherited behaviour and verify Integration / Autonomous power use.
-- A42-005 · Integration / Witness memory — Not started · Implement or audit inherited behaviour and verify Integration / Witness memory.
-- A42-006 · Integration / Social transmission — Not started · Implement or audit inherited behaviour and verify Integration / Social transmission.
-- A42-007 · Integration / Different interpretations — Not started · Implement or audit inherited behaviour and verify Integration / Different interpretations.
-- A42-008 · Integration / Belief formation — Not started · Implement or audit inherited behaviour and verify Integration / Belief formation.
-- A42-009 · Integration / Statue commission — Not started · Implement or audit inherited behaviour and verify Integration / Statue commission.
-- A42-010 · Integration / Correct likeness — Not started · Implement or audit inherited behaviour and verify Integration / Correct likeness.
-- A42-011 · Integration / Magical group — Not started · Implement or audit inherited behaviour and verify Integration / Magical group.
-- A42-012 · Integration / Magic study — Not started · Implement or audit inherited behaviour and verify Integration / Magic study.
-- A42-013 · Integration / Group assistance — Not started · Implement or audit inherited behaviour and verify Integration / Group assistance.
-- A42-014 · Integration / Hostile ambitions — Not started · Implement or audit inherited behaviour and verify Integration / Hostile ambitions.
-- A42-015 · Integration / Academy teaching — Not started · Implement or audit inherited behaviour and verify Integration / Academy teaching.
-- A42-016 · Integration / Adult relationship — Not started · Implement or audit inherited behaviour and verify Integration / Adult relationship.
-- A42-017 · Integration / Child raising — Not started · Implement or audit inherited behaviour and verify Integration / Child raising.
-- A42-018 · Integration / Trait inheritance — Not started · Implement or audit inherited behaviour and verify Integration / Trait inheritance.
-- A42-019 · Integration / Death — Not started · Implement or audit inherited behaviour and verify Integration / Death.
-- A42-020 · Integration / Grief and funeral — Not started · Implement or audit inherited behaviour and verify Integration / Grief and funeral.
-- A42-021 · Integration / Identifiable grave — Not started · Implement or audit inherited behaviour and verify Integration / Identifiable grave.
-- A42-022 · Integration / Undead emergence — Not started · Implement or audit inherited behaviour and verify Integration / Undead emergence.
-- A42-023 · Integration / Community response — Not started · Implement or audit inherited behaviour and verify Integration / Community response.
-- A42-024 · Integration / Fictional illness care — Not started · Implement or audit inherited behaviour and verify Integration / Fictional illness care.
-- A42-025 · Integration / Medical progress — Not started · Implement or audit inherited behaviour and verify Integration / Medical progress.
-- A42-026 · Integration / Artefact transfer — Not started · Implement or audit inherited behaviour and verify Integration / Artefact transfer.
-- A42-027 · Integration / Monument survival — Not started · Implement or audit inherited behaviour and verify Integration / Monument survival.
-- A42-028 · Integration / Visual diversity — Not started · Implement or audit inherited behaviour and verify Integration / Visual diversity.
-- A42-029 · Integration / Animated battle — Not started · Implement or audit inherited behaviour and verify Integration / Animated battle.
-- A42-030 · Integration / Observable trade — Not started · Implement or audit inherited behaviour and verify Integration / Observable trade.
-- A42-031 · Integration / Wildlife avoidance — Not started · Implement or audit inherited behaviour and verify Integration / Wildlife avoidance.
-- A42-032 · Integration / Marine ecosystem — Not started · Implement or audit inherited behaviour and verify Integration / Marine ecosystem.
-- A42-033 · Integration / Technology infrastructure — Not started · Implement or audit inherited behaviour and verify Integration / Technology infrastructure.
-- A42-034 · Integration / Launch — Not started · Implement or audit inherited behaviour and verify Integration / Launch.
-- A42-035 · Integration / Off-world settlement — Not started · Implement or audit inherited behaviour and verify Integration / Off-world settlement.
-- A42-036 · Integration / Possess and release — Not started · Implement or audit inherited behaviour and verify Integration / Possess and release.
-- A42-037 · Integration / Terrain manipulation — Not started · Implement or audit inherited behaviour and verify Integration / Terrain manipulation.
-- A42-038 · Integration / Immortal millennium — Not started · Implement or audit inherited behaviour and verify Integration / Immortal millennium.
-- A42-039 · Integration / Consistent family tree — Not started · Implement or audit inherited behaviour and verify Integration / Consistent family tree.
-- A42-040 · Integration / Divergent branches — Not started · Implement or audit inherited behaviour and verify Integration / Divergent branches.
-- A42-041 · Integration / Once-only catch-up — Not started · Implement or audit inherited behaviour and verify Integration / Once-only catch-up.
-- A42-042 · Integration / Old saves — Not started · Implement or audit inherited behaviour and verify Integration / Old saves.
-- A42-043 · Integration / Mobile usability — Not started · Implement or audit inherited behaviour and verify Integration / Mobile usability.
-- A42-044 · Integration / Every enabled power — Not started · Implement or audit inherited behaviour and verify Integration / Every enabled power.
-- A42-045 · Integration / Unscripted presets — Not started · Implement or audit inherited behaviour and verify Integration / Unscripted presets.
-- A42-046 · Integration / Autonomous vs fixture labels — Not started · Implement or audit inherited behaviour and verify Integration / Autonomous vs fixture labels.
-- A42-047 · Integration / Success tests — Not started · Implement or audit inherited behaviour and verify Integration / Success tests.
-- A42-048 · Integration / Failure tests — Not started · Implement or audit inherited behaviour and verify Integration / Failure tests.
-- A43-001 · Visuals / Home — Not started · Implement or audit inherited behaviour and verify Visuals / Home.
-- A43-002 · Visuals / Toolbox — Not started · Implement or audit inherited behaviour and verify Visuals / Toolbox.
-- A43-003 · Visuals / Editor — Not started · Implement or audit inherited behaviour and verify Visuals / Editor.
-- A43-004 · Visuals / Normal person — Not started · Implement or audit inherited behaviour and verify Visuals / Normal person.
-- A43-005 · Visuals / Giant — Not started · Implement or audit inherited behaviour and verify Visuals / Giant.
-- A43-006 · Visuals / Flight — Not started · Implement or audit inherited behaviour and verify Visuals / Flight.
-- A43-007 · Visuals / Magic group — Not started · Implement or audit inherited behaviour and verify Visuals / Magic group.
-- A43-008 · Visuals / Academy — Not started · Implement or audit inherited behaviour and verify Visuals / Academy.
-- A43-009 · Visuals / Spell — Not started · Implement or audit inherited behaviour and verify Visuals / Spell.
-- A43-010 · Visuals / Healing — Not started · Implement or audit inherited behaviour and verify Visuals / Healing.
-- A43-011 · Visuals / Family gathering — Not started · Implement or audit inherited behaviour and verify Visuals / Family gathering.
-- A43-012 · Visuals / Wedding — Not started · Implement or audit inherited behaviour and verify Visuals / Wedding.
-- A43-013 · Visuals / Funeral — Not started · Implement or audit inherited behaviour and verify Visuals / Funeral.
-- A43-014 · Visuals / Cemetery — Not started · Implement or audit inherited behaviour and verify Visuals / Cemetery.
-- A43-015 · Visuals / Undead — Not started · Implement or audit inherited behaviour and verify Visuals / Undead.
-- A43-016 · Visuals / Statue construction — Not started · Implement or audit inherited behaviour and verify Visuals / Statue construction.
-- A43-017 · Visuals / Temple — Not started · Implement or audit inherited behaviour and verify Visuals / Temple.
-- A43-018 · Visuals / Different cities — Not started · Implement or audit inherited behaviour and verify Visuals / Different cities.
-- A43-019 · Visuals / Industry — Not started · Implement or audit inherited behaviour and verify Visuals / Industry.
-- A43-020 · Visuals / Modern skyline — Not started · Implement or audit inherited behaviour and verify Visuals / Modern skyline.
-- A43-021 · Visuals / Advanced city — Not started · Implement or audit inherited behaviour and verify Visuals / Advanced city.
-- A43-022 · Visuals / Fighting — Not started · Implement or audit inherited behaviour and verify Visuals / Fighting.
-- A43-023 · Visuals / Shipping — Not started · Implement or audit inherited behaviour and verify Visuals / Shipping.
-- A43-024 · Visuals / Underwater — Not started · Implement or audit inherited behaviour and verify Visuals / Underwater.
-- A43-025 · Visuals / Launch — Not started · Implement or audit inherited behaviour and verify Visuals / Launch.
-- A43-026 · Visuals / Colony — Not started · Implement or audit inherited behaviour and verify Visuals / Colony.
-- A43-027 · Visuals / Possession — Not started · Implement or audit inherited behaviour and verify Visuals / Possession.
-- A43-028 · Visuals / Lab — Not started · Implement or audit inherited behaviour and verify Visuals / Lab.
-- A43-029 · Visuals / Comparison — Not started · Implement or audit inherited behaviour and verify Visuals / Comparison.
-- A43-030 · Visuals / Gameplay recordings — Not started · Implement or audit inherited behaviour and verify Visuals / Gameplay recordings.
-- A43-031 · Visuals / Real captures — Not started · Implement or audit inherited behaviour and verify Visuals / Real captures.
-- A43-032 · Visuals / Visual iteration — Not started · Implement or audit inherited behaviour and verify Visuals / Visual iteration.
-- A43-033 · Visuals / Mobile review — Not started · Implement or audit inherited behaviour and verify Visuals / Mobile review.
-- A43-034 · Visuals / Separate payload — Not started · Implement or audit inherited behaviour and verify Visuals / Separate payload.
-- A44-001 · Organisation / Identity workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Identity workstream.
-- A44-002 · Organisation / Editor workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Editor workstream.
-- A44-003 · Organisation / Magic workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Magic workstream.
-- A44-004 · Organisation / Legacy workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Legacy workstream.
-- A44-005 · Organisation / Supernatural workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Supernatural workstream.
-- A44-006 · Organisation / Economy workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Economy workstream.
-- A44-007 · Organisation / Urban workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Urban workstream.
-- A44-008 · Organisation / Wildlife workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Wildlife workstream.
-- A44-009 · Organisation / Space workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Space workstream.
-- A44-010 · Organisation / Graphics workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Graphics workstream.
-- A44-011 · Organisation / UX workstream — Not started · Implement or audit inherited behaviour and verify Organisation / UX workstream.
-- A44-012 · Organisation / Integration workstream — Not started · Implement or audit inherited behaviour and verify Organisation / Integration workstream.
-- A44-013 · Organisation / Parallel specialists — Not started · Implement or audit inherited behaviour and verify Organisation / Parallel specialists.
-- A44-014 · Organisation / Shared contracts — Not started · Implement or audit inherited behaviour and verify Organisation / Shared contracts.
-- A44-015 · Organisation / Playable checkpoints — Not started · Implement or audit inherited behaviour and verify Organisation / Playable checkpoints.
-- A44-016 · Organisation / Integrated priority experience — Not started · Implement or audit inherited behaviour and verify Organisation / Integrated priority experience.
-- A45-001 · Release / Branch — Not started · Implement or audit inherited behaviour and verify Release / Branch.
-- A45-002 · Release / Production preservation — Not started · Implement or audit inherited behaviour and verify Release / Production preservation.
-- A45-003 · Release / Incremental commits — Not started · Implement or audit inherited behaviour and verify Release / Incremental commits.
-- A45-004 · Release / npm ci — Not started · Implement or audit inherited behaviour and verify Release / npm ci.
-- A45-005 · Release / Typecheck — Not started · Implement or audit inherited behaviour and verify Release / Typecheck.
-- A45-006 · Release / Lint — Not started · Implement or audit inherited behaviour and verify Release / Lint.
-- A45-007 · Release / Tests — Not started · Implement or audit inherited behaviour and verify Release / Tests.
-- A45-008 · Release / Build — Not started · Implement or audit inherited behaviour and verify Release / Build.
-- A45-009 · Release / Smoke — Not started · Implement or audit inherited behaviour and verify Release / Smoke.
-- A45-010 · Release / Historical scripts — Not started · Implement or audit inherited behaviour and verify Release / Historical scripts.
-- A45-011 · Release / Requirements verification — Not started · Implement or audit inherited behaviour and verify Release / Requirements verification.
-- A45-012 · Release / Browser visual QA — Not started · Implement or audit inherited behaviour and verify Release / Browser visual QA.
-- A45-013 · Release / Mobile tests — Not started · Implement or audit inherited behaviour and verify Release / Mobile tests.
-- A45-014 · Release / Save migration tests — Not started · Implement or audit inherited behaviour and verify Release / Save migration tests.
-- A45-015 · Release / Historical regression — Not started · Implement or audit inherited behaviour and verify Release / Historical regression.
-- A45-016 · Release / Resolve failures — Not started · Implement or audit inherited behaviour and verify Release / Resolve failures.
-- A45-017 · Release / Pull request — Not started · Implement or audit inherited behaviour and verify Release / Pull request.
-- A45-018 · Release / Review — Not started · Implement or audit inherited behaviour and verify Release / Review.
-- A45-019 · Release / Keep checks — Not started · Implement or audit inherited behaviour and verify Release / Keep checks.
-- A45-020 · Release / Honest scope — Not started · Implement or audit inherited behaviour and verify Release / Honest scope.
-- A45-021 · Release / Working checkpoints — Not started · Implement or audit inherited behaviour and verify Release / Working checkpoints.
-- A45-022 · Release / Validated merge — Not started · Implement or audit inherited behaviour and verify Release / Validated merge.
-- A45-023 · Release / Branch protections — Not started · Implement or audit inherited behaviour and verify Release / Branch protections.
-- A45-024 · Release / Pages deploy — Not started · Implement or audit inherited behaviour and verify Release / Pages deploy.
-- A45-025 · Release / Production URL — Not started · Implement or audit inherited behaviour and verify Release / Production URL.
-- A45-026 · Release / Live renderer — Not started · Implement or audit inherited behaviour and verify Release / Live renderer.
-- A45-027 · Release / Live worker — Not started · Implement or audit inherited behaviour and verify Release / Live worker.
-- A45-028 · Release / Live migrations — Not started · Implement or audit inherited behaviour and verify Release / Live migrations.
-- A45-029 · Release / Live powers — Not started · Implement or audit inherited behaviour and verify Release / Live powers.
-- A45-030 · Release / Live controls — Not started · Implement or audit inherited behaviour and verify Release / Live controls.
-- A45-031 · Release / Live version — Not started · Implement or audit inherited behaviour and verify Release / Live version.
-- A46-001 · Delivery / Total — Not started · Implement or audit inherited behaviour and verify Delivery / Total.
-- A46-002 · Delivery / Verified — Not started · Implement or audit inherited behaviour and verify Delivery / Verified.
-- A46-003 · Delivery / Outstanding — Not started · Implement or audit inherited behaviour and verify Delivery / Outstanding.
-- A46-004 · Delivery / By subsystem — Not started · Implement or audit inherited behaviour and verify Delivery / By subsystem.
-- A46-005 · Delivery / Exact gaps — Not started · Implement or audit inherited behaviour and verify Delivery / Exact gaps.
-- A46-006 · Delivery / Implementation references — Not started · Implement or audit inherited behaviour and verify Delivery / Implementation references.
-- A46-007 · Delivery / Tests — Not started · Implement or audit inherited behaviour and verify Delivery / Tests.
-- A46-008 · Delivery / Images — Not started · Implement or audit inherited behaviour and verify Delivery / Images.
-- A46-009 · Delivery / Recordings — Not started · Implement or audit inherited behaviour and verify Delivery / Recordings.
-- A46-010 · Delivery / Character walkthrough — Not started · Implement or audit inherited behaviour and verify Delivery / Character walkthrough.
-- A46-011 · Delivery / Society walkthrough — Not started · Implement or audit inherited behaviour and verify Delivery / Society walkthrough.
-- A46-012 · Delivery / Family walkthrough — Not started · Implement or audit inherited behaviour and verify Delivery / Family walkthrough.
-- A46-013 · Delivery / Supernatural walkthrough — Not started · Implement or audit inherited behaviour and verify Delivery / Supernatural walkthrough.
-- A46-014 · Delivery / Continuity — Not started · Implement or audit inherited behaviour and verify Delivery / Continuity.
-- A46-015 · Delivery / Device performance — Not started · Implement or audit inherited behaviour and verify Delivery / Device performance.
-- A46-016 · Delivery / Branch — Not started · Implement or audit inherited behaviour and verify Delivery / Branch.
-- A46-017 · Delivery / PR — Not started · Implement or audit inherited behaviour and verify Delivery / PR.
-- A46-018 · Delivery / Deployment — Not started · Implement or audit inherited behaviour and verify Delivery / Deployment.
-- A46-019 · Delivery / Live URL — Not started · Implement or audit inherited behaviour and verify Delivery / Live URL.
-- A46-020 · Delivery / Limits — Not started · Implement or audit inherited behaviour and verify Delivery / Limits.
-- A46-021 · Delivery / Costs — Not started · Implement or audit inherited behaviour and verify Delivery / Costs.
-- A46-022 · Delivery / Honest status — Not started · Implement or audit inherited behaviour and verify Delivery / Honest status.
+- A01-001 · Contract / Leaf register — In progress · Audit Leaf register against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-003 · Contract / Requirements guide — In progress · Audit Requirements guide against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-005 · Contract / Validation — In progress · Audit Validation against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-008 · Contract / Per-leaf experience — In progress · Audit Per-leaf experience against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-009 · Contract / Dependencies — In progress · Audit Dependencies against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-010 · Contract / Source references — In progress · Audit Source references against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-011 · Contract / Simulation criteria — In progress · Audit Simulation criteria against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-012 · Contract / Representation criteria — In progress · Audit Representation criteria against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-013 · Contract / Animation criteria — In progress · Audit Animation criteria against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-014 · Contract / Interaction criteria — In progress · Audit Interaction criteria against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-015 · Contract / Persistence criteria — In progress · Audit Persistence criteria against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-016 · Contract / Test references — In progress · Audit Test references against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-017 · Contract / Visual references — In progress · Audit Visual references against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-034 · Contract / No superficial completions — In progress · Audit No superficial completions against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A01-036 · Contract / Next action — In progress · Audit Next action against the owner wording and remaining open playtests. Presence checks alone cannot establish playability.
+- A02-001 · Loop / Autonomous societies — In progress · Confirm Autonomous societies as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-002 · Loop / Biological inheritance — In progress · Confirm Biological inheritance as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-003 · Loop / Adaptation — In progress · Confirm Adaptation as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-004 · Loop / Evolutionary divergence — In progress · Confirm Evolutionary divergence as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-005 · Loop / Ecological competition — In progress · Confirm Ecological competition as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-006 · Loop / Behaviour development — In progress · Confirm Behaviour development as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-007 · Loop / Persistent lives — In progress · Confirm Persistent lives as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-008 · Loop / Families — In progress · Confirm Families as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-009 · Loop / Organisations — In progress · Confirm Organisations as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-010 · Loop / Politics — In progress · Confirm Politics as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-011 · Loop / Religion — In progress · Confirm Religion as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-012 · Loop / Economies — In progress · Confirm Economies as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-013 · Loop / Discoveries — In progress · Confirm Discoveries as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-014 · Loop / Supernatural phenomena — In progress · Confirm Supernatural phenomena as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-015 · Loop / Historical consequences — In progress · Confirm Historical consequences as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-016 · Loop / Observation — In progress · Confirm Observation as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-017 · Loop / Exploration — In progress · Confirm Exploration as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-018 · Loop / Experiments — In progress · Confirm Experiments as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-019 · Loop / Divine manipulation — In progress · Confirm Divine manipulation as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-020 · Loop / Create world — In progress · Confirm Create world as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-021 · Loop / Discover events — In progress · Confirm Discover events as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-022 · Loop / Modify individuals — In progress · Confirm Modify individuals as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-023 · Loop / Modify environments — In progress · Confirm Modify environments as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-024 · Loop / Observe reactions — In progress · Confirm Observe reactions as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-025 · Loop / Unscripted consequences — In progress · Confirm Unscripted consequences as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-026 · Loop / Investigate history — In progress · Confirm Investigate history as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-027 · Loop / Repeated interventions — In progress · Confirm Repeated interventions as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-028 · Loop / Branch — In progress · Confirm Branch as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-029 · Loop / Compare — In progress · Confirm Compare as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-030 · Loop / Autonomous play — In progress · Confirm Autonomous play as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-031 · Loop / Interactive play — In progress · Confirm Interactive play as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A02-032 · Loop / Replayability — In progress · Confirm Replayability as a connected experience across multiple original and branched worlds, including a failed attempt.
+- A03-001 · Research / Research attachment — Not started · Review Research attachment at the level of general mechanics and document a distinct design decision.
+- A03-002 · Research / WorldBox inspiration — Not started · Review WorldBox inspiration at the level of general mechanics and document a distinct design decision.
+- A03-003 · Research / Black and White — Not started · Review Black and White at the level of general mechanics and document a distinct design decision.
+- A03-004 · Research / The Sims — Not started · Review The Sims at the level of general mechanics and document a distinct design decision.
+- A03-005 · Research / Spore — Not started · Review Spore at the level of general mechanics and document a distinct design decision.
+- A03-006 · Research / Dwarf Fortress — In progress · Record how the general design principle was evaluated during play.
+- A03-007 · Research / RimWorld — In progress · Record how the general design principle was evaluated during play.
+- A03-008 · Research / Crusader Kings — Not started · Review Crusader Kings at the level of general mechanics and document a distinct design decision.
+- A03-009 · Research / Civilization — Not started · Review Civilization at the level of general mechanics and document a distinct design decision.
+- A03-010 · Research / Stellaris — Not started · Review Stellaris at the level of general mechanics and document a distinct design decision.
+- A03-011 · Research / Cities Skylines — Not started · Review Cities Skylines at the level of general mechanics and document a distinct design decision.
+- A03-012 · Research / The Sapling — Not started · Review The Sapling at the level of general mechanics and document a distinct design decision.
+- A03-013 · Research / Universe Sandbox — Not started · Review Universe Sandbox at the level of general mechanics and document a distinct design decision.
+- A03-014 · Research / SimEarth — Not started · Review SimEarth at the level of general mechanics and document a distinct design decision.
+- A03-015 · Research / Age of Empires — Not started · Review Age of Empires at the level of general mechanics and document a distinct design decision.
+- A03-016 · Research / Populous — Not started · Review Populous at the level of general mechanics and document a distinct design decision.
+- A03-017 · Research / Anno — Not started · Review Anno at the level of general mechanics and document a distinct design decision.
+- A03-018 · Research / Godus — Not started · Review Godus at the level of general mechanics and document a distinct design decision.
+- A03-019 · Research / Original mechanics — In progress · Assess original original mechanics throughout the remaining systems.
+- A03-020 · Research / Original creatures — In progress · Assess original original creatures throughout the remaining systems.
+- A03-021 · Research / Original abilities — In progress · Assess original original abilities throughout the remaining systems.
+- A03-022 · Research / Original art — In progress · Assess original original art throughout the remaining systems.
+- A03-023 · Research / Original architecture — In progress · Assess original original architecture throughout the remaining systems.
+- A03-024 · Research / Original cultures — In progress · Assess original original cultures throughout the remaining systems.
+- A03-025 · Research / Original environments — In progress · Assess original original environments throughout the remaining systems.
+- A03-026 · Research / Additional emergent mechanic — In progress · Assess original additional emergent mechanic throughout the remaining systems.
+- A04-001 · Regression / Inspect repository — Implemented, unverified · Inspect repository — Retain a baseline tree and commit audit alongside this release.
+- A04-002 · Regression / Inspect production — Implemented, unverified · Inspect production — Recheck the newly published build against its tested hash.
+- A04-003 · Regression / Review Phase 0 — Implemented, unverified · Review Phase 0 — Archive a linked audit of the prior acceptance matrix.
+- A04-004 · Regression / Review Phase 1 — Implemented, unverified · Review Phase 1 — Archive a linked audit of the prior acceptance matrix.
+- A04-005 · Regression / Review Phase 2 — Implemented, unverified · Review Phase 2 — Archive a linked audit of the prior acceptance matrix.
+- A04-006 · Regression / Review Phase 3 — Implemented, unverified · Review Phase 3 — Archive a linked audit of the prior acceptance matrix.
+- A04-007 · Regression / Review Phase 4 — Implemented, unverified · Review Phase 4 — Archive a linked audit of the prior acceptance matrix.
+- A04-008 · Regression / Known limitations — Implemented, unverified · Known limitations — Refresh open issues after release testing.
+- A04-009 · Regression / Simulation review — Implemented, unverified · Simulation review — Attach a matching current-build observation.
+- A04-010 · Regression / Rendering review — Implemented, unverified · Rendering review — Recapture matched near and far frames after integration.
+- A04-011 · Regression / Worker review — Implemented, unverified · Worker review — Retain a browser trace through a worker swap.
+- A04-012 · Regression / Persistence review — Implemented, unverified · Persistence review — Verify original backup export and interruption recovery on the target device.
+- A04-013 · Regression / UI review — Requires physical-device validation · UI review — Confirm actual phone safe areas and gesture routing.
+- A04-014 · Regression / Genetics review — Implemented, unverified · Genetics review — Capture both generations in a live inspector.
+- A04-015 · Regression / Planning review — Implemented, unverified · Planning review — Trace blocked and recovered workers in a real session.
+- A04-016 · Regression / Society review — In progress · Society review — Measure inactivity after the last technology and district saturation.
+- A04-017 · Regression / History review — Implemented, unverified · History review — Capture the decline and its specific cause in the ledger.
+- A04-018 · Regression / Architecture review — In progress · Architecture review — Older urban captures show repeated blocks. Recheck the current generator.
+- A04-019 · Regression / Presentation review — In progress · Presentation review — Older urban captures show repeated blocks. Recheck the current generator.
+- A04-020 · Regression / Regression protection — Implemented, unverified · Regression protection — Repeat paired pre/post captures with current saves.
+- A04-021 · Regression / Millennium regression — Implemented, unverified · Millennium regression — Repeat paired pre/post captures with current saves.
+- A04-022 · Regression / Clan development loss — Implemented, unverified · Clan development loss — Repeat paired pre/post captures with current saves.
+- A04-023 · Regression / Infrastructure loss — Implemented, unverified · Infrastructure loss — Repeat paired pre/post captures with current saves.
+- A04-024 · Regression / Repetitive settlements — In progress · Repetitive settlements — Older urban captures show repeated blocks. Recheck the current generator.
+- A04-025 · Regression / Repetitive inhabitants — In progress · Repetitive inhabitants — Observe multiple completed work cycles without identical path loops.
+- A04-026 · Regression / Tech plateaus — In progress · Tech plateaus — Finite branches can saturate. Verify alternatives after saturation.
+- A04-027 · Regression / Invisible warfare — In progress · Invisible warfare — A stationary assembly does not verify engagement or retreat. Capture the full sequence.
+- A04-028 · Regression / Battle motion — In progress · Battle motion — A stationary assembly does not verify engagement or retreat. Capture the full sequence.
+- A04-029 · Regression / Urban wildlife — In progress · A herd can still be near an advancing front on an old snapshot. Re-test dense travel, new field expansion and unusual thirst overrides across several years.
+- A04-030 · Regression / Population discrepancies — Implemented, unverified · Population discrepancies — Compare simultaneous totals in the inspectors.
+- A04-031 · Regression / Repetitive climate notifications — In progress · Repetitive climate notifications — Measure recurrence and suppression during extended drought.
+- A04-032 · Regression / Civic stagnation — In progress · Civic stagnation — Measure inactivity after the last technology and district saturation.
+- A04-033 · Regression / Inaccessible buildings — In progress · Inaccessible buildings — Check access after coastal construction and infill.
+- A04-034 · Regression / Stuck citizens — Implemented, unverified · Stuck citizens — Trace blocked and recovered workers in a real session.
+- A04-035 · Regression / Hidden accelerated activity — In progress · Hidden accelerated activity — Check missed short events under sustained maximum speed.
+- A04-036 · Regression / Camera framing — Requires physical-device validation · Camera framing — Test occlusion and usable viewport on S26 Ultra.
+- A04-037 · Regression / Information navigation — Requires physical-device validation · Information navigation — Confirm actual phone safe areas and gesture routing.
+- A04-038 · Regression / Supported saves — Implemented, unverified · Supported saves — Verify original backup export and interruption recovery on the target device.
+- A04-039 · Regression / Versioned migration — Implemented, unverified · Versioned migration — Verify original backup export and interruption recovery on the target device.
+- A04-040 · Regression / Original backup — Implemented, unverified · Original backup — Verify original backup export and interruption recovery on the target device.
+- A04-041 · Regression / Protect only world — Implemented, unverified · Protect only world — Verify original backup export and interruption recovery on the target device.
+- A04-042 · Regression / Historical identity — Implemented, unverified · Historical identity — Capture the decline and its specific cause in the ledger.
+- A04-043 · Regression / Discoveries — Implemented, unverified · Discoveries — Repeat paired pre/post captures with current saves.
+- A04-044 · Regression / Culture — In progress · Culture — Compare household beliefs and traditions after relocation.
+- A04-045 · Regression / Tracked identity — Implemented, unverified · Tracked identity — Capture the same subject before and after the jump.
+- A04-046 · Regression / Genuine collapse distinction — Implemented, unverified · Genuine collapse distinction — Capture the decline and its specific cause in the ledger.
+- A04-047 · Regression / Record causes — Implemented, unverified · Record causes — Capture the decline and its specific cause in the ledger.
+- A05-001 · Intelligence / Perception — Implemented, unverified · Perception — Frame known and unknown opportunities on the same seed.
+- A05-002 · Intelligence / Personal knowledge — Implemented, unverified · Personal knowledge — Frame known and unknown opportunities on the same seed.
+- A05-003 · Intelligence / Needs — Implemented, unverified · Needs — Capture competing plans and the winning reason.
+- A05-004 · Intelligence / Personality — In progress · Personality — Isolate each influence with matched trials.
+- A05-005 · Intelligence / Memories — Implemented, unverified · Memories — Show old and replacement memories after reload.
+- A05-006 · Intelligence / Relationships — In progress · Relationships — Isolate each influence with matched trials.
+- A05-007 · Intelligence / Beliefs — Implemented, unverified · Beliefs — Capture different responses by actual witnesses.
+- A05-008 · Intelligence / Emotions — In progress · Emotions — Isolate each influence with matched trials.
+- A05-009 · Intelligence / Goals — Implemented, unverified · Goals — Capture competing plans and the winning reason.
+- A05-010 · Intelligence / Planning — Implemented, unverified · Planning — Capture the sequence with actual resource debits.
+- A05-011 · Intelligence / Learning — Implemented, unverified · Learning — Publish paired learning views showing preference reversal.
+- A05-012 · Intelligence / Execution — Implemented, unverified · Execution — Capture plan interruption and inventory after recovery.
+- A05-013 · Intelligence / Reflection — Implemented, unverified · Reflection — Publish paired learning views showing preference reversal.
+- A05-014 · Intelligence / Adaptation — Implemented, unverified · Adaptation — Publish paired learning views showing preference reversal.
+- A05-015 · Intelligence / Utility — Implemented, unverified · Utility — Capture competing plans and the winning reason.
+- A05-016 · Intelligence / Bounded goal search — Implemented, unverified · Bounded goal search — Capture the sequence with actual resource debits.
+- A05-017 · Intelligence / Contextual learning — Implemented, unverified · Contextual learning — Publish paired learning views showing preference reversal.
+- A05-018 · Intelligence / Reinforcement — Implemented, unverified · Reinforcement — Publish paired learning views showing preference reversal.
+- A05-019 · Intelligence / Episodic memory — Implemented, unverified · Episodic memory — Show old and replacement memories after reload.
+- A05-020 · Intelligence / Social learning — Implemented, unverified · Social learning — Capture a recipient applying a transferred skill.
+- A05-021 · Intelligence / Shared knowledge — Implemented, unverified · Shared knowledge — Capture a recipient applying a transferred skill.
+- A05-022 · Intelligence / Cooperation — Implemented, unverified · Cooperation — Capture a recipient applying a transferred skill.
+- A05-023 · Intelligence / Probabilistic choices — Implemented, unverified · Probabilistic choices — Capture competing plans and the winning reason.
+- A05-024 · Intelligence / Varied plans — Implemented, unverified · Varied plans — Capture competing plans and the winning reason.
+- A05-025 · Intelligence / Preconditions — Implemented, unverified · Preconditions — Capture the sequence with actual resource debits.
+- A05-026 · Intelligence / Action costs — Implemented, unverified · Action costs — Capture the sequence with actual resource debits.
+- A05-027 · Intelligence / Expected effects — Implemented, unverified · Expected effects — Capture the sequence with actual resource debits.
+- A05-028 · Intelligence / Locations — Implemented, unverified · Locations — Frame known and unknown opportunities on the same seed.
+- A05-029 · Intelligence / Requirements — Implemented, unverified · Requirements — Capture the sequence with actual resource debits.
+- A05-030 · Intelligence / Failure conditions — Implemented, unverified · Failure conditions — Capture plan interruption and inventory after recovery.
+- A05-031 · Intelligence / Outcomes — Implemented, unverified · Outcomes — Capture plan interruption and inventory after recovery.
+- A05-032 · Intelligence / Animation bindings — Implemented, unverified · Animation bindings — Check multiple occupations and transition frames.
+- A05-033 · Intelligence / Action composition — Implemented, unverified · Action composition — Capture the sequence with actual resource debits.
+- A05-034 · Intelligence / Replanning — Implemented, unverified · Replanning — Capture plan interruption and inventory after recovery.
+- A05-035 · Intelligence / Local knowledge — Implemented, unverified · Local knowledge — Frame known and unknown opportunities on the same seed.
+- A05-036 · Intelligence / Communication — Implemented, unverified · Communication — Capture a recipient applying a transferred skill.
+- A05-037 · Intelligence / Learned choice change — Implemented, unverified · Learned choice change — Publish paired learning views showing preference reversal.
+- A05-038 · Intelligence / Learning ablation — Implemented, unverified · Learning ablation — Publish paired learning views showing preference reversal.
+- A05-039 · Intelligence / Truthful intelligence scope — Implemented, unverified · Truthful intelligence scope — Review the current inspector against the bounded planner.
+- A06-006 · Individuals / Biological appearance — Implemented, unverified · Biological appearance — Check parent-to-child appearance and each power in the inspector.
+- A06-007 · Individuals / Personality — Implemented, unverified · Personality — Check individual changes in Story and compare personalities under the same pressure.
+- A06-009 · Individuals / Siblings — Implemented, unverified · Siblings — Check sibling links across households and after restoration.
+- A06-012 · Individuals / Birthplace — In progress · Birthplace — Home and society use current cohort data. Verify relocated households and distinguish founder census from birth.
+- A06-013 · Individuals / Residence — In progress · Residence — Home and society use current cohort data. Verify relocated households and distinguish founder census from birth.
+- A06-014 · Individuals / Citizenship — In progress · Citizenship — Home and society use current cohort data. Verify relocated households and distinguish founder census from birth.
+- A06-015 · Individuals / Clan — In progress · Clan — Home and society use current cohort data. Verify relocated households and distinguish founder census from birth.
+- A06-016 · Individuals / Culture — Implemented, unverified · Culture — Check individual changes in Story and compare personalities under the same pressure.
+- A06-017 · Individuals / Occupation — Implemented, unverified · Occupation — Check plan transitions and occupational changes in the live inspector.
+- A06-018 · Individuals / Education — Implemented, unverified · Education — Check tuition with and without a school on screen.
+- A06-019 · Individuals / Skills — Implemented, unverified · Skills — Check individual changes in Story and compare personalities under the same pressure.
+- A06-020 · Individuals / Memories — Implemented, unverified · Memories — Check individual changes in Story and compare personalities under the same pressure.
+- A06-021 · Individuals / Experiences — Implemented, unverified · Experiences — Check individual changes in Story and compare personalities under the same pressure.
+- A06-022 · Individuals / Wealth — Implemented, unverified · Wealth — Check the heir’s displayed balance after an estate transfer.
+- A06-023 · Individuals / Possessions — Not started · No dedicated implementation or validation for possessions.
+- A06-024 · Individuals / Ambitions — Implemented, unverified · Ambitions — Check individual changes in Story and compare personalities under the same pressure.
+- A06-025 · Individuals / Friendships — In progress · Friendships — Inspect a pair progressing from acquaintances to friends or a strained bond, then compare later choices.
+- A06-026 · Individuals / Rivalries — In progress · Rivalries — Inspect a pair progressing from acquaintances to friends or a strained bond, then compare later choices.
+- A06-027 · Individuals / Beliefs — Implemented, unverified · Beliefs — Check individual changes in Story and compare personalities under the same pressure.
+- A06-028 · Individuals / Reputation — Implemented, unverified · Reputation — Check individual changes in Story and compare personalities under the same pressure.
+- A06-029 · Individuals / Current objective — Implemented, unverified · Current objective — Check plan transitions and occupational changes in the live inspector.
+- A06-030 · Individuals / Current plan — Implemented, unverified · Current plan — Check plan transitions and occupational changes in the live inspector.
+- A06-031 · Individuals / Special traits — Implemented, unverified · Special traits — Check parent-to-child appearance and each power in the inspector.
+- A06-032 · Individuals / Supernatural abilities — Implemented, unverified · Supernatural abilities — Check parent-to-child appearance and each power in the inspector.
+- A06-033 · Individuals / Historical achievements — Implemented, unverified · Historical achievements — Check individual changes in Story and compare personalities under the same pressure.
+- A06-035 · Individuals / Tracked and extraordinary identity through aggregation — In progress · Tracked and extraordinary identity through aggregation — Stress tracked identities through migration, extended catch-up and archive pressure.
+- A06-036 · Individuals / Identity across camera movement — In progress · Identity across camera movement — Stress tracked identities through migration, extended catch-up and archive pressure.
+- A06-037 · Individuals / Identity across jumps — In progress · Identity across jumps — Stress tracked identities through migration, extended catch-up and archive pressure.
+- A06-038 · Individuals / Identity across catch-up — In progress · Identity across catch-up — Stress tracked identities through migration, extended catch-up and archive pressure.
+- A06-039 · Individuals / Identity through relocation — In progress · Identity through relocation — Stress tracked identities through migration, extended catch-up and archive pressure.
+- A06-041 · Individuals / Honest temporary crowd labelling — Implemented, unverified · Honest temporary crowd labelling — Check the cohort disclosure on both panels at the smallest landscape width.
+- A07-001 · Personality / Curiosity — In progress · Curiosity — Separate inherited capacities from situational decisions and compare matched adults.
+- A07-002 · Personality / Ambition — In progress · Ambition — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-003 · Personality / Courage — In progress · Courage — Separate inherited capacities from situational decisions and compare matched adults.
+- A07-004 · Personality / Fearfulness — In progress · Fearfulness — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-005 · Personality / Compassion — In progress · Compassion — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-006 · Personality / Loyalty — In progress · Loyalty — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-007 · Personality / Creativity — Not started · No dedicated implementation or validation for creativity.
+- A07-008 · Personality / Sociability — In progress · Sociability — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-009 · Personality / Independence — Not started · No dedicated implementation or validation for independence.
+- A07-010 · Personality / Intelligence — In progress · Intelligence — Separate inherited capacities from situational decisions and compare matched adults.
+- A07-011 · Personality / Patience — Not started · No dedicated implementation or validation for patience.
+- A07-012 · Personality / Generosity — Not started · No dedicated implementation or validation for generosity.
+- A07-013 · Personality / Jealousy — Not started · No dedicated implementation or validation for jealousy.
+- A07-014 · Personality / Confidence — In progress · Confidence — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-015 · Personality / Risk tolerance — In progress · Risk tolerance — Separate inherited capacities from situational decisions and compare matched adults.
+- A07-016 · Personality / Leadership — In progress · Leadership — Separate inherited capacities from situational decisions and compare matched adults.
+- A07-017 · Personality / Revenge — Not started · No dedicated implementation or validation for revenge.
+- A07-018 · Personality / Forgiveness — Not started · No dedicated implementation or validation for forgiveness.
+- A07-019 · Personality / Recognition seeking — Not started · No dedicated implementation or validation for recognition seeking.
+- A07-020 · Personality / Knowledge seeking — Not started · No dedicated implementation or validation for knowledge seeking.
+- A07-021 · Personality / Supernatural interest — Not started · No dedicated implementation or validation for supernatural interest.
+- A07-022 · Personality / Happiness — Not started · No dedicated implementation or validation for happiness.
+- A07-023 · Personality / Sadness — In progress · Sadness — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-025 · Personality / Anger — Not started · No dedicated implementation or validation for anger.
+- A07-026 · Personality / Hope — In progress · Hope — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-027 · Personality / Fear — In progress · Fear — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-028 · Personality / Affection — In progress · Affection — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-029 · Personality / Loneliness — In progress · Loneliness — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-030 · Personality / Gratitude — In progress · Gratitude — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-031 · Personality / Awe — Not started · No dedicated implementation or validation for awe.
+- A07-032 · Personality / Suspicion — Not started · No dedicated implementation or validation for suspicion.
+- A07-033 · Personality / Pride — Not started · No dedicated implementation or validation for pride.
+- A07-034 · Personality / Emotion-driven choices — In progress · Emotion-driven choices — Verify plan change attributed to emotion in the live inspector.
+- A07-035 · Personality / Emotion-driven relationships — In progress · Emotion-driven relationships — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-036 · Personality / Experience effects — In progress · Experience effects — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A07-037 · Personality / Emotional recovery — In progress · Emotional recovery — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-038 · Personality / Seeking support — In progress · Seeking support — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-039 · Personality / Remembrance — Implemented, unverified · Remembrance — Check a relative returning on an anniversary after a save.
+- A07-040 · Personality / Gratitude to benefactors — In progress · Gratitude to benefactors — Compare individual emotional recovery and the next action under controlled conditions.
+- A07-041 · Personality / Varied reactions — In progress · Varied reactions — Isolate the trait’s contribution to a choice in controlled pairs and capture the resulting change.
+- A08-002 · Families / Friendship — In progress · Friendship — Trust and affection exist. Distinguish enduring friendship and love from partnership eligibility.
+- A08-004 · Families / Love — In progress · Love — Trust and affection exist. Distinguish enduring friendship and love from partnership eligibility.
+- A08-006 · Families / Cultural marriages — Implemented, unverified · Cultural marriages — Check the ritual wedding variant separately from the ordinary household gathering.
+- A08-010 · Families / Teaching children — Implemented, unverified · Teaching children — Check the corresponding life stage or transition on screen, including after reload.
+- A08-011 · Families / Adoption — In progress · Adoption — Guardians can assume care. Formal adoption and revised kinship links remain absent.
+- A08-012 · Families / Separation — Implemented, unverified · Separation — Check separation under pressure and a subsequent mutually accepted union.
+- A08-013 · Families / Remarriage — Implemented, unverified · Remarriage — Check separation under pressure and a subsequent mutually accepted union.
+- A08-014 · Families / Guardianship — Implemented, unverified · Guardianship — Check the corresponding life stage or transition on screen, including after reload.
+- A08-015 · Families / Multigenerational families — In progress · Multigenerational families — Link household choices to independent resources and test consequences across three generations.
+- A08-018 · Families / Infancy — Implemented, unverified · Infancy — Check the corresponding life stage or transition on screen, including after reload.
+- A08-019 · Families / Childhood — Implemented, unverified · Childhood — Check the corresponding life stage or transition on screen, including after reload.
+- A08-020 · Families / Adolescence — Implemented, unverified · Adolescence — Check the corresponding life stage or transition on screen, including after reload.
+- A08-021 · Families / Adulthood — Implemented, unverified · Adulthood — Check the corresponding life stage or transition on screen, including after reload.
+- A08-022 · Families / Elders — Implemented, unverified · Elders — Check the corresponding life stage or transition on screen, including after reload.
+- A08-023 · Families / Physical growth — Implemented, unverified · Physical growth — Check the corresponding life stage or transition on screen, including after reload.
+- A08-024 · Families / Personality development — In progress · Personality development — Link household choices to independent resources and test consequences across three generations.
+- A08-025 · Families / Caregiver learning — Implemented, unverified · Caregiver learning — Check the corresponding life stage or transition on screen, including after reload.
+- A08-026 · Families / Education — Implemented, unverified · Education — Check the corresponding life stage or transition on screen, including after reload.
+- A08-027 · Families / Cultural learning — Implemented, unverified · Cultural learning — Check the corresponding life stage or transition on screen, including after reload.
+- A08-028 · Families / Age-appropriate friends — Not started · No dedicated implementation or validation for age-appropriate friends.
+- A08-029 · Families / Skill acquisition — Implemented, unverified · Skill acquisition — Check the corresponding life stage or transition on screen, including after reload.
+- A08-030 · Families / Independence — Implemented, unverified · Independence — Check the corresponding life stage or transition on screen, including after reload.
+- A08-031 · Families / Family food — In progress · Family food — Link household choices to independent resources and test consequences across three generations.
+- A08-032 · Families / Safety — In progress · Safety — Link household choices to independent resources and test consequences across three generations.
+- A08-033 · Families / Shelter — In progress · Shelter — Link household choices to independent resources and test consequences across three generations.
+- A08-034 · Families / Educational planning — In progress · Educational planning — Link household choices to independent resources and test consequences across three generations.
+- A08-035 · Families / Household resources — In progress · Household resources — Link household choices to independent resources and test consequences across three generations.
+- A08-036 · Families / Childcare — Implemented, unverified · Childcare — Check the corresponding life stage or transition on screen, including after reload.
+- A08-037 · Families / Migration — In progress · Migration — Link household choices to independent resources and test consequences across three generations.
+- A08-038 · Families / Future opportunities — In progress · Future opportunities — Link household choices to independent resources and test consequences across three generations.
+- A08-039 · Families / Family homes — Implemented, unverified · Family homes — Check the corresponding life stage or transition on screen, including after reload.
+- A08-040 · Families / Shared meals — Not started · No dedicated implementation or validation for shared meals.
+- A08-042 · Families / Weddings — Implemented, unverified · Weddings — Check the ritual wedding variant separately from the ordinary household gathering.
+- A08-043 · Families / Birth announcements — Implemented, unverified · Birth announcements — Check the corresponding life stage or transition on screen, including after reload.
+- A08-044 · Families / Celebrations — Implemented, unverified · Celebrations — Check the corresponding life stage or transition on screen, including after reload.
+- A08-045 · Families / Inheritance — Implemented, unverified · Inheritance — Check the visible estate transfer and next-generation use of inherited assets.
+- A08-046 · Families / Household possessions — Not started · No dedicated implementation or validation for household possessions.
+- A08-048 · Families / Family history — In progress · Family history — Link household choices to independent resources and test consequences across three generations.
+- A08-050 · Families / Dynasties — In progress · Dynasties — Link household choices to independent resources and test consequences across three generations.
+- A08-052 · Families / Interclan relationships — Not started · No dedicated implementation or validation for interclan relationships.
+- A08-053 · Families / Diplomatic influence — Not started · No dedicated implementation or validation for diplomatic influence.
+- A08-054 · Families / Trade influence — Not started · No dedicated implementation or validation for trade influence.
+- A08-055 · Families / Cultural exchange — In progress · Cultural exchange — Link household choices to independent resources and test consequences across three generations.
+- A08-056 · Families / Unscripted family consequences — In progress · Unscripted family consequences — Link household choices to independent resources and test consequences across three generations.
+- A09-002 · Legacy / Age at death — Implemented, unverified · Age at death — Check memorial details, family links and map navigation against the death record.
+- A09-003 · Legacy / Date of death — Implemented, unverified · Date of death — Check memorial details, family links and map navigation against the death record.
+- A09-004 · Legacy / Death location — Implemented, unverified · Death location — Check memorial details, family links and map navigation against the death record.
+- A09-006 · Legacy / Family record — Implemented, unverified · Family record — Check memorial details, family links and map navigation against the death record.
+- A09-007 · Legacy / Occupation record — Implemented, unverified · Occupation record — Check memorial details, family links and map navigation against the death record.
+- A09-008 · Legacy / Achievements — Implemented, unverified · Achievements — Check memorial details, family links and map navigation against the death record.
+- A09-009 · Legacy / Witnesses — Implemented, unverified · Witnesses — Check memorial details, family links and map navigation against the death record.
+- A09-010 · Legacy / Significant memories — Implemented, unverified · Significant memories — Check memorial details, family links and map navigation against the death record.
+- A09-011 · Legacy / Inheritance record — Implemented, unverified · Inheritance record — Check memorial details, family links and map navigation against the death record.
+- A09-012 · Legacy / Preserve deceased — In progress · Preserve deceased — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-013 · Legacy / Discovery of death — In progress · Discovery of death — Fixed local rites and nearby witnesses. Add differentiated planning and information delivery.
+- A09-014 · Legacy / Relative notification — Implemented, unverified · Relative notification — Check memorial details, family links and map navigation against the death record.
+- A09-016 · Legacy / Funeral planning — In progress · Funeral planning — Fixed local rites and nearby witnesses. Add differentiated planning and information delivery.
+- A09-022 · Legacy / Memorials — In progress · Memorials — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-023 · Legacy / Grave visits — Implemented, unverified · Grave visits — Check anniversary eligibility and a returning heir after a year.
+- A09-024 · Legacy / Anniversary remembrance — Implemented, unverified · Anniversary remembrance — Check anniversary eligibility and a returning heir after a year.
+- A09-029 · Legacy / Local cemeteries — In progress · Local cemeteries — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-030 · Legacy / Cultural funeral differences — In progress · Cultural funeral differences — Fixed local rites and nearby witnesses. Add differentiated planning and information delivery.
+- A09-031 · Legacy / Memorial traditions — In progress · Memorial traditions — Fixed local rites and nearby witnesses. Add differentiated planning and information delivery.
+- A09-032 · Legacy / Cremation traditions — Not started · No dedicated implementation or validation for cremation traditions.
+- A09-033 · Legacy / Public funerals — Not started · No dedicated implementation or validation for public funerals.
+- A09-034 · Legacy / Monuments — Not started · No dedicated implementation or validation for monuments.
+- A09-035 · Legacy / Grand tombs — Not started · No dedicated implementation or validation for grand tombs.
+- A09-036 · Legacy / Commemorative buildings — Not started · No dedicated implementation or validation for commemorative buildings.
+- A09-037 · Legacy / Historical remembrance — In progress · Historical remembrance — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-038 · Legacy / Memorial festivals — Not started · No dedicated implementation or validation for memorial festivals.
+- A09-039 · Legacy / Select grave — Implemented, unverified · Select grave — Check memorial details, family links and map navigation against the death record.
+- A09-040 · Legacy / Inspect biography — Implemented, unverified · Inspect biography — Check memorial details, family links and map navigation against the death record.
+- A09-041 · Legacy / Inspect family — Implemented, unverified · Inspect family — Check memorial details, family links and map navigation against the death record.
+- A09-042 · Legacy / Inspect cause — Implemented, unverified · Inspect cause — Check memorial details, family links and map navigation against the death record.
+- A09-043 · Legacy / Inspect achievements — Implemented, unverified · Inspect achievements — Check memorial details, family links and map navigation against the death record.
+- A09-044 · Legacy / Inspect related history — In progress · Inspect related history — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-045 · Legacy / Persistent grave locations — Implemented, unverified · Persistent grave locations — Check memorial details, family links and map navigation against the death record.
+- A09-046 · Legacy / Cemetery expansion — In progress · Cemetery expansion — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-047 · Legacy / Ageing — Not started · No dedicated implementation or validation for ageing.
+- A09-048 · Legacy / Abandonment — Not started · No dedicated implementation or validation for abandonment.
+- A09-049 · Legacy / Restoration — Not started · No dedicated implementation or validation for restoration.
+- A09-050 · Legacy / Archaeological discovery — Not started · No dedicated implementation or validation for archaeological discovery.
+- A09-051 · Legacy / Aggregate historical deaths — In progress · Aggregate historical deaths — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A09-052 · Legacy / Important tracked exceptional graves — In progress · Important tracked exceptional graves — Bounded archive and historical samples only. Test cemetery overflow, tracked casualties and lost settlements.
+- A10-002 · Undead / Supernatural curse — Not started · No dedicated implementation or validation for supernatural curse.
+- A10-003 · Undead / Forbidden magic — Not started · No dedicated implementation or validation for forbidden magic.
+- A10-004 · Undead / Artefact origin — Not started · No dedicated implementation or validation for artefact origin.
+- A10-005 · Undead / Lunar event — Not started · No dedicated implementation or validation for lunar event.
+- A10-008 · Undead / Latent trait — Not started · No dedicated implementation or validation for latent trait.
+- A10-009 · Undead / Rare spontaneous option — Implemented, unverified · Rare spontaneous option — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-011 · Undead / Moving soil — Implemented, unverified · Moving soil — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-014 · Undead / Witness reaction — Implemented, unverified · Witness reaction — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-015 · Undead / Autonomous return — Implemented, unverified · Autonomous return — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-017 · Undead / Wandering — In progress · Wandering — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-018 · Undead / Seeking home — Implemented, unverified · Seeking home — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-019 · Undead / Former relatives — Implemented, unverified · Former relatives — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-020 · Undead / Pursuit — Not started · No dedicated implementation or validation for pursuit.
+- A10-021 · Undead / Supernatural gatherings — Not started · No dedicated implementation or validation for supernatural gatherings.
+- A10-022 · Undead / Magical commands — Not started · No dedicated implementation or validation for magical commands.
+- A10-023 · Undead / Panic — In progress · Panic — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-024 · Undead / Memory fragments — In progress · Memory fragments — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-025 · Undead / Evacuation — In progress · Evacuation — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-026 · Undead / Investigation — Implemented, unverified · Investigation — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-027 · Undead / Protection — In progress · Protection — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-028 · Undead / Research — Not started · No dedicated implementation or validation for research.
+- A10-029 · Undead / Healing rituals — Not started · No dedicated implementation or validation for healing rituals.
+- A10-030 · Undead / Containment — Not started · No dedicated implementation or validation for containment.
+- A10-031 · Undead / Restoration — Implemented, unverified · Restoration — Check live restoration and maximum concurrent returns across a deep-time jump.
+- A10-032 · Undead / Breaking curses — Not started · No dedicated implementation or validation for breaking curses.
+- A10-033 · Undead / Peaceful outcomes — In progress · Peaceful outcomes — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-034 · Undead / Tragic outcomes — In progress · Tragic outcomes — Homeward travel, fear, recognition and temporary holds only. Extend independent responses after arrival.
+- A10-035 · Undead / Hostile outcomes — Not started · No dedicated implementation or validation for hostile outcomes.
+- A10-038 · Undead / Rarity control — Implemented, unverified · Rarity control — Check a spontaneous return and follow reactions from disturbance to destination.
+- A10-039 · Undead / Restore deceased — Implemented, unverified · Restore deceased — Check live restoration and maximum concurrent returns across a deep-time jump.
+- A10-040 · Undead / Remove curse — Not started · No dedicated implementation or validation for remove curse.
+- A10-041 · Undead / Haunt place — Not started · No dedicated implementation or validation for haunt place.
+- A10-042 · Undead / Undead scenario — Not started · No dedicated implementation or validation for undead scenario.
+- A10-043 · Undead / Bounded deep time rarity — Implemented, unverified · Bounded deep time rarity — Check live restoration and maximum concurrent returns across a deep-time jump.
+- A10-044 · Undead / Runaway prevention — Implemented, unverified · Runaway prevention — Check live restoration and maximum concurrent returns across a deep-time jump.
+- A11-001 · Health / Personal health — Implemented, unverified · Personal health — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-002 · Health / Injuries — Implemented, unverified · Injuries — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-003 · Health / Invented illness — Implemented, unverified · Invented illness — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-004 · Health / Recovery — Implemented, unverified · Recovery — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-005 · Health / Nutrition — Implemented, unverified · Nutrition — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-006 · Health / Exhaustion — Implemented, unverified · Exhaustion — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-007 · Health / Disability — Not started · No dedicated implementation or validation for disability.
+- A11-008 · Health / Wellbeing — Implemented, unverified · Wellbeing — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-009 · Health / Access — Implemented, unverified · Access — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-010 · Health / Life expectancy — Implemented, unverified · Life expectancy — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-011 · Health / Sanitation — Implemented, unverified · Sanitation — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-012 · Health / Medical knowledge — Implemented, unverified · Medical knowledge — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-013 · Health / Age vulnerability — Implemented, unverified · Age vulnerability — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-014 · Health / Abstract household effects — In progress · Abstract household effects — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-015 · Health / Settlement effects — In progress · Settlement effects — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-016 · Health / Neighbour effects — In progress · Neighbour effects — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-017 · Health / Healer — In progress · Healer — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-018 · Health / Herbalist — Not started · No dedicated implementation or validation for herbalist.
+- A11-019 · Health / Caregiver — Implemented, unverified · Caregiver — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-020 · Health / Nurse — Not started · No dedicated implementation or validation for nurse.
+- A11-021 · Health / Physician — Not started · No dedicated implementation or validation for physician.
+- A11-022 · Health / Surgeon — Not started · No dedicated implementation or validation for surgeon.
+- A11-023 · Health / Medical scholar — Not started · No dedicated implementation or validation for medical scholar.
+- A11-024 · Health / Public health administrator — Not started · No dedicated implementation or validation for public health administrator.
+- A11-025 · Health / Traditional remedies — In progress · Traditional remedies — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-026 · Health / Healing knowledge — Implemented, unverified · Healing knowledge — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-027 · Health / Clinics — Not started · No dedicated implementation or validation for clinics.
+- A11-028 · Health / Hospitals — Not started · No dedicated implementation or validation for hospitals.
+- A11-029 · Health / Medical schools — Not started · No dedicated implementation or validation for medical schools.
+- A11-030 · Health / Healthcare infrastructure — In progress · Healthcare infrastructure — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-031 · Health / Sanitation advances — In progress · Sanitation advances — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-032 · Health / Fictional treatments — In progress · Fictional treatments — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-033 · Health / Discoveries — In progress · Discoveries — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-034 · Health / Prevention — Implemented, unverified · Prevention — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-035 · Health / Advanced healthcare — In progress · Advanced healthcare — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-036 · Health / Voluntary study — Not started · No dedicated implementation or validation for voluntary study.
+- A11-037 · Health / Healer learning — Implemented, unverified · Healer learning — Check controlled changes to health, risk and treatment in the family inspector.
+- A11-038 · Health / Research funding competition — Not started · No dedicated implementation or validation for research funding competition.
+- A11-039 · Health / Patients seeking help — In progress · Patients seeking help — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-040 · Health / Travelling healers — Not started · No dedicated implementation or validation for travelling healers.
+- A11-041 · Health / Clinic activity — Not started · No dedicated implementation or validation for clinic activity.
+- A11-042 · Health / Hospital activity — Not started · No dedicated implementation or validation for hospital activity.
+- A11-043 · Health / Visible public health — Not started · No dedicated implementation or validation for visible public health.
+- A11-044 · Health / Visible recovery — In progress · Visible recovery — Care uses communal food, wells, medicine and caregiver availability. Missing specialised facilities and dedicated care routes.
+- A11-045 · Health / Supernatural healing interaction — Implemented, unverified · Supernatural healing interaction — Check a healer responding automatically and a visible patient recovery.
+- A11-046 · Health / Research unusual recoveries — Not started · No dedicated implementation or validation for research unusual recoveries.
+- A11-047 · Health / Competing interpretations — Not started · No dedicated implementation or validation for competing interpretations.
+- A11-048 · Health / No real protocols — Implemented, unverified · No real protocols — Check controlled changes to health, risk and treatment in the family inspector.
+- A12-004 · Editor / Immediate updates — Implemented, unverified · Record a touch edit of Immediate updates, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-006 · Editor / Appearance tab — In progress · Add dedicated Appearance tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-008 · Editor / Mind tab — Implemented, unverified · Record a touch edit of Mind tab, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-009 · Editor / Personality tab — In progress · Add dedicated Personality tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-010 · Editor / Skills tab — In progress · Add dedicated Skills tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-011 · Editor / Relationships tab — Not started · Add dedicated Relationships tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-012 · Editor / Fictional genetics tab — In progress · Add dedicated Fictional genetics tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-014 · Editor / Affinity tab — In progress · Add dedicated Affinity tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-015 · Editor / Beliefs tab — Not started · Add dedicated Beliefs tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-016 · Editor / Inheritance tab — In progress · Add dedicated Inheritance tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-017 · Editor / Behaviour tab — In progress · Add dedicated Behaviour tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-018 · Editor / History tab — Not started · Add dedicated History tab controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-019 · Editor / Age — Implemented, unverified · Record a touch edit of Age, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-020 · Editor / Maximum lifespan — Implemented, unverified · Record a touch edit of Maximum lifespan, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-021 · Editor / Ageing speed — Implemented, unverified · Record a touch edit of Ageing speed, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-022 · Editor / Height — Implemented, unverified · Record a touch edit of Height, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-023 · Editor / Proportions — Implemented, unverified · Record a touch edit of Proportions, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-024 · Editor / Strength — Implemented, unverified · Record a touch edit of Strength, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-025 · Editor / Speed — Implemented, unverified · Record a touch edit of Speed, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-026 · Editor / Endurance — Implemented, unverified · Record a touch edit of Endurance, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-027 · Editor / Durability — Not started · Add dedicated Durability controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-028 · Editor / Health — Implemented, unverified · Record a touch edit of Health, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-029 · Editor / Recovery — Implemented, unverified · Record a touch edit of Recovery, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-030 · Editor / Metabolism — Not started · Add dedicated Metabolism controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-031 · Editor / Awareness — Not started · Add dedicated Awareness controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-032 · Editor / Memory — Implemented, unverified · Record a touch edit of Memory, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-033 · Editor / Learning ability — Not started · Add dedicated Learning ability controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-034 · Editor / Intelligence — In progress · Add dedicated Intelligence controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-035 · Editor / Creativity — Not started · Add dedicated Creativity controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-036 · Editor / Ambition — Implemented, unverified · Record a touch edit of Ambition, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-037 · Editor / Courage — Implemented, unverified · Record a touch edit of Courage, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-038 · Editor / Compassion — Implemented, unverified · Record a touch edit of Compassion, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-039 · Editor / Loyalty — Implemented, unverified · Record a touch edit of Loyalty, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-040 · Editor / Leadership — Not started · Add dedicated Leadership controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-041 · Editor / Charisma — Not started · Add dedicated Charisma controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-042 · Editor / Magical potential — Implemented, unverified · Record a touch edit of Magical potential, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-043 · Editor / Power control — Implemented, unverified · Record a touch edit of Power control, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-044 · Editor / Sensitivity — Implemented, unverified · Record a touch edit of Sensitivity, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-045 · Editor / Normal — Implemented, unverified · Record a touch edit of Normal, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-046 · Editor / Enhanced — Implemented, unverified · Record a touch edit of Enhanced, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-047 · Editor / Extreme — Implemented, unverified · Record a touch edit of Extreme, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-048 · Editor / Supernatural — Implemented, unverified · Record a touch edit of Supernatural, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-049 · Editor / Bounded infinity — Implemented, unverified · Record a touch edit of Bounded infinity, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-050 · Editor / Trait cloning — Implemented, unverified · Record export and import of a copied profile into Custom life.
+- A12-052 · Editor / Family scope — Implemented, unverified · Record a touch edit of Family scope, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-053 · Editor / Bloodline scope — Implemented, unverified · Exercise a multigenerational lineage through the touch UI, including an archived parent.
+- A12-054 · Editor / Clan scope — Implemented, unverified · Record a touch edit of Clan scope, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-055 · Editor / Population scope — Implemented, unverified · Record a touch edit of Population scope, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-056 · Editor / Species scope — Not started · Add dedicated Species scope controls, enforce limits, and demonstrate the resulting effect and persistence.
+- A12-057 · Editor / Large preview — Implemented, unverified · Record a touch edit of Large preview, confirm the worker result, changed behaviour where applicable and restored value.
+- A12-058 · Editor / Confirmation — Implemented, unverified · Record a touch edit of Confirmation, confirm the worker result, changed behaviour where applicable and restored value.
+- A13-001 · Abilities / Composable engine — In progress · Verify cross-power combinations and rejection of conflicting configurations for every grant.
+- A13-002 · Abilities / Immortality — In progress · Ageing mortality is suppressed. Capture generational observation with an identified bearer and test public reactions to great age.
+- A13-003 · Abilities / Invulnerability — In progress · Test protection against all supported hazards. Verify separate age-related death and public manifestation.
+- A13-004 · Abilities / Regeneration — In progress · Capture autonomous and invoked recovery through the full animation.
+- A13-005 · Abilities / Gigantism — In progress · Test oversized autonomous paths through dense settlements and reactions across multiple cultures.
+- A13-006 · Abilities / Miniaturisation — In progress · Verify miniature movement, target selection and scale transitions.
+- A13-007 · Abilities / Super strength — In progress · Inspect actual labour and construction changes, load limits and corresponding animation.
+- A13-008 · Abilities / Super speed — In progress · Check autonomous speed against route timing, controlled speed and foot placement.
+- A13-009 · Abilities / Enhanced intelligence — In progress · Currently improves skill. Verify distinct problem selection and teaching benefits.
+- A13-010 · Abilities / Exceptional memory — In progress · The current refreshes affect the age of remembered estimates. Verify retention and adaptation after a resource disappears.
+- A13-011 · Abilities / Flight — In progress · Production travel landing and pose sequence tested. Record autonomous takeoff, landing and resumed harvest together.
+- A13-012 · Abilities / Teleportation — In progress · Manual short hops reject obstacles. Implement durable independent relocation, arrival and witness footage.
+- A13-013 · Abilities / Telekinesis — In progress · Construction assistance shares work logic. Add visible delivery of an actual material.
+- A13-014 · Abilities / Invisibility — In progress · Concealment affects accounts. Verify effective visibility against each other observer and duration.
+- A13-015 · Abilities / Shapeshifting — In progress · Changes appearance. Add alternative supported body plans, movement and reversion.
+- A13-016 · Abilities / Cloning — In progress · Copies a profile to a promoted cohort member. Verify distinct in-world visualisation and all owner and witness consequences.
+- A13-017 · Abilities / Supernatural healing — In progress · Individual recovery tested. Record visible treatment, failure and subsequent healing choices.
+- A13-018 · Abilities / Protective barriers — In progress · Capture a contested defence and its effect on casualties during the barrier interval.
+- A13-019 · Abilities / Weather manipulation — In progress · Rain changes. Capture onset and ecological recovery after expiry.
+- A13-020 · Abilities / Elemental manipulation — In progress · Local regrowth works. Separate elements, costs and visible world effects.
+- A13-021 · Abilities / Gravity manipulation — In progress · The current lift needs distinct effects on other supported objects and landing.
+- A13-022 · Abilities / Energy projection — In progress · Check energy accounting on a powered settlement and meaningful consequences when unpowered.
+- A13-023 · Abilities / Magical transformation — In progress · Appearance transformation shares the shape change. Verify visual distinction and reversion.
+- A13-024 · Abilities / Time manipulation — In progress · Local construction progress can advance. Verify cost and show a legible local transition.
+- A13-025 · Abilities / Supernatural resurrection — In progress · The life return path exists. Capture bearer action separately from direct grave restoration.
+- A13-026 · Abilities / Dream manipulation — In progress · Differentiate private dream control from a creator sign and capture the next decision.
+- A13-027 · Abilities / Reality alteration — In progress · Local regrowth shares the elemental path. Add a distinct lasting environmental outcome.
+- A13-028 · Abilities / Supernatural perception — In progress · Estimates are refreshed. Verify the discoverable range and visible interpretation.
+- A13-029 · Abilities / Spirit communication — In progress · A memory can be recalled. Capture an encounter and ensuing choice.
+- A13-031 · Abilities / Involuntary activation — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Involuntary activation.
+- A13-032 · Abilities / Hidden powers — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Hidden powers.
+- A13-033 · Abilities / Public powers — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Public powers.
+- A13-034 · Abilities / Awakening conditions — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Awakening conditions.
+- A13-035 · Abilities / Limited duration — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Limited duration.
+- A13-036 · Abilities / Unlimited duration — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Unlimited duration.
+- A13-037 · Abilities / Restrictions — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Restrictions.
+- A13-038 · Abilities / Inheritance probability — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Inheritance probability.
+- A13-039 · Abilities / Combination — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Combination.
+- A13-040 · Abilities / Immortality separate from immunity — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Immortality separate from immunity.
+- A13-042 · Abilities / Giant motion — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Giant motion.
+- A13-043 · Abilities / Giant navigation — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Giant navigation.
+- A13-044 · Abilities / Giant reactions — In progress · Complete end-to-end activation, failure, adaptive use and visual verification for Giant reactions.
+- A13-045 · Abilities / Animal powers — Not started · Extend ownership beyond named residents, with safe anatomy, selection and ecology.
+- A13-046 · Abilities / Other eligible entities — Not started · Extend ownership beyond named residents, with safe anatomy, selection and ecology.
+- A14-001 · Magic / Coexistence with science — Implemented, unverified · Verify coexistence with science in a saved, playable scene. Compare scientific progress in otherwise identical active and silent worlds.
+- A14-002 · Magic / Independent interest — Implemented, unverified · Verify independent interest in a saved, playable scene. Isolate the motivation from competing work and exposure in paired runs.
+- A14-003 · Magic / Curiosity — Implemented, unverified · Verify curiosity in a saved, playable scene. Isolate the motivation from competing work and exposure in paired runs.
+- A14-004 · Magic / Ambition — Implemented, unverified · Verify ambition in a saved, playable scene. Isolate the motivation from competing work and exposure in paired runs.
+- A14-005 · Magic / Fear — Implemented, unverified · Verify fear in a saved, playable scene. Change distress, injury and empathy independently and inspect the resulting goal.
+- A14-006 · Magic / Grief — Implemented, unverified · Verify grief in a saved, playable scene. Change distress, injury and empathy independently and inspect the resulting goal.
+- A14-007 · Magic / Helping — Implemented, unverified · Verify helping in a saved, playable scene. Change distress, injury and empathy independently and inspect the resulting goal.
+- A14-008 · Magic / Power seeking — Implemented, unverified · Verify power seeking in a saved, playable scene. Isolate the motivation from competing work and exposure in paired runs.
+- A14-009 · Magic / Exposure — Implemented, unverified · Verify exposure in a saved, playable scene. Trace the triggering object or encounter to recruitment and a subsequent trial.
+- A14-010 · Magic / Artefact encounter — Implemented, unverified · Verify artefact encounter in a saved, playable scene. Trace the triggering object or encounter to recruitment and a subsequent trial.
+- A14-011 · Magic / Magical encounter — Implemented, unverified · Verify magical encounter in a saved, playable scene. Trace the triggering object or encounter to recruitment and a subsequent trial.
+- A14-012 · Magic / Experiments — Implemented, unverified · Verify experiments in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-014 · Magic / Practice — Implemented, unverified · Verify practice in a saved, playable scene. Show multiple practice intervals and changing progress before a trial.
+- A14-015 · Magic / Teaching — Implemented, unverified · Verify teaching in a saved, playable scene. Capture an actual lesson and inspect the recipient’s practice gain and mentor.
+- A14-016 · Magic / Apprenticeship — Implemented, unverified · Verify apprenticeship in a saved, playable scene. Capture an actual lesson and inspect the recipient’s practice gain and mentor.
+- A14-017 · Magic / Sharing — Implemented, unverified · Verify sharing in a saved, playable scene. Capture an actual lesson and inspect the recipient’s practice gain and mentor.
+- A14-018 · Magic / Secret research — Implemented, unverified · Verify secret research in a saved, playable scene. Verify hiding and revealing private study, including replacement of a hidden instructor.
+- A14-019 · Magic / Specialisation — Implemented, unverified · Verify specialisation in a saved, playable scene. Inspect competing motivations and confirm the chosen curriculum and trigger in the details.
+- A14-020 · Magic / Combination discovery — Implemented, unverified · Verify combination discovery in a saved, playable scene. Capture the two practitioners and the result of their joint technique.
+- A14-021 · Magic / Failed experiments — Implemented, unverified · Verify failed experiments in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-022 · Magic / Mastery — Implemented, unverified · Verify mastery in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-023 · Magic / Elemental — Implemented, unverified · Verify elemental in a saved, playable scene. Follow a learner through both trials, then inspect Elemental manipulation in actual use. Test disabled laws and unavailable targets.
+- A14-024 · Magic / Healing — Implemented, unverified · Verify healing in a saved, playable scene. Follow a learner through both trials, then inspect Supernatural healing in actual use. Test disabled laws and unavailable targets.
+- A14-025 · Magic / Protective — Implemented, unverified · Verify protective in a saved, playable scene. Follow a learner through both trials, then inspect Protective barriers in actual use. Test disabled laws and unavailable targets.
+- A14-026 · Magic / Transformation — Implemented, unverified · Verify transformation in a saved, playable scene. Follow a learner through both trials, then inspect Magical transformation in actual use. Test disabled laws and unavailable targets.
+- A14-027 · Magic / Enchantment — Implemented, unverified · Verify enchantment in a saved, playable scene. Follow a learner through both trials, then inspect Telekinesis in actual use. Test disabled laws and unavailable targets.
+- A14-028 · Magic / Illusion — Implemented, unverified · Verify illusion in a saved, playable scene. Follow a learner through both trials, then inspect Dream manipulation in actual use. Test disabled laws and unavailable targets.
+- A14-029 · Magic / Summoning — Implemented, unverified · Verify summoning in a saved, playable scene. Follow a learner through both trials, then inspect Cloning in actual use. Test disabled laws and unavailable targets.
+- A14-030 · Magic / Divination — Implemented, unverified · Verify divination in a saved, playable scene. Follow a learner through both trials, then inspect Supernatural perception in actual use. Test disabled laws and unavailable targets.
+- A14-031 · Magic / Nature — Implemented, unverified · Verify nature in a saved, playable scene. Follow a learner through both trials, then inspect Weather manipulation in actual use. Test disabled laws and unavailable targets.
+- A14-032 · Magic / Spatial — Implemented, unverified · Verify spatial in a saved, playable scene. Follow a learner through both trials, then inspect Teleportation in actual use. Test disabled laws and unavailable targets.
+- A14-033 · Magic / Temporal — Implemented, unverified · Verify temporal in a saved, playable scene. Follow a learner through both trials, then inspect Time manipulation in actual use. Test disabled laws and unavailable targets.
+- A14-034 · Magic / Spirit — Implemented, unverified · Verify spirit in a saved, playable scene. Follow a learner through both trials, then inspect Spirit communication in actual use. Test disabled laws and unavailable targets.
+- A14-035 · Magic / Forbidden — Implemented, unverified · Verify forbidden in a saved, playable scene. Follow a learner through both trials, then inspect Immortality in actual use. Test disabled laws and unavailable targets.
+- A14-036 · Magic / Necromancy — Implemented, unverified · Verify necromancy in a saved, playable scene. Follow a learner through both trials, then inspect Supernatural resurrection in actual use. Test disabled laws and unavailable targets.
+- A14-037 · Magic / Dark arts — Implemented, unverified · Verify dark arts in a saved, playable scene. Follow a learner through both trials, then inspect Invisibility in actual use. Test disabled laws and unavailable targets.
+- A14-038 · Magic / Distinct discipline abilities — Implemented, unverified · Verify distinct discipline abilities in a saved, playable scene. Validate every mapped effect with a suitable subject and target.
+- A14-039 · Magic / Distinct visual effects — In progress · Many practitioners share effects. Distinguish the remaining disciplines and capture each one.
+- A14-040 · Magic / Costs — Implemented, unverified · Verify costs in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-041 · Magic / Learning paths — Implemented, unverified · Verify learning paths in a saved, playable scene. Inspect competing motivations and confirm the chosen curriculum and trigger in the details.
+- A14-042 · Magic / Magical energy — Implemented, unverified · Verify magical energy in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-043 · Magic / Scarcity — Implemented, unverified · Verify scarcity in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-044 · Magic / Talent — Implemented, unverified · Verify talent in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-045 · Magic / Education — Implemented, unverified · Verify education in a saved, playable scene. Capture the actual learner before and after a trial, including a blocked or failed attempt.
+- A14-046 · Magic / Artefacts — Implemented, unverified · Verify artefacts in a saved, playable scene. Verify acquisition and study influence together for a charged object.
+- A14-047 · Magic / Abundance settings — Implemented, unverified · Verify abundance settings in a saved, playable scene. Compare the zero-supply and disabled settings after reload.
+- A14-048 · Magic / Magic-free worlds — Implemented, unverified · Verify magic-free worlds in a saved, playable scene. Compare the zero-supply and disabled settings after reload.
+- A14-049 · Magic / Discovery origin — Implemented, unverified · Verify discovery origin in a saved, playable scene. Inspect competing motivations and confirm the chosen curriculum and trigger in the details.
+- A14-050 · Magic / Player origin — In progress · Track the exact giver and source of a bestowed power separately from inherited gifts.
+- A14-051 · Magic / Uneven discovery — Implemented, unverified · Verify uneven discovery in a saved, playable scene. Compare the distribution over additional seeds and recruitment histories.
+- A15-001 · Orders / Voluntary formation — Implemented, unverified · Verify voluntary formation in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-002 · Orders / Secret orders — Implemented, unverified · Verify secret orders in a saved, playable scene. Compare a veiled order before and after opening its doors with disclosure toggled.
+- A15-003 · Orders / Forbidden societies — In progress · Add an independent mandate and recruitment criteria beyond the founder’s curriculum or a single crafted item.
+- A15-004 · Orders / Research circles — Implemented, unverified · Verify research circles in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-005 · Orders / Sects — Not started · Implement sects in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-006 · Orders / Investigators — Not started · Implement investigators in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-007 · Orders / Underground political groups — Not started · Implement underground political groups in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-008 · Orders / Magical clans — Not started · Implement magical clans in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-009 · Orders / Artefact keepers — In progress · Add an independent mandate and recruitment criteria beyond the founder’s curriculum or a single crafted item.
+- A15-010 · Orders / Immortality seekers — In progress · Add an independent mandate and recruitment criteria beyond the founder’s curriculum or a single crafted item.
+- A15-011 · Orders / Name — Implemented, unverified · Verify name in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-012 · Orders / Symbol — Implemented, unverified · Verify symbol in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-013 · Orders / Founder — Implemented, unverified · Verify founder in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-014 · Orders / Members — Implemented, unverified · Verify members in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-015 · Orders / Leadership — Implemented, unverified · Verify leadership in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-016 · Orders / Headquarters — Implemented, unverified · Verify headquarters in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-017 · Orders / Resources — Implemented, unverified · Verify resources in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-018 · Orders / Objectives — Implemented, unverified · Verify objectives in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-019 · Orders / Knowledge — Implemented, unverified · Verify knowledge in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-020 · Orders / Reputation — Implemented, unverified · Verify reputation in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-021 · Orders / Secrecy — Implemented, unverified · Verify secrecy in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-022 · Orders / Recruitment — Implemented, unverified · Verify recruitment in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-023 · Orders / Internal relationships — Implemented, unverified · Verify internal relationships in a saved, playable scene. Capture dissent, the new office and competition for materials across both groups.
+- A15-024 · Orders / History — Implemented, unverified · Verify history in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-025 · Orders / Individual personality — Implemented, unverified · Verify individual personality in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-026 · Orders / No moral determinism — Implemented, unverified · Verify no moral determinism in a saved, playable scene. Inspect formation, membership decisions, costs and the surviving history after leadership changes.
+- A15-027 · Orders / Farming aid — Implemented, unverified · Verify farming aid in a saved, playable scene. Observe a qualifying service, compare alternatives and inspect the changed recipient or shipment.
+- A15-028 · Orders / Immortality study — In progress · Add an independent mandate and recruitment criteria beyond the founder’s curriculum or a single crafted item.
+- A15-029 · Orders / Magical transport — Implemented, unverified · Verify magical transport in a saved, playable scene. Observe a qualifying service, compare alternatives and inspect the changed recipient or shipment.
+- A15-030 · Orders / Healing — Implemented, unverified · Verify healing in a saved, playable scene. Observe a qualifying service, compare alternatives and inspect the changed recipient or shipment.
+- A15-031 · Orders / Summoning — Not started · Implement summoning in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-032 · Orders / Influence — Implemented, unverified · Verify influence in a saved, playable scene. Compare sponsorship and opposition with different council support and verify funding.
+- A15-033 · Orders / Disagreement — Implemented, unverified · Verify disagreement in a saved, playable scene. Capture dissent, the new office and competition for materials across both groups.
+- A15-034 · Orders / Splinter orders — Implemented, unverified · Verify splinter orders in a saved, playable scene. Capture dissent, the new office and competition for materials across both groups.
+- A15-035 · Orders / Independence — In progress · Orders can split or change public standing. Add separate political autonomy and internal constitutional reform.
+- A15-036 · Orders / Wartime aid — Implemented, unverified · Verify wartime aid in a saved, playable scene. Observe a qualifying service, compare alternatives and inspect the changed recipient or shipment.
+- A15-037 · Orders / Kingdom founding — Not started · Implement kingdom founding in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-038 · Orders / Betrayal — Not started · Implement betrayal in the simulation, presentation and saved state. Provide an autonomous decision with lasting membership, political or territorial consequences.
+- A15-039 · Orders / Defection — Implemented, unverified · Verify defection in a saved, playable scene. Capture dissent, the new office and competition for materials across both groups.
+- A15-040 · Orders / Reform — In progress · Orders can split or change public standing. Add separate political autonomy and internal constitutional reform.
+- A15-041 · Orders / Rivalry — Implemented, unverified · Verify rivalry in a saved, playable scene. Capture dissent, the new office and competition for materials across both groups.
+- A15-042 · Orders / Cooperation — Implemented, unverified · Verify cooperation in a saved, playable scene. Observe a qualifying service, compare alternatives and inspect the changed recipient or shipment.
+- A15-043 · Orders / Political influence — Implemented, unverified · Verify political influence in a saved, playable scene. Compare sponsorship and opposition with different council support and verify funding.
+- A15-044 · Orders / Exposure — Implemented, unverified · Verify exposure in a saved, playable scene. Compare a veiled order before and after opening its doors with disclosure toggled.
+- A15-045 · Orders / Acceptance — Implemented, unverified · Verify acceptance in a saved, playable scene. Compare sponsorship and opposition with different council support and verify funding.
+- A15-046 · Orders / Rejection — Implemented, unverified · Verify rejection in a saved, playable scene. Compare sponsorship and opposition with different council support and verify funding.
+- A15-047 · Orders / Disbandment — Implemented, unverified · Verify disbandment in a saved, playable scene. Inspect a closed association and its history following collapse.
+- A15-048 · Orders / Visible meetings — Implemented, unverified · Verify visible meetings in a saved, playable scene. Confirm the identities, visible office and active task in a second frame or matching inspector.
+- A15-049 · Orders / Visible headquarters — Implemented, unverified · Verify visible headquarters in a saved, playable scene. Confirm the identities, visible office and active task in a second frame or matching inspector.
+- A15-050 · Orders / Rituals — Implemented, unverified · Verify rituals in a saved, playable scene. Confirm the identities, visible office and active task in a second frame or matching inspector.
+- A15-051 · Orders / Clothing — In progress · Confirm garments and insignia match the member, order and secrecy state during and outside meetings.
+- A15-052 · Orders / History inspection — Implemented, unverified · Verify history inspection in a saved, playable scene. Capture the order detail page and follow the actor and breakaway links.
+- A15-053 · Orders / Hidden information setting — Implemented, unverified · Verify hidden information setting in a saved, playable scene. Compare a veiled order before and after opening its doors with disclosure toggled.
+- A16-001 · Academies / Schools — Implemented, unverified · Verify schools in a saved, playable scene. Inspect the real host, academy investment and response to loss of the site.
+- A16-002 · Academies / Academies — Implemented, unverified · Verify academies in a saved, playable scene. Inspect the real host, academy investment and response to loss of the site.
+- A16-003 · Academies / Libraries — Implemented, unverified · Verify libraries in a saved, playable scene. Inspect the real host, academy investment and response to loss of the site.
+- A16-004 · Academies / Research towers — In progress · Existing host buildings receive attachments. Add specialist operations and compare silhouettes at street level.
+- A16-005 · Academies / Enchantment workshops — In progress · Existing host buildings receive attachments. Add specialist operations and compare silhouettes at street level.
+- A16-006 · Academies / Temples — Implemented, unverified · Verify temples in a saved, playable scene. Inspect the real host, academy investment and response to loss of the site.
+- A16-007 · Academies / Archives — In progress · Existing host buildings receive attachments. Add specialist operations and compare silhouettes at street level.
+- A16-008 · Academies / Sanctuaries — Implemented, unverified · Verify sanctuaries in a saved, playable scene. Capture the injured resident’s care and compare treatment with and without a temple.
+- A16-009 · Academies / Research centres — In progress · Existing host buildings receive attachments. Add specialist operations and compare silhouettes at street level.
+- A16-010 · Academies / Teachers — Implemented, unverified · Verify teachers in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-011 · Academies / Students — Implemented, unverified · Verify students in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-012 · Academies / Apprentices — Implemented, unverified · Verify apprentices in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-013 · Academies / Graduates — Implemented, unverified · Verify graduates in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-014 · Academies / Competing disciplines — In progress · Separate academy reputation, specialisation and competition from those of its host order.
+- A16-015 · Academies / Training — Implemented, unverified · Verify training in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-016 · Academies / Research — Implemented, unverified · Verify research in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-017 · Academies / Reputation — In progress · Separate academy reputation, specialisation and competition from those of its host order.
+- A16-018 · Academies / Preservation — Implemented, unverified · Verify preservation in a saved, playable scene. Record the teacher and apprentice, learning gain and graduation across a saved succession.
+- A16-019 · Academies / Artefact creation — Implemented, unverified · Verify artefact creation in a saved, playable scene. Observe the workshop debit and locate the newly made object in its first keeper’s hands.
+- A16-020 · Academies / Institutional cooperation — Implemented, unverified · Verify institutional cooperation in a saved, playable scene. Capture a completed shipment, matching class, transfer cost and cooldown.
+- A16-021 · Academies / Competition — In progress · Separate academy reputation, specialisation and competition from those of its host order.
+- A16-022 · Academies / Knowledge exchange — Implemented, unverified · Verify knowledge exchange in a saved, playable scene. Capture a completed shipment, matching class, transfer cost and cooldown.
+- A16-023 · Academies / Hybrid technology — In progress · Current combinations augment existing technology. Add a durable hybrid production method.
+- A16-024 · Academies / Government influence — Implemented, unverified · Verify government influence in a saved, playable scene. Verify council support, spending and opposition across a change of government.
+- A16-025 · Academies / Independent settlements — Not started · Implement independent settlements in the simulation, presentation and saved state. Develop governance, settlement placement and resource accounting independent of a host town.
+- A16-026 · Academies / Transport integration — Implemented, unverified · Verify transport integration in a saved, playable scene. Observe the qualifying infrastructure before and after assistance and check resource conservation.
+- A16-027 · Academies / Energy integration — Implemented, unverified · Verify energy integration in a saved, playable scene. Observe the qualifying infrastructure before and after assistance and check resource conservation.
+- A16-028 · Academies / Construction integration — Implemented, unverified · Verify construction integration in a saved, playable scene. Observe the qualifying infrastructure before and after assistance and check resource conservation.
+- A16-029 · Academies / Healthcare integration — Implemented, unverified · Verify healthcare integration in a saved, playable scene. Capture the injured resident’s care and compare treatment with and without a temple.
+- A16-030 · Academies / Rejection of magic — Implemented, unverified · Verify rejection of magic in a saved, playable scene. Verify council support, spending and opposition across a change of government.
+- A16-031 · Academies / Visual differences — In progress · Existing host buildings receive attachments. Add specialist operations and compare silhouettes at street level.
+- A17-001 · Belief / Nearby witnesses — Implemented, unverified · Verify nearby witnesses in a saved, playable scene. Check observer identities in the encounter panel, including out-of-range and hidden observers.
+- A17-002 · Belief / Visibility — Implemented, unverified · Verify visibility in a saved, playable scene. Check observer identities in the encounter panel, including out-of-range and hidden observers.
+- A17-003 · Belief / Knowledge — Implemented, unverified · Verify knowledge in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-004 · Belief / Beliefs — Implemented, unverified · Verify beliefs in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-005 · Belief / Previous experiences — Implemented, unverified · Verify previous experiences in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-006 · Belief / Trust — Implemented, unverified · Verify trust in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-007 · Belief / Fear — Implemented, unverified · Verify fear in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-008 · Belief / Gratitude — Implemented, unverified · Verify gratitude in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-009 · Belief / Evidence — Implemented, unverified · Verify evidence in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-010 · Belief / Social communication — Implemented, unverified · Verify social communication in a saved, playable scene. Inspect each speaker in a chain across one successful route and compare a blocked shipment.
+- A17-011 · Belief / Divergent interpretation — Implemented, unverified · Verify divergent interpretation in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-012 · Belief / Direct observation — Implemented, unverified · Verify direct observation in a saved, playable scene. Check observer identities in the encounter panel, including out-of-range and hidden observers.
+- A17-013 · Belief / Rumour — Implemented, unverified · Verify rumour in a saved, playable scene. Inspect each speaker in a chain across one successful route and compare a blocked shipment.
+- A17-014 · Belief / Testimony — Implemented, unverified · Verify testimony in a saved, playable scene. Inspect each speaker in a chain across one successful route and compare a blocked shipment.
+- A17-015 · Belief / Shared beliefs — Implemented, unverified · Verify shared beliefs in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-016 · Belief / Myths — In progress · The original evidence stays intact. Add distinct persistent variants of stories, clergy or practices and test dissent.
+- A17-017 · Belief / Scientific investigation — Implemented, unverified · Verify scientific investigation in a saved, playable scene. Measure research gain with a current research subject and no gain without one.
+- A17-018 · Belief / Historical distortion — In progress · The original evidence stays intact. Add distinct persistent variants of stories, clergy or practices and test dissent.
+- A17-019 · Belief / Reputation — Implemented, unverified · Verify reputation in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-020 · Belief / Cultural transmission — Implemented, unverified · Verify cultural transmission in a saved, playable scene. Inspect each speaker in a chain across one successful route and compare a blocked shipment.
+- A17-021 · Belief / Emergent religion — Implemented, unverified · Verify emergent religion in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-022 · Belief / Names — Implemented, unverified · Verify names in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-023 · Belief / Symbols — Implemented, unverified · Verify symbols in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-024 · Belief / Sacred stories — Implemented, unverified · Verify sacred stories in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-025 · Belief / Followers — Implemented, unverified · Verify followers in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-026 · Belief / Priests — In progress · The original evidence stays intact. Add distinct persistent variants of stories, clergy or practices and test dissent.
+- A17-027 · Belief / Leaders — Implemented, unverified · Verify leaders in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-028 · Belief / Sacred artefacts — In progress · A relic can reinforce cohesion. Add an enduring sacred designation and witness its transfer.
+- A17-029 · Belief / Temples — Implemented, unverified · Verify temples in a saved, playable scene. Observe believers influencing a real temple proposal and later rites at its site.
+- A17-030 · Belief / Statues — Implemented, unverified · Verify statues in a saved, playable scene. Capture a faith-founded portrait and link it to a venerated resident.
+- A17-031 · Belief / Pilgrimage — Implemented, unverified · Verify pilgrimage in a saved, playable scene. Capture the specific religious gathering separately from service by an order and verify attendance.
+- A17-032 · Belief / Prayer — Implemented, unverified · Verify prayer in a saved, playable scene. Capture the specific religious gathering separately from service by an order and verify attendance.
+- A17-033 · Belief / Ceremonies — Implemented, unverified · Verify ceremonies in a saved, playable scene. Capture the specific religious gathering separately from service by an order and verify attendance.
+- A17-034 · Belief / Festivals — Implemented, unverified · Verify festivals in a saved, playable scene. Capture the specific religious gathering separately from service by an order and verify attendance.
+- A17-035 · Belief / Divisions — Not started · Implement divisions in the simulation, presentation and saved state. Track a separate body of followers, beliefs and leadership after a split.
+- A17-036 · Belief / Reform — In progress · The original evidence stays intact. Add distinct persistent variants of stories, clergy or practices and test dissent.
+- A17-037 · Belief / Decline — Implemented, unverified · Verify decline in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-038 · Belief / Worship of individuals — In progress · The original evidence stays intact. Add distinct persistent variants of stories, clergy or practices and test dissent.
+- A17-039 · Belief / Fear response — Implemented, unverified · Verify fear response in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-040 · Belief / Investigation — Implemented, unverified · Verify investigation in a saved, playable scene. Compare opposing reactions to one occurrence and the resulting memory and reputation changes.
+- A17-041 · Belief / Repeated social evidence before formation — Implemented, unverified · Verify repeated social evidence before formation in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A17-042 · Belief / Persistence beyond founder — Implemented, unverified · Verify persistence beyond founder in a saved, playable scene. Verify the two-occurrence threshold, then inspect followers, leadership and decline across succession.
+- A18-001 · Divinity / Belief in player — In progress · Creator attribution varies by account. Add persistent identity and long-term belief tracking.
+- A18-002 · Divinity / Hidden player — Not started · Implement hidden player in the simulation, presentation and saved state. Define the resident-visible origin, sustained effect and evidence before exposing an action.
+- A18-003 · Divinity / Divine avatar — Not started · Implement divine avatar in the simulation, presentation and saved state. Define the resident-visible origin, sustained effect and evidence before exposing an action.
+- A18-004 · Divinity / Dreams — Implemented, unverified · Verify dreams in a saved, playable scene. Inspect the 3D effect and testimony in a production browser, then check expiry after reloading.
+- A18-005 · Divinity / Visions — Not started · Implement visions in the simulation, presentation and saved state. Define the resident-visible origin, sustained effect and evidence before exposing an action.
+- A18-006 · Divinity / Sky signs — Implemented, unverified · Verify sky signs in a saved, playable scene. Inspect the 3D effect and testimony in a production browser, then check expiry after reloading.
+- A18-007 · Divinity / Individual blessings — Implemented, unverified · Verify individual blessings in a saved, playable scene. Exercise a targeted gift and revocation, preserving the record of prior study.
+- A18-008 · Divinity / Location blessings — In progress · Direct effects exist. Provide explicit location-specific blessings, origin-linked reactions and celebrations.
+- A18-009 · Divinity / Miracles — In progress · Direct effects exist. Provide explicit location-specific blessings, origin-linked reactions and celebrations.
+- A18-010 · Divinity / Answer requests — Implemented, unverified · Verify answer requests in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-011 · Divinity / Community protection — Implemented, unverified · Verify community protection in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-012 · Divinity / Sacred artefact — In progress · Link a gifted object to a persistent sacred role and a specific ceremony.
+- A18-013 · Divinity / Revoke gift — Implemented, unverified · Verify revoke gift in a saved, playable scene. Exercise a targeted gift and revocation, preserving the record of prior study.
+- A18-014 · Divinity / Restore extraordinary individual — Implemented, unverified · Verify restore extraordinary individual in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-015 · Divinity / Champion — Not started · Implement champion in the simulation, presentation and saved state. Define the resident-visible origin, sustained effect and evidence before exposing an action.
+- A18-016 · Divinity / Event interpretation — Implemented, unverified · Verify event interpretation in a saved, playable scene. Inspect divergent reactions and absence of automatic worship after one public intervention.
+- A18-017 · Divinity / Beliefs — Implemented, unverified · Verify beliefs in a saved, playable scene. Inspect divergent reactions and absence of automatic worship after one public intervention.
+- A18-018 · Divinity / Prayers — Implemented, unverified · Verify prayers in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-019 · Divinity / Requests — Implemented, unverified · Verify requests in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-020 · Divinity / Temple building — Implemented, unverified · Verify temple building in a saved, playable scene. Compare temple construction priorities before and after the faith develops.
+- A18-021 · Divinity / Miracle celebrations — In progress · Direct effects exist. Provide explicit location-specific blessings, origin-linked reactions and celebrations.
+- A18-022 · Divinity / Doubt — Implemented, unverified · Verify doubt in a saved, playable scene. Inspect divergent reactions and absence of automatic worship after one public intervention.
+- A18-023 · Divinity / Rejection — In progress · The inbox offers answer or ignore. Add a distinct declined or counterproposal response with its own outcome.
+- A18-024 · Divinity / Competing accounts — Implemented, unverified · Verify competing accounts in a saved, playable scene. Inspect divergent reactions and absence of automatic worship after one public intervention.
+- A18-025 · Divinity / Optional request inbox — Implemented, unverified · Verify optional request inbox in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-026 · Divinity / Drought plea — Implemented, unverified · Verify drought plea in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-027 · Divinity / Protection plea — Implemented, unverified · Verify protection plea in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-028 · Divinity / Restoration plea — Implemented, unverified · Verify restoration plea in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-029 · Divinity / Healing plea — Implemented, unverified · Verify healing plea in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-030 · Divinity / Expedition plea — Implemented, unverified · Verify expedition plea in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-031 · Divinity / Disturbance plea — Implemented, unverified · Verify disturbance plea in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-032 · Divinity / Accept — Implemented, unverified · Verify accept in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-033 · Divinity / Ignore — Implemented, unverified · Verify ignore in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-034 · Divinity / Respond differently — In progress · The inbox offers answer or ignore. Add a distinct declined or counterproposal response with its own outcome.
+- A18-035 · Divinity / Outcome reactions — Implemented, unverified · Verify outcome reactions in a saved, playable scene. Verify a real need, petition entry, expiry and one recorded decision for this response.
+- A18-036 · Divinity / No guaranteed worship — Implemented, unverified · Verify no guaranteed worship in a saved, playable scene. Inspect divergent reactions and absence of automatic worship after one public intervention.
+- A19-001 · Bloodlines / Action-based recognition — In progress · Action-based recognition — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-002 · Bloodlines / Heroes — In progress · Heroes — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-003 · Bloodlines / Explorers — In progress · Explorers — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-004 · Bloodlines / Scholars — In progress · Scholars — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-005 · Bloodlines / Inventors — In progress · Inventors — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-006 · Bloodlines / Healers — Implemented, unverified · Healers — Check public recognition after a successful intervention and after succession.
+- A19-007 · Bloodlines / Founders — In progress · Founders — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-008 · Bloodlines / Magic masters — In progress · Magic masters — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-009 · Bloodlines / Religious figures — In progress · Religious figures — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-010 · Bloodlines / Monarchs — In progress · Monarchs — Office is recorded. Determine monarch-specific recognition and test after succession.
+- A19-011 · Bloodlines / Protectors — In progress · Protectors — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-012 · Bloodlines / Villains — Not started · No dedicated implementation or validation for villains.
+- A19-013 · Bloodlines / Immortals — Implemented, unverified · Immortals — Check the same named immortal in a post-jump capture.
+- A19-014 · Bloodlines / Supernatural bloodlines — Implemented, unverified · Supernatural bloodlines — Check enabled and disabled inheritance and inspect the child using inherited powers.
+- A19-015 · Bloodlines / Inherited abilities — Implemented, unverified · Inherited abilities — Check enabled and disabled inheritance and inspect the child using inherited powers.
+- A19-016 · Bloodlines / Dormancy — Not started · No dedicated implementation or validation for dormancy.
+- A19-017 · Bloodlines / Skipped generations — Not started · No dedicated implementation or validation for skipped generations.
+- A19-018 · Bloodlines / Power combinations — Implemented, unverified · Power combinations — Check enabled and disabled inheritance and inspect the child using inherited powers.
+- A19-019 · Bloodlines / Unexpected manifestations — Not started · No dedicated implementation or validation for unexpected manifestations.
+- A19-020 · Bloodlines / Family traditions — In progress · Family traditions — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-021 · Bloodlines / Famous dynasties — In progress · Famous dynasties — Awards and memories exist for selected deeds. Define and test sustained public recognition across generations.
+- A19-022 · Bloodlines / Lost bloodlines — Not started · No dedicated implementation or validation for lost bloodlines.
+- A19-023 · Bloodlines / Rediscovered ancestry — Not started · No dedicated implementation or validation for rediscovered ancestry.
+- A19-025 · Bloodlines / Follow descendants — In progress · Follow descendants — Verify descendant navigation after multiple historical generations and archive rollover.
+- A19-026 · Bloodlines / Inheritance settings — Implemented, unverified · Inheritance settings — Check enabled and disabled inheritance and inspect the child using inherited powers.
+- A19-027 · Bloodlines / Family continuity through jumps — In progress · Family continuity through jumps — Verify descendant navigation after multiple historical generations and archive rollover.
+- A20-002 · Afterlife / Hauntings — In progress · Hauntings — Memorial presence can affect visitors. No independent spirit agency or inherited memory system.
+- A20-003 · Afterlife / Ancestral guardians — In progress · Ancestral guardians — Memorial presence can affect visitors. No independent spirit agency or inherited memory system.
+- A20-004 · Afterlife / Restless spirits — Not started · No dedicated implementation or validation for restless spirits.
+- A20-005 · Afterlife / Communicating with deceased — In progress · Communicating with deceased — Verify the specific response and knowledge transferred during a spirit interaction.
+- A20-006 · Afterlife / Reincarnation — Not started · No dedicated implementation or validation for reincarnation.
+- A20-007 · Afterlife / Memory fragments — Implemented, unverified · Memory fragments — Check the recipient retains a real memory from the grave owner after spirit communication.
+- A20-008 · Afterlife / Sacred burials — Not started · No dedicated implementation or validation for sacred burials.
+- A20-009 · Afterlife / Cursed objects — Not started · No dedicated implementation or validation for cursed objects.
+- A20-010 · Afterlife / Spirit realms — Not started · No dedicated implementation or validation for spirit realms.
+- A20-011 · Afterlife / Supernatural legacy — In progress · Supernatural legacy — Memorial presence can affect visitors. No independent spirit agency or inherited memory system.
+- A20-012 · Afterlife / New reincarnated identity — Not started · No dedicated implementation or validation for new reincarnated identity.
+- A20-013 · Afterlife / Preserve old records — Implemented, unverified · Preserve old records — Check defaults and retained records through rules changes and reload.
+- A20-014 · Afterlife / Realistic default off — Implemented, unverified · Realistic default off — Check defaults and retained records through rule changes and reload.
+- A20-015 · Afterlife / Configurable afterlife — Implemented, unverified · Configurable afterlife — Check defaults and retained records through rule changes and reload.
+- A21-001 · Artefacts / Persistent unique objects — Implemented, unverified · Verify persistent unique objects in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-002 · Artefacts / Crown — Implemented, unverified · Verify crown in a saved, playable scene. Capture Crown with its owner and measure one use, charge debit and failed precondition.
+- A21-003 · Artefacts / Enchanted book — Implemented, unverified · Verify enchanted book in a saved, playable scene. Capture Enchanted book with its owner and measure one use, charge debit and failed precondition.
+- A21-004 · Artefacts / Healing crystal — Implemented, unverified · Verify healing crystal in a saved, playable scene. Capture Healing crystal with its owner and measure one use, charge debit and failed precondition.
+- A21-005 · Artefacts / Alien device — Implemented, unverified · Verify alien device in a saved, playable scene. Capture Alien device with its owner and measure one use, charge debit and failed precondition.
+- A21-006 · Artefacts / Ring — Implemented, unverified · Verify ring in a saved, playable scene. Capture Ring with its owner and measure one use, charge debit and failed precondition.
+- A21-007 · Artefacts / Blueprint — Implemented, unverified · Verify blueprint in a saved, playable scene. Capture Blueprint with its owner and measure one use, charge debit and failed precondition.
+- A21-008 · Artefacts / Cursed statue — Implemented, unverified · Verify cursed statue in a saved, playable scene. Capture Cursed statue with its owner and measure one use, charge debit and failed precondition.
+- A21-009 · Artefacts / Portal key — Implemented, unverified · Verify portal key in a saved, playable scene. Capture Portal key with its owner and measure one use, charge debit and failed precondition.
+- A21-010 · Artefacts / Relic — Implemented, unverified · Verify relic in a saved, playable scene. Capture Relic with its owner and measure one use, charge debit and failed precondition.
+- A21-011 · Artefacts / Stable ID — Implemented, unverified · Verify stable id in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-012 · Artefacts / Generated appearance — Implemented, unverified · Verify generated appearance in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-013 · Artefacts / Creator — In progress · The first keeper is used as creator for player grants. Record the giver separately from the workshop maker.
+- A21-014 · Artefacts / Date — Implemented, unverified · Verify date in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-015 · Artefacts / Abilities — Implemented, unverified · Verify abilities in a saved, playable scene. Test all nine action conditions and confirm invalid uses preserve charges.
+- A21-016 · Artefacts / Ownership history — Implemented, unverified · Verify ownership history in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-017 · Artefacts / Location — Implemented, unverified · Verify location in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-018 · Artefacts / Cultural significance — In progress · Accounts, study and library displays exist. Connect provenance to persistent relic-specific traditions and public exhibitions.
+- A21-019 · Artefacts / Legends — In progress · Accounts, study and library displays exist. Connect provenance to persistent relic-specific traditions and public exhibitions.
+- A21-020 · Artefacts / Discovery — Implemented, unverified · Verify discovery in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-021 · Artefacts / Study — In progress · Accounts, study and library displays exist. Connect provenance to persistent relic-specific traditions and public exhibitions.
+- A21-022 · Artefacts / Loss — Implemented, unverified · Verify loss in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-023 · Artefacts / Theft — Not started · Implement theft in the simulation, presentation and saved state. Implement an accountable simulated change of possession, testimony and possible recovery.
+- A21-024 · Artefacts / Trade — Implemented, unverified · Verify trade in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-025 · Artefacts / Inheritance — Implemented, unverified · Verify inheritance in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-026 · Artefacts / Worship — In progress · Accounts, study and library displays exist. Connect provenance to persistent relic-specific traditions and public exhibitions.
+- A21-027 · Artefacts / Concealment — Implemented, unverified · Verify concealment in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-028 · Artefacts / Museum display — In progress · Accounts, study and library displays exist. Connect provenance to persistent relic-specific traditions and public exhibitions.
+- A21-029 · Artefacts / Destruction — Implemented, unverified · Verify destruction in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A21-030 · Artefacts / Divergent interpretation — In progress · Accounts, study and library displays exist. Connect provenance to persistent relic-specific traditions and public exhibitions.
+- A21-031 · Artefacts / Physical representation — Implemented, unverified · Verify physical representation in a saved, playable scene. Compare the held, hidden, displayed and abandoned states and test picking.
+- A21-032 · Artefacts / Selectable history — Implemented, unverified · Verify selectable history in a saved, playable scene. Inspect a specific keeper, exchange, depleted piece and lost or recovered location against the custody record.
+- A22-001 · Justice / Theft — Not started · Implement theft in the simulation, presentation and saved state. No offence or property model records a harmed party and decides a consequence.
+- A22-002 · Justice / Dishonesty — Not started · Implement dishonesty in the simulation, presentation and saved state. No offence or property model records a harmed party and decides a consequence.
+- A22-003 · Justice / Corruption — Not started · Implement corruption in the simulation, presentation and saved state. No offence or property model records a harmed party and decides a consequence.
+- A22-004 · Justice / Political betrayal — Not started · Implement political betrayal in the simulation, presentation and saved state. No offence or property model records a harmed party and decides a consequence.
+- A22-005 · Justice / Abstract smuggling — Not started · Implement abstract smuggling in the simulation, presentation and saved state. No offence or property model records a harmed party and decides a consequence.
+- A22-006 · Justice / Property disputes — Not started · Implement property disputes in the simulation, presentation and saved state. No offence or property model records a harmed party and decides a consequence.
+- A22-007 · Justice / Investigations — Not started · Implement investigations in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-008 · Justice / Witness testimony — In progress · Testimony describes supernatural reports. A legal claim cannot call a witness.
+- A22-009 · Justice / Courts — Not started · Implement courts in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-010 · Justice / Laws — Not started · Implement laws in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-011 · Justice / Imprisonment — Not started · Implement imprisonment in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-012 · Justice / Rehabilitation — Not started · Implement rehabilitation in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-013 · Justice / Pardons — Not started · Implement pardons in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-014 · Justice / Exile — Not started · Implement exile in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-015 · Justice / Need and opportunity decisions — In progress · Planning accounts for need and personal preferences at work. There is no legal risk or offence decision.
+- A22-016 · Justice / Personality and risk decisions — In progress · Planning accounts for need and personal preferences at work. There is no legal risk or offence decision.
+- A22-017 · Justice / Different legal systems — Not started · Implement different legal systems in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-018 · Justice / Reputation effects — In progress · No verdict or sanction feeds back into standing.
+- A22-019 · Justice / Justice buildings — Not started · Implement justice buildings in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-020 · Justice / Visible activities — Not started · Implement visible activities in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-021 · Justice / Wrongful accusations — Not started · Implement wrongful accusations in the simulation, presentation and saved state. No legal institution handles claims, hearings, verdicts, sanctions or remedies.
+- A22-022 · Justice / Non-instructional presentation — Not started · Implement non-instructional presentation in the simulation, presentation and saved state. Demonstrate safe fictional summaries once civic justice is implemented.
+- A23-001 · Culture / Markets — Implemented, unverified · Verify markets in a saved, playable scene. Verify activity around a functioning exchange in a loaded town.
+- A23-002 · Culture / Social gatherings — Implemented, unverified · Verify social gatherings in a saved, playable scene. Confirm activities beyond family gatherings and rituals.
+- A23-003 · Culture / Festivals — Not started · Implement festivals in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-004 · Culture / Weddings — In progress · A household gathering is visible. Capture an actual wedding ceremony and cultural variation separately.
+- A23-006 · Culture / Ceremonies — Implemented, unverified · Verify ceremonies in a saved, playable scene. Verify the recognised site and eligible participants across multiple gatherings.
+- A23-007 · Culture / Music — Not started · Implement music in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-008 · Culture / Dancing — Not started · Implement dancing in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-009 · Culture / Games — Not started · Implement games in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-010 · Culture / Sports — Not started · Implement sports in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-011 · Culture / Celebrations — In progress · Family gatherings do not schedule wider civic celebrations.
+- A23-012 · Culture / Schools — Implemented, unverified · Verify schools in a saved, playable scene. Confirm ordinary teaching and library activity outside the academy.
+- A23-013 · Culture / Libraries — Implemented, unverified · Verify libraries in a saved, playable scene. Confirm ordinary teaching and library activity outside the academy.
+- A23-014 · Culture / Debates — In progress · Reports circulate without organised public debate.
+- A23-015 · Culture / Dining — Not started · Implement dining in the simulation, presentation and saved state. Add freely selected public amenities and observable visits.
+- A23-016 · Culture / Theatres — Not started · Implement theatres in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-017 · Culture / Taverns — Not started · Implement taverns in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-018 · Culture / Parks — Not started · Implement parks in the simulation, presentation and saved state. Add freely selected public amenities and observable visits.
+- A23-019 · Culture / Squares — Not started · Implement squares in the simulation, presentation and saved state. Add freely selected public amenities and observable visits.
+- A23-020 · Culture / Museums — In progress · Displayed objects lack a museum and visitors.
+- A23-021 · Culture / Musical identity — Not started · Implement musical identity in the simulation, presentation and saved state. No dedicated venue, participant schedule or persistent cultural practice.
+- A23-022 · Culture / Engineering identity — In progress · Educational infrastructure alone does not define community identity.
+- A23-023 · Culture / Philosophy identity — In progress · Verify an enduring community preference beyond accounts, study and observances.
+- A23-024 · Culture / Magical identity — In progress · Verify an enduring community preference beyond accounts, study and observances.
+- A23-025 · Culture / Art identity — In progress · Differences in buildings lack a persistent collective artistic preference.
+- A23-026 · Culture / Architecture identity — In progress · Differences in buildings lack a persistent collective artistic preference.
+- A23-027 · Culture / Trading identity — In progress · Economic specialisation and scouting do not establish a cultural tradition.
+- A23-028 · Culture / Exploration identity — In progress · Economic specialisation and scouting do not establish a cultural tradition.
+- A23-029 · Culture / Storytelling identity — In progress · Verify an enduring community preference beyond accounts, study and observances.
+- A23-030 · Culture / Scientific identity — In progress · Educational infrastructure alone does not define community identity.
+- A23-031 · Culture / Activity schedules — In progress · Task and rest plans exist. Add independent leisure choices to the daily routine.
+- A23-032 · Culture / Leisure — In progress · Task and rest plans exist. Add independent leisure choices to the daily routine.
+- A23-033 · Culture / Rest — Implemented, unverified · Verify rest in a saved, playable scene. Confirm rest pose, duration and return to the next plan.
+- A23-034 · Culture / Community interaction — Implemented, unverified · Verify community interaction in a saved, playable scene. Follow two residents across social and work encounters after reload.
+- A24-001 · Politics / Clans — In progress · Clans — No separate tribe and clan governance layers.
+- A24-002 · Politics / Tribes — In progress · Tribes — No separate tribe and clan governance layers.
+- A24-003 · Politics / Councils — Implemented, unverified · Councils — Test peaceful and disputed succession and capture the transition.
+- A24-004 · Politics / Kingdoms — Not started · Kingdoms — No distinct formation, jurisdiction or integration rules. References cover only the adjacent system.
+- A24-005 · Politics / Republics — Implemented, unverified · Republics — Test peaceful and disputed succession and capture the transition.
+- A24-006 · Politics / Confederations — Not started · Confederations — No distinct formation, jurisdiction or integration rules. References cover only the adjacent system.
+- A24-007 · Politics / Empires — Not started · Empires — No distinct formation, jurisdiction or integration rules. References cover only the adjacent system.
+- A24-008 · Politics / Independent cities — Not started · Independent cities — No distinct formation, jurisdiction or integration rules. References cover only the adjacent system.
+- A24-009 · Politics / Magical societies — In progress · Magical societies — Institutions do not establish distinct state constitutions.
+- A24-010 · Politics / Religious states — In progress · Religious states — Institutions do not establish distinct state constitutions.
+- A24-011 · Politics / Scientific institutions — In progress · Scientific institutions — Institutions do not establish distinct state constitutions.
+- A24-012 · Politics / Commercial powers — In progress · Commercial powers — Institutions do not establish distinct state constitutions.
+- A24-013 · Politics / Expansion ambition — In progress · Expansion ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-014 · Politics / Prosperity ambition — In progress · Prosperity ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-015 · Politics / Exploration ambition — In progress · Exploration ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-016 · Politics / Security ambition — In progress · Security ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-017 · Politics / Scientific ambition — In progress · Scientific ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-018 · Politics / Religious ambition — In progress · Religious ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-019 · Politics / Cultural preservation — In progress · Cultural preservation — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-020 · Politics / Magical mastery — In progress · Magical mastery — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-021 · Politics / Healthcare — In progress · Healthcare — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-022 · Politics / Maritime ambition — In progress · Maritime ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-023 · Politics / Energy independence — In progress · Energy independence — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-024 · Politics / Space ambition — In progress · Space ambition — Project utility covers a subset of objectives. No sustained policy comparison for this ambition.
+- A24-025 · Politics / Changing leadership and circumstance effects — Implemented, unverified · Changing leadership and circumstance effects — Capture public priorities before and after the change.
+- A24-026 · Politics / Elections — In progress · Elections — Candidate ranking lacks ballots and organised competing factions.
+- A24-027 · Politics / Succession — Implemented, unverified · Succession — Test peaceful and disputed succession and capture the transition.
+- A24-028 · Politics / Dynasties — Implemented, unverified · Dynasties — Test peaceful and disputed succession and capture the transition.
+- A24-029 · Politics / Political reform — Implemented, unverified · Political reform — Test peaceful and disputed succession and capture the transition.
+- A24-030 · Politics / Unrest — In progress · Unrest — Candidate ranking lacks ballots and organised competing factions.
+- A24-031 · Politics / Rebellion — In progress · Rebellion — Splits, occupation and lunar autonomy lack an integrated rebellion model.
+- A24-032 · Politics / Independence — In progress · Independence — Splits, occupation and lunar autonomy lack an integrated rebellion model.
+- A24-033 · Politics / Political union — Not started · Political union — No distinct formation, jurisdiction or integration rules. References cover only the adjacent system.
+- A24-034 · Politics / Territorial integration — In progress · Territorial integration — Splits, occupation and lunar autonomy lack an integrated rebellion model.
+- A24-035 · Politics / Leadership disputes — In progress · Leadership disputes — Candidate ranking lacks ballots and organised competing factions.
+- A24-036 · Politics / Resource consequences — Implemented, unverified · Resource consequences — Capture public priorities before and after the change.
+- A25-001 · War / Friendship — Implemented, unverified · Friendship — Capture relationship transitions and reasons in the pair inspector.
+- A25-002 · War / Trade agreements — Implemented, unverified · Trade agreements — Capture relationship transitions and reasons in the pair inspector.
+- A25-003 · War / Alliances — Implemented, unverified · Alliances — Capture relationship transitions and reasons in the pair inspector.
+- A25-004 · War / Neutrality — Implemented, unverified · Neutrality — Capture relationship transitions and reasons in the pair inspector.
+- A25-005 · War / Cultural exchange — In progress · Cultural exchange — No shared research budget or long-term cultural integration.
+- A25-006 · War / Shared research — In progress · Shared research — No shared research budget or long-term cultural integration.
+- A25-007 · War / Rivalries — Implemented, unverified · Rivalries — Capture relationship transitions and reasons in the pair inspector.
+- A25-008 · War / Territorial disputes — Implemented, unverified · Territorial disputes — Capture relationship transitions and reasons in the pair inspector.
+- A25-009 · War / Embargoes — Implemented, unverified · Embargoes — Capture relationship transitions and reasons in the pair inspector.
+- A25-010 · War / Treaty violations — In progress · Treaty violations — No explicit negotiated terms or recorded treaty-breaking decision.
+- A25-011 · War / Peace negotiations — In progress · Peace negotiations — No explicit negotiated terms or recorded treaty-breaking decision.
+- A25-012 · War / Reconciliation — Implemented, unverified · Reconciliation — Capture relationship transitions and reasons in the pair inspector.
+- A25-013 · War / Observable war — In progress · Observable war — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-014 · War / Mobilisation — In progress · Mobilisation — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-015 · War / Departure — In progress · Departure — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-016 · War / Travel — In progress · Travel — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-017 · War / Facing — In progress · Facing — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-018 · War / Engagement — In progress · Engagement — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-019 · War / Attack — In progress · Attack — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-020 · War / Defence — In progress · Defence — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-021 · War / Movement — In progress · Movement — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-022 · War / Reaction — In progress · Reaction — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-023 · War / Avoidance — Not started · Avoidance — Formation slots and abstract support do not supply independent units. References cover only the adjacent system.
+- A25-024 · War / Retreat — In progress · Retreat — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-025 · War / Reinforcements — Not started · Reinforcements — Formation slots and abstract support do not supply independent units. References cover only the adjacent system.
+- A25-026 · War / Territory transfer — Implemented, unverified · Territory transfer — Capture changed map cells and historical consequences together.
+- A25-027 · War / Occupation — Implemented, unverified · Occupation — Capture changed map cells and historical consequences together.
+- A25-028 · War / Reconstruction — Implemented, unverified · Reconstruction — Capture changed map cells and historical consequences together.
+- A25-029 · War / Supernatural conflict — In progress · Supernatural conflict — Observe its effect on both supply and losses in a matched battle.
+- A25-030 · War / Settlement defence — In progress · Settlement defence — Need matching motion and outcomes. Existing assembly alone cannot establish this phase.
+- A25-031 · War / Barriers — In progress · Barriers — Observe its effect on both supply and losses in a matched battle.
+- A25-032 · War / Independent political objectives — Implemented, unverified · Independent political objectives — Capture relationship transitions and reasons in the pair inspector.
+- A25-033 · War / Nonmandatory hostility — Implemented, unverified · Nonmandatory hostility — Capture relationship transitions and reasons in the pair inspector.
+- A25-034 · War / Costs — Implemented, unverified · Costs — Capture changed map cells and historical consequences together.
+- A25-035 · War / Conflict memory — Implemented, unverified · Conflict memory — Capture relationship transitions and reasons in the pair inspector.
+- A25-036 · War / Watch battle — In progress · Watch battle — Check participant continuity, speed restoration and outcome live.
+- A25-037 · War / Follow participant — In progress · Follow participant — Check participant continuity, speed restoration and outcome live.
+- A25-038 · War / Slow observation — In progress · Slow observation — Check participant continuity, speed restoration and outcome live.
+- A25-039 · War / Observe magic — In progress · Observe magic — Observe its effect on both supply and losses in a matched battle.
+- A25-040 · War / Territorial aftermath — Implemented, unverified · Territorial aftermath — Capture changed map cells and historical consequences together.
+- A25-041 · War / Inspect causes — Implemented, unverified · Inspect causes — Capture changed map cells and historical consequences together.
+- A25-042 · War / Inspect aftermath — Implemented, unverified · Inspect aftermath — Capture changed map cells and historical consequences together.
+- A26-001 · Commerce / Extraction — Implemented, unverified · Extraction — Capture input, production and output on the same site.
+- A26-002 · Commerce / Gathering — Implemented, unverified · Gathering — Capture a completed shift and updated stock.
+- A26-003 · Commerce / Hunting — Not started · Hunting — No dedicated hunting-party plan. References cover only the adjacent system.
+- A26-004 · Commerce / Farming — Implemented, unverified · Farming — Capture a completed shift and updated stock.
+- A26-005 · Commerce / Fishing — Implemented, unverified · Fishing — Capture a completed shift and updated stock.
+- A26-006 · Commerce / Production — Implemented, unverified · Production — Capture input, production and output on the same site.
+- A26-007 · Commerce / Manufacturing — Implemented, unverified · Manufacturing — Capture input, production and output on the same site.
+- A26-008 · Commerce / Crafting — Implemented, unverified · Crafting — Capture input, production and output on the same site.
+- A26-009 · Commerce / Storage — Implemented, unverified · Storage — Capture a completed shift and updated stock.
+- A26-010 · Commerce / Labour — Implemented, unverified · Labour — Capture a completed shift and updated stock.
+- A26-011 · Commerce / Employment — In progress · Employment — Single food price and simplified public income. Test household distribution and market clearing.
+- A26-012 · Commerce / Bartering — In progress · Bartering — Surplus scoring does not establish private merchants or economy-wide recovery.
+- A26-013 · Commerce / Money — In progress · Money — Single food price and simplified public income. Test household distribution and market clearing.
+- A26-014 · Commerce / Prices — In progress · Prices — Single food price and simplified public income. Test household distribution and market clearing.
+- A26-015 · Commerce / Businesses — Not started · Businesses — No private enterprise, lender or business competition model. References cover only the adjacent system.
+- A26-016 · Commerce / Markets — In progress · Markets — Single food price and simplified public income. Test household distribution and market clearing.
+- A26-017 · Commerce / Banking — Not started · Banking — No private enterprise, lender or business competition model. References cover only the adjacent system.
+- A26-018 · Commerce / Taxation — In progress · Taxation — Single food price and simplified public income. Test household distribution and market clearing.
+- A26-019 · Commerce / Public investment — Implemented, unverified · Public investment — Capture the approved project through completion.
+- A26-020 · Commerce / Trade — Implemented, unverified · Trade — Retained captures predate Ascension. Repeat the complete route on the current build.
+- A26-021 · Commerce / Shipping — Implemented, unverified · Shipping — Retained captures predate Ascension. Repeat the complete route on the current build.
+- A26-022 · Commerce / Transportation — Implemented, unverified · Transportation — Retained captures predate Ascension. Repeat the complete route on the current build.
+- A26-023 · Commerce / Wealth distribution — In progress · Wealth distribution — Single food price and simplified public income. Test household distribution and market clearing.
+- A26-024 · Commerce / Recessions — In progress · Recessions — Surplus scoring does not establish private merchants or economy-wide recovery.
+- A26-025 · Commerce / Recovery — In progress · Recovery — Surplus scoring does not establish private merchants or economy-wide recovery.
+- A26-026 · Commerce / Business competition — Not started · Business competition — No private enterprise, lender or business competition model. References cover only the adjacent system.
+- A26-027 · Commerce / Entrepreneurs — Not started · Entrepreneurs — No private enterprise, lender or business competition model. References cover only the adjacent system.
+- A26-028 · Commerce / Merchant learning — In progress · Merchant learning — Surplus scoring does not establish private merchants or economy-wide recovery.
+- A26-029 · Commerce / Supply chain buildings — Implemented, unverified · Supply chain buildings — Capture input, production and output on the same site.
+- A26-030 · Commerce / Physical economy — Implemented, unverified · Physical economy — Retained captures predate Ascension. Repeat the complete route on the current build.
+- A26-031 · Commerce / Visible prosperity contrast — In progress · Visible prosperity contrast — Surplus scoring does not establish private merchants or economy-wide recovery.
+- A27-001 · Architecture / Geography — Implemented, unverified · Compare two occupied plots on different terrain.
+- A27-002 · Architecture / Climate — Implemented, unverified · Capture equal-era dwellings in contrasted climates.
+- A27-003 · Architecture / Materials — In progress · Extend stock-dependent finishes beyond installed fixtures.
+- A27-004 · Architecture / Culture — In progress · Give architecture persistent cultural variation across migrations.
+- A27-005 · Architecture / Wealth — In progress · Show local building condition changing with sustained poverty.
+- A27-006 · Architecture / Era — Implemented, unverified · Record a matched progression on the latest build.
+- A27-007 · Architecture / Religion — Implemented, unverified · Inspect a living shrine and its decline.
+- A27-008 · Architecture / Technology — Implemented, unverified · Check the same street before and after supply loss.
+- A27-009 · Architecture / Magic — Implemented, unverified · Verify that the tower follows the working school.
+- A27-010 · Architecture / Density — In progress · Tie occupied floor count more closely to local crowding.
+- A27-011 · Architecture / Politics — In progress · Test a succession and distinguish civic district changes.
+- A27-012 · Architecture / Forest community — Implemented, unverified · Compare a woodland site with a nearby dry plain.
+- A27-013 · Architecture / Coastal trading — In progress · Develop a working waterfront district around the harbour.
+- A27-014 · Architecture / Desert masonry — In progress · Connect arid masonry to local extraction and processing.
+- A27-015 · Architecture / Mountain settlements — Implemented, unverified · Review a hillside street for floating foundations.
+- A27-016 · Architecture / Religious capitals — In progress · Introduce a distinct capital role and associated built form.
+- A27-017 · Architecture / Nomadic cultures — In progress · Persist nomadic cultural traditions separately from current mobility.
+- A27-018 · Architecture / Magical cities — In progress · Connect multiple functioning institutions to a district plan.
+- A27-019 · Architecture / Temple complexes — In progress · Provide a connected, multi-building temple precinct.
+- A27-020 · Architecture / Fortified kingdoms — In progress · Test continuous defences tied to actual approaches.
+- A27-021 · Architecture / Industrial manufacturing — Implemented, unverified · Capture an active works yard at two distances.
+- A27-022 · Architecture / Modern metropolis — Implemented, unverified · Inspect current daytime and night city scenes.
+- A27-023 · Architecture / Advanced city — Implemented, unverified · Capture the advanced skyline after load.
+- A27-024 · Architecture / Ecological settlement — In progress · Add ecology-driven urban design and verify habitat effects.
+- A27-025 · Architecture / Space-age society — In progress · Differentiate wider settlement districts supporting spaceflight.
+- A27-026 · Architecture / Footprints — Implemented, unverified · Test new irregular cottage footprints and monuments for overlap.
+- A27-027 · Architecture / Roofs — Implemented, unverified · Check the additional roofs for seams and overhangs.
+- A27-028 · Architecture / Floors — Implemented, unverified · Inspect a close view against its distant outline.
+- A27-029 · Architecture / Windows — Implemented, unverified · Capture grid failure, restoration and independent floor lighting.
+- A27-030 · Architecture / Walls — Implemented, unverified · Inspect corners and transitions between building variants.
+- A27-031 · Architecture / Doors — Implemented, unverified · Confirm new doors meet accessible road edges.
+- A27-032 · Architecture / Towers — Implemented, unverified · Check their upper stories remain in frame at distance.
+- A27-033 · Architecture / Balconies — Implemented, unverified · Check alignment on all eligible storey heights.
+- A27-034 · Architecture / Facades — Implemented, unverified · Capture the revised lighting response at both scales.
+- A27-035 · Architecture / Courtyards — In progress · Implement enclosed walkable courtyards as a distinct form.
+- A27-037 · Architecture / Materials variation — Implemented, unverified · Capture paired yards and homes with different material inputs.
+- A27-038 · Architecture / Streets — Implemented, unverified · Check every turn on the revised route from home to cemetery.
+- A27-039 · Architecture / Public spaces — In progress · Show social use of each public amenity.
+- A27-040 · Architecture / Foundations — Implemented, unverified · Check early phases on uneven ground.
+- A27-041 · Architecture / Deliveries — In progress · Account for and inspect each material handover at the destination.
+- A27-044 · Architecture / Renovation — Implemented, unverified · Capture the lot, earlier design and paid improvement in one series.
+- A27-045 · Architecture / Expansion — Implemented, unverified · Compare a town before and after population growth.
+- A27-046 · Architecture / Replacement — Implemented, unverified · Capture completion and reload.
+- A27-047 · Architecture / Damage — In progress · Add visibly damaged fabric distinct from a new scaffold.
+- A27-048 · Architecture / Abandonment — Implemented, unverified · Inspect the same location immediately and several decades later.
+- A27-049 · Architecture / Restoration — In progress · Enable restoration of a separate abandoned landmark.
+- A27-050 · Architecture / Ruins — Implemented, unverified · Capture aged remnants and intact former temples.
+- A27-051 · Architecture / Operational redevelopment — Implemented, unverified · Verify a full paid replacement in a surviving advance.
+- A27-052 · Architecture / Advanced silhouette — Implemented, unverified · Capture street and district views of one advanced world.
+- A27-053 · Architecture / Scalable districts — In progress · Test long-lived growth beyond current settlement budgets.
+- A27-054 · Architecture / Historic preservation — In progress · Preserve selected ordinary historic buildings through redevelopment.
+- A28-002 · Monuments / Pyramids — In progress · A stepped temple exists. Provide a separate commission with a pyramidal purpose and construction record.
+- A28-003 · Monuments / Temples — Implemented, unverified · Verify temples in a saved, playable scene. Inspect a temple under construction through to its first public use.
+- A28-004 · Monuments / Tombs — In progress · Existing grave markers lack a monumental tomb commission and dedicated construction.
+- A28-005 · Monuments / Palaces — Not started · Implement palaces in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-006 · Monuments / Ancient observatories — In progress · Host buildings exist. Add an independent great-project commission and preserve its historical purpose.
+- A28-007 · Monuments / Great libraries — In progress · Host buildings exist. Add an independent great-project commission and preserve its historical purpose.
+- A28-008 · Monuments / Grand bridges — Not started · Implement grand bridges in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-009 · Monuments / Historical monuments — Implemented, unverified · Verify historical monuments in a saved, playable scene. Verify the on-screen historical record links to the actual resident, achievement and creation date.
+- A28-010 · Monuments / Magical towers — In progress · Host buildings exist. Add an independent great-project commission and preserve its historical purpose.
+- A28-011 · Monuments / Memorials — Implemented, unverified · Verify memorials in a saved, playable scene. Inspect a named memorial and the matching burial or visit after reloading.
+- A28-012 · Monuments / Scientific megastructures — Not started · Implement scientific megastructures in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-013 · Monuments / Community proposals — In progress · A temple and affordable site are required. Include the portrait itself among competing proposals.
+- A28-016 · Monuments / Actual sculpture likeness — Implemented, unverified · Verify actual sculpture likeness in a saved, playable scene. Compare the living model with its captured appearance after a later change to the resident.
+- A28-017 · Monuments / Honour leaders — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-018 · Monuments / Heroes — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-019 · Monuments / Immortals — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-020 · Monuments / Healers — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-021 · Monuments / Scientists — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-022 · Monuments / Explorers — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-023 · Monuments / Magic figures — In progress · Commissioning recognises achievements or a faith leader. Prove selection and recognition for the requested role.
+- A28-024 · Monuments / Divine manifestations — Not started · Implement divine manifestations in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-025 · Monuments / Monument survival — Implemented, unverified · Verify monument survival in a saved, playable scene. Validate survival after genuine settlement abandonment and reuse of the surrounding area.
+- A28-026 · Monuments / Archaeology — Not started · Implement archaeology in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-027 · Monuments / Ruins — In progress · Inspect an abandoned temple or ruin and confirm the previous owner, location and condition.
+- A28-028 · Monuments / Graves — Implemented, unverified · Verify graves in a saved, playable scene. Inspect a named memorial and the matching burial or visit after reloading.
+- A28-029 · Monuments / Artefacts — In progress · Connect a rediscovered object to a landmark and its surviving historical evidence.
+- A28-030 · Monuments / Buried settlements — Not started · Implement buried settlements in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-031 · Monuments / Writings — Not started · Implement writings in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-032 · Monuments / Abandoned temples — In progress · Inspect an abandoned temple or ruin and confirm the previous owner, location and condition.
+- A28-033 · Monuments / Forgotten technology — Not started · Implement forgotten technology in the simulation, presentation and saved state. Provide a funded, persistent place or discovery with a traceable origin and a visible consequence.
+- A28-034 · Monuments / Genuine historical provenance — Implemented, unverified · Verify genuine historical provenance in a saved, playable scene. Verify the on-screen historical record links to the actual resident, achievement and creation date.
+- A29-001 · Wildlife / Habitat preference — Implemented, unverified · Habitat preference — Capture the behaviour at ground level with the selected individual.
+- A29-002 · Wildlife / Home ranges — In progress · Home ranges — Forage memory and weather are present without a dedicated family range model.
+- A29-003 · Wildlife / Dens — Not started · Dens — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-004 · Wildlife / Nests — Not started · Nests — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-005 · Wildlife / Rest — Implemented, unverified · Rest — Capture the behaviour at ground level with the selected individual.
+- A29-006 · Wildlife / Feeding — Implemented, unverified · Feeding — Capture the behaviour at ground level with the selected individual.
+- A29-007 · Wildlife / Grazing — Implemented, unverified · Grazing — Capture the behaviour at ground level with the selected individual.
+- A29-008 · Wildlife / Hunting — Implemented, unverified · Hunting — Capture the behaviour at ground level with the selected individual.
+- A29-009 · Wildlife / Herds — Implemented, unverified · Herds — Capture the behaviour at ground level with the selected individual.
+- A29-010 · Wildlife / Migration — In progress · Migration — Forage memory and weather are present without a dedicated family range model.
+- A29-011 · Wildlife / Breeding — Implemented, unverified · Breeding — Capture the behaviour at ground level with the selected individual.
+- A29-012 · Wildlife / Offspring care — In progress · Offspring care — Forage memory and weather are present without a dedicated family range model.
+- A29-013 · Wildlife / Seasonality — In progress · Seasonality — Forage memory and weather are present without a dedicated family range model.
+- A29-014 · Wildlife / Memory — Implemented, unverified · Memory — Capture the behaviour at ground level with the selected individual.
+- A29-015 · Wildlife / Urban avoidance — In progress · A herd can still be near an advancing front on an old snapshot. Re-test dense travel, new field expansion and unusual thirst overrides across several years.
+- A29-016 · Wildlife / Avoid roads — Not started · Avoid roads — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-017 · Wildlife / Block buildings — Implemented, unverified · Block buildings — Record a real crossing attempt and recovery.
+- A29-018 · Wildlife / Avoid crowds — Not started · Avoid crowds — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-019 · Wildlife / Small mammals — Not started · Small mammals — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-020 · Wildlife / Large grazers — Implemented, unverified · Large grazers — Capture the behaviour at ground level with the selected individual.
+- A29-021 · Wildlife / Herd animals — Implemented, unverified · Herd animals — Capture the behaviour at ground level with the selected individual.
+- A29-022 · Wildlife / Large predators — Implemented, unverified · Large predators — Capture the behaviour at ground level with the selected individual.
+- A29-023 · Wildlife / Scavengers — Not started · Scavengers — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-024 · Wildlife / Birds — In progress · Birds — Regional representation only. Verify independent movement and ecological impact per family.
+- A29-025 · Wildlife / Insects — In progress · Insects — Regional representation only. Verify independent movement and ecological impact per family.
+- A29-026 · Wildlife / Amphibious — Not started · Amphibious — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-027 · Wildlife / Reptilian — Not started · Reptilian — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-028 · Wildlife / Fish — In progress · Fish — Regional representation only. Verify independent movement and ecological impact per family.
+- A29-029 · Wildlife / Large marine — In progress · Large marine — Regional representation only. Verify independent movement and ecological impact per family.
+- A29-030 · Wildlife / Marine predators — In progress · Marine predators — Regional representation only. Verify independent movement and ecological impact per family.
+- A29-031 · Wildlife / Domestication — Not started · Domestication — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-032 · Wildlife / Agricultural husbandry — Not started · Agricultural husbandry — No distinct actor or mechanism for this behaviour. References cover only the adjacent system.
+- A29-033 · Wildlife / Dragons — Not started · Dragons — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-034 · Wildlife / Giants — Not started · Giants — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-035 · Wildlife / Winged creatures — Not started · Winged creatures — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-036 · Wildlife / Forest guardians — Not started · Forest guardians — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-037 · Wildlife / Elementals — Not started · Elementals — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-038 · Wildlife / Spirits — Not started · Spirits — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-039 · Wildlife / Leviathans — Not started · Leviathans — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-040 · Wildlife / Shapeshifters — Not started · Shapeshifters — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-041 · Wildlife / Magical companions — Not started · Magical companions — Named resident gifts and memorial spirits do not establish a new animal species. References cover only the adjacent system.
+- A29-042 · Wildlife / Locomotion by family — In progress · Locomotion by family — Regional representation only. Verify independent movement and ecological impact per family.
+- A29-043 · Wildlife / Ecological consequences by family — In progress · Ecological consequences by family — Regional representation only. Verify independent movement and ecological impact per family.
+- A30-001 · Marine / Seabed — Implemented, unverified · Seabed — Repeat the underwater capture and verify changes in the current build.
+- A30-002 · Marine / Reefs — Implemented, unverified · Reefs — Repeat the underwater capture and verify changes in the current build.
+- A30-003 · Marine / Caves — Not started · Caves — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-004 · Marine / Vegetation — Implemented, unverified · Vegetation — Repeat the underwater capture and verify changes in the current build.
+- A30-005 · Marine / Attenuation — Implemented, unverified · Attenuation — Repeat the underwater capture and verify changes in the current build.
+- A30-006 · Marine / Particles — Not started · Particles — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-007 · Marine / Colour gradients — Implemented, unverified · Colour gradients — Repeat the underwater capture and verify changes in the current build.
+- A30-008 · Marine / Fish schools — Implemented, unverified · Fish schools — Repeat the underwater capture and verify changes in the current build.
+- A30-009 · Marine / Predators — Implemented, unverified · Predators — Repeat the underwater capture and verify changes in the current build.
+- A30-010 · Marine / Currents — Not started · Currents — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-011 · Marine / Food webs — Implemented, unverified · Food webs — Repeat the underwater capture and verify changes in the current build.
+- A30-012 · Marine / Coastal habitat — Implemented, unverified · Coastal habitat — Repeat the underwater capture and verify changes in the current build.
+- A30-013 · Marine / Deep habitat — In progress · Deep habitat — Founder locations are selected near shelf water. No distinct abyssal ecosystem.
+- A30-014 · Marine / Fishing — Implemented, unverified · Fishing — Capture catch and stock changes together.
+- A30-015 · Marine / Maritime exploration — Implemented, unverified · Maritime exploration — Capture a full sea journey and dock delivery.
+- A30-016 · Marine / Shipping — Implemented, unverified · Shipping — Capture a full sea journey and dock delivery.
+- A30-017 · Marine / Archaeology — Not started · Archaeology — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-018 · Marine / Shipwrecks — Not started · Shipwrecks — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-019 · Marine / Research — Not started · Research — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-020 · Marine / Underwater settlements — Not started · Underwater settlements — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-021 · Marine / Intelligent aquatic populations — Not started · Intelligent aquatic populations — Existing shelf habitats do not establish a separate implementation. References cover only the adjacent system.
+- A30-022 · Marine / Independent evolution — Implemented, unverified · Independent evolution — Repeat the underwater capture and verify changes in the current build.
+- A30-023 · Marine / Smooth camera transitions — Requires physical-device validation · Smooth camera transitions — Measure input responsiveness and waterline transition on the target device.
+- A31-001 · Technology / Branching development — Implemented, unverified · Branching development — Recheck each facility and its failure conditions on the new build.
+- A31-002 · Technology / Primitive tools — Implemented, unverified · Primitive tools — Recheck each facility and its failure conditions on the new build.
+- A31-003 · Technology / Agriculture — Implemented, unverified · Agriculture — Recheck each facility and its failure conditions on the new build.
+- A31-004 · Technology / Irrigation — Implemented, unverified · Irrigation — Recheck each facility and its failure conditions on the new build.
+- A31-005 · Technology / Construction — Implemented, unverified · Construction — Recheck each facility and its failure conditions on the new build.
+- A31-006 · Technology / Writing — Implemented, unverified · Writing — Recheck each facility and its failure conditions on the new build.
+- A31-007 · Technology / Mathematics — Not started · Mathematics — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-008 · Technology / Medicine — Implemented, unverified · Medicine — Recheck each facility and its failure conditions on the new build.
+- A31-009 · Technology / Navigation — Implemented, unverified · Navigation — Recheck each facility and its failure conditions on the new build.
+- A31-010 · Technology / Astronomy — Implemented, unverified · Astronomy — Recheck each facility and its failure conditions on the new build.
+- A31-011 · Technology / Education — Implemented, unverified · Education — Recheck each facility and its failure conditions on the new build.
+- A31-012 · Technology / Printing — Implemented, unverified · Printing — Recheck each facility and its failure conditions on the new build.
+- A31-013 · Technology / Energy — Implemented, unverified · Energy — Recheck each facility and its failure conditions on the new build.
+- A31-014 · Technology / Manufacturing — Implemented, unverified · Manufacturing — Recheck each facility and its failure conditions on the new build.
+- A31-015 · Technology / Communications — Implemented, unverified · Communications — Recheck each facility and its failure conditions on the new build.
+- A31-016 · Technology / Computing — Implemented, unverified · Computing — Recheck each facility and its failure conditions on the new build.
+- A31-017 · Technology / Automation — Not started · Automation — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-018 · Technology / AI populations — Not started · AI populations — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-019 · Technology / Space — Implemented, unverified · Space — Show the full surface-to-orbit departure rather than the occupied habitat alone.
+- A31-020 · Technology / Tangible technology consequences — Implemented, unverified · Tangible technology consequences — Recheck each facility and its failure conditions on the new build.
+- A31-021 · Technology / Walking — Implemented, unverified · Walking — Recapture current-build operations and both ends of the trip.
+- A31-022 · Technology / Pack animals — Not started · Pack animals — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-023 · Technology / Carts — Implemented, unverified · Carts — Recapture current-build operations and both ends of the trip.
+- A31-024 · Technology / Boats — Implemented, unverified · Boats — Recapture current-build operations and both ends of the trip.
+- A31-025 · Technology / Sailboats — Implemented, unverified · Sailboats — Recapture current-build operations and both ends of the trip.
+- A31-026 · Technology / Merchant ships — Implemented, unverified · Merchant ships — Recapture current-build operations and both ends of the trip.
+- A31-027 · Technology / Trains — Implemented, unverified · Trains — Recapture current-build operations and both ends of the trip.
+- A31-028 · Technology / Cars — Not started · Cars — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-029 · Technology / Public transit — Not started · Public transit — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-030 · Technology / Aircraft — Implemented, unverified · Aircraft — Recapture current-build operations and both ends of the trip.
+- A31-031 · Technology / Spacecraft — Implemented, unverified · Spacecraft — Show the full surface-to-orbit departure rather than the occupied habitat alone.
+- A31-032 · Technology / Portals — Not started · Portals — No dedicated technology or transport mode. References cover only the adjacent system.
+- A31-033 · Technology / Connected routes — Implemented, unverified · Connected routes — Recapture current-build operations and both ends of the trip.
+- A31-034 · Technology / Infrastructure — Implemented, unverified · Infrastructure — Recapture current-build operations and both ends of the trip.
+- A31-035 · Technology / Departure — Implemented, unverified · Departure — Recapture current-build operations and both ends of the trip.
+- A31-036 · Technology / Travel — Implemented, unverified · Travel — Recapture current-build operations and both ends of the trip.
+- A31-037 · Technology / Arrival — Implemented, unverified · Arrival — Recapture current-build operations and both ends of the trip.
+- A31-038 · Technology / Follow journeys — Implemented, unverified · Follow journeys — Recapture current-build operations and both ends of the trip.
+- A32-002 · Space / Research — Implemented, unverified · Research — Check mission research prerequisites, returned samples and researcher benefit in the lunar inspector.
+- A32-003 · Space / Space agencies — Not started · No dedicated implementation or validation for space agencies.
+- A32-004 · Space / Observatories — Not started · No dedicated implementation or validation for observatories.
+- A32-005 · Space / Satellites — Implemented, unverified · Satellites — Check first satellite and powered launchpad separately from later Ia supply missions.
+- A32-006 · Space / Spaceports — Implemented, unverified · Spaceports — Check first satellite and powered launchpad separately from later Ia supply missions.
+- A32-007 · Space / Rocket construction — In progress · Rocket construction — Funded fabrication is modelled as work. No individual assembly components visible.
+- A32-008 · Space / Launch — Implemented, unverified · Launch — Check an uninterrupted surface liftoff through arrival in orbit.
+- A32-013 · Space / Communication — In progress · Communication — Telemetry gates deployment and supply. Verify link loss and restored communication in the inspector.
+- A32-016 · Space / Political divergence — In progress · Political divergence — Local council enabled. Add interaction with parent authority after separation.
+- A32-017 · Space / Navigable overview — Implemented, unverified · Navigable overview — Check orbital navigation across multiple missions and links to sponsors.
+- A32-018 · Space / Additional planets — Not started · No dedicated implementation or validation for additional planets.
+- A32-019 · Space / Optional aliens — Implemented, unverified · Optional aliens — Check the detection and first contact events in a fresh seeded run and capture the transition.
+- A32-020 · Space / Signals — Implemented, unverified · Signals — Check the detection and first contact events in a fresh seeded run and capture the transition.
+- A32-021 · Space / Observations — In progress · Observations — A relay threshold and inhabitants exist. Add independently observable development and interpretation.
+- A32-022 · Space / Artefacts — Not started · No dedicated implementation or validation for artefacts.
+- A32-023 · Space / First contact — Implemented, unverified · First contact — Check the detection and first contact events in a fresh seeded run and capture the transition.
+- A32-024 · Space / Communication with aliens — In progress · Communication with aliens — Relay response adds a mentor. No continuing two-way exchange of research or messages.
+- A32-025 · Space / Knowledge exchange — In progress · Knowledge exchange — Relay response adds a mentor. No continuing two-way exchange of research or messages.
+- A32-026 · Space / Diplomacy — Not started · No dedicated implementation or validation for diplomacy.
+- A32-027 · Space / Cultural consequences — Not started · No dedicated implementation or validation for cultural consequences.
+- A32-028 · Space / Independent alien development — In progress · Independent alien development — A relay threshold and inhabitants exist. Add independently observable development and interpretation.
+- A32-029 · Space / Interplanetary migration — In progress · Interplanetary migration — One-way Ia migration only. Additional inhabited destinations and cross-system scenarios remain untested.
+- A32-030 · Space / Interpretation by context — Not started · No dedicated implementation or validation for interpretation by context.
+- A32-031 · Space / Magic coexistence — In progress · Magic coexistence — One-way Ia migration only. Additional inhabited destinations and cross-system scenarios remain untested.
+- A32-032 · Space / Kardashev power — Implemented, unverified · Kardashev power — Check reported power and documented interpolation including off-world generation across loss and recovery.
+- A32-033 · Space / Documented convention — Implemented, unverified · Documented convention — Check reported power and documented interpolation including off-world generation across loss and recovery.
+- A32-034 · Space / Operational classification — Implemented, unverified · Operational classification — Check reported power and documented interpolation including off-world generation across loss and recovery.
+- A33-002 · Creator / Spawn inhabitants — In progress · Promotion names an existing adult. Independent population spawning remains unavailable.
+- A33-003 · Creator / Spawn animals — Implemented, unverified · Verify spawn animals in a saved, playable scene. Verify introductions of supported land species and ecological accounting.
+- A33-004 · Creator / Introduce species — Implemented, unverified · Verify introduce species in a saved, playable scene. Verify introductions of supported land species and ecological accounting.
+- A33-005 · Creator / Clone — Implemented, unverified · Verify clone in a saved, playable scene. Check copied traits when an existing adult is promoted, including failure where no demographic capacity remains.
+- A33-006 · Creator / Restore — Implemented, unverified · Verify restore in a saved, playable scene. Confirm restoration through player controls for eligible graves.
+- A33-007 · Creator / Individual traits — Implemented, unverified · Verify individual traits in a saved, playable scene. Verify multi-person preview and appearance after reload.
+- A33-008 · Creator / Population traits — Implemented, unverified · Verify population traits in a saved, playable scene. Verify multi-person preview and appearance after reload.
+- A33-009 · Creator / Create families — In progress · A fixed sibling scenario does not allow creating arbitrary families or clans in play.
+- A33-011 · Creator / Create clans — In progress · A fixed sibling scenario does not allow creating arbitrary families or clans in play.
+- A33-012 · Creator / Introduce populations — In progress · Starting group counts are configurable. There is no new group placement tool in play.
+- A33-013 · Creator / Resources — Implemented, unverified · Verify resources in a saved, playable scene. Confirm the selected society receives supplies, tutoring or mediation and remains autonomous.
+- A33-014 · Creator / Knowledge — Implemented, unverified · Verify knowledge in a saved, playable scene. Confirm the selected society receives supplies, tutoring or mediation and remains autonomous.
+- A33-015 · Creator / Diplomatic attitudes — Implemented, unverified · Verify diplomatic attitudes in a saved, playable scene. Confirm the selected society receives supplies, tutoring or mediation and remains autonomous.
+- A33-016 · Creator / Construction support — In progress · Material aid is indirect. No project can receive targeted investment from this tool.
+- A33-017 · Creator / Favoured societies — Implemented, unverified · Verify favoured societies in a saved, playable scene. Confirm the selected society receives supplies, tutoring or mediation and remains autonomous.
+- A33-018 · Creator / Cultural influence — In progress · Signs affect interpretations. No general cultural influence tool.
+- A33-019 · Creator / Raise land — Not started · Implement raise land in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-020 · Creator / Lower land — Not started · Implement lower land in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-021 · Creator / Mountains — Not started · Implement mountains in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-022 · Creator / Islands — Not started · Implement islands in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-023 · Creator / Land bridges — Not started · Implement land bridges in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-024 · Creator / Freshwater — Implemented, unverified · Verify freshwater in a saved, playable scene. Verify stored regional water before and after a refill.
+- A33-025 · Creator / Lakes — Not started · Implement lakes in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-026 · Creator / Restore terrain — Not started · Implement restore terrain in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-027 · Creator / Plant forests — In progress · Forage recovery does not explicitly plant trees or change soil fertility.
+- A33-028 · Creator / Fertility — In progress · Forage recovery does not explicitly plant trees or change soil fertility.
+- A33-029 · Creator / Temperature — Implemented, unverified · Verify temperature in a saved, playable scene. Verify changed climate values and duration in an active world.
+- A33-030 · Creator / Rainfall — Implemented, unverified · Verify rainfall in a saved, playable scene. Verify changed climate values and duration in an active world.
+- A33-031 · Creator / Seasons — Not started · Implement seasons in the simulation, presentation and saved state. There is no configurable intervention for this simulation parameter.
+- A33-032 · Creator / Drought — Implemented, unverified · Verify drought in a saved, playable scene. Verify changed climate values and duration in an active world.
+- A33-033 · Creator / Ecosystem restoration — Implemented, unverified · Verify ecosystem restoration in a saved, playable scene. Verify protected and open waters alongside restored land.
+- A33-034 · Creator / Natural events — In progress · Weather only. No general natural event palette.
+- A33-035 · Creator / Sea level — Not started · Implement sea level in the simulation, presentation and saved state. Editable geography and terrain validation after changes remain absent.
+- A33-037 · Creator / Remove powers — Implemented, unverified · Verify remove powers in a saved, playable scene. Verify removal and reset of any active effect.
+- A33-038 · Creator / Magic — Implemented, unverified · Verify magic in a saved, playable scene. Verify the selected world law and its consequences after reload.
+- A33-039 · Creator / Artefacts — Implemented, unverified · Verify artefacts in a saved, playable scene. Verify selected recipient and item history from the toolbox.
+- A33-040 · Creator / Avatar — In progress · Possession borrows an existing person. A distinct avatar remains unavailable.
+- A33-042 · Creator / Restore spirits — Implemented, unverified · Verify restore spirits in a saved, playable scene. Confirm restoration through player controls for eligible graves.
+- A33-043 · Creator / Mythical creatures — Not started · Implement mythical creatures in the simulation, presentation and saved state. No direct placement or activation tool for this supernatural subject.
+- A33-044 · Creator / Sacred sites — Not started · Implement sacred sites in the simulation, presentation and saved state. No direct placement or activation tool for this supernatural subject.
+- A33-045 · Creator / Hauntings — Not started · Implement hauntings in the simulation, presentation and saved state. No direct placement or activation tool for this supernatural subject.
+- A33-046 · Creator / Pause — Implemented, unverified · Verify pause in a saved, playable scene. Check pause and reduced clock rates in the browser.
+- A33-047 · Creator / Accelerate — Implemented, unverified · Verify accelerate in a saved, playable scene. Check pause and reduced clock rates in the browser.
+- A33-048 · Creator / Slow — Implemented, unverified · Verify slow in a saved, playable scene. Check pause and reduced clock rates in the browser.
+- A33-049 · Creator / Entity freeze — Not started · Implement entity freeze in the simulation, presentation and saved state. There is no configurable intervention for this simulation parameter.
+- A33-050 · Creator / Snapshots — Implemented, unverified · Verify snapshots in a saved, playable scene. Verify branch selection, recovery and absolute advancement after reload.
+- A33-051 · Creator / Branches — Implemented, unverified · Verify branches in a saved, playable scene. Verify branch selection, recovery and absolute advancement after reload.
+- A33-052 · Creator / Jump — Implemented, unverified · Verify jump in a saved, playable scene. Verify branch selection, recovery and absolute advancement after reload.
+- A33-053 · Creator / Gravity — Not started · Implement gravity in the simulation, presentation and saved state. There is no configurable intervention for this simulation parameter.
+- A33-054 · Creator / Day duration — Not started · Implement day duration in the simulation, presentation and saved state. There is no configurable intervention for this simulation parameter.
+- A33-055 · Creator / Season duration — Not started · Implement season duration in the simulation, presentation and saved state. There is no configurable intervention for this simulation parameter.
+- A33-056 · Creator / Supernatural laws — Implemented, unverified · Verify supernatural laws in a saved, playable scene. Verify the selected world law and its consequences after reload.
+- A33-057 · Creator / Lifespan — In progress · Personal immortality is available. Global lifespan adjustment remains open.
+- A33-058 · Creator / Inheritance — Implemented, unverified · Verify inheritance in a saved, playable scene. Verify the selected world law and its consequences after reload.
+- A33-059 · Creator / Abundance — Implemented, unverified · Verify abundance in a saved, playable scene. Verify the selected world law and its consequences after reload.
+- A33-060 · Creator / Tech development — In progress · Teaching supports research without setting the global development rate.
+- A33-061 · Creator / Biological progression — In progress · Introductions change ecology. No dedicated evolution controls.
+- A33-062 · Creator / Alien encounters — Implemented, unverified · Verify alien encounters in a saved, playable scene. Check introduction and subsequent contact in a world with a working receiver.
+- A33-063 · Creator / Brush — Implemented, unverified · Verify brush in a saved, playable scene. Check terrain preview against the applied radius on a touch display.
+- A33-064 · Creator / Radius — Implemented, unverified · Verify radius in a saved, playable scene. Check terrain preview against the applied radius on a touch display.
+- A33-065 · Creator / Strength — Not started · Implement strength in the simulation, presentation and saved state. No direct control in the power chooser.
+- A33-066 · Creator / Preview — Implemented, unverified · Verify preview in a saved, playable scene. Check terrain preview against the applied radius on a touch display.
+- A33-067 · Creator / Affected population — Implemented, unverified · Verify affected population in a saved, playable scene. Check affected cohort count before committing edits.
+- A33-068 · Creator / Undo — In progress · A branch can preserve the original but there is no per-action undo.
+- A33-069 · Creator / Checkpoints — Implemented, unverified · Verify checkpoints in a saved, playable scene. Verify branch selection, recovery and absolute advancement after reload.
+- A33-070 · Creator / Recent powers — Not started · Implement recent powers in the simulation, presentation and saved state. No direct control in the power chooser.
+- A33-071 · Creator / Favourite powers — Not started · Implement favourite powers in the simulation, presentation and saved state. No direct control in the power chooser.
+- A33-072 · Creator / Custom configuration — In progress · Saved scenarios cover profiles and laws. No saved power palette.
+- A33-073 · Creator / Functional tools only — In progress · Check each bulk operation for safeguards, validity checks and feedback.
+- A33-074 · Creator / Safe large actions — In progress · Check each bulk operation for safeguards, validity checks and feedback.
+- A34-002 · Possession / Custom avatar — Not started · Implement Custom avatar in controlled movement with actual connected destinations and safe release.
+- A34-004 · Possession / First person — Not started · Implement First person in controlled movement with actual connected destinations and safe release.
+- A34-006 · Possession / Walking — In progress · Verify Walking under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A34-007 · Possession / Running — In progress · Verify Running under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A34-008 · Possession / Jumping — Not started · Implement Jumping in controlled movement with actual connected destinations and safe release.
+- A34-010 · Possession / Object interaction — In progress · Verify Object interaction under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A34-011 · Possession / Contextual speech — In progress · Verify Contextual speech under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A34-012 · Possession / Granted powers — In progress · Verify Granted powers under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A34-013 · Possession / Buildings — Not started · Implement Buildings in controlled movement with actual connected destinations and safe release.
+- A34-014 · Possession / Ride transport — Not started · Implement Ride transport in controlled movement with actual connected destinations and safe release.
+- A34-015 · Possession / Settlement exploration — In progress · Verify Settlement exploration under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A34-016 · Possession / Swimming — Not started · Implement Swimming in controlled movement with actual connected destinations and safe release.
+- A34-017 · Possession / Diving — Not started · Implement Diving in controlled movement with actual connected destinations and safe release.
+- A34-020 · Possession / Observable reactions — In progress · Verify Observable reactions under obstruction, interruptions and different scales. Expand available interactions where necessary.
+- A35-002 · Experiments / World seed — Implemented, unverified · Verify world seed in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-003 · Experiments / Population — Implemented, unverified · Verify population in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-004 · Experiments / Technologies — Not started · Implement technologies in the simulation, presentation and saved state. No starting technology or culture selector exists.
+- A35-005 · Experiments / Species — In progress · Wildlife count is editable. Species mix is not.
+- A35-006 · Experiments / Resources — Implemented, unverified · Verify resources in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-007 · Experiments / Environment — Implemented, unverified · Verify environment in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-008 · Experiments / Magic — Implemented, unverified · Verify magic in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-009 · Experiments / Laws — Implemented, unverified · Verify laws in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-010 · Experiments / Starting characters — Implemented, unverified · Verify starting characters in a saved, playable scene. Verify importing a custom founding profile and preserving its traits after reload.
+- A35-011 · Experiments / Traits — Implemented, unverified · Verify traits in a saved, playable scene. Verify importing a custom founding profile and preserving its traits after reload.
+- A35-012 · Experiments / Ability inheritance — Implemented, unverified · Verify ability inheritance in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-013 · Experiments / Culture — Not started · Implement culture in the simulation, presentation and saved state. No starting technology or culture selector exists.
+- A35-014 · Experiments / Aliens — Implemented, unverified · Verify aliens in a saved, playable scene. Vary this input, check generated world values and confirm fresh runs agree for a fixed seed.
+- A35-015 · Experiments / Duration — In progress · Head start through simulated history only. No run length setting.
+- A35-016 · Experiments / Goals — Implemented, unverified · Check in-game setup, completion and persistence. Start a saved experiment with an optional observation target and check its progress.
+- A35-017 · Experiments / Stop conditions — In progress · The separate jump control can stop at an event. Designs cannot specify stop conditions.
+- A35-018 · Experiments / Safe export — Implemented, unverified · Verify safe export in a saved, playable scene. Round-trip a real file through the mobile chooser and reject malformed data.
+- A35-019 · Experiments / Validated import — Implemented, unverified · Verify validated import in a saved, playable scene. Round-trip a real file through the mobile chooser and reject malformed data.
+- A35-021 · Experiments / The Immortal — Implemented, unverified · Verify the immortal in a saved, playable scene. Follow the founder through ageing and other causes of death.
+- A35-022 · Experiments / The Dark Academy — Implemented, unverified · Verify the dark academy in a saved, playable scene. Check the book and founders without presuming an academy will form.
+- A35-023 · Experiments / The Forgotten God — Implemented, unverified · Verify the forgotten god in a saved, playable scene. The zero-prologue case checks that no revered person is invented. Inspect a run where witnesses actually form a faith and the chosen subject disappears.
+- A35-024 · Experiments / The First Undead — Implemented, unverified · Verify the first undead in a saved, playable scene. Verify the grave and optional return in this specific preset.
+- A35-026 · Experiments / The Magical Bloodline — Implemented, unverified · Verify the magical bloodline in a saved, playable scene. Verify the two gifted carriers and possible inheritance.
+- A35-027 · Experiments / The Rival Brothers — Implemented, unverified · Verify the rival brothers in a saved, playable scene. Check the family tree and two divergent siblings during play.
+- A35-028 · Experiments / The Last Survivor — Implemented, unverified · Verify the last survivor in a saved, playable scene. Inspect the surviving adult, grief and changed local census. The catastrophe affects one community only.
+- A35-029 · Experiments / The Lost Technology — Implemented, unverified · Verify the lost technology in a saved, playable scene. Verify custody and practical device use in the starting society.
+- A35-030 · Experiments / The Two Continents — In progress · Check geographic separation of the two founders over additional seeds.
+- A35-031 · Experiments / The Scientist and the Sorcerer — Implemented, unverified · Verify the scientist and the sorcerer in a saved, playable scene. Check contrasting institutions after the founding conditions.
+- A35-032 · Experiments / The Ocean World — Implemented, unverified · Verify the ocean world in a saved, playable scene. Check generated coastal habitat and water availability.
+- A35-033 · Experiments / The Ancient Visitor — In progress · The Neris encounter begins with an observed visiting vessel and an alien device. No persistent independent visitor body or subsequent negotiation.
+- A35-034 · Experiments / The Space Race — Implemented, unverified · Verify the space race in a saved, playable scene. Inspect the simulated head start and surviving societies. The outcome depends on settlement survival.
+- A35-035 · Experiments / The Reborn King — Implemented, unverified · Verify the reborn king in a saved, playable scene. Follow the original ruler after a completed burial and confirm the failure branch if the community lacks space.
+- A35-036 · Experiments / The Silent World — Implemented, unverified · Verify the silent world in a saved, playable scene. Check that selected profiles and imported gifts cannot bypass the law.
+- A35-037 · Experiments / The Perfect Civilisation — Implemented, unverified · Verify the perfect civilisation in a saved, playable scene. Inspect starting resources and observe whether abundance lasts.
+- A35-038 · Experiments / The Fallen Empire — Implemented, unverified · Verify the fallen empire in a saved, playable scene. Inspect the simulated head start and surviving societies. The outcome depends on settlement survival.
+- A35-039 · Experiments / Editable presets — Implemented, unverified · Verify editable presets in a saved, playable scene. Compare edited starting conditions and independent unscripted continuations.
+- A35-040 · Experiments / Unscripted outcomes — Implemented, unverified · Verify unscripted outcomes in a saved, playable scene. Compare edited starting conditions and independent unscripted continuations.
+- A36-001 · Journal / Optional journal — Implemented, unverified · Verify optional journal in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.
+- A36-002 · Journal / Individuals — Implemented, unverified · Verify individuals in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.
+- A36-003 · Journal / Families — In progress · Family details exist separately. Missing journal links to lineage events.
+- A36-004 · Journal / Biology — Not started · Implement biology in the simulation, presentation and saved state. No journal category connects observed species and evolutionary branching.
+- A36-005 · Journal / Evolution — Not started · Implement evolution in the simulation, presentation and saved state. No journal category connects observed species and evolutionary branching.
+- A36-006 · Journal / Magic — Implemented, unverified · Verify magic in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.
+- A36-007 · Journal / Religion — Implemented, unverified · Verify religion in a saved, playable scene. Check the linked totals and inspect related faiths and completed monuments.
+- A36-008 · Journal / Civilisations — In progress · A bounded shared list includes selected firsts. No complete subject index or links to those events.
+- A36-009 · Journal / Technology — In progress · A bounded shared list includes selected firsts. No complete subject index or links to those events.
+- A36-010 · Journal / Monuments — Implemented, unverified · Verify monuments in a saved, playable scene. Check the linked totals and inspect related faiths and completed monuments.
+- A36-011 · Journal / Exploration — In progress · A bounded shared list includes selected firsts. No complete subject index or links to those events.
+- A36-012 · Journal / Politics — In progress · A bounded shared list includes selected firsts. No complete subject index or links to those events.
+- A36-013 · Journal / History — In progress · A bounded shared list includes selected firsts. No complete subject index or links to those events.
+- A36-014 · Journal / Space — In progress · A bounded shared list includes selected firsts. No complete subject index or links to those events.
+- A36-015 · Journal / Experiments — Implemented, unverified · Verify experiments in a saved, playable scene. Inspect journal records, follow the subject and check expired subjects after reload.
+- A36-016 · Journal / Witness religious founding — In progress · Faith count does not distinguish observers present at founding.
+- A36-017 · Journal / Follow immortal 1000 years — Implemented, unverified · Check in-game setup, completion and persistence. Observe a bearer from the day tracking starts until 1,000 elapsed years. Death or loss of the ability ends the attempt.
+- A36-018 · Journal / Living statue — In progress · Completed statues are counted without checking if the subject is alive.
+- A36-019 · Journal / Power inheritance — In progress · Existing simulation mechanics lack a dedicated discovery trigger in the journal.
+- A36-020 · Journal / Successful academy — Implemented, unverified · Check in-game setup, completion and persistence. Require an actual school with graduates.
+- A36-021 · Journal / Peaceful technology — Not started · Implement peaceful technology in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-022 · Journal / Discover abandoned city — Not started · Implement discover abandoned city in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-023 · Journal / Undead return — In progress · Existing simulation mechanics lack a dedicated discovery trigger in the journal.
+- A36-024 · Journal / First colony — Implemented, unverified · Verify first colony in a saved, playable scene. Inspect the recorded first settlement and its saved date in the journal.
+- A36-025 · Journal / Competing intelligences — Not started · Implement competing intelligences in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-026 · Journal / 100 generations — In progress · Check in-game setup, completion and persistence. Find the largest live generation depth along recorded parent edges. Earlier links can leave the bounded archive.
+- A36-027 · Journal / Empire fragmentation — Not started · Implement empire fragmentation in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-028 · Journal / Rediscovered relic — In progress · Existing simulation mechanics lack a dedicated discovery trigger in the journal.
+- A36-029 · Journal / Custom goals — Implemented, unverified · Check in-game setup, completion and persistence. Choose one of nine measurements, set a positive integer threshold and record its first attainment. Observing must preserve the untouched designation.
+- A36-030 · Journal / Family millennium — Not started · Implement family millennium in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-031 · Journal / Peaceful world — Implemented, unverified · Check in-game setup, completion and persistence. Track years after the last active war while at least two societies are present.
+- A36-032 · Journal / Energy milestone — Implemented, unverified · Check in-game setup, completion and persistence. Use the sum of modelled surface watts and convert to kW.
+- A36-033 · Journal / Magic space travel — In progress · Check in-game setup, completion and persistence. Require a local resident with actual ability use in a society with an orbiting asset.
+- A36-034 · Journal / Immortal survives extinction — Not started · Implement immortal survives extinction in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-035 · Journal / Optional challenges — Not started · Implement optional challenges in the simulation, presentation and saved state. No persistent evaluator or optional journal condition for this achievement.
+- A36-036 · Journal / No forced progression — Implemented, unverified · Verify no forced progression in a saved, playable scene. Smoke-test optional journal access and unrestricted play through an offline session.
+- A36-037 · Journal / No monetisation — Implemented, unverified · Verify no monetisation in a saved, playable scene. Smoke-test optional journal access and unrestricted play through an offline session.
+- A36-038 · Journal / No waits — Implemented, unverified · Verify no waits in a saved, playable scene. Smoke-test optional journal access and unrestricted play through an offline session.
+- A36-039 · Journal / No login — Implemented, unverified · Verify no login in a saved, playable scene. Smoke-test optional journal access and unrestricted play through an offline session.
+- A36-040 · Journal / No coercive retention — Implemented, unverified · Verify no coercive retention in a saved, playable scene. Smoke-test optional journal access and unrestricted play through an offline session.
+- A37-001 · Director / Director selection — Implemented, unverified · Verify director selection in a saved, playable scene. Verify shot hand-offs, subject framing and time spent at each location across event types.
+- A37-002 · Director / Awakening — In progress · Only a live discovery scene can be selected. No separate awakening trigger.
+- A37-003 · Director / Order founding — Implemented, unverified · Verify order founding in a saved, playable scene. Inspect the active meeting or lesson through director selection, including failed attendance.
+- A37-004 · Director / Apprentice learning — Implemented, unverified · Verify apprentice learning in a saved, playable scene. Inspect the active meeting or lesson through director selection, including failed attendance.
+- A37-005 · Director / Funeral — Implemented, unverified · Verify funeral in a saved, playable scene. Verify automatic framing throughout the procession and burial.
+- A37-006 · Director / Marriage — Implemented, unverified · Verify marriage in a saved, playable scene. Confirm automatic framing of both partners during a ceremony.
+- A37-007 · Director / Birth — In progress · Family scenes are available but explicit birth coverage needs checking.
+- A37-008 · Director / Magical incident — Implemented, unverified · Verify magical incident in a saved, playable scene. Verify the director chooses the correct actor and clears the expired shot.
+- A37-009 · Director / Traveller return — In progress · General news can provide a caption. No dedicated live scene selection for this event.
+- A37-010 · Director / Religious gathering — Implemented, unverified · Verify religious gathering in a saved, playable scene. Check the live gathering and venue with the director active.
+- A37-011 · Director / Statue construction — Implemented, unverified · Verify statue construction in a saved, playable scene. Check sculptor framing through the active build stage.
+- A37-012 · Director / Rebellion — In progress · General news can provide a caption. No dedicated live scene selection for this event.
+- A37-013 · Director / Battle — Implemented, unverified · Verify battle in a saved, playable scene. Check camera timing, motion and actual consequences of the selected scene including abbreviated actions.
+- A37-014 · Director / Urban change — Implemented, unverified · Verify urban change in a saved, playable scene. Check camera timing, motion and actual consequences of the selected scene including abbreviated actions.
+- A37-015 · Director / Expedition — Implemented, unverified · Verify expedition in a saved, playable scene. Check camera timing, motion and actual consequences of the selected scene including abbreviated actions.
+- A37-016 · Director / Alien encounter — In progress · General news can provide a caption. No dedicated live scene selection for this event.
+- A37-017 · Director / Launch — Implemented, unverified · Verify launch in a saved, playable scene. Check camera timing, motion and actual consequences of the selected scene including abbreviated actions.
+- A37-018 · Director / Watch now — Implemented, unverified · Verify watch now in a saved, playable scene. Confirm follow, release and automatic speed restoration during a live shot.
+- A37-019 · Director / Follow — Implemented, unverified · Verify follow in a saved, playable scene. Confirm follow, release and automatic speed restoration during a live shot.
+- A37-020 · Director / Bookmark — In progress · People are trackable. Individual shots cannot be saved to a bookmark list.
+- A37-021 · Director / Slow observation — Implemented, unverified · Verify slow observation in a saved, playable scene. Confirm follow, release and automatic speed restoration during a live shot.
+- A37-022 · Director / Related stories — In progress · Follow-up and end captions do not trace an arbitrary chain of related stories.
+- A37-023 · Director / Evidence-based replay — In progress · Check reconstructed footage and unavailable legacy records. No dedicated family or magic replay.
+- A37-024 · Director / Framing — Implemented, unverified · Verify framing in a saved, playable scene. Verify shot hand-offs, subject framing and time spent at each location across event types.
+- A37-025 · Director / Narrative sequences — Implemented, unverified · Verify narrative sequences in a saved, playable scene. Verify shot hand-offs, subject framing and time spent at each location across event types.
+- A37-026 · Director / Pacing — Implemented, unverified · Verify pacing in a saved, playable scene. Verify shot hand-offs, subject framing and time spent at each location across event types.
+- A37-027 · Director / Real scenes only — Implemented, unverified · Verify real scenes only in a saved, playable scene. Check expiry and distinguish reconstruction from live coverage for each subject.
+- A38-002 · Graphics / Offline modelling — Not started · No offline modelling pipeline yet.
+- A38-003 · Graphics / Evaluate Blender — Not started · Benchmark Blender against current procedural generation.
+- A38-004 · Graphics / Generated GLB — Not started · No GLB export or import pipeline in this renderer.
+- A38-005 · Graphics / Texture generation — Implemented, unverified · Check repeat patterns and transitions on the new shader.
+- A38-006 · Graphics / Normal maps — In progress · Current detail uses height gradients. Evaluate generated normal maps separately.
+- A38-007 · Graphics / Material variation — Implemented, unverified · Capture the latest material variants side by side.
+- A38-009 · Graphics / Mesh simplification — Implemented, unverified · Compare matched near and distant views for visible popping.
+- A38-011 · Graphics / GPU animation — Implemented, unverified · Validate consecutive frames with the final shader.
+- A38-012 · Graphics / Original free assets — In progress · Audit all asset provenance and licence attribution.
+- A38-013 · Graphics / Automated owner workflow — In progress · Test the complete owner workflow on the target phone.
+- A38-018 · Graphics / Silhouettes — Implemented, unverified · Compare near and distant outlines after an appearance change.
+- A38-019 · Graphics / Age variation — Implemented, unverified · Capture the same identity over its life.
+- A38-021 · Graphics / Windows — Implemented, unverified · Capture a powered facade at dusk.
+- A38-022 · Graphics / Roofs — Implemented, unverified · Inspect current roofs in dawn and grazing light.
+- A38-023 · Graphics / Architecture materials — Implemented, unverified · Capture multiple active installations.
+- A38-024 · Graphics / Trees — Implemented, unverified · Review final alpha-cut leaf detail.
+- A38-025 · Graphics / Forests — Implemented, unverified · Check tree cards, clearings and occlusion during a pan.
+- A38-026 · Graphics / Grass — Implemented, unverified · Check close and distant density after resource loss.
+- A38-027 · Graphics / Rocks — Implemented, unverified · Capture matched rocky slope views after the new material pass.
+- A38-028 · Graphics / Mountains — Implemented, unverified · Review latest lighting on ridges and avoid repeated strips.
+- A38-029 · Graphics / Rivers — Implemented, unverified · Compare consecutive frames at bends and at still lakes.
+- A38-030 · Graphics / Waterfalls — Not started · Implement downhill falls at suitable geographic sites.
+- A38-031 · Graphics / Oceans — Implemented, unverified · Check final ocean reflections through a camera orbit.
+- A38-032 · Graphics / Beaches — Implemented, unverified · Review the near shoreline for colour bleeding.
+- A38-033 · Graphics / Shadows — Implemented, unverified · Validate the final depth shader and spectral shadow suppression.
+- A38-034 · Graphics / Atmosphere — Implemented, unverified · Capture the latest atmospheric pass across several altitudes.
+- A38-035 · Graphics / Weather — In progress · Add local precipitation visibility and compare rain with dry conditions.
+- A38-036 · Graphics / Lighting — Implemented, unverified · Compare equivalent views under each source.
+- A38-037 · Graphics / Night — Implemented, unverified · Check dark settlement readability on the revised renderer.
+- A38-039 · Graphics / Environment motion — Implemented, unverified · Inspect a paired sequence for sliding textures and discontinuities.
+- A38-040 · Graphics / Location art direction — Implemented, unverified · Capture paired local traditions in the same world.
+- A38-041 · Graphics / Facial variation — Implemented, unverified · Capture a second face at the same angle.
+- A38-042 · Graphics / Body variation — Implemented, unverified · Compare edited and unedited siblings at the same distance.
+- A38-043 · Graphics / Blending — Implemented, unverified · Measure continuity across a turn and a failed plan.
+- A38-044 · Graphics / Terrain alignment — Implemented, unverified · Check slopes while walking and carrying.
+- A38-045 · Graphics / Ground contact — Implemented, unverified · Test steep roads and irregular foundations for clipping.
+- A38-046 · Graphics / Idle — Implemented, unverified · Check that pause freezes idle movement.
+- A38-047 · Graphics / Working — Implemented, unverified · Compare the visible worker with a changing plan.
+- A38-048 · Graphics / Building — In progress · Reframe the partially obstructed worker and verify the tool reaches the site.
+- A38-049 · Graphics / Carrying — Implemented, unverified · Verify cargo pickup and unloading in consecutive frames.
+- A38-050 · Graphics / Trading — In progress · Inspect physical handoff and exchange animations.
+- A38-051 · Graphics / Farming — Implemented, unverified · Capture arrival, hoe stroke and harvest.
+- A38-052 · Graphics / Fishing — Implemented, unverified · Compare the visible cast with a successful catch.
+- A38-053 · Graphics / Hunting — In progress · Connect a distinct human hunting rig to an actual hunting assignment.
+- A38-055 · Graphics / Teaching — Implemented, unverified · Capture a teaching session with the recipient in view.
+- A38-056 · Graphics / Parenting — Implemented, unverified · Reframe the infant and both carers together.
+- A38-059 · Graphics / Celebrating — Implemented, unverified · Capture a ritual wedding separately from a household gathering.
+- A38-060 · Graphics / Praying — Implemented, unverified · Capture the action after approach.
+- A38-061 · Graphics / Training magic — Implemented, unverified · Capture the latest practice effects on success and failure.
+- A38-062 · Graphics / Casting — Implemented, unverified · Record onset and release alongside a confirmed outcome.
+- A38-063 · Graphics / Flying — Implemented, unverified · Inspect a contiguous launch, flight and descent.
+- A38-064 · Graphics / Travelling — Implemented, unverified · Check stride across speed changes.
+- A38-065 · Graphics / Fighting — In progress · Review each front and show identifiable withdrawals and consequences.
+- A38-066 · Graphics / Retreating — Implemented, unverified · Capture approach, settlement and retreat continuously.
+- A38-067 · Graphics / Avoid structures — In progress · Verify paths around new monuments and wide accessible turns for giants.
+- A38-068 · Graphics / Purposeful routes — Implemented, unverified · Trace one unbroken route from plan selection through completion.
+- A39-001 · Interface / Mobile landscape — Requires physical-device validation · Confirm grip, browser bars and edge insets on Samsung Internet and Chrome.
+- A39-003 · Interface / Original icons — In progress · Most action icons use an existing open-source set. Customise those glyphs.
+- A39-004 · Interface / Thumbnails — In progress · Add actual world thumbnails beyond glyphs and a hero preview.
+- A39-005 · Interface / Graphite — Implemented, unverified · Validate graphite contrast on a physical OLED display.
+- A39-012 · Interface / Transitions — In progress · Inspect motion between sheets. Static captures suppress browser animation.
+- A39-013 · Interface / Touch targets — Requires physical-device validation · Some strips permit 39 px targets. Test and tune for fingers.
+- A39-014 · Interface / Continue — Implemented, unverified · Capture a returning player. The available frame is a new installation.
+- A39-015 · Interface / Create world — Implemented, unverified · Capture the configured start and resulting seed.
+- A39-017 · Interface / Discovery Journal — Implemented, unverified · Exercise discovery filtering and capture a populated journal.
+- A39-018 · Interface / Saved Worlds — Implemented, unverified · Record a home-to-load round trip.
+- A39-019 · Interface / Settings — Implemented, unverified · Verify the home path and persistence of changed settings.
+- A39-020 · Interface / Explore dock — Implemented, unverified · Capture overview contents on a short landscape display.
+- A39-022 · Interface / Civilisations dock — Implemented, unverified · Test the direct shortcut and capture the society list.
+- A39-024 · Interface / Powers dock — Implemented, unverified · Capture the affected area and confirmed change.
+- A39-025 · Interface / History dock — Implemented, unverified · Record navigation to an earlier event.
+- A39-028 · Interface / Time controls — Implemented, unverified · Capture the speed and jump menus at 800 × 360.
+- A39-029 · Interface / Search — Implemented, unverified · Test direct tapping and opening a matching result.
+- A39-030 · Interface / Favourites — Implemented, unverified · Capture the saved list and reopened subject.
+- A39-031 · Interface / Live events — Implemented, unverified · Check interrupted events disappear while unrelated actions remain.
+- A39-032 · Interface / Settings shortcut — Implemented, unverified · Capture the shortcut and its sheet together.
+- A39-033 · Interface / Select — Implemented, unverified · Test overlapping subjects and a tap after dragging.
+- A39-035 · Interface / Follow — Implemented, unverified · Record camera tracking through a turn and release.
+- A39-038 · Interface / Track — Implemented, unverified · Check retained IDs through migration and death.
+- A39-039 · Interface / Clone — Implemented, unverified · Verify the receiving profile and population accounting.
+- A39-040 · Interface / History — Implemented, unverified · Capture a populated story including a real memory.
+- A39-045 · Interface / Diagrams — In progress · Add a connected graph beyond navigable relationship rows.
+- A39-048 · Interface / Family tree — In progress · Capture a multi-generation family. The sampled founder has no children.
+- A39-050 · Interface / Organisation inspector — Implemented, unverified · Extend visible order coverage to a concealed order.
+- A39-051 · Interface / Magical knowledge — Implemented, unverified · Compare a study sheet against the actual lesson.
+- A39-052 · Interface / Religion panel — Implemented, unverified · Capture an established community with followers.
+- A39-053 · Interface / Civilisation profile — Implemented, unverified · Follow a project from the compact profile and return.
+- A39-054 · Interface / Economy panel — Implemented, unverified · Verify displayed quantities before and after a shipment.
+- A39-055 · Interface / Diplomacy panel — Implemented, unverified · Check treaty and dispute displays for two neighbours.
+- A39-056 · Interface / Technology panel — Implemented, unverified · Inspect missing prerequisites in a developing settlement.
+- A39-057 · Interface / History panel — Implemented, unverified · Capture an event after a large jump.
+- A39-058 · Interface / Lineages — Implemented, unverified · Trace a branch in a saved world.
+- A39-059 · Interface / Space panel — Implemented, unverified · Verify journey status and resources during transit.
+- A39-060 · Interface / Universal search — In progress · Check coverage of new people, myths and off-world domains.
+- A39-061 · Interface / Camera history — Implemented, unverified · Exercise nested navigation across surface and orbit.
+- A39-062 · Interface / Back — Implemented, unverified · Capture the returned selection with its matching ID.
+- A39-063 · Interface / Subject visibility — In progress · Test foliage and building obstruction. Some surfaces intersect feet.
+- A39-064 · Interface / Fullscreen — Implemented, unverified · Test actual fullscreen and fallback on both Android browsers.
+- A39-065 · Interface / Landscape matrix — Requires physical-device validation · Complete native orientation, keyboard and safe-area checks.
+- A40-001 · Continuity / Observation — Implemented, unverified · Observation — Capture the selected resolution and final changed world together.
+- A40-002 · Continuity / Accelerated — Implemented, unverified · Accelerated — Capture the selected resolution and final changed world together.
+- A40-003 · Continuity / Historical — Implemented, unverified · Historical — Capture the selected resolution and final changed world together.
+- A40-004 · Continuity / Evolutionary — Implemented, unverified · Evolutionary — Capture the selected resolution and final changed world together.
+- A40-005 · Continuity / Geological — Implemented, unverified · Geological — Capture the selected resolution and final changed world together.
+- A40-006 · Continuity / Custom jumps — Implemented, unverified · Custom jumps — Capture the selected resolution and final changed world together.
+- A40-007 · Continuity / Million-year model — Implemented, unverified · Million-year model — Capture the selected resolution and final changed world together.
+- A40-008 · Continuity / Immortal continuity — Implemented, unverified · Immortal continuity — Capture identity, age and permissions before and after the jump.
+- A40-009 · Continuity / Extraordinary continuity — Implemented, unverified · Extraordinary continuity — Capture identity, age and permissions before and after the jump.
+- A40-010 · Continuity / Family continuity — In progress · Family continuity — Long epochs sample households. Verify terminal kin links and archive pressure.
+- A40-011 · Continuity / Figures — Implemented, unverified · Figures — Capture identity, age and permissions before and after the jump.
+- A40-012 · Continuity / Religion — In progress · Religion — Add century-scale comparisons of these records across partial job resumes.
+- A40-013 · Continuity / Orders — In progress · Orders — Add century-scale comparisons of these records across partial job resumes.
+- A40-014 · Continuity / Monuments — In progress · Monuments — Add century-scale comparisons of these records across partial job resumes.
+- A40-015 · Continuity / Artefacts — In progress · Artefacts — Add century-scale comparisons of these records across partial job resumes.
+- A40-016 · Continuity / Discoveries — Implemented, unverified · Discoveries — Capture a matching ledger after jump and restore.
+- A40-018 · Continuity / Records — Implemented, unverified · Records — Capture a matching ledger after jump and restore.
+- A40-019 · Continuity / Checkpoints — Implemented, unverified · Checkpoints — Reopen a partially processed job and capture the final summary.
+- A40-020 · Continuity / Time-lapse — In progress · Time-lapse — Record the jump and comparison views on this revision.
+- A40-021 · Continuity / Comparison — In progress · Comparison — Record the jump and comparison views on this revision.
+- A40-022 · Continuity / App switching — Requires physical-device validation · App switching — Test real Android process eviction and application switching.
+- A40-023 · Continuity / Suspension recovery — Requires physical-device validation · Suspension recovery — Test real Android process eviction and application switching.
+- A40-024 · Continuity / Logical catch-up — Implemented, unverified · Logical catch-up — Reopen a partially processed job and capture the final summary.
+- A40-025 · Continuity / Idempotency — Implemented, unverified · Idempotency — Reopen a partially processed job and capture the final summary.
+- A40-026 · Continuity / Away summary — In progress · Away summary — Record the jump and comparison views on this revision.
+- A40-027 · Continuity / Selectable events — In progress · Selectable events — Record the jump and comparison views on this revision.
+- A40-028 · Continuity / Visual evidence — In progress · Visual evidence — Record the jump and comparison views on this revision.
+- A41-001 · Performance / Genesis repository — Implemented, unverified · Genesis repository — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-002 · Performance / Pages — Implemented, unverified · Pages — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-003 · Performance / Standard runners — Implemented, unverified · Standard runners — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-004 · Performance / Local computation — Implemented, unverified · Local computation — Retain a packaged offline run and worker trace.
+- A41-005 · Performance / IndexedDB — Implemented, unverified · IndexedDB — Confirm a complete round trip in both target browsers.
+- A41-006 · Performance / Portable saves — Implemented, unverified · Portable saves — Confirm a complete round trip in both target browsers.
+- A41-007 · Performance / Mobile ownership — Requires physical-device validation · Mobile ownership — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-008 · Performance / Benchmark — Requires physical-device validation · Benchmark — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-009 · Performance / No paid APIs — Implemented, unverified · No paid APIs — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-010 · Performance / No inference — Implemented, unverified · No inference — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-011 · Performance / No paid hosting — Implemented, unverified · No paid hosting — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-012 · Performance / No paid assets — Implemented, unverified · No paid assets — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-013 · Performance / No paid servers — Implemented, unverified · No paid servers — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-014 · Performance / No billing — Implemented, unverified · No billing — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-015 · Performance / No paid rendering — Implemented, unverified · No paid rendering — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-016 · Performance / No subscriptions — Implemented, unverified · No subscriptions — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-017 · Performance / No unrelated changes — Implemented, unverified · No unrelated changes — Confirm the released artifact, changed paths and resulting workflow use. No account-level billing attestation.
+- A41-018 · Performance / Workers — Implemented, unverified · Workers — Retain a packaged offline run and worker trace.
+- A41-019 · Performance / Data orientation — Implemented, unverified · Data orientation — Measure transfer and scheduling cost on large active worlds.
+- A41-020 · Performance / Spatial indexing — Implemented, unverified · Spatial indexing — Measure transfer and scheduling cost on large active worlds.
+- A41-021 · Performance / Bounded intelligence — Implemented, unverified · Bounded intelligence — Measure transfer and scheduling cost on large active worlds.
+- A41-022 · Performance / Cohorts — Implemented, unverified · Cohorts — Measure transfer and scheduling cost on large active worlds.
+- A41-023 · Performance / Typed arrays — Implemented, unverified · Typed arrays — Measure transfer and scheduling cost on large active worlds.
+- A41-024 · Performance / GPU instancing — Requires physical-device validation · GPU instancing — Measure draw cost and transition quality on the physical target.
+- A41-025 · Performance / Shared geometry — Requires physical-device validation · Shared geometry — Measure draw cost and transition quality on the physical target.
+- A41-026 · Performance / Animation LOD — Requires physical-device validation · Animation LOD — Measure draw cost and transition quality on the physical target.
+- A41-027 · Performance / Building LOD — Requires physical-device validation · Building LOD — Measure draw cost and transition quality on the physical target.
+- A41-028 · Performance / Adaptive resolution — Requires physical-device validation · Adaptive resolution — Measure draw cost and transition quality on the physical target.
+- A41-029 · Performance / Incremental updates — Implemented, unverified · Incremental updates — Measure transfer and scheduling cost on large active worlds.
+- A41-030 · Performance / Bounded archives — In progress · Bounded archives — Run an extended heap and archive stress profile.
+- A41-031 · Performance / Memory control — In progress · Memory control — Run an extended heap and archive stress profile.
+- A41-032 · Performance / 60 FPS — Requires physical-device validation · 60 FPS — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-033 · Performance / 30 FPS — Requires physical-device validation · 30 FPS — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-034 · Performance / High ceiling — Requires physical-device validation · High ceiling — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-035 · Performance / Device-neutral quality — Requires physical-device validation · Device-neutral quality — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-036 · Performance / Crisp UI — Requires physical-device validation · Crisp UI — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A41-037 · Performance / Accurate reporting — Requires physical-device validation · Accurate reporting — Run the benchmark in Chrome and Samsung Internet on sustained S26 Ultra hardware.
+- A42-001 · Integration / Ordinary citizen becomes immortal — Implemented, unverified · Show the same resident’s earlier and later profile. The millennium test and editor use different subjects.
+- A42-002 · Integration / Giant size and navigation — In progress · Exercise narrow paths and autonomous rerouting at extreme sizes.
+- A42-004 · Integration / Autonomous power use — Implemented, unverified · Capture a naturally selected treatment at the patient.
+- A42-007 · Integration / Different interpretations — Implemented, unverified · Show contrasting readings of one event. Here the sampled reactions differ across events.
+- A42-010 · Integration / Correct likeness — Implemented, unverified · Compare the portrait against the subject at matching camera angles.
+- A42-014 · Integration / Hostile ambitions — In progress · Demonstrate sustained hostile goals and consequences beyond a breakaway.
+- A42-015 · Integration / Academy teaching — Implemented, unverified · Capture a named teacher and student completing a lesson.
+- A42-017 · Integration / Child raising — In progress · Household and child are framed. Observe the same child becoming independent in the browser.
+- A42-018 · Integration / Trait inheritance — Implemented, unverified · Capture the inherited values in linked profiles.
+- A42-023 · Integration / Community response — Implemented, unverified · Capture a measured response by one affected household.
+- A42-024 · Integration / Fictional illness care — Implemented, unverified · Show the response in the health inspector.
+- A42-025 · Integration / Medical progress — Implemented, unverified · Record changes in care after a community acquires the practice.
+- A42-026 · Integration / Artefact transfer — Implemented, unverified · Capture the object, former owner and heir. The current frame shows selection only.
+- A42-027 · Integration / Monument survival — In progress · Observe the structure after the founding polity disappears.
+- A42-029 · Integration / Animated battle — In progress · Verify mobilisation, losses, retreat and settlement consequences across an entire campaign.
+- A42-030 · Integration / Observable trade — Implemented, unverified · Capture departure and arrival of the same shipment.
+- A42-031 · Integration / Wildlife avoidance — In progress · A herd can still be near an advancing front on an old snapshot. Re-test dense travel, new field expansion and unusual thirst overrides across several years.
+- A42-032 · Integration / Marine ecosystem — Implemented, unverified · Capture population change alongside the underwater habitat.
+- A42-034 · Integration / Launch — Implemented, unverified · Record departure and arrival of a single mission.
+- A42-037 · Integration / Terrain manipulation — In progress · Add and test elevation edits and route recalculation beyond the current forage brush.
+- A42-038 · Integration / Immortal millennium — Implemented, unverified · Pair the successful 7421 run with a visual identity comparison.
+- A42-039 · Integration / Consistent family tree — Implemented, unverified · Capture the same populated family before and after a jump.
+- A42-040 · Integration / Divergent branches — Implemented, unverified · Run a paired intervention under identical starting state.
+- A42-041 · Integration / Once-only catch-up — Requires physical-device validation · The v5 browser round trip passed with synthetic visibility events. Test tab eviction, multiple resumes and sleep on both physical Android browsers.
+- A42-042 · Integration / Old saves — In progress · The export round trip passed on a generated v5 save and earlier migration fixtures. Repeat on an independently supplied long-lived world when available.
+- A42-043 · Integration / Mobile usability — Requires physical-device validation · Test the actual phone and browser controls during rotation.
+- A42-044 · Integration / Every enabled power — In progress · Complete positive, negative and visible coverage for every gift.
+- A42-045 · Integration / Unscripted presets — In progress · Run every preset unattended and verify each starting constraint.
+- A42-046 · Integration / Autonomous vs fixture labels — In progress · Carry provenance through all recordings and historical summaries.
+- A42-047 · Integration / Success tests — In progress · Complete a successful run across the remaining integrated features.
+- A42-048 · Integration / Failure tests — In progress · Complete failure and recovery trials for all remaining domains.
+- A43-004 · Visuals / Normal person — Implemented, unverified · Isolate a non-gifted subject in a neutral pose.
+- A43-008 · Visuals / Academy — Implemented, unverified · The academy shot shares an existing structure. Reframe its insignia and a teaching pair.
+- A43-010 · Visuals / Healing — Implemented, unverified · Obtain a paired treatment shot.
+- A43-012 · Visuals / Wedding — Implemented, unverified · Capture the event context as well as the two participants.
+- A43-014 · Visuals / Cemetery — Implemented, unverified · Capture several adjacent graves and a visitor.
+- A43-017 · Visuals / Temple — In progress · The named temple frame covers supplies. Verify and capture its completed form.
+- A43-019 · Visuals / Industry — Implemented, unverified · Capture the production facility itself during work.
+- A43-023 · Visuals / Shipping — Implemented, unverified · Verify water clearance and the open-water leg. The loading frame hugs the cliff.
+- A43-025 · Visuals / Launch — Implemented, unverified · The available frame shows the vehicle at the pad. Record ascent.
+- A44-001 · Organisation / Identity workstream — In progress · Close the outstanding feature and evidence gaps within Identity workstream.
+- A44-002 · Organisation / Editor workstream — In progress · Close the outstanding feature and evidence gaps within Editor workstream.
+- A44-003 · Organisation / Magic workstream — In progress · Close the outstanding feature and evidence gaps within Magic workstream.
+- A44-004 · Organisation / Legacy workstream — In progress · Close the outstanding feature and evidence gaps within Legacy workstream.
+- A44-005 · Organisation / Supernatural workstream — In progress · Close the outstanding feature and evidence gaps within Supernatural workstream.
+- A44-006 · Organisation / Economy workstream — In progress · Close the outstanding feature and evidence gaps within Economy workstream.
+- A44-007 · Organisation / Urban workstream — In progress · Close the outstanding feature and evidence gaps within Urban workstream.
+- A44-008 · Organisation / Wildlife workstream — In progress · Close the outstanding feature and evidence gaps within Wildlife workstream.
+- A44-009 · Organisation / Space workstream — In progress · Close the outstanding feature and evidence gaps within Space workstream.
+- A44-010 · Organisation / Graphics workstream — In progress · Close the outstanding feature and evidence gaps within Graphics workstream.
+- A44-011 · Organisation / UX workstream — In progress · Close the outstanding feature and evidence gaps within UX workstream.
+- A44-012 · Organisation / Integration workstream — In progress · Close the outstanding feature and evidence gaps within Integration workstream.
+- A44-013 · Organisation / Parallel specialists — In progress · Close the outstanding feature and evidence gaps within Parallel specialists.
+- A44-014 · Organisation / Shared contracts — In progress · Close the outstanding feature and evidence gaps within Shared contracts.
+- A44-015 · Organisation / Playable checkpoints — In progress · Close the outstanding feature and evidence gaps within Playable checkpoints.
+- A44-016 · Organisation / Integrated priority experience — In progress · Close the outstanding feature and evidence gaps within Integrated priority experience.
+- A45-001 · Release / Branch — In progress · Repeat Branch for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-002 · Release / Production preservation — In progress · Repeat Production preservation for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-003 · Release / Incremental commits — In progress · Repeat Incremental commits for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-004 · Release / npm ci — In progress · Repeat npm ci for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-005 · Release / Typecheck — In progress · Repeat Typecheck for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-006 · Release / Lint — In progress · Repeat Lint for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-008 · Release / Build — In progress · Repeat Build for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-009 · Release / Smoke — In progress · Repeat Smoke for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-010 · Release / Historical scripts — In progress · Repeat Historical scripts for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-016 · Release / Resolve failures — In progress · Repeat Resolve failures for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-017 · Release / Pull request — In progress · Repeat Pull request for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-018 · Release / Review — In progress · Repeat Review for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-019 · Release / Keep checks — In progress · Repeat Keep checks for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-020 · Release / Honest scope — In progress · Repeat Honest scope for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-021 · Release / Working checkpoints — In progress · Repeat Working checkpoints for the final release candidate. See the current evidence in ASCENSION_VALIDATION.md.
+- A45-022 · Release / Validated merge — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Validated merge on the new version.
+- A45-023 · Release / Branch protections — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Branch protections on the new version.
+- A45-024 · Release / Pages deploy — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Pages deploy on the new version.
+- A45-025 · Release / Production URL — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Production URL on the new version.
+- A45-026 · Release / Live renderer — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Live renderer on the new version.
+- A45-027 · Release / Live worker — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Live worker on the new version.
+- A45-028 · Release / Live migrations — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Live migrations on the new version.
+- A45-029 · Release / Live powers — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Live powers on the new version.
+- A45-030 · Release / Live controls — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Live controls on the new version.
+- A45-031 · Release / Live version — Not started · Complete the open release gate, obtain any required review, deploy through Pages, then verify Live version on the new version.
+- A46-006 · Delivery / Implementation references — In progress · Finish and independently review Implementation references for the final release. Current evidence concerns the development branch only.
+- A46-007 · Delivery / Tests — In progress · Finish and independently review Tests for the final release. Current evidence concerns the development branch only.
+- A46-010 · Delivery / Character walkthrough — In progress · Finish and independently review Character walkthrough for the final release. Current evidence concerns the development branch only.
+- A46-011 · Delivery / Society walkthrough — In progress · Finish and independently review Society walkthrough for the final release. Current evidence concerns the development branch only.
+- A46-012 · Delivery / Family walkthrough — In progress · Finish and independently review Family walkthrough for the final release. Current evidence concerns the development branch only.
+- A46-013 · Delivery / Supernatural walkthrough — In progress · Finish and independently review Supernatural walkthrough for the final release. Current evidence concerns the development branch only.
+- A46-014 · Delivery / Continuity — In progress · Finish and independently review Continuity for the final release. Current evidence concerns the development branch only.
+- A46-015 · Delivery / Device performance — Requires physical-device validation · Measure on a physical S26 Ultra in Chrome and Samsung Internet.
+- A46-016 · Delivery / Branch — In progress · Finish and independently review Branch for the final release. Current evidence concerns the development branch only.
+- A46-017 · Delivery / PR — In progress · Finish and independently review PR for the final release. Current evidence concerns the development branch only.
+- A46-018 · Delivery / Deployment — In progress · Finish and independently review Deployment for the final release. Current evidence concerns the development branch only.
+- A46-019 · Delivery / Live URL — In progress · Finish and independently review Live URL for the final release. Current evidence concerns the development branch only.
+- A46-020 · Delivery / Limits — In progress · Finish and independently review Limits for the final release. Current evidence concerns the development branch only.
+- A46-021 · Delivery / Costs — In progress · Finish and independently review Costs for the final release. Current evidence concerns the development branch only.
+- A46-022 · Delivery / Honest status — In progress · Finish and independently review Honest status for the final release. Current evidence concerns the development branch only.
