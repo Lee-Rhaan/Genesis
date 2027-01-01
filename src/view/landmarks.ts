@@ -34,10 +34,6 @@ export function landmark(kind: Structure) {
     tower(5.24, 0.91, 0.18, 0.01, gold)
   } else if (kind === 'Launchpad') {
     tower(0.23, 0.38, 2, 1.94, slate)
-    for (const x of [-0.65, 0.65]) tower(0.68, 2.9, 0.27, 0.11, 0xc45332, x)
-    tower(0.55, 5.7, 0.51, 0.42, 0xeeeeeb)
-    tower(5.24, 0.49, 0.46, 0.45, slate)
-    tower(6.25, 1.85, 0.426, 0.01, gold)
     tower(0.26, 6.68, 0.33, 0.21, basalt, -1.32, 0, 4)
     for (let j = 0; j < 7; j++) tower(0.74 + j, 0.12, 0.51, 0.51, 0xb75336, -1.32, 0, 4)
   } else {
@@ -99,12 +95,6 @@ export function landmark(kind: Structure) {
         kind === 'School' ? 0x9b4425 : copper,
       )
       if (kind === 'Library') tower(h + 1, 1.8, 0.57, 0.01, gold)
-      if (kind === 'Mill')
-        for (let i = 0; i < 4; i++) {
-          const tip = (r: number, a: number) =>
-            new V(Math.sin(i * 1.571 + a) * r, 4.1 + Math.cos(i * 1.571 + a) * r, 1.95)
-          s.tri(tip(0, 0), tip(2.52, 0), tip(2.52, 0.2), chalk)
-        }
     }
   }
   return s.mesh(true)
@@ -165,6 +155,42 @@ export function plane() {
       [3.6, 0, -0.5, 0.04],
     ],
     0x78a0b0,
+  )
+  for (const sign of [-1, 1]) {
+    s.sweep(
+      [
+        [sign * 1.31, -0.19, -0.67, 0.16],
+        [sign * 1.31, -0.19, 0.55, 0.23],
+        [sign * 1.31, -0.19, 0.7, 0.15],
+      ],
+      0xe99e43,
+      9,
+    )
+    s.sweep(
+      [
+        [sign * 1.31, -0.19, 0.7, 0.15],
+        [sign * 1.31, -0.19, 0.72, 0.11],
+        [sign * 1.31, -0.19, 0.73, 0.01],
+      ],
+      0x213448,
+      8,
+    )
+    s.tri(new V(0, 0, -2.47), new V(sign * 1.38, 0.02, -2.54), new V(0, 0.13, -1.46), 0xfea446)
+    s.tri(
+      new V(sign * 3.6, 0, -0.48),
+      new V(sign * 3.6, 0.41, -0.74),
+      new V(sign * 3.3, 0, -0.26),
+      0xeb733a,
+    )
+  }
+  s.sweep(
+    [
+      [0, 0.29, 0.84, 0.104],
+      [0, 0.28, 1.14, 0.271],
+      [0, 0.24, 1.62, 0.15],
+    ],
+    0x264968,
+    10,
   )
   s.tri(new V(0, 0, -2.45), new V(0, 0.98, -2.6), new V(0, 0, -1.35), 0xd84e2f)
   return s.mesh()

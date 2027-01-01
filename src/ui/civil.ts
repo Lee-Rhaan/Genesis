@@ -1,3 +1,4 @@
+import { electrified } from '../sim/urban'
 import type { State } from '../sim/model'
 import { seconds } from '../sim/model'
 import {
@@ -38,23 +39,25 @@ export const people = (s: State) => living(s).reduce((a, g) => a + population(g)
 export const worldName = (s: State) => (s.config.planet ? 'Selene' : 'Aurelia')
 import { dash, profile } from './age'
 export const era = (s: State) =>
-  living(s).some((g) => s.age.polities[g.id].orbit)
+  living(s).some((g) => s.age.polities[g.id].orbit && electrified(s, g) && has(g, 'Launchpad'))
     ? 'Orbital networks'
-    : living(s).some((g) => s.age.polities[g.id].power > 1000)
+    : living(s).some((g) => electrified(s, g))
       ? 'Electric societies'
-      : living(s).some((g) => s.age.polities[g.id].fleet)
-        ? 'Age of sail'
-        : living(s).some((g) => has(g, 'Hall'))
-          ? 'Town societies'
-          : living(s).some((g) => has(g, 'Field'))
-            ? 'Cultivation'
-            : living(s).some((g) => has(g, 'Hut'))
-              ? 'Settled life'
-              : living(s).length
-                ? 'First journeys'
-                : 'Wild ecology'
+      : living(s).some((g) => has(g, 'Factory') && s.age.polities[g.id].adopted.includes('Steam'))
+        ? 'Industrial towns'
+        : living(s).some((g) => s.age.polities[g.id].fleet)
+          ? 'Age of sail'
+          : living(s).some((g) => has(g, 'Hall'))
+            ? 'Town societies'
+            : living(s).some((g) => has(g, 'Field'))
+              ? 'Cultivation'
+              : living(s).some((g) => has(g, 'Hut'))
+                ? 'Settled life'
+                : living(s).length
+                  ? 'First journeys'
+                  : 'Wild ecology'
 const pct = (x: number) => Math.round(100 * x) + '%'
-function groupRow(g: Society) {
+export function groupRow(g: Society) {
   return (
     '<button data-do="society:' +
     g.id +

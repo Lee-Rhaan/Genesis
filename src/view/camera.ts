@@ -1,3 +1,5 @@
+import { scaleOf } from './fabric'
+import { phase, style } from '../sim/urban'
 import { importance, population, stage } from '../sim/society'
 import { coordinates, groundPoint } from '../world/planet'
 import { PerspectiveCamera, Vector3 } from 'three'
@@ -12,6 +14,9 @@ export const bounds = (half: number, x: number, z: number, d: number, tilt: numb
 })
 export class Lens {
   camera = new PerspectiveCamera(48, 1, 0.065, 1400)
+  offsetX = 0
+  offsetY = 0
+  elevation = 0
   center = new Vector3()
   anchor = { x: 0, z: 0, d: 340, tilt: 0.87, yaw: 0 }
   current = { ...this.anchor }
@@ -44,6 +49,7 @@ export class Lens {
   reduced = false
   constructor(readonly map: Island) {}
   stop() {
+    this.elevation = 0
     this.watched = 0
     this.follow = 0
     this.director = false
@@ -153,7 +159,11 @@ export class Lens {
         this.dive = true
         this.caption = shoal.name + ' · ' + shoal.count + ' in local population'
       } else if ((this.interest === 'Conflict' || (all && this.shot % 7 === 1)) && route?.path.length) {
-        this.focus(route.path[Math.floor(route.path.length / 2)], 17, 0.39)
+        this.focus(
+          route.path[battle?.front ?? Math.floor(route.path.length / 2)] ?? route.path[0],
+          19,
+          0.45,
+        )
         this.caption = 'Disputed route · ' + battle!.rounds + ' rounds'
       } else if (this.shot % 8 === 4 && port) {
         this.focus(port, 15, 0.3)
@@ -216,7 +226,7 @@ export class Lens {
       this.dive
         ? Math.max(-5.4, this.map.height(x, z))
         : Math.max(this.map.height(x, z), this.map.water(x, z))
-    this.center.set(c.x, level(c.x, c.z) + (home ? 1.43 : c.d < 14 ? 1 : 1.35), c.z)
+    this.center.set(c.x, level(c.x, c.z) + this.elevation + (home ? 1.43 : c.d < 14 ? 1 : 1.35), c.z)
     const span = c.d * Math.cos(c.tilt)
     const p = this.camera.position
     p.set(
@@ -231,6 +241,25 @@ export class Lens {
         const u = j / 9
         p.y = Math.max(p.y, base + (level(mix(c.x, p.x, u), mix(c.z, p.z, u)) + 0.14 - base) / u)
       }
+    if (!this.dive && c.d < 85) {
+      for (const g of s.civic.societies) {
+        if (dist(p, g) > 155) continue
+        for (const b of g.plots) {
+          const gap = dist(b, p)
+          if (gap > 4) continue
+          const roof = level(b.x, b.z) + 0.66 + (scaleOf(b.kind, style(s, g, b), 2) * phase(b)) / 7
+          p.y = Math.max(p.y, mix(p.y, roof, clamp((4 - gap) / 1.4)))
+        }
+      }
+    }
+    if (
+      this.camera.projectionMatrix.elements[8] !== this.offsetX ||
+      this.camera.projectionMatrix.elements[9] !== this.offsetY
+    ) {
+      this.camera.projectionMatrix.elements[8] = this.offsetX
+      this.camera.projectionMatrix.elements[9] = this.offsetY
+      this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert()
+    }
     this.camera.lookAt(this.center)
     this.camera.updateMatrixWorld()
   }

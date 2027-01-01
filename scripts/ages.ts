@@ -1,5 +1,8 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { capability, families, electrified } from '../src/sim/urban'
+import { streets, activity } from '../src/view/paths'
+import { dist } from '../src/world/math'
 import { World } from '../src/sim/world'
 import { dawn } from '../src/world/planet'
 import { YEAR } from '../src/sim/age'
@@ -15,10 +18,23 @@ for (const seed of process.argv.length > 2
     s = w.s,
     c = s.civic,
     a = s.age
+  const seen = new Set<string>()
   let war = false,
     temple = false,
     air = false
-  for (const year of [1, 5, 13, 50, 100, 500, 1000, ...(seed === 7421 ? [1000001] : [])]) {
+  for (const year of [
+    1,
+    5,
+    13,
+    50,
+    100,
+    1 + 7500000 / YEAR,
+    500,
+    1000,
+    1001,
+    10000,
+    ...(seed === 7421 ? [1000001] : []),
+  ]) {
     const target = (year - 1) * YEAR
     while (s.tick < target) {
       block(w, target)
@@ -44,6 +60,22 @@ for (const seed of process.argv.length > 2
         writeFileSync('qa/two/temple.json', JSON.stringify(s))
         temple = true
       }
+      if (seed === 7421) {
+        const ship = c.cargo.find((t) => t.sea && !t.air),
+          rail = c.cargo.find((t) => t.rail)
+        for (const [label, value] of Object.entries({
+          ship,
+          rail,
+          cart: c.cargo.some((t) => t.cart),
+          launch: c.societies.some((g) => a.polities[g.id].launched === s.tick),
+          engage: a.pairs.some((p) => p.war && p.rounds > 0),
+        })) {
+          if (value && !seen.has(label)) {
+            writeFileSync('qa/two/' + label + '.json', JSON.stringify(s))
+            seen.add(label)
+          }
+        }
+      }
       if (!air && c.cargo.some((l) => l.air)) {
         writeFileSync('qa/two/air' + seed + '.json', JSON.stringify(s))
         air = true
@@ -61,6 +93,40 @@ for (const seed of process.argv.length > 2
       lost: c.societies.filter((g) => !population(g)).length + a.archive.length,
       ...a.stats,
       ships: c.societies.filter((g) => a.polities[g.id].fleet).length,
+      transit: c.cargo.map((t) =>
+        t.air ? 'flight' : t.sea ? 'ship' : t.rail ? 'train' : t.cart ? 'cart' : 'porter',
+      ),
+      districts: c.societies
+        .filter((g) => g.plots.length > 0)
+        .map((g) => {
+          const net = streets(w.h.map, g),
+            homes = g.plots.filter((b) => b.kind === 'House' || b.kind === 'Hut')
+          const tasks = Array.from(
+            { length: Math.min(24, population(g)) },
+            (_, i) => activity(g, net, i, s.tick / 10)?.job ?? 'Blocked',
+          )
+          const count = (names: string[]) =>
+            Object.fromEntries([...new Set(names)].map((k) => [k, names.filter((n) => n === k).length]))
+          return {
+            id: g.id,
+            name: g.name,
+            x: g.x,
+            z: g.z,
+            people: population(g),
+            level: families[capability(s, g)],
+            grid: electrified(s, g),
+            housing: count(homes.map((b) => families[b.design ?? 0])),
+            completed: count(g.plots.filter(complete).map((b) => b.kind)),
+            active: g.plots.filter((b) => !complete(b)).map((b) => b.kind),
+            workers: count(tasks),
+            road: Math.round(net.edges.reduce((n, [x, y]) => n + dist(x, y), 0)),
+            blocked: net.blocked,
+            density: +(
+              (g.plots.length * 10000) /
+              (Math.PI * Math.max(...g.plots.map((b) => dist(b, g) + 3)) ** 2)
+            ).toFixed(2),
+          }
+        }),
       cities: c.societies.map((g) => [
         g.name,
         population(g),

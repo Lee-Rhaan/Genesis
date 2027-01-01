@@ -270,6 +270,15 @@ export class View {
         }
       }
     }
+    for (const [id, point] of this.towns.objects) {
+      const p = point.clone().project(this.lens.camera)
+      if (p.z > 1 || p.z < 0) continue
+      const d = Math.hypot((p.x + 1) * innerWidth * 0.5 - x, (1 - p.y) * innerHeight * 0.5 - y)
+      if (d < best) {
+        best = d
+        action = id.startsWith('plot:') ? id : 'show:' + id
+      }
+    }
     return action
   }
   pick(x: number, y: number) {

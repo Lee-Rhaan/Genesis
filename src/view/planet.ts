@@ -10,6 +10,7 @@ import {
   type BufferAttribute,
   type WebGLRenderer,
 } from 'three'
+import { electrified } from '../sim/urban'
 import { coordinates, groundPoint } from '../world/planet'
 import type { Island } from '../world/island'
 import { clamp, type Point } from '../world/math'
@@ -119,7 +120,9 @@ export function planet(map: Island) {
       const wide = l.camera.aspect
       const polities = Object.values(s.age.polities)
       uniforms.relays.value = polities.reduce((v, p) => v + p.orbit, 0)
-      const powered = polities.filter((p) => p.adopted.includes('Electricity') && p.power > 4000)
+      const powered = polities.filter((p) =>
+        s.civic.societies.some((g) => g.id === p.id && electrified(s, g)),
+      )
       const revision = attr.version * 10000 + powered.reduce((v, p) => v + p.id, 0)
       if (updated !== revision) {
         paint(attr)

@@ -159,7 +159,7 @@ function plant(kind: string, r: Random, low: boolean) {
       }
     } else {
       for (let i = 0; i < (low ? 4 : 7); i++) {
-        const t = i * 2.4,
+        const t = i * 2.4 + 0.26 * Math.cos(i * h),
           x = Math.cos(t) * rand(1, flat ? 3.7 : 2.44),
           z = Math.sin(t) * rand(1, flat ? 3.7 : 2.44),
           y = h + (flat ? rand(-0.5, 0.45) : rand(-1.56, 1.03))
@@ -174,8 +174,27 @@ function plant(kind: string, r: Random, low: boolean) {
             5,
           )
         if (dead) continue
-        const c = flat ? 0x92a32b : [0x55892e, 0x78a832, 0x34833e, 0x478630][i % 4]
-        crown(lean + x, y, z, flat ? 2.3 : 1.59, flat ? 0.76 : 1.48, c)
+        if (!low)
+          for (const sign of [-1, 1]) {
+            s.sweep(
+              [
+                [lean + x * 0.58, y - 1.46, z * 0.67, 0.081],
+                [lean + x + sign * 0.82, y - 0.45, z - sign * 0.72, 0.047],
+                [lean + x + sign * 1.23, y + 0.42, z - sign * 0.87, 0.013],
+              ],
+              bark,
+              5,
+            )
+          }
+        const c = flat ? 0x92a32b : [0x557736, 0x849c3d, 0x39715a, 0x497837][i % 4]
+        crown(
+          lean + x,
+          y,
+          z,
+          flat ? 2.3 : 1.62 + 0.35 * Math.sin(t * 7),
+          flat ? 0.76 : 1.4 + 0.39 * Math.cos(t * h),
+          c,
+        )
         for (let leaf = 0; leaf < 46; leaf++) {
           const a = r.next() * 6.28,
             d = rand(0.75, flat ? 2.42 : 1.96)
@@ -333,7 +352,38 @@ export function flora(
     frustum: Frustum,
   ) => {
     const here = new Vector3()
-    const clearings = s.civic.societies.filter((g) => g.children + g.adults + g.elders)
+    // Bucket town footprints, including outer wards. The old 30 m radius missed
+    // trees growing through outlying plots after a historical advance.
+    type Clearing = { x: number; z: number; kind?: string }
+    const grid = new Map<number, Clearing[]>()
+    const cell = (x: number, z: number) => Math.floor(x / 12) + Math.floor(z / 12) * 512
+    const clear = (b: Clearing) => {
+      const k = cell(b.x, b.z)
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++) {
+          const n = k + i + j * 512
+          if (!grid.has(n)) grid.set(n, [])
+          grid.get(n)!.push(b)
+        }
+    }
+    for (const g of s.civic.societies) {
+      if (!g.adults && !g.children && !g.elders) continue
+      clear(g)
+      for (const b of g.plots) clear(b)
+      for (const b of s.age.polities[g.id].colony) clear(b)
+    }
+    // Keep track beds and established caravan routes free of boulders.
+    for (const link of s.civic.links) {
+      if (
+        link.sea ||
+        (!link.trades && ![link.a, link.b].every((id) => s.age.polities[id]?.adopted.includes('Rail')))
+      )
+        continue
+      for (const q of link.path) {
+        if ((q.x - eye.x) ** 2 + (q.z - eye.z) ** 2 < 230 ** 2) clear(q)
+      }
+    }
+    const autumn = Math.max(0, Math.sin((s.tick * Math.PI) / 10800 - Math.PI * 0.7))
     const vx = focus.x - eye.x,
       vz = focus.z - eye.z,
       vy = focus.y - eye.y,
@@ -360,12 +410,13 @@ export function flora(
         )
           continue
         if (
-          clearings.some((g) => {
-            const d = (a.x - g.x) ** 2 + (a.z - g.z) ** 2
-            if (d > 900) return false
-            if (d < (grass ? 5 : 99)) return true
-            return g.plots.some((b) => (b.x - a.x) ** 2 + (b.z - a.z) ** 2 < (tree ? 48 : 7))
-          })
+          grid
+            .get(cell(a.x, a.z))
+            ?.some(
+              (b) =>
+                (b.x - a.x) ** 2 + (b.z - a.z) ** 2 <
+                (b.kind === 'Airfield' ? 67 : tree ? 34 : grass ? 8 : name === 'stone' ? 24 : 14),
+            )
         )
           continue
         if (!grass && ds < 56 ** 2) {
@@ -389,7 +440,15 @@ export function flora(
         dummy.scale.set(a.size * k, a.size * k * (tree ? 0.74 + 0.42 * a.tint : 1), a.size * k)
         dummy.updateMatrix()
         mesh.setMatrixAt(mesh.count, dummy.matrix)
-        mesh.setColorAt(mesh.count++, tint.setRGB(a.tint, a.tint * 0.94 + 0.06, 0.91 * a.tint + 0.09))
+        const rust = name === 'tree' ? autumn * (0.54 + 0.38 * Math.sin(a.x)) : 0
+        mesh.setColorAt(
+          mesh.count++,
+          tint.setRGB(
+            a.tint * (1 + 1.8 * rust),
+            (a.tint * 0.94 + 0.06) * (1 - 0.55 * rust),
+            (0.91 * a.tint + 0.09) * (1 - 0.55 * rust),
+          ),
+        )
       }
       for (const mesh of [near, far])
         if (mesh) {

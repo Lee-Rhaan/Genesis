@@ -1,4 +1,6 @@
-import { hex, creation, feed, inspectSociety, journal, overview, settlement } from './civil'
+import { reconstruction } from '../presentation/replay'
+import { desk } from './desk'
+import { hex, creation, feed, journal, overview } from './civil'
 import type { Slot } from '../storage'
 import type { View } from '../view/scene'
 import type { Settings } from '../view/quality'
@@ -31,6 +33,8 @@ export function menuContents(
 ) {
   const s = snap.state,
     l = view.lens
+  const sheet = desk(menu, s, view)
+  if (sheet !== undefined) return sheet
   let title = menu,
     body = ''
   const a =
@@ -53,7 +57,7 @@ export function menuContents(
   } else
     switch (menu) {
       case 'world':
-        title = 'Worlds'
+        title = 'Worlds · III'
         body =
           line('Seed', s.seed) +
           line('Status', s.interventions ? s.interventions + ' interventions' : 'Untouched World') +
@@ -95,48 +99,14 @@ export function menuContents(
         title = 'Create World'
         body = creation()
         break
-      case 'society':
-      case 'settlement':
-      case 'chronicle': {
-        const g = s.civic.societies.find((v) => v.id === view.subject)
-        if (!g) break
-        title = g.name
-        body =
-          menu === 'chronicle'
-            ? journal(s, g) + feed(s, 'all', 0, g.id)
-            : menu === 'settlement'
-              ? settlement(g)
-              : inspectSociety(s, g)
-        break
-      }
-      case 'Observe':
-        title = 'Observe'
-        body =
-          overview(s, l.space ? -1 : view.map.zone(l.center.x, l.center.z)) +
-          btn('director', l.director ? 'End Director Mode' : 'Director Mode', 'Video') +
-          btn('orbit', l.orbit ? 'End orbit' : 'Cinematic orbit', 'Orbit') +
-          header('Ecosystem · wildlife') +
-          (['Ridgehorn', 'Duskfang'] as const)
-            .map((kind) => {
-              const group = s.animals.filter((a) => a.kind === kind)
-              return group.length
-                ? btn(
-                    'inspect:' + group[0].id,
-                    kind + ' · ' + group.length,
-                    kind === 'Ridgehorn' ? 'Rabbit' : 'PawPrint',
-                  )
-                : line(kind, 'Extinct')
-            })
-            .join('') +
-          btn('herd', 'Follow herd', 'Users') +
-          s.animals
-            .filter((a) => a.tracked)
-            .map((a) => btn('inspect:' + a.id, a.kind + ' #' + a.id, 'MapPin'))
-            .join('') +
-          '<p>Tap an animal or the land to inspect. Double tap to focus. Drag to pan, pinch to zoom and twist or slide two fingers to orbit or tilt.</p>'
+      case 'regions':
+        title = 'Regions'
+        body = overview(s, l.space ? -1 : view.map.zone(l.center.x, l.center.z))
         break
       case 'Layers':
+        title = 'Atlas'
         body =
+          '<div class="tiles">' +
           layers
             .map((name, i) =>
               btn(
@@ -147,6 +117,7 @@ export function menuContents(
               ),
             )
             .join('') +
+          '</div>' +
           (view.layer === 12
             ? '<p>Amber marks contested ground</p>' +
               s.civic.societies
@@ -169,15 +140,46 @@ export function menuContents(
           btn('leapMenu', 'Jump', 'Clock3') +
           btn('records', 'Records', 'History') +
           '</div>' +
+          btn('archive', 'Recorded conflicts', 'Video') +
           journal(s) +
           btn('intelligence', 'Global timeline', 'Activity') +
           header('Wildlife') +
           history(s)
         break
+      case 'archive':
+        title = 'Battle archive'
+        body =
+          '<p>Approximate formations on present terrain. Older records retain summaries only.</p>' +
+          s.age.conflicts
+            .slice(0, 24)
+            .map((c, i) => {
+              const clip = reconstruction(s, i, 0)
+              const names = [c.a, c.b]
+                .map((n) => s.civic.societies.find((g) => g.id === n)?.name ?? '#' + n)
+                .join(' × ')
+              return (
+                '<div class="treaty">' +
+                line(names, 'Y' + (1 + Math.floor(c.start / 21600))) +
+                line('Losses', c.losses) +
+                (clip
+                  ? btn('replay:' + i, 'Replay route', 'Play')
+                  : btn('battle:' + i, 'Location', 'MapPin')) +
+                '</div>'
+              )
+            })
+            .join('')
+        break
       case 'Intervene':
         title = 'Powers'
         body =
-          btn('fork', 'Branch this timeline', 'Save') +
+          '<div class="tiles">' +
+          btn('change:Rainfall', 'Rainfall', 'CloudRain') +
+          btn('change:Dry period', 'Dry season', 'Sun') +
+          btn('change:Cooling', 'Cool', 'Wind') +
+          btn('change:Warming', 'Warm', 'Sun') +
+          '</div>' +
+          line('Global thermal offset', (s.age.climateBias ?? 0).toFixed(2)) +
+          '<details class="treaty"><summary>Societies & knowledge</summary>' +
           header('Patron · choose a community') +
           '<div class="clans">' +
           s.civic.societies
@@ -186,15 +188,7 @@ export function menuContents(
             .join('') +
           '</div>' +
           btn('power:detail', 'Citizen detail · ' + s.age.detail + ' roles', 'Users') +
-          header('Environment') +
-          line('World', s.interventions ? 'Altered' : 'Untouched World') +
-          btn('change:Rainfall', 'Trigger rainfall', 'CloudRain') +
-          btn('change:Dry period', 'Start dry period', 'Sun') +
-          line('Global thermal offset', (s.age.climateBias ?? 0).toFixed(2)) +
-          '<div class="row">' +
-          btn('change:Cooling', 'Cool') +
-          btn('change:Warming', 'Warm') +
-          '</div>' +
+          '</details><details class="treaty"><summary>Resources & wildlife</summary>' +
           header('Brush at camera centre') +
           '<div class="row">' +
           [9, 22, 48]
@@ -206,9 +200,12 @@ export function menuContents(
           header('Introduce near camera centre') +
           btn('change:Ridgehorn', '4 Ridgehorn', 'Plus') +
           btn('change:Duskfang', '4 Duskfang', 'Plus') +
-          header('Time control') +
+          '</details><details class="treaty"><summary>Time & experiments</summary>' +
+          btn('fork', 'Branch timeline', 'Save') +
+          btn('leapMenu', 'Jump through time', 'Clock3') +
           speedRow(speed) +
-          btn('reset', 'Reset world', 'RotateCcw', 'warn')
+          btn('reset', 'Reset world', 'RotateCcw', 'warn') +
+          '</details>'
         break
       case 'site': {
         const { x, z } = point,
@@ -219,6 +216,9 @@ export function menuContents(
           Math.floor((x + view.map.half) / cell) +
           (Math.floor((z + view.map.half) / cell) * view.map.half * 2) / cell
         body =
+          (h < 0 && !fresh
+            ? btn('dive', 'Dive', 'Droplets') + btn('live', 'Maritime traffic', 'Radio')
+            : btn('layer:12', 'Ownership', 'Layers')) +
           line('East / south', Math.round(x) + ' / ' + Math.round(z) + ' m') +
           line('Elevation', h.toFixed(1) + ' m') +
           line('Soil fertility', Math.round(view.map.fertility(x, z) * 100) + '%') +

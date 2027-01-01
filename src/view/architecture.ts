@@ -151,30 +151,40 @@ export function grain() {
     }
   return s.mesh().rotateY(Math.PI / 4)
 }
-export function settler(variant = 0) {
+export function settler(variant = 0, age = 0) {
   const s = new Shape(),
     skin = [0xe6a581, 0x9c6549, 0xcf8868, 0xb87f5d][variant]
   for (const side of [-1, 1]) {
     const x = side * 0.124
     s.sweep(
       [
-        [x, 0.01, 0.05, 0.085, 0.14],
+        [x, 0.01, 0.06, 0.094, 0.16],
+        [x, 0.065, 0.06, 0.095, 0.159],
         [x, 0.12, 0.018, 0.082],
-        [x, 0.37, 0.035, 0.075],
+        [x, 0.25, 0, 0.089],
+        [x, 0.37, 0.035, 0.077],
+        [x, 0.56, 0.012, 0.104],
         [x, 0.72, 0, 0.099],
       ],
-      0x442d29,
+      age >= 2 ? 0x203954 : age ? 0x5b4643 : 0x442d29,
       7,
     )
     s.sweep(
       [
         [side * 0.21, 1.12, 0, 0.084],
-        [side * 0.265, 0.94, 0.028, 0.058],
+        [side * 0.25, 1.05, 0.004, 0.085],
+        [side * 0.265, 0.94, -0.01, 0.064],
+        [side * 0.27, 0.897, 0.017, 0.066],
         [side * 0.269, 0.81, 0.092, 0.052],
-        [side * 0.27, 0.73, 0.126, 0.024],
+        [side * 0.267, 0.773, 0.107, 0.055],
+        [side * 0.27, 0.726, 0.139, 0.031],
       ],
       skin,
-      7,
+      8,
+      0,
+      (i, _k, _v, c) => {
+        if (i < 2 + age) c.set([0xa54c2f, 0x7b5b37, 0x264663, 0x315d82][age])
+      },
     )
   }
   s.sweep(
@@ -188,12 +198,12 @@ export function settler(variant = 0) {
       [0, 1.17, 0, 0.186, 0.144],
       [0, 1.21, 0, 0.09],
     ],
-    0xffe5be,
+    [0xffe5be, 0xc6b088, 0x537392, 0xe8e6de][age],
     10,
     0,
     (j, _k, _h, c) => {
-      if (j === 0 || j === 2 || j === 3) c.set(0x77452d)
-      else if (j === 5 || j === 6) c.set(0xb34d28)
+      if (j === 0 || j === 2 || j === 3) c.set(age >= 2 ? 0x183553 : 0x77452d)
+      else if (j === 5 || j === 6) c.set(age >= 2 ? 0x2b4857 : 0xb34d28)
     },
   )
   s.sweep(
@@ -240,7 +250,35 @@ export function settler(variant = 0) {
   beam(s, [-0.039, 1.275, 0.166], [0.039, 1.275, 0.166], 0.008, 0x5e322c)
   for (const sign of [-1, 1])
     beam(s, [sign * 0.066, 1.358, 0.16], [sign * 0.065, 1.393, 0.16], 0.018, 0x291c1c)
-  if (variant === 1)
+  if (age >= 2) {
+    // Fitted coats, buckles and a peaked cap in industrial and electrical districts.
+    beam(s, [-0.14, 1.13, 0.11], [0, 0.85, 0.166], 0.017, 0xd8bc74)
+    beam(s, [0.14, 1.13, 0.11], [0, 0.85, 0.166], 0.017, 0xd8bc74)
+    for (let i = 0; i < 3; i++)
+      beam(s, [0, 0.88 + i * 0.078, 0.158], [0, 0.88 + i * 0.078, 0.174], 0.014, 0xffca6d)
+    s.sweep(
+      [
+        [0, 1.45, 0.05, 0.185, 0.226],
+        [0, 1.48, 0.05, 0.19, 0.245],
+        [0, 1.51, 0, 0.194],
+        [0, 1.64, 0, 0.16],
+        [0, 1.66, 0, 0.01],
+      ],
+      variant % 2 ? 0xdd903e : 0x305978,
+      10,
+    )
+  } else if (age === 1) {
+    s.sweep(
+      [
+        [0, 0.63, 0, 0.24],
+        [0, 0.78, 0, 0.214],
+        [0, 0.82, 0, 0.212],
+      ],
+      0x6c3923,
+    )
+    beam(s, [-0.17, 0.71, 0.124], [0.2, 1.14, 0.119], 0.037, 0x905432)
+  }
+  if (variant === 1 && age < 2)
     s.sweep(
       [
         [0, 1.48, 0, 0.278],
@@ -267,7 +305,7 @@ export function settler(variant = 0) {
       0x402425,
     )
   }
-  if (variant === 3)
+  if (variant === 3 && age < 2)
     s.sweep(
       [
         [0, 0.42, 0, 0.31],

@@ -1,0 +1,350 @@
+/* Observation rail and inspection sheet share the same safe rectangle. */
+:root {
+  --panel: rgba(8, 20, 32, 0.94);
+  --mint: #8ff2ce;
+  --soft: #b6c7d5;
+}
+.group {
+  background: linear-gradient(145deg, #152632f7, #0a1420eb);
+  border-color: #ddeff82e;
+  box-shadow:
+    inset 0 1px #ffffff0b,
+    0 6px 18px #0003;
+}
+.group,
+.group button {
+  border-radius: 16px;
+}
+.group button.on {
+  color: #092b28;
+  background: var(--mint);
+}
+.calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+.calendar small,
+.watchrow small,
+.citycard small,
+#dispatch small {
+  font:
+    700 10px Space,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mint);
+}
+.calendar #time {
+  font-size: 12px;
+}
+.tool {
+  width: 44px;
+  flex: none;
+}
+.clock .reverse {
+  font-weight: 700;
+  color: var(--mint);
+  font-size: 14px;
+}
+aside,
+aside[data-full] {
+  background: linear-gradient(155deg, #122431fa, #091421fc);
+  width: min(385px, 43vw);
+  top: var(--top);
+  transform: none;
+  max-height: calc(100dvh - var(--top) - var(--bottom));
+  padding: 0 13px 12px;
+  border-radius: 19px;
+  box-shadow: 0 10px 25px #020d1840;
+}
+aside header {
+  margin: 0 -8px;
+  padding: 0;
+  background: #112330;
+  z-index: 3;
+  height: 48px;
+}
+aside header h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    600 20px Space,
+    sans-serif;
+}
+aside header h2 svg {
+  width: 26px;
+  height: 26px;
+}
+.sections,
+.tiles {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 5px 0;
+}
+.sections {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  border-bottom: 1px solid #ffffff19;
+  padding-bottom: 5px;
+  position: sticky;
+  top: 48px;
+  z-index: 2;
+  background: #112330;
+  margin: 0 -8px 8px;
+}
+.sections button.tool {
+  width: 100%;
+  min-height: 44px;
+}
+.sections button.on {
+  background: #76ffcd24;
+  color: var(--mint);
+  box-shadow: inset 0 -2px var(--mint);
+}
+aside .tiles button:not(.tool) {
+  font-size: 0.94em;
+  margin: 0;
+  gap: 7px;
+  padding: 0 8px;
+}
+aside .row button:not(.tool) {
+  padding: 0 6px;
+  gap: 6px;
+  min-width: 0;
+}
+.treaty summary {
+  min-height: 44px;
+  padding: 12px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.treaty[open] summary {
+  color: var(--mint);
+}
+.citycard {
+  background: linear-gradient(110deg, #11635763, #182e42);
+  padding: 14px;
+  border: 1px solid #b3fce421;
+  border-radius: 16px;
+  min-height: 106px;
+  display: block;
+}
+aside .citycard button:not(.tool) {
+  font:
+    600 25px Space,
+    sans-serif;
+  width: auto;
+  margin: 0;
+  min-height: 40px;
+  background: none;
+  padding: 0;
+  border: none;
+  display: block;
+}
+.citycard span {
+  color: var(--soft);
+}
+aside .townPlan {
+  width: 80px;
+  height: 80px;
+  float: right;
+  stroke: none;
+  fill: none;
+}
+.townPlan circle {
+  stroke: #a2e0e638;
+  stroke-width: 1;
+}
+#dispatch:not(:empty):not([hidden]) {
+  display: block;
+  position: fixed;
+  top: calc(var(--top) + 64px);
+  left: var(--left);
+  background: #081825ee;
+  padding: 11px 12px 6px;
+  box-shadow: 0 5px 25px #020e1633;
+  border-radius: 15px;
+  border: 1px solid var(--edge);
+  max-width: min(295px, 78vw);
+  font-size: 13px;
+}
+.watchrow b,
+#dispatch b {
+  display: block;
+  font:
+    600 15px Space,
+    sans-serif;
+  margin: 3px 0;
+}
+#dispatch button {
+  padding: 0 10px;
+  gap: 5px;
+}
+.watchrow {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ffffff16;
+  padding: 10px 0;
+  gap: 4px;
+}
+.watchrow div {
+  flex: 1;
+}
+.watchrow span {
+  font-size: 12px;
+  color: var(--soft);
+}
+aside .watchrow button.tool {
+  border: 1px solid var(--edge);
+}
+#panel .line b {
+  overflow-wrap: anywhere;
+}
+aside .line span {
+  min-width: 35%;
+}
+aside h3 {
+  margin: 12px 0 7px;
+}
+#status:not(:empty) {
+  top: auto;
+  bottom: calc(var(--bottom) + 74px);
+}
+@media (orientation: landscape) and (max-width: 1120px) {
+  .dock button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 3px;
+    min-height: 50px;
+    padding: 0 10px;
+    min-width: 55px;
+  }
+  .dock svg {
+    height: 19px;
+  }
+  body:has(aside:not([hidden])) .clock {
+    left: 33%;
+  }
+  body:has(aside:not([hidden])) #hud .dock {
+    zoom: min(1, var(--size));
+  }
+  .controls #location {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  aside,
+  aside[data-full] {
+    width: min(358px, 43vw);
+    font-size: calc(13px * var(--size));
+  }
+  .group {
+    padding: 2px;
+  }
+  body:has(aside:not([hidden])) .corner.top.left .brand svg {
+    display: none;
+  }
+  .clock button {
+    padding: 0 5px;
+  }
+  .corner.top.right button {
+    width: 43px;
+  }
+  .corner.bottom.dock button {
+    padding: 0 8px;
+  }
+}
+@media (orientation: landscape) and (max-width: 805px) {
+  .corner.top.right button {
+    width: 39px;
+  }
+  .group .brand strong,
+  .group .brand svg {
+    display: none;
+  }
+  .corner.bottom.dock button {
+    padding: 0 6px;
+  }
+  .clock {
+    left: 45%;
+  }
+  .clock button[data-do="leapMenu"] {
+    display: none;
+  }
+}
+@media (orientation: portrait) {
+  aside,
+  aside[data-full],
+  aside:not([data-full]) {
+    bottom: calc(var(--bottom) + 64px);
+    width: calc(100vw - var(--left) - var(--right));
+    max-height: 53dvh;
+    top: auto;
+  }
+  .top.right.group {
+    top: calc(var(--top) + 55px);
+  }
+  .controls {
+    bottom: calc(var(--bottom) + 66px);
+  }
+  .corner.top.right .tool,
+  .controls button {
+    width: 42px;
+  }
+  .clock {
+    left: auto;
+    transform: none;
+    right: var(--right);
+  }
+  .clock button {
+    padding: 0 5px;
+  }
+  .group .brand strong,
+  .group .brand svg {
+    display: none;
+  }
+  .dock {
+    right: var(--right);
+    justify-content: space-around;
+    zoom: min(1, var(--size));
+  }
+  .dock button {
+    min-width: 0;
+    padding: 0 4px;
+  }
+  #dispatch:not(:empty):not([hidden]) {
+    top: calc(var(--top) + 115px);
+  }
+}
+#loading.film {
+  --loading-background: transparent;
+  --loading-place: end center;
+  pointer-events: all;
+}
+#loading.film :is(img, h2, #stage p:not(#advance)) {
+  display: none;
+}
+#loading.film #stage {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 14px;
+  margin-bottom: var(--bottom);
+  background: var(--panel);
+  padding: 10px 17px;
+  border-radius: 14px;
+}
+#loading.film #stage small {
+  display: none;
+}
+#loading.film button {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+#loading.film #advance {
+  margin: 0;
+}

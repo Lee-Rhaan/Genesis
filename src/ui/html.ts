@@ -1,4 +1,12 @@
 import {
+  Building2,
+  Star,
+  Truck,
+  Anchor,
+  Radio,
+  Lightbulb,
+  Hammer,
+  ChartNoAxesCombined,
   Play,
   Pause,
   Globe2,
@@ -47,6 +55,14 @@ import {
   type IconNode,
 } from 'lucide'
 const icons = {
+  Building2,
+  Star,
+  Truck,
+  Anchor,
+  Radio,
+  Lightbulb,
+  Hammer,
+  ChartNoAxesCombined,
   Play,
   Pause,
   Globe2,
@@ -130,10 +146,10 @@ export const speedRow = (speed: number) =>
 export const brand = '<img src="./mark.svg" alt=""><strong>GENESIS</strong>'
 export function home(seed: number, resume: boolean, name: string, groups: number) {
   return `<div class="shade"></div><main>
- <div class="identity"><img src="./mark.svg" alt=""><h1>GENESIS</h1><div class="tag">The living planet</div></div>
+ <div class="identity"><img src="./mark.svg" alt=""><h1>GENESIS</h1><div class="tag">The living planet · III</div></div>
  <nav>${btn('enter', resume ? 'Continue' : 'Enter Living Planet', 'Play', 'primary')}${btn('create', 'Create World', 'Plus')}${btn('load', 'Load World', 'FolderOpen')}
  <div class="row">${btn('settings', 'Settings', 'Settings')}${btn('benchmark', 'Benchmark', 'Gauge')}</div></nav>
- </main><footer><small>PHASE 2 &nbsp; / &nbsp; AGE OF INTELLIGENCE</small><div class="caption">${icon('Globe2')}<div><b>${name}</b><small>${groups ? 'Dawn of Intelligence' : 'Primordial ecosystem'} · ${seed}</small></div></div></footer>`
+ </main><footer><small>PHASE 3 &nbsp; / &nbsp; VISIBLE WORLD</small><div class="caption">${icon('Globe2')}<div><b>${name}</b><small>${groups ? 'Dawn of Intelligence' : 'Primordial ecosystem'} · ${seed}</small></div></div></footer>`
 }
 export function hud(
   speed: number,
@@ -146,8 +162,8 @@ export function hud(
   if (hidden)
     return '<div class="corner right bottom">' + tool('hide', 'Show interface', 'Eye') + '</div>'
   return `<div class="corner top left group"><button data-do="world" aria-label="World menu" class="brand">${brand.replace('GENESIS', name)}${icon('ChevronDown')}</button></div>
- <div class="group clock top">${tool('pause', speed ? 'Pause' : 'Play', speed ? 'Pause' : 'Play')}<span id="time"></span>${btn('speed', speed + '×', 'ChevronDown', 'reverse')}</div>
- <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('settings', 'Settings', 'Settings')}</div>
- <div class="corner left bottom group dock">${(['Observe', 'Layers', 'History', 'Intervene'] as const).map((name, i) => btn(name, name === 'Intervene' ? 'Powers' : name === 'Layers' ? 'Map' : name, (['ScanEye', 'Layers', 'History', 'Sparkles'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
- <div class="corner bottom right group controls"><span id="location"></span>${tool('director', 'Director Mode', 'Video', director ? 'on' : '')}${tool('overview', 'World overview', 'Globe2')}${tool('camera', 'Camera controls', 'Focus')}</div>`
+ <div class="group clock top">${tool('pause', speed ? 'Pause' : 'Play', speed ? 'Pause' : 'Play')}<div class="calendar"><small id="period"></small><span id="time"></span></div>${btn('speed', speed + '×', 'ChevronDown', 'reverse')}${tool('leapMenu', 'Jump through time', 'Clock3')}</div>
+ <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('live', 'Live world', 'Radio')}${tool('tracked', 'Tracked', 'Star')}${tool('settings', 'Settings', 'Settings')}</div>
+ <div class="corner left bottom group dock">${(['Observe', 'civs', 'Layers', 'Intervene', 'History'] as const).map((name, i) => btn(name, ['Explore', 'Civilisations', 'Atlas', 'Powers', 'History'][i], (['ScanEye', 'Building2', 'Layers', 'Sparkles', 'History'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
+ <div class="corner bottom right group controls"><span id="location"></span>${tool('director', 'Director Mode', 'Video', director ? 'on' : '')}${tool('overview', 'World overview', 'Globe2')}${tool('camera', 'Camera controls', 'Focus')}${document.fullscreenEnabled ? tool('full', 'Fullscreen', 'Maximize') : ''}</div>`
 }

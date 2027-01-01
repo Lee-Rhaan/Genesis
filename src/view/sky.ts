@@ -90,18 +90,18 @@ void main(){
  vec3 n=normalize(vec3(.09*(f-.5)+atten*.11*(g-.5),1.,.13*(detail-.5)+.04*wave)*vec3(1.-.52*river,1.,1.-.52*river));
  float glint=max(dot(reflect(-eye,n),sun),.0);
  float d=max(.0,depth+.09*(f+g-1.)+.06*sin(k+depth*4.+p.x*.4));
- vec3 deep=vec3(.003,.052,.157);
- vec3 shelf=mix(vec3(.046,.62,.49),vec3(.009,.22,.29),smoothstep(.04,3.,d));
+ vec3 deep=mix(vec3(.009,.096,.18),vec3(.004,.034,.096),smoothstep(5.,30.,d));
+ vec3 shelf=mix(vec3(.048,.46,.39),vec3(.009,.22,.29),smoothstep(.04,3.,d));
  vec3 c=mix(deep,shelf,exp(-.36*d));
  c=mix(c,mix(vec3(.12,.32,.205),vec3(.015,.119,.125),smoothstep(.0,1.9,d)),river);
  c*=.91+.15*f+.11*detail;
  float fres=pow(1.-max(0.,dot(n,eye)),3.);
  c=mix(c,mix(vec3(.14,.47,.7),haze,.57),.075+.76*fres);
- float foam=(1.-smoothstep(.01,.38,d+(.5-detail)*.37))*(1.-river*.88);
+ float foam=(1.-smoothstep(.02,.31+fwidth(d),d+(.5-detail)*.29+.063*wave))*(1.-river*.88);
  foam+=.26*smoothstep(.82,1.,sin(d*9.-k*1.9+f*4.))*(1.-smoothstep(.1,1.2,d))*atten;
  c=mix(c,vec3(.87,.97,1.),foam*.75);
  c*=mix(vec3(.14,.22,.38),vec3(1.),day);
- c+=vec3(1.,.8,.55)*day*((.062+.56*atten)*pow(glint,74.+152.*atten)+.085*pow(glint,14.));
+ c+=vec3(1.,.8,.55)*day*((.05+.38*atten)*pow(glint,58.+94.*atten)/(1.+14.*fwidth(glint))+.085*pow(glint,14.));
  c=mix(c,haze,max(smoothstep(395.,820.,dis)*(1.-smoothstep(.085,.45,eye.y)),1.-exp(-dis*dis*.000004/(1.+max(0.,cameraPosition.y-28.)*.088))));
  gl_FragColor=vec4(c,clamp(.43+foam+d*.38,.42,1.));
  #include <colorspace_fragment>
@@ -209,7 +209,7 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
       uniforms.t.value = t
       uniforms.wet.value = rain
       fog.color.set(0x49618a).lerp(new Color(0xc1dae3), day).lerp(new Color(0xffac71), gold)
-      fog.density = (0.0041 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0088)
+      fog.density = (0.0048 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0088)
       ambient.color.set(0x819edf).lerp(new Color(0xcddfff), day)
       ambient.groundColor.set(0x908577)
       if (depth > 0.08) {
@@ -218,7 +218,7 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
         ambient.color.set(0x7ed7f4)
         ambient.groundColor.set(0x368191)
       }
-      ambient.intensity = 0.96 + day * 0.85
+      ambient.intensity = 0.91 + day * 0.73
       sun.color
         .set(0xfff0ce)
         .lerp(new Color(0xff9845), gold)

@@ -68,6 +68,17 @@ try {
       .waitFor({ state: 'visible' })
   await page.goto(url)
   await check('enter')
+  assert.match(await page.locator('.identity .tag').first().innerText(), /III/)
+  assert.equal(
+    await page.evaluate(() =>
+      performance.getEntriesByType('resource').some((r) => r.name.includes('/review/')),
+    ),
+    false,
+  )
+  if (process.env.GENESIS_URL) {
+    mkdirSync('qa/v3', { recursive: true })
+    await page.screenshot({ path: 'qa/v3/published.jpg' })
+  }
   assert(await page.evaluate(() => !!document.querySelector('canvas').getContext('webgl2')))
   console.log(
     'Home loaded via',
@@ -90,6 +101,10 @@ try {
   await click('society:1')
   await check('chronicle:1')
   await click('chronicle:1')
+  await click('previous')
+  await check('visit:1')
+  await click('settlement:1')
+  await click('previous')
   await click('close')
   await click('Observe')
   await click('inspect:1')
@@ -159,6 +174,10 @@ try {
     console.log('Touch, world creation and IDB restore passed')
     for (const [width, height] of [
       [740, 360],
+      [800, 360],
+      [900, 420],
+      [960, 440],
+      [1024, 480],
       [915, 412],
       [390, 844],
     ]) {
@@ -175,6 +194,7 @@ try {
     }
     await page.setViewportSize({ width: 844, height: 390 })
     await click('settings')
+    await page.getByText('Controls & diagnostics', { exact: true }).click()
     await page.locator('[data-setting="diagnostics"]').check()
   }
   await click('benchmark')

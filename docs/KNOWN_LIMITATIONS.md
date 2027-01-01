@@ -1,4 +1,10 @@
-# Phase 2 limitations
+# Current limitations
+
+Read [Phase 3 gates](PHASE_3_STATUS.md) and [measured outcomes](VISUAL_ACCEPTANCE.md). Late urban development can plateau. Remote lots may lack access. Roads and rail can clip obstacles. Construction stages and power are local abstractions. Work poses illustrate cohorts. Conflicts use formations, launch visuals follow commissioning, and old battles cannot be replayed without route records. Navigation and performance still need physical Android validation. Mobile backups remain browser-local and should be exported.
+
+The following is the earlier baseline. Phase 3 supersedes the old mesh scaling, plot count and navigation descriptions. Unresolved limits remain open.
+
+## Phase 2 limitations
 
 - The simulation is compressed. Named citizens are a subset of adults, with sampled tenures. Other figures are illustrations. Government and tradition are small rule systems. The relationship ledger is bounded. Political federations, elections, families and permanent territorial annexation are incomplete.
 - Towns have limited plots and aggregate outposts. Terrain editing, city districts, bridges, comprehensive vehicle networks, archaeology and detailed military campaigns remain future work. Construction scales a mesh with work. Clipping, repeated silhouettes and abrupt turns can occur.

@@ -30,6 +30,7 @@ export interface Province extends Point {
   since: number
 }
 export interface Polity {
+  launched?: number
   id: number
   parent: number
   people: Person[]
@@ -65,6 +66,8 @@ export interface Polity {
   defense: number
 }
 export interface Treaty {
+  front?: number
+  fatigue?: number
   a: number
   b: number
   trustA: number
@@ -129,6 +132,9 @@ export function eraState(seed: number) {
       start: number
       end: number
       losses: number
+      road?: Point[]
+      front?: number
+      taken?: number
       winner: number
     })[],
     yearClimate: 0,

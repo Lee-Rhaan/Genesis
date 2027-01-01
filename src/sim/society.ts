@@ -40,6 +40,14 @@ export interface Plot extends Point {
   work: number
   crop: number
   visits: number
+  design?: number
+  previous?: number
+  renewals?: number
+  started?: number
+  finished?: number
+  invested?: number
+  abandoned?: number
+  damage?: number
 }
 export const goods = ['food', 'wood', 'stone', 'fibre', 'tools'] as const
 export type Good = (typeof goods)[number]
@@ -55,6 +63,9 @@ export interface Contact {
   sea?: boolean
 }
 export interface Cargo {
+  departed?: number
+  rail?: boolean
+  cart?: boolean
   from: number
   to: number
   good: Good
@@ -88,6 +99,7 @@ export interface Society extends Point {
   crafts: Craft[]
   learning: number[]
   plots: Plot[]
+  retrySite?: number
   route: Route
   tracked: boolean
   produced: number
