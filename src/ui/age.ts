@@ -1,12 +1,15 @@
-import type { State } from '../sim/model'
-import { leader, lookup, YEAR, powerIndex } from '../sim/age'
-import { ideas } from '../sim/development'
+import { leader, lookup, powerIndex, YEAR } from '../sim/age'
 import { niches, waterHeat } from '../sim/biosphere'
-import { population, dateAt, type Society } from '../sim/society'
-import { btn, line, bar } from './html'
-import { header } from './panels'
-import { names } from '../world/planet'
+import { ideas } from '../sim/development'
+import type { State } from '../sim/model'
+import { offWorldBalance } from '../sim/outpost'
 import { resolution } from '../sim/passage'
+import { dateAt, population, type Society } from '../sim/society'
+import { names } from '../world/planet'
+import { bar, btn, line } from './html'
+import { spaceSettlements } from './outpost'
+import { header } from './panels'
+
 const row = (...buttons: string[]) => '<div class="row">' + buttons.join('') + '</div>'
 const pct = (x: number) => Math.round(x * 100) + '%'
 const stat = (title: string, n: number) => '<div><b>' + n + '</b>' + title + '</div>'
@@ -64,6 +67,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
       'First satellite',
       'First lunar mission',
       'First lunar landing',
+      'First lunar settlement',
       ...(a.universe.aliens ? ['First radio contact'] : []),
     ].filter((t) => !a.milestones.some((m) => m.title === t))
     return (
@@ -144,7 +148,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
   if (menu === 'cosmos') {
     const u = a.universe,
       all = Object.values(a.polities),
-      watts = all.reduce((v, o) => v + o.power, 0)
+      watts = all.reduce((v, o) => v + o.power, offWorldBalance(s).watts)
     return (
       '<div class="summary"><small>' +
       u.star +
@@ -158,6 +162,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
         all.reduce((v, x) => v + x.orbit, 0),
       ) +
       line('Moon', u.moon) +
+      spaceSettlements(s) +
       (u.site
         ? line('Polar basin', u.site.latitude + '° N · ' + u.site.temperature + ' °C') +
           line('Ice deposit', u.site.reserve + ' units') +
@@ -180,7 +185,6 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
             .join('') +
           '<details><summary>Lunar survey requirements</summary><p>Two relays, telemetry, computing, a library, a launchpad and 16 kW of delivered power. Communities under pressure defer investment. An uncrewed mission needs 110 funds available, 5 ore, 18 stone, 2 tools and adequate food. Successful analysis supports local research.</p></details>'
         : '') +
-      btn('overview', 'Observe planet', 'Globe2') +
       header('Outer world · ' + u.outer) +
       (u.aliens
         ? line('Radio population', u.inhabitants) +
@@ -288,7 +292,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
       (!c.died
         ? btn('power:bookmark:' + c.id, c.tracked ? 'Remove bookmark' : 'Bookmark', 'Users')
         : '') +
-      line('Age in model years', (((c.died ?? s.tick) - c.born) / YEAR).toFixed(2)) +
+      line('Age in model years', (c.life?.age ?? ((c.died ?? s.tick) - c.born) / YEAR).toFixed(1)) +
       line('Earnings', c.wealth.toFixed(1)) +
       bar('Skill', c.skill) +
       bar('Courage', c.courage) +

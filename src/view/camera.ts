@@ -1,4 +1,5 @@
-import { readAgent } from '../sim/minds'
+import { locate } from '../sim/miracles'
+import {scaleOfPerson} from '../sim/ascension'
 import { scaleOf } from './fabric'
 import { phase, style } from '../sim/urban'
 import { Documentary } from '../presentation/documentary'
@@ -208,13 +209,14 @@ export class Lens {
     if (this.citizen) {
       const p = Object.values(s.age.polities).find((p) => p.people.some((c) => c.id === this.citizen))
       const c = p?.people.find((c) => c.id === this.citizen)
-      const pos = c && readAgent(c, s.tick)
+      const pos = c && locate(s,c)
       if (c && pos) {
+        this.elevation=(c.gift?.body?.lift??0)+Math.max(-.6,scaleOfPerson(c)-1)
         this.anchor.x = pos.x
         this.anchor.z = pos.z
         this.caption =
           (this.director ? p?.ledger?.specialism + '  /  ' : '') + c.name + ' · ' + pos.activity
-      } else if (!c) this.citizen = 0
+      } else if (!c) { this.citizen = 0;this.elevation=0 }
     }
     if (this.follow) {
       const a = s.animals.find((a) => a.id === this.follow)

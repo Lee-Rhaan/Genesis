@@ -121,7 +121,7 @@ it('imports a version 4 settlement without rewriting its only copy or inventing 
   expect(JSON.stringify(raw)).toBe(before)
   const g = s.civic.societies[0],
     p = s.age.polities[g.id]
-  expect(s.version).toBe(5)
+  expect(s.version).toBe(6)
   expect(p.ledger?.entries).toEqual([])
   expect(s.events[0].category).toBe('rules')
   initialiseLedger(s, g)

@@ -1,3 +1,4 @@
+import { hasGift } from './ascension'
 // The learned value is an expected fraction of a productive trip. Each
 // estimate belongs to one person, one destination and one moisture regime.
 import { clamp, type Point, Random } from '../world/math'
@@ -204,11 +205,18 @@ export function rank(m: Mind, c: Person, tick: number, options: Option[], learni
   const ranked = options
     .map((o) => {
       const b = learning ? m.beliefs.find((v) => v.key === o.key) : undefined
-      const fresh = b ? Math.exp(-Math.max(0, tick - b.seen) / 6400) : 0
+      const fresh = b
+        ? Math.exp(
+            -Math.max(0, tick - b.seen) /
+              (6400 * (c.gift?.memory ?? 1) * (hasGift(c, 'Exceptional memory') ? 8 : 1)),
+          )
+        : 0
       const prior = o.job === 'Gather' ? 0.44 : 0.64
       const estimate = prior + ((b?.estimate ?? prior) - prior) * fresh
       const visits = (b?.visits ?? 0) * fresh
-      const exploration = (0.25 + 0.16 * c.vision) / Math.sqrt(1 + visits)
+      const exploration =
+        (0.25 + 0.16 * c.vision + (hasGift(c, 'Enhanced intelligence') ? 0.25 : 0)) /
+        Math.sqrt(1 + visits)
       const avoidance = b?.failures ? Math.max(0, 1 - (tick - b.seen) / 900) * 0.34 : 0
       const distance = o.route.length - 1
       const score =
@@ -232,7 +240,15 @@ export function commit(m: Mind, c: Person, options: Option[], tick: number, lear
   const last = o.route.at(-1)!
   const travelTime = Math.max(
     60,
-    Math.ceil(((o.route.length - 1) * 1.86) / (1.26 + c.courage * 0.46) / 6) * 60,
+    Math.min(
+      2400,
+      Math.ceil(
+        ((o.route.length - 1) * 1.86) /
+          (1.26 + c.courage * 0.46) /
+          ((c.gift?.speed ?? 1) * (hasGift(c, 'Super speed') ? 3 : 1)) /
+          6,
+      ) * 60,
+    ),
   )
   const action: Record<Op, string> = {
     travel: 'Walk to ' + o.label,

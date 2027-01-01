@@ -1,7 +1,8 @@
+import type { State } from '../sim/model'
+import { offWorldBalance } from '../sim/outpost'
+import { population } from '../sim/society'
 import { layers } from '../view/ground'
 import type { View } from '../view/scene'
-import type { State } from '../sim/model'
-import { population } from '../sim/society'
 import { emblem, hex } from './civil'
 
 export function markers(view: View, s: State, visible: boolean) {
@@ -21,13 +22,16 @@ export function markers(view: View, s: State, visible: boolean) {
   if (show) {
     moon.style.left = innerWidth * 0.5 + 1.36 * 0.411 * innerHeight * l.globeScale + 'px'
     moon.style.top = innerHeight * (0.5 - 0.33 * 0.411 * l.globeScale) + 'px'
+    const world = offWorldBalance(s)
     const name =
       s.age.universe.moon +
+      (world.people ? ' · ' + world.people : '') +
+      (s.age.universe.site?.journeys.some((m) => m.base?.flight) ? ' · Transfer' : '') +
       (s.age.universe.site?.journeys.some((m) => m.launch && !m.arrival) ? ' · In flight' : '')
     if (moon.textContent !== name) moon.textContent = name
   }
   moon.hidden = !show
-  if (!visible || (!l.space && l.current.d < 48)) {
+  if (!visible || (!l.space && (l.citizen || l.current.d < 48))) {
     if (parent.childElementCount) parent.replaceChildren()
     return
   }

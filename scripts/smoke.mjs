@@ -68,7 +68,7 @@ try {
       .waitFor({ state: 'visible' })
   await page.goto(url)
   await check('enter')
-  assert.match(await page.locator('.identity .tag').first().innerText(), /IV/)
+  assert.match(await page.locator('.identity .tag').first().innerText(), /ASCENSION.*V/i)
   assert.equal(
     await page.evaluate(() =>
       performance.getEntriesByType('resource').some((r) => r.name.includes('/review/')),

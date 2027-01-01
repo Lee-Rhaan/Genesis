@@ -1,3 +1,6 @@
+import { realm, validGift } from './sim/ascension'
+import { ensureKin, validLife, validKin } from './sim/lives'
+import { validMyth } from './sim/myth'
 import { validSatellite } from './sim/lunar'
 import { validExperiment } from './sim/experiments'
 import { validLedger, initialiseLedger } from './sim/continuity'
@@ -31,9 +34,9 @@ export function validate(data: unknown): State {
   const v = Number(raw?.version)
   const s: State =
     v === 1 || v === 2
-      ? { ...structuredClone(raw), version: 5, age: eraState(raw.seed) }
-      : v === 3 || v === 4
-        ? { ...structuredClone(raw), version: 5 }
+      ? { ...structuredClone(raw), version: 6, age: eraState(raw.seed) }
+      : v === 3 || v === 4 || v === 5
+        ? { ...structuredClone(raw), version: 6 }
         : raw
   if (v === 1) {
     s.config = { ...classic }
@@ -61,7 +64,7 @@ export function validate(data: unknown): State {
   )
   const half = cfg.planet ? 360 : 216
   const point = (p: { x: number; z: number }) => number(p.x, -half, half) && number(p.z, -half, half)
-  require(s?.version === 5 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
+  require(s?.version === 6 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
   require(
     [s.tick, s.nextId, s.serial, s.births, s.deaths, s.introduced, s.generation, s.interventions].every(
       id,
@@ -303,7 +306,7 @@ export function validate(data: unknown): State {
         (p.ledger === undefined || validLedger(p.ledger)) &&
         (p.launched === undefined || id(p.launched)) &&
         p.id === g.id &&
-        list(p.people, 6) &&
+        list(p.people, 12) &&
         list(p.colony, 4) &&
         p.colony.every((v) => point(v) && list(v.road, 2400) && v.road.every(point) && ok(v.work)) &&
         [
@@ -469,6 +472,58 @@ export function validate(data: unknown): State {
         v,
       )
   }
+  if (v < 6) {
+    a.realm = realm()
+    for (const g of c.societies) ensureKin(s, g)
+    if (v === 5)
+      record(
+        s,
+        'rules',
+        'Ascension introduced',
+        'Family and witness records start at migration. Historical dates are preserved. Magic is off.',
+        v,
+      )
+  }
+  const r = a.realm
+  require(
+    !!r &&
+      [r.magic, r.undead, r.spirits, r.reveal].every((x) => typeof x === 'boolean') &&
+      number(r.rarity) &&
+      number(r.inheritance) &&
+      number(r.abundance, 0, 3) &&
+      id(r.focus) &&
+      typeof r.experiment === 'string' &&
+      r.experiment.length < 64 &&
+      !/[<>]/.test(r.experiment) &&
+      list(r.discoveries, 96) &&
+      r.discoveries.every(
+        (q) =>
+          id(q.tick) &&
+          id(q.subject) &&
+          typeof q.text === 'string' &&
+          q.text.length < 250 &&
+          !/[<>]/.test(q.text),
+      ) &&
+      validMyth(r.myth),
+  )
+  const people = new Set<number>()
+  for (const pol of Object.values(a.polities)) {
+    require(!pol.kin || validKin(pol.kin))
+    for (const q of [...pol.people, ...(pol.kin?.children ?? [])]) {
+      require(
+        id(q.id) &&
+          q.id > 0 &&
+          q.id < a.nextPerson &&
+          !people.has(q.id) &&
+          (!q.gift || validGift(q.gift)) &&
+          (!q.life || validLife(q.life)) &&
+          typeof q.name === 'string' &&
+          /^[a-zA-Z -]{1,32}$/.test(q.name),
+      )
+      people.add(q.id)
+    }
+  }
+  for (const q of a.past) require((!q.gift || validGift(q.gift)) && (!q.life || validLife(q.life)))
   return s
 }
 import type { Checkpoint } from './sim/passage'

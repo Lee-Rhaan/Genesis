@@ -17,6 +17,7 @@ import { complete, population } from '../sim/society'
 import type { Island } from '../world/island'
 import { clamp, Random, smooth } from '../world/math'
 import { detail } from './detail'
+import { groundCover } from './surfaces'
 export const layers = [
   'Natural',
   'Elevation',
@@ -50,9 +51,9 @@ export function ground(map: Island, scene: Scene) {
     r = new Random(map.seed)
   const sand = new Color(0xeac58e),
     snow = new Color(0xf6f5ef),
-    dry = new Color(0xc69b64),
-    light = new Color(0xb2b767),
-    forest = new Color(0x39694c)
+    dry = new Color(0xc99b62),
+    light = new Color(0xa4b264),
+    forest = new Color(0x3c7348)
   for (let i = 0; i < n * n; i++) {
     const x = (i % n) - map.half,
       z = Math.floor(i / n) - map.half,
@@ -106,10 +107,14 @@ export function ground(map: Island, scene: Scene) {
   tex.magFilter = LinearFilter
   tex.generateMipmaps = true
   tex.needsUpdate = true
+  const litter = groundCover(map.seed),
+    natural = { value: 1 }
   const tide = { value: 0 }
   const mat = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.tide = tide
+    shader.uniforms.natural = natural
+    shader.uniforms.coverMap = { value: litter }
     shader.uniforms.grain = { value: tex }
     shader.vertexShader =
       'varying vec3 terrain;\n' +
@@ -118,25 +123,34 @@ export function ground(map: Island, scene: Scene) {
         '#include <begin_vertex>\nterrain=position;',
       )
     shader.fragmentShader =
-      'uniform float tide;uniform sampler2D grain; varying vec3 terrain;\n' +
-      shader.fragmentShader.replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
+      'uniform float tide,natural;uniform sampler2D grain,coverMap; varying vec3 terrain;\n' +
+      shader.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
 
 
+ vec3 originalColor=diffuseColor.rgb;
  vec3 slopeN=normalize(abs(cross(dFdx(terrain),dFdy(terrain))));
+ float nearEye=1.-smoothstep(18.,77.,length(vViewPosition));
  vec2 p=terrain.xz+terrain.y*vec2(.26,.62);
  float cliff=smoothstep(.08,.42,1.-slopeN.y);
  vec3 micro=texture2D(grain,p*.24).rgb;
  vec4 grainy=texture2D(grain,p*.044);
  // Horizontal erosion seams cut across a separate vertical fracture field.
  // Project both faces and blend on slopes to avoid stretched texture streaks.
- float level=terrain.y + .13*terrain.x + .11*terrain.z + grainy.g*.81;
+ float level=terrain.y+.079*terrain.x+.136*terrain.z + grainy.g*1.145 +
+   1.21*sin(terrain.z*.119+terrain.x*.023);
  vec2 layer=vec2(.026,.039);
  vec4 ridgeX=texture2D(grain,vec2(terrain.z,level)*layer);
  vec4 ridgeZ=texture2D(grain,vec2(terrain.x,level)*layer);
  vec4 rock=mix(ridgeX,ridgeZ,smoothstep(-.44,.44,slopeN.z-slopeN.x));
- float bands=(level*.83+rock.b*.58+grainy.r*2.5);
+ float bands=level*.821+rock.b*.567+grainy.r*2.5;
+ float sand=(1.-cliff)*(1.-smoothstep(.24,2.45,terrain.y));
+ vec2 fleck=texture2D(coverMap,p*.252).rg;
+ vec2 grain2=texture2D(coverMap,vec2(.63*terrain.x+.58*terrain.z,.58*terrain.x-.63*terrain.z)*.51).rg;
+ float gravel=(fleck.g-.49)*.77+(grain2.g-.49)*.41;
+ float blades=(fleck.r-.47)*1.19+(grain2.r-.47)*.78;
  float fissure=abs(fract(bands*.46)-.5);
  float blend=clamp(.5*fwidth(bands),.008,.32);
  float shelf=smoothstep(.03,.082+blend,fissure);
@@ -150,13 +164,37 @@ export function ground(map: Island, scene: Scene) {
  float grit=(micro.r-.855)*1.59+(grainy.r-.855)*1.12;
  diffuseColor.rgb*=mix(vec3(1.)+vec3(.34,.19,.10)*(grainy.g-.5),vec3(bedrock)*deposit,cliff);
  diffuseColor.rgb*=max(.51,1.025+grit);
+ float relief=nearEye*mix((blades*.014+gravel*.021),.078*(bedrock+.17*rock.g),cliff);
+ float waterline=1.-smoothstep(-.04,.517,terrain.y+(.5-micro.g)*.234);
+ vec3 beach=mix(vec3(1.),vec3(.72,.64,.59),waterline*.695);
+ vec3 grass=mix(vec3(.8,1.015,.91),vec3(1.131,1.039,.88),smoothstep(.195,.765,grainy.g));
+ float detailWeight=nearEye*mix(blades,gravel,clamp(cliff+sand,.0,1.));
+ diffuseColor.rgb*=mix(grass,beach,sand)*(1.+detailWeight*.72);
+ diffuseColor.rgb*=1.+nearEye*gravel*.25;
  float skyShadow=texture2D(grain,terrain.xz*.0036+tide*vec2(.0011,.00035)).g;
- diffuseColor.rgb*=.91+.17*smoothstep(.21,.67,skyShadow); if(cameraPosition.y<-.08){
+ diffuseColor.rgb*=.883+.215*smoothstep(.21,.67,skyShadow);
+ diffuseColor.rgb=mix(originalColor,diffuseColor.rgb,natural);
+ if(cameraPosition.y<-.08){
  float ripple=sin(2.36*p.x+sin(3.1*p.y+tide*.53))+sin(2.57*p.y+sin(p.x*4.-tide*.47));
  float glimmer=pow(max(0.,1.-abs(ripple)),5.)*.54*exp(.12*min(0.,terrain.y));
- diffuseColor.rgb=mix(vec3(.042,.18,.245),vec3(.28,.51,.42),grainy.g)*grainy.r*(.76+micro.g*.54+glimmer);
- }`,
-      )
+ vec3 bed=mix(vec3(.024,.132,.161),vec3(.31,.509,.418),smoothstep(.21,.743,grainy.g));
+ float caustic=(1.-smoothstep(.02,.204+fwidth(ripple),abs(ripple)))*.286/(1.+8.*fwidth(ripple));
+ vec3 aquatic=bed*grainy.r*(.76+micro.g*.54+glimmer+caustic)*(.98+gravel*.44);
+ diffuseColor.rgb=mix(originalColor,aquatic,natural);
+ }
+ `,
+        )
+        .replace(
+          '#include <normal_fragment_begin>',
+          `#include <normal_fragment_begin>
+ // Differentiate relief on the actual projected terrain. Fade both bump
+ // and albedo with distance and discard grazing, unstable derivatives.
+ vec3 along=-dFdx(vViewPosition),across=-dFdy(vViewPosition);
+ float area=dot(normal,cross(along,across));
+ vec3 incline=dFdx(relief)*cross(across,normal)+dFdy(relief)*cross(normal,along);
+ vec3 bend=incline*(sign(area)/max(abs(area),0.0000001));
+ normal=normalize(normal-natural*bend/(1.+length(bend)*1.93));`,
+        )
   }
   const mesh = new Mesh(g, mat)
   mesh.receiveShadow = true
@@ -169,6 +207,7 @@ export function ground(map: Island, scene: Scene) {
     tide,
     dispose() {
       tex.dispose()
+      litter.dispose()
     },
     lod: detail(g, map),
     shade(x: number, z: number, r: number) {
@@ -180,6 +219,7 @@ export function ground(map: Island, scene: Scene) {
         }
     },
     paint(layer: number, s: State, subject = 0) {
+      natural.value = layer === 0 ? 1 : 0
       if (layer === 0 && prev === 0) return
       prev = layer
       if (!layer) {

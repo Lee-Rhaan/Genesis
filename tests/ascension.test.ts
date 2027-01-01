@@ -1,0 +1,160 @@
+import { it, expect } from 'vitest'
+import { World } from '../src/sim/world'
+import { dawn } from '../src/world/planet'
+import { abilities, bestow, gift, hasGift, scaleOfPerson } from '../src/sim/ascension'
+import {
+  advanceRealm,
+  intervene,
+  profile,
+  validProfile,
+  control,
+  actor,
+  cast,
+} from '../src/sim/miracles'
+import { begin, initial, stories, validScenario, configOf, airborne } from '../src/sim/scenario'
+import { cityMap } from '../src/sim/grid'
+import { population } from '../src/sim/society'
+import { Publisher, Receiver } from '../src/sim/updates'
+import { validate } from '../src/storage'
+import { dist } from '../src/world/math'
+const source = new World(7421, undefined, undefined, dawn)
+function world() {
+  const s = structuredClone(source.s),
+    h = source.h,
+    g = s.civic.societies[0],
+    p = s.age.polities[g.id],
+    c = p.people[1],
+    id = c.id
+  return { s, h, g, p, c, id }
+}
+it('profiles apply to the addressed cohort without changing the census, names or ages of other people', () => {
+  const { s, h, p, g, c, id } = world(),
+    n = population(g),
+    before = structuredClone(p.people[0])
+  const v = profile(c, 0.6)
+  expect(validProfile(v)).toBe(true)
+  v.name = 'Sora'
+  v.age = 80
+  v.values.height = 1.22
+  v.powers = ['Immortality', 'Gigantism']
+  expect(intervene(s, h, { op: 'edit', id, profile: v, scope: 'clan' })).toMatch('Revised 3')
+  expect(c.name).toBe('Sora')
+  expect(c.life?.age).toBe(80)
+  expect(scaleOfPerson(c)).toBeCloseTo(5.49)
+  expect(p.people[0].name).toBe(before.name)
+  expect(p.people[0].life?.age).toBe(before.life?.age)
+  expect(hasGift(c, 'Invulnerability')).toBe(false)
+  expect(hasGift(p.people[0], 'Immortality')).toBe(true)
+  expect(intervene(s, h, { op: 'clone', id })).toContain('Profile copied')
+  expect(p.people.at(-1)?.id).not.toBe(id)
+  expect(population(g)).toBe(n)
+  const restored = validate(JSON.parse(JSON.stringify(s)))
+  expect(actor(restored, id)?.gift).toEqual(c.gift)
+  expect(intervene(s, h, { op: 'death', id })).toMatch('vigil')
+  expect(actor(s, id)).toBeUndefined()
+  expect(p.kin?.graves[0].id).toBe(id)
+}, 30000)
+it('validates experiment exports, rejects unsafe edits and profiles with opposing scales', () => {
+  for (const i of stories.keys())
+    expect(validScenario(JSON.parse(JSON.stringify(initial(i))))).toBe(true)
+  const { s, c, id, h } = world(),
+    d = profile(c, 0.5)
+  d.powers = ['Gigantism', 'Miniaturisation']
+  expect(validProfile(d)).toBe(false)
+  d.powers = []
+  d.values.height = Infinity
+  expect(validProfile(d)).toBe(false)
+  expect(intervene(s, h, { op: 'edit', id, profile: d })).toContain('Unavailable')
+  expect(s.interventions).toBe(0)
+  expect(() => configOf({ ...initial(2), wildlife: 1e12 })).toThrow()
+  expect(validScenario({ ...initial(1), powers: ['Not an ability' as never] })).toBe(false)
+  const forged = structuredClone(s)
+  forged.age.polities[c.home].people[0].id = c.id
+  expect(() => validate(forged)).toThrow()
+  gift(c).powers = ['Immortality', 'Immortality']
+  expect(() => validate(s)).toThrow()
+}, 30000)
+it('a healer intervenes on observed need, then rests and obeys the autonomy switch', () => {
+  const { s, c, p, h } = world()
+  const neighbour = p.people[0]
+  s.age.realm.magic = true
+  bestow(c, 'Supernatural healing')
+  neighbour.life!.health = 0.42
+  advanceRealm(s, h, 1 / 360)
+  expect(neighbour.life?.health).toBe(1)
+  expect(gift(c).last).toContain(neighbour.name)
+  expect(neighbour.memories.join(' ')).toContain(c.name)
+  neighbour.life!.health = 0.48
+  advanceRealm(s, h, 1 / 360)
+  expect(neighbour.life?.health).toBe(0.48)
+  gift(c).auto = false
+  s.tick = 1000
+  advanceRealm(s, h, 1 / 360)
+  expect(neighbour.life?.health).toBe(0.48)
+}, 30000)
+it('possession steers one real resident, sends pose deltas, and returns autonomy', () => {
+  const w = new World(7421, structuredClone(source.s))
+  const { s, h } = w,
+    c = s.age.polities[1].people[1],
+    id = c.id
+  s.age.realm.magic = true
+  const out = new Publisher(w),
+    client = new Receiver()
+  const read = (force = false) =>
+    client.merge(structuredClone({ ...out.pack(force), ms: 0, tps: 0, civicMs: 0, snapshotBytes: 0 }))
+      .state
+  expect(intervene(s, h, { op: 'possess', id })).toContain(c.name)
+  const old = read(),
+    first = structuredClone(gift(c).body!)
+  control(s, h, c, 0.2, 1, false, true)
+  expect(gift(c).body?.lift).toBe(0)
+  bestow(c, 'Flight')
+  read(true)
+  for (let i = 0; i < 16; i++) control(s, h, c, 1, 0, true, true)
+  const next = read()
+  expect(dist(first, actor(next, id)!.gift!.body!)).toBeGreaterThan(3)
+  expect(actor(next, id)!.gift!.body!.lift).toBeGreaterThan(8)
+  expect(actor(old, id)!.gift!.body).toEqual(first)
+  expect(intervene(s, h, { op: 'release', id })).toBe('Autonomy restored')
+  expect(actor(read(true), id)!.gift!.body).toBeUndefined()
+  expect(c.memories.join(' ')).toContain('independent life')
+}, 30000)
+it('a controlled experiment establishes flight with a changing position and recorded observations', () => {
+  const d = initial(11)
+  const w = new World(d.seed, undefined, undefined, configOf(d))
+  begin(w, d)
+  const { s } = w
+  const c = actor(s, s.age.realm.focus)!,
+    f = gift(c)
+  expect(s.age.realm.discoveries.some((q) => q.text.includes('Flight'))).toBe(true)
+  s.tick = 90
+  airborne(w)
+  expect(dist(f.body!, f.origin!)).toBeCloseTo(16)
+  expect(f.body!.lift).toBeGreaterThan(8)
+  expect(validate(structuredClone(s)).age.realm.focus).toBe(c.id)
+  s.tick = 180
+  airborne(w)
+  advanceRealm(s, w.h, 1 / 360)
+  expect(f.body).toBeUndefined()
+}, 30000)
+it('requires ownership and rejects a supernatural action in a silent world', () => {
+  const { s, c, h, g } = world()
+  for (const k of abilities) expect(cast(s, h, g, c, k, 'Attempt', true)).toBe(false)
+  bestow(c, 'Weather manipulation')
+  expect(cast(s, h, g, c, 'Weather manipulation', 'Attempt', true)).toBe(false)
+  s.age.realm.magic = true
+  expect(cast(s, h, g, c, 'Weather manipulation', 'Rain', true)).toBe(true)
+  expect(s.rain).toBe(0.97)
+  expect(!!s.weatherUntil).toBe(true)
+  expect(cast(s, h, g, c, 'Cloning', 'Attempt', true)).toBe(false)
+}, 30000)
+it('a wild animal cannot cross a new building, but can escape from a plot raised around it', () => {
+  const { s, h, g } = world(),
+    b = h.center(h.key(g))
+  g.plots.push({ ...b, kind: 'Hut', work: 1 } as (typeof g.plots)[number])
+  cityMap(h, s)
+  expect(h.wildlifeStep({ x: b.x + 6, z: b.z }, b)).toBe(false)
+  expect(h.wildlifeStep({ x: b.x + 1, z: b.z }, b)).toBe(false)
+  expect(h.wildlifeStep(b, { x: b.x + 1, z: b.z })).toBe(true)
+  cityMap(h, source.s)
+}, 30000)

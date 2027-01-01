@@ -5,6 +5,7 @@ import { Clock } from '../src/sim/clock'
 import { ledger, validLedger } from '../src/sim/continuity'
 import { block, digest } from '../src/sim/deep'
 import { rules } from '../src/sim/model'
+import { offWorldBalance } from '../src/sim/outpost'
 import { due } from '../src/sim/passage'
 import { complete, goods, population } from '../src/sim/society'
 import { World } from '../src/sim/world'
@@ -107,7 +108,7 @@ for (const seed of seeds) {
     s.civic.societies.reduce((x, g) => x + population(g) - g.births + g.deaths, 0) -
     s.age.retiredBirths +
     s.age.retiredDeaths
-  assert.equal(total, s.civic.founders)
+  assert.equal(total + offWorldBalance(s).net, s.civic.founders)
   console.log(
     JSON.stringify({
       seed,

@@ -174,11 +174,11 @@ export function home(
 ) {
   return `<div class="shade"></div>
  <main class="launch">
- <div class="identity"><div class="tag"><img src="./mark.svg" alt=""> Rebirth &nbsp;/&nbsp; IV</div><h1>GENESIS</h1></div>
+ <div class="identity"><div class="tag"><img src="./mark.svg" alt=""> Ascension &nbsp;/&nbsp; V</div><h1>GENESIS</h1></div>
  <nav>
  <div class="worldline"><b>${name}</b><span>${resume ? date : groups ? 'Dawn of Intelligence' : 'Primordial ecosystem'}</span></div>
  <button class="primary" data-do="enter">${icon('Play')}<span>${resume ? 'Continue' : 'Enter world'}</span>${icon('ArrowRight')}</button>
- <div class="row choose">${btn('create', 'New world', 'Plus')}${btn('load', 'Load', 'FolderOpen')}</div>
+ <div class="launchgrid">${btn('create','Create world','Plus')}${btn('load','Saved worlds','FolderOpen')}${btn('lab','Experiment Lab','FlaskConical','arcane')}${btn('journal','Discovery journal','BookOpen')}</div>
  <div class="row utility">${btn('settings', 'Settings', 'Settings')}${btn('benchmark', 'Benchmark', 'Gauge')}</div>
  </nav></main>
  <div class="signal"><span>${icon('Orbit')} ${name} &nbsp;/&nbsp; ${seed}</span><small>${groups ? people.toLocaleString('en') + ' people &nbsp; · &nbsp; ' + groups + ' societies' : 'Wild ecosystem'}</small></div>`
@@ -195,7 +195,7 @@ export function hud(
     return '<div class="corner right bottom">' + tool('hide', 'Show interface', 'Eye') + '</div>'
   return `<div class="corner top left group"><button data-do="world" aria-label="World menu" class="brand">${brand.replace('GENESIS', name)}${icon('ChevronDown')}</button></div>
  <div class="group clock top">${tool('pause', speed ? 'Pause' : 'Play', speed ? 'Pause' : 'Play')}<div class="calendar"><small id="period"></small><span id="time"></span></div>${btn('speed', speed + '×', 'ChevronDown', 'reverse')}${tool('leapMenu', 'Jump through time', 'Clock3')}</div>
- <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('live', 'Live world', 'Radio')}${tool('find', 'Search world', 'Search')}${tool('settings', 'Settings', 'Settings')}</div>
- <div class="corner left bottom group dock">${(['Observe', 'civs', 'Layers', 'Intervene', 'History'] as const).map((name, i) => btn(name, ['Explore', 'Civilisations', 'Atlas', 'Powers', 'History'][i], (['ScanEye', 'Building2', 'Layers', 'Sparkles', 'History'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
- <div class="corner bottom right group controls"><span id="location"></span>${tool('director', 'Director Mode', 'Video', director ? 'on' : '')}${tool('overview', 'World overview', 'Globe2')}${tool('camera', 'Camera controls', 'Focus')}${document.fullscreenEnabled ? tool('full', 'Fullscreen', 'Maximize') : ''}</div>`
+ <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('live', 'Live world', 'Radio')}${tool('tracked','Favourites','Star')}${tool('find', 'Search world', 'Search')}${tool('settings', 'Settings', 'Settings')}</div>
+ <div class="corner left bottom group dock">${(['Observe','life','civs','creator','Intervene','History'] as const).map((name, i) => btn(name, ['Explore','Life','Civilisations','Create','Powers','History'][i], (['ScanEye','Users','Building2','Plus','Sparkles','History'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
+ <div class="corner bottom right group controls"><span id="location"></span>${tool('Layers','Atlas','Layers')}${tool('director', 'Director Mode', 'Video', director ? 'on' : '')}${tool('overview', 'World overview', 'Globe2')}${tool('camera', 'Camera controls', 'Focus')}${document.fullscreenEnabled ? tool('full', 'Fullscreen', 'Maximize') : ''}</div>`
 }

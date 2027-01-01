@@ -304,7 +304,7 @@ it('migrates a version three state once and preserves the original export', () =
   const original = structuredClone(fixture)
   Object.assign(original, { version: 3 })
   const next = validate(original)
-  expect(next.version).toBe(5)
+  expect(next.version).toBe(6)
   expect(original.version).toBe(3)
   expect(next.age.stats).toEqual(original.age.stats)
   expect(next.serial).toBe(original.serial + 1)

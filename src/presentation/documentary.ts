@@ -42,7 +42,7 @@ export class Documentary {
         !eligible(a.owner)
       )
         continue
-      const score = { Launch: 65, Conflict: 43, Exploration: 30, Construction: 20, Freight: 26 }[a.kind]
+      const score = { Magic:49, Family:53, Launch: 65, Conflict: 43, Exploration: 30, Construction: 20, Freight: 26 }[a.kind]
       rank({ owner: a.owner, subject: a, key: a.key, score: score + Math.floor(a.progress * 6) })
     }
     if (all || tracked || l.interest === 'People') {
@@ -113,7 +113,7 @@ export class Documentary {
         (q.subject || q.person) &&
         q.owner !== l.lastGroup &&
         followUp?.key !== q.key &&
-        q.subject?.kind !== 'Launch' &&
+        q.subject?.kind !== "Launch" && q.subject?.kind !== "Magic" && q.subject?.kind !== "Family" &&
         theme !== 'Conflict'
       ) {
         this.next = q

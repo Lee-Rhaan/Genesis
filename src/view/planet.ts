@@ -1,24 +1,26 @@
 import {
+  type BufferAttribute,
   DataTexture,
   LinearFilter,
-  RedFormat,
   Mesh,
   OrthographicCamera,
   PlaneGeometry,
+  RedFormat,
   Scene,
   ShaderMaterial,
   Vector2,
-  type BufferAttribute,
+  Vector4,
   type WebGLRenderer,
 } from 'three'
+import type { State } from '../sim/model'
+import { crossing } from '../sim/outpost'
 import { complete } from '../sim/society'
 import { electrified } from '../sim/urban'
-import { coordinates, groundPoint } from '../world/planet'
 import type { Island } from '../world/island'
 import { clamp, type Point } from '../world/math'
-import { noise } from './sky'
-import type { State } from '../sim/model'
+import { coordinates, groundPoint } from '../world/planet'
 import type { Lens } from './camera'
+import { noise } from './sky'
 
 // Orthographic ray/sphere intersection, with the same inverse used for tap travel.
 const fragment =
@@ -29,6 +31,26 @@ uniform sampler2D atlas, lights;
 uniform float radius, aspect, time, grid, offset,relays;
 uniform vec2 angle;
 uniform vec2 survey;
+uniform vec4 enclaves;
+uniform float transfer;
+// Stylised polar inset. The three silhouettes correspond to a pressure dome,
+// cultivation wing and recycler. Negative counts are unlit, empty shells.
+vec3 habitatTint(vec2 q,float stage,vec3 base) {
+ float scale=abs(stage);
+ if(scale<.5)return base;
+ float dome=max(length(q*vec2(.92,1.))-.105,-q.y-.025);
+ float farm=max(abs(q.x+.158)-.073,abs(q.y)-.054);
+ float plant=max(abs(q.x-.155)-.041,abs(q.y-.05)-.088);
+ float wall=min(dome,min(scale>1.5?farm:1.,scale>2.5?plant:1.));
+ float gleam=1.-smoothstep(-.013,.016,wall);
+ vec3 shell=vec3(.74,.8,.82);
+ if(farm<0.)shell=vec3(.21,.71,.41);
+ if(plant<0.)shell=vec3(.52,.72,.91);
+ base=mix(base,stage>0.?shell:shell*.4,gleam);
+ float row=exp(-abs(q.y+.012)*35.)*gleam;
+ if(stage>0.)base+=vec3(1.,.6,.14)*row+vec3(.32,.2,.06)*exp(-length(q)*5.);
+ return base;
+}
 void main(){
  vec2 p=(coord-vec2(offset,.5))*vec2(aspect,1.)/radius;
  float r=length(p);
@@ -86,20 +108,31 @@ void main(){
  // Orbital view uses schematic distances. A lander moves only while in flight.
  if (survey.x>=0.) {
    vec2 ia=vec2(1.36,.33);
-   vec2 q=(p-ia)/.112;
+   float radiusIa=length(enclaves)>.1?.177:.135;
+   vec2 q=(p-ia)/radiusIa;
    float gap=length(q);
    if(gap<1.){
      vec3 normal=vec3(q,sqrt(1.-dot(q,q)));
      float relief=fbm(q*4.)*.68+.32*fbm(q*17.);
+     vec2 pits=fract(q*2.7+.4)-.5;
+     float rim=length(pits)-.24;
+     relief+=.18*exp(-abs(rim)*35.)-.15*(1.-smoothstep(-.06,.015,rim));
      col=mix(vec3(.1,.15,.21),vec3(.9,.8,.64),relief)*(.09+1.16*max(0.,dot(normal,sun)));
-     col+=vec3(.4,.91,1.)*smoothstep(.72,1.,q.y)*survey.y;
+     col+=vec3(.37,.79,.95)*smoothstep(.74,1.,q.y)*survey.y;
+     col=habitatTint(q-vec2(-.13,.59),enclaves.x,col);
+     col=habitatTint(q-vec2(.34,.40),enclaves.y,col);
+     col=habitatTint(q-vec2(-.52,.31),enclaves.z,col);
+     col=habitatTint(q-vec2(-.06,.18),enclaves.w,col);
    }
    if(survey.x>0. && survey.x<1.){
      vec2 d=normalize(ia);
-     float u=clamp((dot(d,p)-1.03)/.26,0.,1.);
-     vec2 pt=d*(1.03+u*.26);
+     float route=length(ia)-radiusIa-1.04;
+     float u=clamp((dot(d,p)-1.04)/route,0.,1.);
+     vec2 pt=d*(1.04+u*route);
      col+=vec3(.12,.63,.58)*.54*exp(-length(pt-p)*250.);
-     col+=vec3(.7,1.,.95)*exp(-length(p-d*(1.03+.26*survey.x))*100.);
+     vec2 ship=p-d*(1.04+route*survey.x);
+     col+=mix(vec3(.7,1.,.95),vec3(1.,.62,.24),transfer)*exp(-length(ship)*87.);
+     if(transfer>.0)col+=vec3(.96,.88,.79)*exp(-length(vec2(ship.x,ship.y*1.7))*54.);
    }
  }
  gl_FragColor=vec4(col,1.);
@@ -123,6 +156,8 @@ export function planet(map: Island) {
     offset: { value: 0.5 },
     angle: { value: new Vector2() },
     survey: { value: new Vector2(-1, 0) },
+    transfer: { value: 0 },
+    enclaves: { value: new Vector4(0, 0, 0, 0) },
     atlas: { value: texture },
   }
   const mesh = new Mesh(
@@ -194,9 +229,24 @@ export function planet(map: Island) {
       uniforms.time.value = t
       const journeys = s.age.universe.site?.journeys
       const m = journeys?.find((x) => x.launch !== undefined && !x.arrival)
+      const flight = journeys?.find((m) => m.base?.flight)?.base?.flight
+      const departure = flight?.launch ?? m?.launch
+      uniforms.transfer.value = flight ? 1 : 0
+      uniforms.enclaves.value.set(0, 0, 0, 0)
+      let row = 0
+      for (const mission of journeys ?? []) {
+        const b = mission.base
+        if (!b?.modules) continue
+        uniforms.enclaves.value.setComponent(row++, b.people ? b.modules : -b.modules)
+        if (row === 4) break
+      }
       const visible = !home && wide > 1.35 && l.globeScale < 1.11
       uniforms.survey.value.set(
-        visible ? (m?.launch !== undefined ? clamp((s.tick - m.launch) / 1440) : 0) : -1,
+        visible
+          ? departure !== undefined
+            ? clamp((s.tick - departure) / crossing, 0.001, 0.999)
+            : 0
+          : -1,
         journeys?.some((m) => m.arrival) ? 1 : 0,
       )
       uniforms.grid.value = layer ? 1 : 0

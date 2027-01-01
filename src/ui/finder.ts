@@ -67,6 +67,16 @@ export function indexWorld(s: State) {
             : 'Concept'),
       )
   }
+  for(const p of Object.values(s.age.polities)){
+    for(const c of [...p.people,...p.kin?.children??[]])if(c.life)add(1,'family:'+c.id+':tree',c.name+' '+c.life.family,'Kinship · '+c.life.generation+' generation')
+    for(const grave of p.kin?.graves??[])add(3,'family:'+grave.id+':grave',grave.name,grave.stage+' · memorial')
+  }
+  const myth=s.age.realm.myth
+  for(const tab of ['faiths','relics','monuments','orders','schools'] as const)for(const x of myth[tab]){
+    if (!s.age.realm.reveal && (('secrecy' in x && x.secrecy > 0.67) || ('status' in x && x.status === 'Hidden'))) continue
+    const target = 'teacher' in x ? 'studies:' + x.teacher : tab + ':' + x.id
+    add(3,'myth:' + target,x.name,tab)
+  }
   for (const c of s.age.past)
     add(1, 'person:' + c.id, c.name, (lookup(s, c.home)?.name ?? 'Former community') + ' · Archive')
   s.civic.climates.forEach((c, i) => {

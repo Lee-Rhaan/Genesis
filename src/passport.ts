@@ -47,7 +47,7 @@ export function checkpoint(
 }
 export async function protect(slot: Slot) {
   const raw = slot.state
-  if (Number(raw?.version) < 5 && !slot.key.startsWith('Original ')) {
+  if (Number(raw?.version) < 6 && !slot.key.startsWith('Original ')) {
     await storage(
       'protect',
       'Original ' + slot.key + ' · v' + raw.version + ' · ' + raw.seed + ' · ' + raw.tick,

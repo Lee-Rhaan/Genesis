@@ -143,6 +143,7 @@ export function settings(q: Settings) {
       'Exploration',
       'Construction',
       'Freight',
+      'Family','Magic',
       'Tracked',
     ]) +
     '</details><details class="treaty" open><summary>Rendering · WebGL 2</summary>' +

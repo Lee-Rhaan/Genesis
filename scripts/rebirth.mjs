@@ -84,7 +84,7 @@ try {
           await qa.start(s.seed, io.validate(s))
           qa.freeze()
         }
-        Object.assign(qa.s, s.version < 5 ? io.validate(s) : s)
+        Object.assign(qa.s, s.version < 6 ? io.validate(s) : s)
         qa.view.lens.stop()
         qa.view.layer = 0
         qa.view.motion = 8

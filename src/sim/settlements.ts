@@ -318,9 +318,14 @@ function plan(s: State, h: Habitat, g: Society) {
   if (!choice) return
   let { kind } = choice
 
-  const taken: Point[] = [...s.civic.ruins]
+  const taken: Point[] = [...s.civic.ruins, ...(s.age.realm?.myth.monuments ?? [])]
   for (const other of s.civic.societies) {
-    taken.push(...other.plots, ...s.age.polities[other.id].colony)
+    const district = s.age.polities[other.id]
+    taken.push(
+      ...other.plots,
+      ...district.colony,
+      ...(district.kin?.graves.filter((d) => d.recorded) ?? []),
+    )
     const arrived = other.route.at(-1)
     if (arrived) taken.push(arrived)
     else if (other !== g && !other.plots.length && population(other)) taken.push(other)

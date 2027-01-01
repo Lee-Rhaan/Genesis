@@ -11,6 +11,8 @@ export function findPerson(s: State, id: number): Person | undefined {
   for (const p of Object.values(s.age.polities)) {
     const c = p.people.find((c) => c.id === id)
     if (c) return c
+    const child=p.kin?.children.find(v=>v.id===id)
+    if(child)return child
   }
   return s.age.past.find((c) => c.id === id)
 }
@@ -66,6 +68,10 @@ function inspectMind(s: State, menu: string, id: number) {
     pos = readAgent(c, s.tick)
   const top =
     head(esc(c.name)) +
+    '<div class="row quicklife">'+
+    (c.died===undefined&&(c.life?.age??18)>=18?btn('edit:'+id,'Modify','Dna')+btn('possess:'+id,'Possess','Focus'):'')+
+    btn('family:'+id+':tree','Family','GitBranch')+'</div>'+
+    (c.gift?.powers.length&&c.died===undefined?btn('creator:'+id,c.gift.powers.slice(0,2).join(' + '),'Sparkles','charged'):'')+
     '<div class="switcher">' +
     ['person', 'beliefs', 'identity']
       .map((key, i) =>

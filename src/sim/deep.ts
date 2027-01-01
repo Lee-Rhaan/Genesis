@@ -4,15 +4,17 @@ import { evolve } from './biosphere'
 import { civilStep } from './economy'
 import { census } from './history'
 import { type State, seconds, species } from './model'
+import { offWorldBalance } from './outpost'
 import { weather } from './regions'
 import { has, population } from './society'
 import type { World } from './world'
 
 export function digest(s: State) {
-  const c = s.civic
+  const c = s.civic,
+    lunar = offWorldBalance(s)
   return {
     tick: s.tick,
-    people: c.societies.reduce((v, g) => v + population(g), 0),
+    people: c.societies.reduce((v, g) => v + population(g), lunar.people + lunar.transport),
     societies: c.societies.filter(population).length,
     towns: c.societies.filter((g) => has(g, 'Hut')).length,
     animals: s.animals.length,

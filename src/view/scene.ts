@@ -276,7 +276,7 @@ export class View {
       const d = Math.hypot((p.x + 1) * innerWidth * 0.5 - x, (1 - p.y) * innerHeight * 0.5 - y)
       if (d < best) {
         best = d
-        action = id.startsWith('plot:') ? id : 'show:' + id
+        action = id.startsWith('named')?'person:'+id.slice(5):id.startsWith('grave')?'family:'+id.slice(5)+':grave':id.startsWith('monument')?'myth:monuments:'+id.slice(8):id.startsWith('relic')?'myth:relics:'+id.slice(5):id.startsWith('plot:')||id.startsWith('myth:')||id.startsWith('family:')?id:'show:'+id
       }
     }
     return action

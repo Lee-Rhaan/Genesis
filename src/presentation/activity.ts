@@ -1,10 +1,11 @@
+import {phenomena} from './phenomena'
 import { lookup } from '../sim/age'
 import type { State } from '../sim/model'
 import { complete, costs, type Cargo, type Society } from '../sim/society'
 import { phase, stages } from '../sim/urban'
 import { clamp, type Point, mix } from '../world/math'
 
-export type SceneKind = 'Conflict' | 'Freight' | 'Construction' | 'Launch' | 'Exploration'
+export type SceneKind = 'Magic' | 'Family' | 'Conflict' | 'Freight' | 'Construction' | 'Launch' | 'Exploration'
 export type Scene = Point & {
   key: string
   kind: SceneKind
@@ -54,6 +55,7 @@ export function formation(path: Point[], front: number, elapsed: number, retreat
 }
 export function scenes(s: State) {
   const out: Scene[] = []
+  phenomena(s,out)
   for (const p of s.age.pairs) {
     const retreat = !p.war && p.status === 'Truce' && s.tick - p.since < 600
     if (!p.war && !retreat) continue
@@ -91,6 +93,21 @@ export function scenes(s: State) {
     if (!p) continue
     const pad = g.plots.find((b) => b.kind === 'Launchpad')
     const m = s.age.universe.site?.journeys.find((x) => x.owner === g.id)
+    const flight=m?.base?.flight
+    if(flight&&pad&&s.tick-flight.launch<360){
+      const v=clamp((s.tick-flight.launch)/360)
+      out.unshift({
+        ...pad,
+        key:'crew:'+g.id+':'+flight.launch,
+        kind:'Launch',
+        title:g.name+' · '+(flight.crew?'Crew launch':'Supply launch'),
+        owner:g.id,
+        progress:v,
+        lift:5+v*v*156,
+        distance:26+v*35,
+        detail:flight.crew+' aboard · '+flight.provisions+' rations for '+s.age.universe.moon,
+      })
+    }
     if (m && pad && m.launch !== undefined && s.tick - m.launch < 360) {
       const progress = clamp((s.tick - m.launch) / 360)
       out.unshift({
