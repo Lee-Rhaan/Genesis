@@ -421,14 +421,14 @@ export class Studio {
         this.flying = !this.flying
         open('')
         break
-      case 'run':
+      case 'stride':
         this.running = !this.running
         open('')
         break
       case 'talk':
         post({ act: { id: this.pilot, op: 'talk' } })
         break
-      case 'release': {
+      case 'releaseControl': {
         const person = this.pilot
         if (!person) return false
         this.reset()

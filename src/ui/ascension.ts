@@ -305,13 +305,13 @@ export function experiments(d: Scenario, page: number) {
 export function guiding(c: Person, fly: boolean, running: boolean) {
   return (
     '<div class="helm"><div class="pilotbar">' +
-    tool('release', 'Release control', 'ArrowLeft') +
+    tool('releaseControl', 'Release control', 'ArrowLeft') +
     '<strong>' +
     esc(c.name) +
     '</strong>' +
-    btn('release', 'Release') +
+    btn('releaseControl', 'Release') +
     '</div><div id="stick"><i></i></div><div class="triggers">' +
-    btn('run', running ? 'Walk' : 'Run', 'ChevronsRight', running ? 'on' : '') +
+    btn('stride', running ? 'Walk' : 'Run', 'ChevronsRight', running ? 'on' : '') +
     btn('talk', 'Greet', 'Users') +
     (c.gift?.powers.includes('Flight')
       ? btn('fly', fly ? 'Land' : 'Fly', 'Wind', fly ? 'on' : '')

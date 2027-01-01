@@ -308,3 +308,14 @@ it('finds connected habitat outside the city for an aggregate generation without
   expect(h.refuge(safe)).toBe(safe)
   cityMap(h, source.s)
 })
+
+import { readFileSync } from 'node:fs'
+it('keeps the possession commands disjoint from time, live-event and benchmark routing', () => {
+  const routes = (path: string) =>
+    Array.from(readFileSync(path, 'utf8').matchAll(/case '([^']+)'\s*:/g), (m) => m[1])
+  const globals = new Set(routes('src/main.ts'))
+  const local = routes('src/ui/studio.ts')
+  expect(globals.has('run')).toBe(true)
+  expect(local).toContain('stride')
+  expect(local.filter((x) => globals.has(x))).toEqual([])
+})
