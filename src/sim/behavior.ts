@@ -1,0 +1,97 @@
+import {angle,clamp,dist,type Point,type Random} from '../world/math'
+import type {Habitat} from './grid'
+import {active,type Animal,type State,rules} from './model'
+
+export function decide(a:Animal,s:State,h:Habitat,r:Random){
+ const g=a.genes,pred=a.kind==='Duskfang',key=h.key(a)
+ let danger:Animal|undefined,prey:Animal|undefined,mate:Animal|undefined
+ let allies=0,x=0,z=0
+ h.near(a,(pred?29:18)*g.senses,(b,d)=>{
+ if(a.kind===b.kind){
+ if(d<14){x+=b.x+Math.sin(b.heading)*3;z+=b.z+Math.cos(b.heading)*3;allies++}
+ if(b.female!==a.female&&active(b)&&(!mate||dist(a,mate)>d)&&!b.parents.includes(a.id)&&!a.parents.includes(b.id))mate=b
+ }else if(pred){if(!prey||dist(a,prey)>d)prey=b}
+ else if(b.action==='Pursue'||d<(b.action==='Stalk'?6:11)*g.fear){
+ if(!danger||dist(a,danger)>d)danger=b
+ }
+ })
+ const go=(action:Animal['action'],p:Point,id=0)=>{
+ if(a.action!==action){a.path=[];a.stuck=0}
+ a.action=action;a.target={x:p.x,z:p.z};a.other=id
+ }
+ if(h.drink(a))a.memory=key
+ if(danger){
+ a.fear=1
+ return go('Flee',{x:a.x+(a.x-danger.x)*2,z:a.z+(a.z-danger.z)*2},danger.id)
+ }
+ if(a.cool>0)return go(pred&&a.action==='Feed'?'Feed':'Recover',a)
+ if(a.chase>12||a.energy<.09){
+ a.cool=6;a.chase=0;return go('Recover',a)
+ }
+ if(a.thirst>.53||(a.action==='Drink'&&a.thirst>.03)||(a.thirst>.28&&h.drink(a))){
+ if(h.drink(a))return go('Drink',a)
+ const bank=h.shoreline(a)
+ if(bank)return go('Seek water',bank)
+ let i=key
+ if(h.route[i]===-1)i=h.dirs.map(d=>key+d).find(k=>h.route[k]>=0)??key
+ if(h.route[i]>=0){
+ const next=h.center(h.route[i])
+ return go('Seek water',a.memory>=0&&dist(h.center(a.memory),a)<10?h.center(a.memory):next)
+ }
+ }
+ if(pred&&prey&&a.hunger>.38/g.aggression&&a.energy>.19){
+ return go(dist(prey,a)>8&&a.action!=='Pursue'?'Stalk':'Pursue',prey,prey.id)
+ }
+ a.chase=0
+ if(a.energy<.24||(a.action==='Rest'&&a.energy<.83))return go('Rest',a)
+ if(!pred&&(a.hunger>.39||(a.action==='Graze'&&a.hunger>.06))){
+ if(s.food[key]>.03)return go('Graze',a)
+ let best=key
+ for(let j=0;j<16;j++){
+ const candidate=key+Math.round(r.range(-3,3))+h.n*Math.round(r.range(-3,3))
+ if(s.food[candidate]>s.food[best])best=candidate
+ }
+ if(best!==key)return go('Seek food',h.center(best))
+ }
+ if(mate&&active(a))return go('Court',mate,mate.id)
+ if(allies&&(!pred||a.hunger<.35)&&Math.hypot(a.x-x/allies,a.z-z/allies)>5/g.social)
+ return go('Herd',{x:x/allies,z:z/allies})
+ if(a.action!=='Explore'||dist(a,a.target)<1||r.next()<.08){
+ const turn=a.heading+r.range(-1.75,1.75)
+ go('Explore',{x:a.x+Math.sin(turn)*10,z:a.z+Math.cos(turn)*10})
+ }
+}
+export function move(a:Animal,h:Habitat,r:Random){
+ const p=a.path.length?h.center(a.path.at(-1)!):a.target
+ const dx=p.x-a.x,dz=p.z-a.z,d=Math.hypot(dx,dz)
+ if(a.path.length&&d<1)a.path.pop()
+ const sprint=a.action==='Flee'||a.action==='Pursue'
+ let velocity=0
+ if(!['Graze','Drink','Rest','Feed','Recover'].includes(a.action)&&d>.32){
+ let x=dx/d,z=dz/d
+ h.near(a,1.65,(b,sep)=>{
+ if(b.id===a.other||a.action==='Seek water')return
+ x+=(a.x-b.x)*(1.65-sep);z+=(a.z-b.z)*(1.65-sep)
+ })
+ const turn=angle(Math.atan2(x,z)-a.heading)
+ a.heading+=clamp(turn,-.49,.49)
+ velocity=(sprint?(a.action==='Flee'?5.6:6.45):a.action==='Stalk'?1.85:a.action==='Explore'?1.04:2.15)*a.genes.speed*Math.max(0,Math.cos(turn*.65))
+ }
+ a.speed+=clamp(velocity-a.speed,-.94,.72)
+ if(a.speed<.01)return
+ for(const offset of [0,.46,-.46,.92,-.92]){
+ const t=a.heading+offset,x=a.x+Math.sin(t)*a.speed*rules.dt,z=a.z+Math.cos(t)*a.speed*rules.dt
+ if(h.walk(x,z)){
+ a.x=x;a.z=z;a.heading=t;a.stuck=Math.max(0,a.stuck-1)
+ return
+ }
+ }
+ a.speed=0;a.stuck++
+ if(a.stuck%4===0){
+ a.path=h.path(a,a.target)
+ if(!a.path.length||a.stuck>20){
+ a.heading+=r.range(1,4);a.stuck=0;a.action='Explore';a.memory=-1
+ a.target={x:a.x+Math.sin(a.heading)*7,z:a.z+Math.cos(a.heading)*7}
+ }
+ }
+}
