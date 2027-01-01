@@ -1,4 +1,10 @@
-# Simulation model
+# Phase 2 simulation
+
+The current hierarchy is detailed land animals, named adults within demographic cohorts, travelling parties, plots, outposts, polities and relationships, regional ecology and a planetary climate phase. See [civilisations](CIVILISATIONS.md), [evolution](EVOLUTION.md), [deep time](DEEP_TIME.md) and [space](SPACE.md). Camera location never selects the simulation step. Interventions include local forage brushes, temperature and rainfall, assistance, teaching, mediation, survey supplies and optional radio inhabitants. The simulation records effects locally. Observing, bookmarking and changing speed leave the untouched status intact.
+
+## Earlier development record
+
+The following measurements and scope notes document preceding releases. The Phase 2 record above supersedes older version and feature limits.
 
 One fixed tick is 0.1 simulation seconds. At 1× the worker attempts 10 ticks per wall second. At 2×, 5×, 10×, 20×, 50× and 80× it requests corresponding multiples. The island starts at 09:00. Each local day takes 180 simulation seconds. Animal ages are measured in these compressed days. None of these rates are biological estimates for real species. Pause and tab hiding suspend advancement. The browser worker updates on a 14 ms timer, caps debt at 1.2 simulation seconds, and bounds each pass to 12 steps and roughly 12 ms before yielding. The UI displays reduced throughput when acceleration falls short.
 

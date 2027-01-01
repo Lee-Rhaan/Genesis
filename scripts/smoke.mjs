@@ -134,7 +134,9 @@ try {
     await touch('touchEnd', [])
     await page.touchscreen.tap(420, 181)
     await page
-      .locator('[data-do="siteFocus"],[data-do="follow"],[data-do="society:1"]')
+      .locator(
+        'aside [data-do="siteFocus"],aside [data-do="follow"],aside [data-do^="society:"],aside [data-do^="cabinet:"],aside [data-do^="habitat:"]',
+      )
       .first()
       .waitFor()
     await click('close')

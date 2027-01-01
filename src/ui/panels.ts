@@ -138,6 +138,11 @@ export function settings(q: Settings) {
     slider('range', 'Detail distance', 0.55, 1.5) +
     slider('detail', 'Animal detail', 6, 60, 1) +
     toggle('aa', 'Anti-aliasing on next launch') +
+    header('While away') +
+    select('awayMode', 'Progress', ['Selected speed', 'Separate speed', 'Pause']) +
+    select('awaySpeed', 'Separate rate', [1, 5, 20, 80]) +
+    select('awayLimit', 'Limit in years', [1, 10, 100, 1000]) +
+    toggle('askAway', 'Confirm over 1 year') +
     header('Controls') +
     slider('sensitivity', 'Sensitivity', 0.4, 2) +
     slider('scale', 'Interface scale', 0.8, 1.2) +

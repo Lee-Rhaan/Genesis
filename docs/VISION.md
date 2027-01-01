@@ -1,4 +1,12 @@
-# A world worth observing
+# Genesis, Evolution and Infinity
+
+Phase 2 integrates three goals. Genesis follows communities whose institutions, trade and discoveries depend on their circumstances. Evolution follows descent, local adaptation and extinction. Infinity preserves particular people, places and consequences across sessions and alternate saves. The player can simply watch, introduce a pressure or support a community. Political or technological ability must never depend on appearance. Neither intelligence nor spaceflight is inevitable.
+
+Selene and Aurelia are the supported settings. Dawn introduces intelligent populations deliberately. Primordial leaves them absent. The present biological model cannot evolve intelligence. Future work includes deeper ecosystems, intergenerational institutions, genuine alternative timelines and travel between independently simulated worlds.
+
+## Earlier development record
+
+The notes below describe the earlier release. The Phase 2 section above supersedes older scope and version limits.
 
 Genesis is about discovering what a world does on its own. Players may observe for long periods, follow one life, investigate past changes or intervene. A compelling observation should have a chain of causes in the simulation. Following an individual must never grant it a survival advantage.
 

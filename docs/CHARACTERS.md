@@ -1,0 +1,5 @@
+# Named people and representative work
+
+One officeholder and a small set of named workers are sampled from adults. The Powers detail toggle requests three or five roles per group. Named people hold IDs, occupations, goals, traits, skill, wealth, a predecessor and up to six memories. Bookmarking a person preserves their record preferentially within the 240-person history budget. Appearance and leadership traits use distinct draws. Shape can inherit predecessor variation. A predecessor is an office lineage, with no claim of literal biological descent. Tenures use the short Genesis calendar.
+
+Tap a named figure or open the council from a society profile. Visible routes are cached terrain-aware workplace walks. Rest, work and return phases animate in local viewing time. Visual figures are drawn from the cohort and add no citizens. The renderer counts unreachable routes separately from intentional rest. Direct pose blending, stride and equipment are illustrative. Individual path position, households, interpersonal relationship graphs, marriages and personal inventories are absent.

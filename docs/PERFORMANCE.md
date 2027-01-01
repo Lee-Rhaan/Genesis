@@ -1,5 +1,25 @@
 # Performance and evidence
 
+## Phase 2 development measurements
+
+[Browser report](validation/phase2-benchmark.json) from a 72-second quick route on Linux Headless Chromium 156 with software ANGLE SwiftShader. The viewport was 844 × 390 with the Custom preset, internal 447 × 206 and shadows off. This preliminary run under concurrent test load collected 68 frames over 73.57 s, averaging 0.92 FPS with 0.20 FPS for the slowest 1%, 450 ms median and 4,066.5 ms p95. The last sample reported 47 calls, 221,856 triangles, 25 visible people, 8 buildings, 180 land animals, 209,160 payload bytes and 66.34 ticks/s. No context losses or exceptions were recorded. Too few frames and too much contention for a thermal conclusion. The 30 and 60 FPS targets remain unverified.
+
+Subsequent optimisation cached bounded landmass-to-landmass sea searches and culled terrain in 36 m tiles, retaining nearby shadow casters and using a wider exit radius to avoid index churn. Only changed visibility, detail focus or crossing the waterline triggers a new index upload. The largest production chunk still exceeds the Vite 700 kB warning threshold. It includes Three.js. The separate simulation and jump workers load through the same site. Serialised histories and jump timings are in [the long-run record](LONG_RUN_TESTS.md).
+
+### Measured terrain submission changes
+
+Compared the same camera inputs in the Phase 2 development harness before and after tile rejection. These are renderer submission counts for matching snapshots. A smaller count does not directly establish higher FPS.
+
+| Scene | Prior triangles | With tile rejection | Reduction |
+| --- | ---: | ---: | ---: |
+| Continental | 197,766 | 160,588 | 18.8% |
+| Mountain | 171,160 | 124,412 | 27.3% |
+| Close citizen | 202,936 | 147,456 | 27.3% |
+| Underwater | 309,270 | 218,952 | 29.2% |
+| Early farm | 314,148 | 286,114 | 8.9% |
+
+On a phone, run Quick first, export JSON and record the browser, display mode, power mode and graphics preset. Repeat without changing settings. Use the 30-minute route with adequate battery, stop on thermal warnings, and compare early and late intervals. Test real pause, app switching and tab discard separately on exported copies.
+
 The goal is sustained 60 fps in normal observation and at least 30 in demanding scenes. There are no S26 Ultra measurements yet. The code requests WebGL 2 and uses local fallbacks for shadows and detail. A high-resolution DOM stays separate from GPU pixel scaling. The camera and render settings never change the simulation step or population.
 
 Auto begins at High, caps the contribution from device pixel ratio, and adjusts after timed samples. A 3.2 second observation window, a short delay after a downgrade and five spare-capacity windows before an upgrade limit oscillation. Quality tiers adjust resolution, shadows, vegetation, detail range, water and clouds. The target also caps drawing cadence. Anti-aliasing requires a fresh context at next launch. There is no WebGPU or post-processing switch.

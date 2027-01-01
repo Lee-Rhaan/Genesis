@@ -1,0 +1,5 @@
+# Orbital observation and signals
+
+A save contains the Eidon system, local planet, moon Ia, outer world Neris, receiver integration time, optional radio population and first signal and contact dates. Each polity tracks its own orbital relays. A powered launchpad, Telemetry, 12,000 W, 25 stone, seven ore and a tool are required. A launch consumes the materials. Each polity can operate up to three relays. Relays improve exploration and receiver integration. Orbit shows a symbolic ring with one moving light per relay. Electrified building positions affect the dark side of the actual globe.
+
+Open Observe → Orbits to see power, launches and radio status. An explicit confirmed intervention can introduce a radio-capable population on Neris. No such population is present by default. Powered receivers accumulate relay-years. Detection and a later reply can add a teaching bonus. The outer population is an aggregate record with no independent demography. There are no spacecraft trajectories, explorable secondary world, migration, galactic empire or interplanetary economy. Multiple star systems, habitats and fleets remain open.

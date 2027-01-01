@@ -79,6 +79,14 @@ export function decide(a: Animal, s: State, h: Habitat, r: Random) {
     }
     if (best !== key) return go('Seek food', h.center(best))
   }
+  if (
+    s.config.planet &&
+    a.hunger < 0.28 &&
+    a.thirst < 0.4 &&
+    a.energy > 0.48 &&
+    (a.action === 'Rest' ? a.energy < 0.98 : r.next() < 0.09)
+  )
+    return go('Rest', a)
   if (mate && active(a) && (pred || allies < 32) && (!pred || allies < 4))
     return go('Court', mate, mate.id)
   if (
@@ -119,7 +127,9 @@ export function move(a: Animal, h: Habitat, r: Random) {
           ? 1.85
           : a.action === 'Explore'
             ? 1.04
-            : 2.15) *
+            : a.action === 'Herd'
+              ? 1.22
+              : 2.15) *
       a.genes.speed *
       Math.max(0, Math.cos(turn * 0.65))
   }

@@ -21,6 +21,18 @@ export const costs = {
   House: [16, 12, 8, 164],
   Hall: [30, 28, 10, 290],
   Market: [24, 14, 10, 192],
+  School: [28, 18, 12, 260],
+  Temple: [12, 56, 16, 550],
+  Bastion: [28, 40, 6, 310],
+  Mill: [38, 22, 18, 340],
+  Forge: [14, 39, 6, 355],
+  Library: [42, 53, 31, 580],
+  Factory: [38, 64, 27, 680],
+  Observatory: [21, 67, 9, 760],
+  Dynamo: [28, 65, 13, 760],
+  Station: [46, 44, 16, 530],
+  Airfield: [66, 55, 32, 960],
+  Launchpad: [58, 78, 38, 1420],
 } as const
 export type Structure = keyof typeof costs
 export interface Plot extends Point {
@@ -40,6 +52,7 @@ export interface Contact {
   trust: number
   trades: number
   path: Route
+  sea?: boolean
 }
 export interface Cargo {
   from: number
@@ -48,6 +61,8 @@ export interface Cargo {
   amount: number
   path: Route
   index: number
+  air?: boolean
+  sea?: boolean
 }
 export interface Society extends Point {
   id: number
@@ -89,6 +104,7 @@ export interface Climate {
 }
 export interface Chronicle {
   day: number
+  ids?: number[]
   people: number[]
   houses: number[]
   production: number[]
@@ -159,14 +175,20 @@ export function news(
   e.groups = other ? [g.id, other.id] : [g.id]
 }
 export const importance = (e: Entry) =>
-  e.severity === 'critical'
-    ? 6
-    : e.category === 'diplomacy' || e.category === 'civilisation'
-      ? 5
-      : e.groups || e.category === 'intervention'
-        ? 4
-        : e.severity === 'warning'
-          ? 3
-          : e.category === 'climate'
-            ? 2
-            : 1
+  e.category === 'conflict' || e.category === 'space' || e.category === 'evolution'
+    ? 7
+    : e.category === 'leadership' && e.text.includes('took office')
+      ? 2
+      : e.category === 'climate'
+        ? 1
+        : e.category === 'technology' || e.category === 'leadership' || e.category === 'culture'
+          ? 5
+          : e.severity === 'critical'
+            ? 6
+            : e.category === 'diplomacy' || e.category === 'civilisation'
+              ? 5
+              : e.groups || e.category === 'intervention'
+                ? 4
+                : e.severity === 'warning'
+                  ? 3
+                  : 1

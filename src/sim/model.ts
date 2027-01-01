@@ -95,6 +95,14 @@ export interface Entry extends Point {
     | 'discovery'
     | 'economy'
     | 'extinction'
+    | 'leadership'
+    | 'conflict'
+    | 'culture'
+    | 'space'
+    | 'exploration'
+    | 'evolution'
+    | 'rules'
+    | 'technology'
   groups?: number[]
   severity: 'info' | 'warning' | 'critical'
   ids: number[]
@@ -114,7 +122,8 @@ export interface Remains {
   cause: string
 }
 export interface State {
-  version: 2
+  version: 3
+  age: import('./age').Age
   config: Config
   civic: Community
   seed: number
@@ -140,14 +149,22 @@ export interface State {
   herd: Point
   lastMigration: number
 }
-export type Change = 'Rainfall' | 'Dry period' | 'Restore vegetation' | Species | 'Reset'
+export type Change =
+  | 'Rainfall'
+  | 'Dry period'
+  | 'Restore vegetation'
+  | 'Strip forage'
+  | 'Warming'
+  | 'Cooling'
+  | Species
+  | 'Reset'
 export const seconds = (s: State) => s.tick * rules.dt
 export const hour = (s: State) => (9 + (seconds(s) * 24) / rules.day) % 24
 export const stamp = (s: number) =>
   'Day ' +
   (1 + Math.floor((s + (rules.day * 9) / 24) / rules.day)) +
   ' · ' +
-  new Date(((s / rules.day) * 24 + 9) * 3600000).toISOString().slice(11, 16)
+  new Date((((s / rules.day) * 24 + 9) % 24) * 3600000).toISOString().slice(11, 16)
 export const active = (a: Animal) =>
   a.age > 0.85 * a.genes.maturity &&
   a.ready <= 0 &&

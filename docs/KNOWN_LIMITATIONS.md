@@ -1,4 +1,15 @@
-# Known limitations
+# Phase 2 limitations
+
+- The simulation is compressed. Named citizens are a subset of adults, with sampled tenures. Other figures are illustrations. Government and tradition are small rule systems. The relationship ledger is bounded. Political federations, elections, families and permanent territorial annexation are incomplete.
+- Towns have limited plots and aggregate outposts. Terrain editing, city districts, bridges, comprehensive vehicle networks, archaeology and detailed military campaigns remain future work. Construction scales a mesh with work. Clipping, repeated silhouettes and abrupt turns can occur.
+- Fish and air life use cohorts. Their population genetics and lineage criteria are simplified. Diversification is bounded. Wildlife can disappear. There is no emergence of intelligence. The sea is shallow and lacks simulated currents.
+- The 20 new practices are finite. Mature economies can converge and conflict can recur between the same neighbours. Very long jumps sample development, miss shorter histories and retain static geography. Relays and optional radio exchange are the present space limit.
+- Automatic backups, checkpoints and branches depend on storage availability and browser lifecycle. Keep exports. Interrupted jumps need Continue. No server keeps running. Web Locks are required for writes. No verified Samsung performance or 30-minute stability claim.
+- Earlier open issues are retained in the Phase 0 and 1 registers. See [Phase 2 status](PHASE_2_STATUS.md) for the current, more specific limits.
+
+## Earlier development record
+
+The following measurements and scope notes document preceding releases. The Phase 2 record above supersedes older version and feature limits.
 
 - Pages must serve the compiled artifact under /Genesis/. Branch publishing can put raw HTML online during an update. That page checks for the compiled artifact up to 12 times, then offers manual retry. If a branch build finishes after CI, verify the live worker path and rerun the publish job.
 - The renderer implements WebGL 2 only. No hardware performance, battery, thermal or sustained 30-minute result is available. SwiftShader is slow. Benchmark sample sizes there are small. Low FPS, high time acceleration and repeated tab suspension can produce visual jumps.

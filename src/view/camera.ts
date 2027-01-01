@@ -15,6 +15,7 @@ export class Lens {
   center = new Vector3()
   anchor = { x: 0, z: 0, d: 340, tilt: 0.87, yaw: 0 }
   current = { ...this.anchor }
+  dive = false
   space = false
   longitude = -1.19
   latitude = 0.39
@@ -26,6 +27,7 @@ export class Lens {
   lastGroup = 0
   globe(p: Point = this.center) {
     this.stop()
+    this.dive = false
     this.space = true
     this.globeScale = 1
     const a = coordinates(p.x, p.z, this.map.half)
@@ -35,6 +37,7 @@ export class Lens {
   follow = 0
   herd = false
   orbit = false
+  interest = 'All'
   director = false
   nextCut = 0
   sensitivity = 1
@@ -48,6 +51,7 @@ export class Lens {
     this.orbit = false
   }
   focus(p: Point, d = 8, tilt = 0.18, yaw = this.anchor.yaw) {
+    this.dive = false
     if (this.space) {
       this.space = false
       this.current = { x: p.x, z: p.z, d: 525, yaw, tilt: 1.42 }
@@ -107,6 +111,7 @@ export class Lens {
   }
   update(s: State, dt: number, t: number, home = false, snap = false) {
     if (home && this.map.atlas) {
+      this.dive = false
       this.space = true
       return
     }
@@ -130,10 +135,33 @@ export class Lens {
       this.follow = 0
       this.watched = 0
       this.caption = ''
-      if (this.shot % 7 === 5 && this.map.atlas) {
+      const lines = s.age.lines.filter((l) => l.family % 2 === 0 && l.count),
+        shoal = lines[this.shot % lines.length]
+      const battle = s.age.pairs.find((p) => p.war)
+      const route = battle && s.civic.links.find((l) => l.a === battle.a && l.b === battle.b)
+      const port = g && s.age.polities[g.id].fleet ? s.age.polities[g.id].coast.at(-1) : undefined
+      const all = this.interest === 'All'
+      if (this.interest === 'Space' && this.map.atlas) {
+        this.globe(groups[this.shot % groups.length] ?? this.map.lake)
+        this.director = true
+        this.caption = Object.values(s.age.polities).reduce((n, p) => n + p.orbit, 0) + ' orbital relays'
+      } else if (this.interest === 'Wildlife' && a) {
+        this.track(s, a.id, this.shot % 2 === 0)
+        this.caption = a.kind + ' · ' + a.action
+      } else if ((this.interest === 'Oceans' || (all && this.shot % 9 === 2)) && shoal) {
+        this.focus(shoal, 8, 0.12, 0)
+        this.dive = true
+        this.caption = shoal.name + ' · ' + shoal.count + ' in local population'
+      } else if ((this.interest === 'Conflict' || (all && this.shot % 7 === 1)) && route?.path.length) {
+        this.focus(route.path[Math.floor(route.path.length / 2)], 17, 0.39)
+        this.caption = 'Disputed route · ' + battle!.rounds + ' rounds'
+      } else if (this.shot % 8 === 4 && port) {
+        this.focus(port, 15, 0.3)
+        this.caption = g.name + ' · sailing vessel'
+      } else if (all && this.shot % 7 === 5 && this.map.atlas) {
         this.globe(g ?? this.map.lake)
         this.director = true
-      } else if ((this.shot % 7 === 3 && a) || (!g && a)) {
+      } else if ((all && this.shot % 7 === 3 && a) || (!g && a)) {
         this.track(s, a.id, true)
         this.caption = a.kind + ' · ' + a.action
       } else if (this.shot % 7 === 6 || !g) {
@@ -160,7 +188,7 @@ export class Lens {
       return
     }
     if (this.watched) {
-      const g = s.civic.societies[this.watched - 1]
+      const g = s.civic.societies.find((v) => v.id === this.watched)
       if (g) {
         this.anchor.x = g.x
         this.anchor.z = g.z
@@ -184,7 +212,10 @@ export class Lens {
     c.d = mix(c.d, b.d, k)
     c.tilt = mix(c.tilt, b.tilt, k)
     c.yaw += angle(b.yaw - c.yaw) * k
-    const level = (x: number, z: number) => Math.max(this.map.height(x, z), this.map.water(x, z))
+    const level = (x: number, z: number) =>
+      this.dive
+        ? Math.max(-5.4, this.map.height(x, z))
+        : Math.max(this.map.height(x, z), this.map.water(x, z))
     this.center.set(c.x, level(c.x, c.z) + (home ? 1.43 : c.d < 14 ? 1 : 1.35), c.z)
     const span = c.d * Math.cos(c.tilt)
     const p = this.camera.position

@@ -14,6 +14,7 @@ import { coordinates, groundPoint } from '../world/planet'
 import type { Island } from '../world/island'
 import { clamp, type Point } from '../world/math'
 import { noise } from './sky'
+import type { State } from '../sim/model'
 import type { Lens } from './camera'
 
 // Orthographic ray/sphere intersection, with the same inverse used for tap travel.
@@ -22,7 +23,7 @@ const fragment =
   `
 varying vec2 coord;
 uniform sampler2D atlas;
-uniform float radius, aspect, time, grid, offset;
+uniform float radius, aspect, time, grid, offset,relays;
 uniform vec2 angle;
 void main(){
  vec2 p=(coord-vec2(offset,.5))*vec2(aspect,1.)/radius;
@@ -52,9 +53,17 @@ void main(){
   surface+=.36*vec3(1.,.84,.62)*pow(max(0.,dot(reflect(vec3(0,0,-1),n),sun)),38.)*(1.-land);
   surface=mix(surface,vec3(.97,.985,1.),cloud*.53*(1.-grid));
   col=surface*(.078+diffuse*1.39);
+  col+=vec3(1.,.52,.12)*(1.-diffuse)*land*max(0.,(1.-b.a)*3.4);
   col+=vec3(.013,.107,.265)*(1.-n.z)*(.46+diffuse);
   col+=vec3(.22,.61,1.)*pow(1.-n.z,3.7)*(.25+1.6*facing);
   col=mix(col,sky,smoothstep(.995,1.,r));
+ }
+ if(r>1.01&&relays>0.){
+ float theta=atan(p.y,p.x);
+ float a=floor(relays+.5);
+ float orbit=abs(r-1.077);
+ float gap=sin((theta+time*.052)*.5*a)/a;
+ col+=vec3(.36,.94,.82)*(.17*exp(-orbit*290.)+exp(-length(vec2(orbit,2.*gap))*112.));
  }
  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
@@ -67,6 +76,7 @@ export function planet(map: Island) {
   const uniforms = {
     radius: { value: 0.43 },
     aspect: { value: 1 },
+    relays: { value: 0 },
     time: { value: 0 },
     grid: { value: 0 },
     offset: { value: 0.5 },
@@ -97,11 +107,32 @@ export function planet(map: Island) {
     texture.needsUpdate = true
   }
   return {
-    draw(gpu: WebGLRenderer, l: Lens, attr: BufferAttribute, t: number, home: boolean, layer: number) {
+    draw(
+      gpu: WebGLRenderer,
+      l: Lens,
+      attr: BufferAttribute,
+      t: number,
+      home: boolean,
+      layer: number,
+      s: State,
+    ) {
       const wide = l.camera.aspect
-      if (updated !== attr.version) {
+      const polities = Object.values(s.age.polities)
+      uniforms.relays.value = polities.reduce((v, p) => v + p.orbit, 0)
+      const powered = polities.filter((p) => p.adopted.includes('Electricity') && p.power > 4000)
+      const revision = attr.version * 10000 + powered.reduce((v, p) => v + p.id, 0)
+      if (updated !== revision) {
         paint(attr)
-        updated = attr.version
+        for (const p of powered)
+          for (const b of s.civic.societies.find((g) => g.id === p.id)?.plots ?? []) {
+            const j = Math.round(b.x) + map.half + n * (Math.round(b.z) + map.half)
+            for (let dz = -1; dz <= 1; dz++)
+              for (let dx = -1; dx <= 1; dx++) {
+                const i = (j + dz * n + dx) * 4 + 3
+                if (data[i] > 145) data[i] = 154 + Math.abs(dx + dz) * 30
+              }
+          }
+        updated = revision
       }
       uniforms.radius.value = (home ? 0.485 : 0.411) * Math.min(1, wide) * l.globeScale
       uniforms.offset.value = home && wide > 1 ? 0.68 : 0.5

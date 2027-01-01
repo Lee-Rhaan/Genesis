@@ -1,4 +1,14 @@
-# How a community works
+# From communities to polities
+
+Phase 2 gives each active community one polity keyed by stable group ID. The named council fits inside its adult count. Ordinary activity remains cohort work. Leaders affect trust, research and succession. Cohesion, population stress, reserves, a hall, law and openness influence legitimacy and the choice of elders, chiefdom, council, dynasty or republic. A low legitimacy challenge can replace an incumbent. Term endings and changes of government are recorded. This is a compressed tenure model. It has no electoral districts, hereditary property or autonomous dynastic marriage.
+
+Sustained crowding and surplus can split a group. Its offshoot inherits concepts and a perturbed tradition. Trade can transmit early practices. Alliances move traditions closer. New sites can include a central settlement and road-linked outposts sharing the original labour and stock ledger. The outposts require accessible terrain and resources. They have no separate demographic count. There is a safety ceiling of 32 active groups and 64 retained group entries. At 24 entries, eligible extinct groups can be retired on new founding. Tracked groups and unsettled cargo stay addressable. The rolling archive keeps 128 names and aggregate balances. The central site supports up to 56 plots. Abandonment releases the main site, leaves bounded remnants, ends connections and clears the frontier.
+
+Follow [characters](CHARACTERS.md), [economy](ECONOMY.md), [diplomacy](DIPLOMACY.md) and [technology](TECHNOLOGY.md) for the current model.
+
+## Earlier development record
+
+The notes below describe the earlier release. The Phase 2 section above supersedes older scope and version limits.
 
 Dawn of Intelligence starts founder bands. Primordial never calls the founder routine. Each group samples up to 190 candidate sites, scoring freshwater distance, accessible terrain, climate, flood risk, separation, connectivity, forage, soil and nearby stone. The initial choice is made during generation. Relocation and splitting are visible later. Names, colours and radial emblems are deterministic.
 

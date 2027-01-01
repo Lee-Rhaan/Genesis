@@ -1,3 +1,4 @@
+import { charter, compact, projects, developed, milestone } from './age'
 import { clamp, dist, type Point, type Random } from '../world/math'
 import type { Habitat } from './grid'
 import { seconds, type State } from './model'
@@ -68,11 +69,13 @@ function choose(s: State, h: Habitat, r: Random, zone: number, away?: Society) {
 }
 export function found(s: State, h: Habitat, r: Random, zone: number, parent?: Society) {
   const c = s.civic
+  compact(s)
+  if (c.societies.filter(population).length >= 32 || c.societies.length >= 64) return
   const p = choose(s, h, r, zone, parent)
-  if (!p || c.societies.length >= 16) return
+  if (!p) return
   const path = parent ? trail(h, parent, p) : []
   if (parent && !path.length) return
-  const id = c.societies.length + 1
+  const id = s.age.next
   const syllables = [
     'Am',
     'Ka',
@@ -101,7 +104,7 @@ export function found(s: State, h: Habitat, r: Random, zone: number, parent?: So
     color: [
       0x62ebc2, 0xffb75b, 0xbcacff, 0xff8883, 0x6bcaff, 0xe8da7b, 0x8be586, 0xf99ece, 0x59dfed, 0xd8a275,
       0x9baeff, 0xc5e697, 0xedadcc, 0x88c8bc, 0xcf9eff, 0xefa58a,
-    ][id - 1],
+    ][(id - 1) % 16],
     since: seconds(s),
     x: start.x,
     z: start.z,
@@ -140,6 +143,7 @@ export function found(s: State, h: Habitat, r: Random, zone: number, parent?: So
     }
   } else c.founders += population(g)
   c.societies.push(g)
+  charter(s, g, parent)
   news(
     s,
     g,
@@ -165,6 +169,17 @@ export function abandon(s: State, g: Society) {
     )
     g.plots = []
   }
+  const pol = s.age.polities[g.id]
+  pol.colony = []
+  pol.fleet = 0
+  pol.coast = []
+  pol.scouts = []
+  pol.index = 0
+  for (const l of s.age.pairs)
+    if (l.a === g.id || l.b === g.id) {
+      l.war = 0
+      l.status = 'Separated'
+    }
   s.civic.links = s.civic.links.filter((l) => l.a !== g.id && l.b !== g.id)
 }
 export function relocate(s: State, h: Habitat, g: Society, r: Random) {
@@ -193,11 +208,12 @@ function plan(s: State, h: Habitat, g: Society, r: Random) {
   const n = population(g)
   const knows = (c: (typeof crafts)[number]) => g.crafts.includes(c)
   const count = (k: Structure) => g.plots.filter((p) => p.kind === k).length
-  if (g.plots.length >= 20 || g.water < 0.14 || g.pressure > 0.62) return
+  if (g.plots.length >= 56 || g.water < 0.14 || g.pressure > 0.62) return
   let kind: Structure
   if (!has(g, 'Camp')) kind = 'Camp'
   else if (!has(g, 'Hut')) kind = 'Hut'
-  else if (knows('Agriculture') && g.soil > 0.39 && count('Field') < Math.ceil(n / 28)) kind = 'Field'
+  else if (knows('Agriculture') && g.soil > 0.39 && count('Field') < Math.min(4, Math.ceil(n / 28)))
+    kind = 'Field'
   else if (knows('Joinery') && !has(g, 'Granary')) kind = 'Granary'
   else if (knows('Toolmaking') && !has(g, 'Workshop')) kind = 'Workshop'
   else if (knows('Masonry') && !has(g, 'Well') && g.soil > 0.35) kind = 'Well'
@@ -208,15 +224,26 @@ function plan(s: State, h: Habitat, g: Society, r: Random) {
     !has(g, 'Market')
   )
     kind = 'Market'
-  else if (count('Hut') + count('House') < Math.ceil(n / 8)) kind = knows('Joinery') ? 'House' : 'Hut'
-  else return
+  else if (count('Hut') + count('House') < Math.min(3, Math.ceil(n / 8)))
+    kind = knows('Joinery') ? 'House' : 'Hut'
+  else {
+    const project = (Object.keys(projects) as Structure[]).find(
+      (k) => developed(s, g, projects[k]!) && !has(g, k),
+    )
+    if (project) kind = project
+    else if (count('House') < Math.min(11, Math.floor(n / 12))) kind = 'House'
+    else return
+  }
   const [wood, stone, fibre] = costs[kind],
     stock = g.stock
   if (stock.wood < wood || stock.stone < stone || stock.fibre < fibre) return
   const taken = [...s.civic.ruins, ...s.civic.societies.flatMap((g) => g.plots)]
   for (let i = 0; i < 52; i++) {
     const a = r.next() * 6.283,
-      d = kind === 'Camp' ? 0 : r.range(kind === 'Field' ? 9 : 5, 12 + i * 0.24)
+      d =
+        kind === 'Camp'
+          ? 0
+          : r.range(kind === 'Field' ? 9 : 5, 13 + i * 0.46 + Math.max(0, g.plots.length - 10) * 0.47)
     const p = { x: g.x + Math.cos(a) * d, z: g.z + Math.sin(a) * d }
     if (
       !viable(h, p) ||
@@ -238,7 +265,26 @@ export function construct(s: State, h: Habitat, g: Society, r: Random, builders:
   if (!plot) return
   g.priority = 'Building ' + plot.kind.toLowerCase()
   plot.work += builders * (g.stock.tools > 0 ? 1.3 : 1)
-  if (complete(plot) && g.plots.filter((p) => p.kind === plot.kind).length === 1)
+  if (complete(plot)) {
+    s.age.stats.construction++
+    if (['Temple', 'Library', 'Observatory'].includes(plot.kind)) {
+      milestone(s, plot.kind, g.id)
+      news(
+        s,
+        g,
+        'culture',
+        plot.kind + ' completed',
+        builders + ' builders · ' + costs[plot.kind][1] + ' stone · ' + costs[plot.kind][3] + ' work',
+        plot.work,
+      )
+    }
+    if (plot.kind === 'Hut') milestone(s, 'Permanent settlement', g.id)
+  }
+  if (
+    complete(plot) &&
+    !['Temple', 'Library', 'Observatory'].includes(plot.kind) &&
+    g.plots.filter((p) => p.kind === plot.kind).length === 1
+  )
     news(
       s,
       g,

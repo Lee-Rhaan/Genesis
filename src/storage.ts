@@ -1,3 +1,7 @@
+import { charter, eraState } from './sim/age'
+import { ideas } from './sim/development'
+import { record } from './sim/history'
+import { seedLife } from './sim/biosphere'
 import { classic } from './world/planet'
 import { community } from './sim/regions'
 import { costs, crafts, goods, type Plot } from './sim/society'
@@ -6,10 +10,14 @@ import { Habitat } from './sim/grid'
 import { Island } from './world/island'
 export function validate(data: unknown): State {
   const raw = data as State
+  const v = Number(raw?.version)
   const s: State =
-    Number(raw?.version) === 1
-      ? { ...raw, version: 2, config: { ...classic }, civic: community(raw.seed, 1) }
-      : raw
+    v === 1 || v === 2 ? { ...structuredClone(raw), version: 3, age: eraState(raw.seed) } : raw
+  if (v === 1) {
+    s.config = { ...classic }
+    s.civic = community(s.seed, 1)
+  }
+  if (v === 2) s.civic.knownPairs = s.civic.knownPairs.map((k) => Math.floor(k / 32) * 100000 + (k % 32))
   const require = (ok: boolean) => {
     if (!ok) throw Error('Invalid or incompatible Genesis save')
   }
@@ -31,7 +39,7 @@ export function validate(data: unknown): State {
   )
   const half = cfg.planet ? 360 : 216
   const point = (p: { x: number; z: number }) => number(p.x, -half, half) && number(p.z, -half, half)
-  require(s?.version === 2 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
+  require(s?.version === 3 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
   require(
     [s.tick, s.nextId, s.serial, s.births, s.deaths, s.introduced, s.generation, s.interventions].every(
       id,
@@ -124,13 +132,13 @@ export function validate(data: unknown): State {
   const c = s.civic
   const ok = (x: number) => number(x, 0, 1e14)
   const list = (xs: unknown[], limit: number) => Array.isArray(xs) && xs.length <= limit
-  require(list(c.knownPairs, 120) && c.knownPairs.every(id))
+  require(list(c.knownPairs, 2048) && c.knownPairs.every(id))
   const plot = (b: Plot) =>
     point(b) && Object.hasOwn(costs, b.kind) && ok(b.work) && ok(b.crop) && ok(b.visits)
   require(
     [c.rng, c.founders, c.contacts, c.migrations, c.abandoned, c.exchanges].every(id) &&
-      list(c.societies, 16) &&
-      list(c.links, 120) &&
+      list(c.societies, 64) &&
+      list(c.links, 512) &&
       list(c.cargo, 240) &&
       list(c.ruins, 120) &&
       c.ruins.every(plot) &&
@@ -146,10 +154,12 @@ export function validate(data: unknown): State {
           ['Mild', 'Heatwave', 'Drought', 'Flooding'].includes(v.condition),
       ),
   )
-  const group = (n: number) => id(n) && n > 0 && n <= c.societies.length
+  const group = (n: number) => id(n) && n > 0 && c.societies.some((g) => g.id === n)
   for (const [i, g] of c.societies.entries()) {
     require(
-      g.id === i + 1 &&
+      id(g.id) &&
+        g.id > (c.societies[i - 1]?.id ?? 0) &&
+        g.id < 100000 &&
         point(g) &&
         g.zone === h.map.zone(g.x, g.z) &&
         /^[A-Za-z]{2,20}$/.test(g.name) &&
@@ -179,7 +189,7 @@ export function validate(data: unknown): State {
         g.tasks.every(id) &&
         list(g.route, 2400) &&
         g.route.every(point) &&
-        list(g.plots, 20) &&
+        list(g.plots, 56) &&
         g.plots.every(plot) &&
         list(g.crafts, 7) &&
         g.crafts.every((k) => crafts.includes(k)) &&
@@ -200,7 +210,9 @@ export function validate(data: unknown): State {
     )
   for (const t of c.cargo)
     require(
-      group(t.from) &&
+      (t.air === undefined || typeof t.air === 'boolean') &&
+        (t.sea === undefined || typeof t.sea === 'boolean') &&
+        group(t.from) &&
         group(t.to) &&
         goods.includes(t.good) &&
         ok(t.amount) &&
@@ -214,17 +226,178 @@ export function validate(data: unknown): State {
       ok(f.day) &&
         id(f.births) &&
         id(f.deaths) &&
-        [f.people, f.production, f.houses].every((a) => list(a, 16) && a.every(ok)),
+        [f.people, f.production, f.houses].every((a) => list(a, 64) && a.every(ok)),
     )
-  require(s.events.every((e) => !e.groups || (list(e.groups, 2) && e.groups.every(group))))
+  if (v < 3) {
+    seedLife(s, h)
+    for (const g of c.societies) charter(s, g)
+    record(
+      s,
+      'rules',
+      'Age of Intelligence introduced',
+      'Migrated v' + v + ' at this date · new ecology and institutions start here',
+      v,
+    )
+  }
+  const a = s.age
+  require(
+    id(a.next) &&
+      a.next > (c.societies.at(-1)?.id ?? 0) &&
+      id(a.rng) &&
+      id(a.nextPerson) &&
+      list(a.archive, 128) &&
+      list(a.past, 240) &&
+      list(a.lines, 48) &&
+      list(a.pairs, 2048) &&
+      list(a.milestones, 96) &&
+      list(a.conflicts, 96) &&
+      list(a.claims, 2 * h.capacity.length) &&
+      a.claims.every(id) &&
+      a.claims.length % 2 === 0 &&
+      a.borders.every(id) &&
+      list(a.borders, h.capacity.length),
+  )
+  require(
+    s.events.every(
+      (e) => !e.groups || (list(e.groups, 2) && e.groups.every((n) => id(n) && n < a.next)),
+    ),
+  )
+  for (const g of c.societies) {
+    const p = a.polities[g.id]
+    require(
+      p.id === g.id &&
+        list(p.people, 6) &&
+        list(p.colony, 4) &&
+        p.colony.every((v) => point(v) && list(v.road, 2400) && v.road.every(point) && ok(v.work)) &&
+        [
+          p.treasury,
+          p.price,
+          p.ore,
+          p.power,
+          p.generated,
+          p.used,
+          p.stored,
+          p.lost,
+          p.legitimacy,
+          p.sailing,
+          p.fish,
+          p.fleet,
+          p.orbit,
+          p.tradition,
+          p.mentors,
+        ].every(ok) &&
+        [p.scouts, p.coast].every((q) => list(q, 4800) && q.every(point)) &&
+        list(p.known, 150) &&
+        p.known.every(id) &&
+        id(p.index) &&
+        p.index <= p.scouts.length &&
+        id(p.seat) &&
+        id(p.reports) &&
+        number(p.tradition) &&
+        ok(p.folklore) &&
+        ok(p.shortage) &&
+        ok(p.defense) &&
+        list(p.practice, ideas.length) &&
+        p.practice.every(ok) &&
+        [p.adopted, p.concepts].every(
+          (q) => list(q, ideas.length) && q.every((k) => ideas.some((t) => t[0] === k)),
+        ) &&
+        Number.isInteger(p.research) &&
+        p.research >= -1 &&
+        p.research < ideas.length,
+    )
+    for (const person of [...p.people])
+      require(
+        id(person.id) &&
+          id(person.hair) &&
+          person.hair < 4 &&
+          id(person.home) &&
+          id(person.parent) &&
+          number(person.empathy) &&
+          number(person.shape) &&
+          number(person.skill) &&
+          typeof person.name === 'string' &&
+          typeof person.goal === 'string' &&
+          number(person.born, -1e6, 1e14) &&
+          [person.vision, person.courage, person.shape, person.skill, person.wealth].every(ok) &&
+          list(person.memories, 6),
+      )
+  }
+  for (const l of a.lines)
+    require(
+      point(l) &&
+        id(l.count) &&
+        id(l.id) &&
+        id(l.family) &&
+        l.family < 4 &&
+        id(l.zone) &&
+        l.zone < c.climates.length &&
+        [l.heat, l.size, l.speed, l.food, l.generation, l.isolation].every(ok),
+    )
+  require(
+    a.pairs.every(
+      (t) =>
+        group(t.a) &&
+        group(t.b) &&
+        list(t.journal, 8) &&
+        [t.trustA, t.trustB, t.grievance, t.rivalry].every((n) => number(n)),
+    ),
+  )
+  require(!!a.stats && !!a.universe && id(a.detail) && a.detail <= 6 && ok(a.cycles) && ok(a.geology))
+  function safe(value: unknown, depth: number): boolean {
+    if (depth > 12) return false
+    if (typeof value === 'string') return value.length < 512 && !/[<>]/.test(value)
+    if (typeof value === 'number') return Number.isFinite(value)
+    if (value && typeof value === 'object') return Object.values(value).every((v) => safe(v, depth + 1))
+    return true
+  }
+  require(safe(a, 0))
+  const template = eraState(s.seed)
+  a.climateBias ??= 0
+  require(number(a.climateBias, -0.32, 0.32))
+  require(
+    Object.keys(a.polities).length === c.societies.length &&
+      id(a.nextLine) &&
+      ok(a.retiredBirths) &&
+      ok(a.retiredDeaths) &&
+      Number.isFinite(a.retiredFood) &&
+      number(a.yearClimate, -1, 1),
+  )
+  for (const k of Object.keys(template.stats) as (keyof typeof a.stats)[]) require(id(a.stats[k]))
+  for (const entry of a.past) require(id(entry.id) && id(entry.home) && list(entry.memories, 6))
+  for (const item of a.conflicts) require(point(item) && id(item.start) && id(item.end))
+  for (const t of a.pairs)
+    require(
+      [
+        t.dependence,
+        t.war,
+        t.losses,
+        t.rounds,
+        t.lastTrades,
+        t.cooldown,
+        t.since,
+        t.aid,
+        t.transfer,
+      ].every(ok),
+    )
+  for (const life of a.lines)
+    require(number(life.variance) && number(life.base) && id(life.parent) && id(life.born))
+  require([a.universe.inhabitants, a.universe.contact, a.universe.signals, a.universe.relay].every(ok))
   return s
 }
+import type { Checkpoint } from './sim/passage'
 export interface Slot {
+  clock?: Checkpoint
   key: string
   date: number
   state: State
 }
-export async function storage(action: 'list' | 'put' | 'remove', key = '', state?: State) {
+export async function storage(
+  action: 'list' | 'put' | 'remove' | 'protect' | 'commit',
+  key = '',
+  state?: State,
+  clock?: Checkpoint,
+) {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
     const req = indexedDB.open('genesis-worlds', 1)
     req.onupgradeneeded = () => req.result.createObjectStore('worlds', { keyPath: 'key' })
@@ -236,11 +409,20 @@ export async function storage(action: 'list' | 'put' | 'remove', key = '', state
     const tx = db.transaction('worlds', action === 'list' ? 'readonly' : 'readwrite'),
       store = tx.objectStore('worlds')
     if (action === 'remove') store.delete(key)
-    if (action === 'put' && state) {
+    if (action === 'protect' && state) {
+      const check = store.get(key)
+      check.onsuccess = () => {
+        if (!check.result) store.add({ key, date: 0, state })
+      }
+    }
+    // A stale lifecycle write cannot discard an interrupted journey.
+    if (action === 'commit') store.delete('Active journey')
+    if ((action === 'put' || action === 'commit') && state) {
       const get = store.get(key)
       get.onsuccess = () => {
-        if (get.result && key !== 'Recovery') store.put({ ...get.result, key: 'Previous ' + key })
-        store.put({ key, date: Date.now(), state })
+        if (get.result && ['Manual', 'Autosave'].includes(key) && !get.result.clock?.pending)
+          store.put({ ...get.result, key: 'Previous ' + key })
+        store.put({ key, date: Date.now(), state, clock })
       }
     }
     const all = action === 'list' ? store.getAll() : null

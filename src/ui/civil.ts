@@ -36,16 +36,23 @@ export function emblem(g: Society) {
 export const living = (s: State) => s.civic.societies.filter((g) => population(g))
 export const people = (s: State) => living(s).reduce((a, g) => a + population(g), 0)
 export const worldName = (s: State) => (s.config.planet ? 'Selene' : 'Aurelia')
+import { dash, profile } from './age'
 export const era = (s: State) =>
-  living(s).some((g) => has(g, 'Hall'))
-    ? 'Town societies'
-    : living(s).some((g) => has(g, 'Field'))
-      ? 'Cultivation'
-      : living(s).some((g) => has(g, 'Hut'))
-        ? 'Settled life'
-        : living(s).length
-          ? 'First journeys'
-          : 'Wild ecology'
+  living(s).some((g) => s.age.polities[g.id].orbit)
+    ? 'Orbital networks'
+    : living(s).some((g) => s.age.polities[g.id].power > 1000)
+      ? 'Electric societies'
+      : living(s).some((g) => s.age.polities[g.id].fleet)
+        ? 'Age of sail'
+        : living(s).some((g) => has(g, 'Hall'))
+          ? 'Town societies'
+          : living(s).some((g) => has(g, 'Field'))
+            ? 'Cultivation'
+            : living(s).some((g) => has(g, 'Hut'))
+              ? 'Settled life'
+              : living(s).length
+                ? 'First journeys'
+                : 'Wild ecology'
 const pct = (x: number) => Math.round(100 * x) + '%'
 function groupRow(g: Society) {
   return (
@@ -78,11 +85,9 @@ export function overview(s: State, region: number) {
     ' settlements</div>' +
     line(
       dateAt(seconds(s)),
-      s.animals.length +
-        ' animals · ' +
-        new Set(s.animals.map((a) => a.kind)).size +
-        ' wildlife species',
+      s.animals.length + ' land animals · ' + new Set(s.animals.map((a) => a.kind)).size + ' species',
     ) +
+    dash(s) +
     header('Civilisations') +
     (groups.map(groupRow).join('') || '<p>No intelligent populations present.</p>') +
     header('Regions') +
@@ -119,7 +124,7 @@ function plot(values: number[], color: string) {
 export function journal(s: State, g?: Society) {
   const c = s.civic
   const values = c.chronicle.map((d) =>
-    g ? (d.people[g.id - 1] ?? 0) : d.people.reduce((a, b) => a + b, 0),
+    g ? (d.people[d.ids?.indexOf(g.id) ?? g.id - 1] ?? 0) : d.people.reduce((a, b) => a + b, 0),
   )
   const sum = (k: 'births' | 'deaths' | 'produced') =>
     g ? g[k] : c.societies.reduce((a, b) => a + b[k], 0)
@@ -144,7 +149,8 @@ export function journal(s: State, g?: Society) {
           .slice(-16)
           .reverse()
           .map((d) => {
-            const amount = (v: number[]) => (g ? (v[g.id - 1] ?? 0) : v.reduce((a, b) => a + b, 0))
+            const amount = (v: number[]) =>
+              g ? (v[d.ids?.indexOf(g.id) ?? g.id - 1] ?? 0) : v.reduce((a, b) => a + b, 0)
             return line(
               'Day ' + number(d.day),
               amount(d.houses) + ' built · ' + Math.round(amount(d.production)) + ' food',
@@ -156,7 +162,7 @@ export function journal(s: State, g?: Society) {
   )
 }
 export function feed(s: State, filter: string, last = 0, group = 0) {
-  const chosen = s.events.filter((e) =>
+  const matches = s.events.filter((e) =>
     group
       ? e.groups?.includes(group)
       : filter === 'all' ||
@@ -164,8 +170,28 @@ export function feed(s: State, filter: string, last = 0, group = 0) {
           ? importance(e) < 2 || e.ids.length
           : s.config.groups === 0 || importance(e) >= 2),
   )
+  const represented = new Set<string>()
+  const chosen =
+    group || filter !== 'major'
+      ? matches
+      : matches.filter((e) => {
+          const key =
+            e.category === 'leadership' && e.text.includes('took office')
+              ? 'succession'
+              : e.category === 'diplomacy' || e.category === 'conflict'
+                ? e.category + ':' + e.groups?.join('/')
+                : e.category === 'settlement' || e.category === 'climate'
+                  ? e.text
+                  : ''
+          if (!key) return true
+          if (represented.has(key)) return false
+          represented.add(key)
+          return true
+        })
   const fresh = chosen.filter((e) => e.id > last)
-  const highlights = fresh.filter((e) => importance(e) >= 5)
+  const highlights = fresh
+    .filter((e) => importance(e) >= 5)
+    .sort((a, b) => importance(b) - importance(a))
   const events = chosen.map(
     (e) =>
       '<button class="event" data-do="event:' +
@@ -213,8 +239,18 @@ export function feed(s: State, filter: string, last = 0, group = 0) {
         escapeHTML(highlights[0].cause) +
         '</div>'
       : '') +
+    (chosen.length < matches.length
+      ? '<p>' +
+        (matches.length - chosen.length) +
+        ' routine updates grouped. Open All for every retained event.</p>'
+      : '') +
     (events.length
       ? events.slice(0, 60).join('') +
+        (chosen.length < matches.length
+          ? '<p>' +
+            (matches.length - chosen.length) +
+            ' routine updates grouped. Open All for every retained event.</p>'
+          : '') +
         (events.length > 60
           ? '<details><summary>Earlier events</summary>' + events.slice(60).join('') + '</details>'
           : '')
@@ -223,7 +259,8 @@ export function feed(s: State, filter: string, last = 0, group = 0) {
 }
 export function inspectSociety(s: State, g: Society) {
   const c = s.civic
-  const past = c.chronicle.at(-4)?.people[g.id - 1] ?? population(g)
+  const past =
+    c.chronicle.at(-4)?.people[c.chronicle.at(-4)?.ids?.indexOf(g.id) ?? g.id - 1] ?? population(g)
   return (
     '<div class="summary">' +
     emblem(g) +
@@ -248,6 +285,7 @@ export function inspectSociety(s: State, g: Society) {
     btn('followGroup:' + g.id, 'Follow', 'ScanEye') +
     btn('territory:' + g.id, 'Territory', 'Layers') +
     '</div>' +
+    profile(s, g) +
     line('Founded', dateAt(g.since)) +
     line('Recent change', population(g) - past) +
     line('Priority', population(g) ? escapeHTML(g.priority) : 'Lost') +
@@ -271,7 +309,7 @@ export function inspectSociety(s: State, g: Society) {
       .filter((l) => l.a === g.id || l.b === g.id)
       .map(
         (l) =>
-          groupRow(c.societies[(l.a === g.id ? l.b : l.a) - 1]) +
+          groupRow(c.societies.find((x) => x.id === (l.a === g.id ? l.b : l.a))!) +
           line('Trust ' + pct(l.trust), l.trades + ' deliveries'),
       )
       .join('') || '<p>No current contacts</p>')
@@ -283,7 +321,7 @@ export function settlement(g: Society) {
     line('Local soil', pct(g.soil)) +
     header('Last labour allocation') +
     g.tasks.map((n, i) => line(['Gathering', 'Materials', 'Building', 'Farming'][i], n)).join('') +
-    '<p>Visible inhabitants represent these cohorts. They have no individual life records.</p>' +
+    '<p>Named inhabitants belong to these cohorts. Other figures illustrate their work.</p>' +
     header('Structures') +
     g.plots
       .map((b) =>

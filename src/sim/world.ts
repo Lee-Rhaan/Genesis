@@ -1,3 +1,5 @@
+import { seedLife, evolve } from './biosphere'
+import { eraState } from './age'
 import { classic, type Config } from '../world/planet'
 import { community, weather } from './regions'
 import { found } from './settlements'
@@ -40,7 +42,8 @@ export class World {
     this.total = this.h.capacity.reduce((a, b) => a + b, 0)
     this.r = new Random(saved?.rng ?? seed + 47)
     this.s = saved ?? {
-      version: 2,
+      version: 3,
+      age: eraState(seed),
       config,
       civic: community(seed, config.planet ? 3 : 1),
       seed,
@@ -66,6 +69,7 @@ export class World {
       herd: { x: 34, z: 90 },
       lastMigration: 0,
     }
+    if (!saved) seedLife(this.s, this.h)
     if (saved) {
       for (const a of saved.animals) this.ids.set(a.id, a)
       return
@@ -156,8 +160,8 @@ export class World {
       father.children++
       mother.ready = (kind === 'Ridgehorn' ? 128 : 282) * mother.genes.maturity
       father.ready = 30
-      mother.energy -= 0.23
-      mother.hunger += 0.19
+      mother.energy = clamp(mother.energy - 0.23)
+      mother.hunger = clamp(mother.hunger + 0.19)
       s.births++
       if (s.births === 1 || generation > s.generation) {
         record(
@@ -226,16 +230,24 @@ export class World {
         amount < 0.16 ? 'warning' : 'info',
       )
   }
-  intervene(change: Change, p: Point) {
+  intervene(change: Change, p: Point, radius = 22) {
     const s = this.s
     s.interventions++
     let n = 0
     if (change === 'Rainfall' || change === 'Dry period') this.weather(change === 'Rainfall' ? 1 : 0, 95)
-    else if (change === 'Restore vegetation') {
+    else if (change === 'Warming' || change === 'Cooling') {
+      n = s.age.climateBias = clamp(
+        (s.age.climateBias ?? 0) + (change === 'Warming' ? 0.08 : -0.08),
+        -0.32,
+        0.32,
+      )
+      weather(s, this.h)
+    } else if (change === 'Restore vegetation' || change === 'Strip forage') {
       for (const i of this.h.pass)
-        if (dist(p, this.h.center(i)) < 22) {
-          n += this.h.capacity[i] - s.food[i]
-          s.food[i] = this.h.capacity[i]
+        if (dist(p, this.h.center(i)) < clamp(radius, 4, 64)) {
+          const target = change === 'Strip forage' ? 0 : this.h.capacity[i]
+          n += Math.abs(target - s.food[i])
+          s.food[i] = target
         }
     } else if (change !== 'Reset') {
       for (let i = 0; i < 4; i++) {
@@ -248,7 +260,9 @@ export class World {
       s,
       'intervention',
       change + (n && species.some((k) => k === change) ? ' introduced' : ''),
-      'Observer intervention',
+      change === 'Restore vegetation' || change === 'Strip forage'
+        ? radius + ' m radius · ' + n.toFixed(1) + ' food changed'
+        : 'Observer intervention',
       n,
       p,
     )
@@ -261,6 +275,11 @@ export class World {
     if (seconds(s) >= s.weatherUntil) this.weather(r.next(), r.range(65, 145))
     if (s.tick % 60 === 0) {
       if (s.config.planet || s.config.groups) weather(s, h)
+      if (s.tick % 600 === 0) {
+        const stream = new Random(s.age.rng)
+        evolve(s, stream, 1 / 36)
+        s.age.rng = stream.state
+      }
       if (s.civic.societies.length) {
         const start = performance.now()
         civilStep(s, h)

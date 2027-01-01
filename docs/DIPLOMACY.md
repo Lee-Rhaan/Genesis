@@ -1,0 +1,9 @@
+# Contact, control and conflict
+
+Survey parties take routes through the four-metre habitat graph and bring back a bounded set of visited cells. Reports expand contact reach. A pair needs an affordable connection. The maritime search additionally requires vessels, launch water, connected sea cells and expedition provisions. Discovery is only partially knowledge-limited. Candidate selection still sees the global registry. Reports have no ageing, rumour or uncertainty model.
+
+For each pair, the council uses mutual experience, price stress, distance, grievances, trade dependence, tradition and each speaker’s empathy. Two directional trust values feed a common policy. Strong trust, trade history and low rivalry allow alliance. Poor trust can close commerce. Failed diplomacy needs hostility, sustenance, adult capacity and leadership willingness before hostilities. Support from an ally improves the abstract field result. No date triggers a war.
+
+A round commits a fraction of adults, bounded by rations and tools. Equipment, morale, bastions, allies and a seeded draw affect the result. Food is consumed, tools wear, a building may be damaged, people can die and survivors may move. A truce follows exhaustion, morale failure or six rounds. Its cooldown increases with losses. The relationship retains the last eight status changes. Up to 96 concluded engagements retain dates, participants, location, winner and deaths.
+
+Map uses a land flood fill from settlements and completed outposts. Slope, traversability, public institutions and population limit spread. Amber cells have competing claims. Transfers affect the working map until the next survey. Durable annexation, historical border playback, independent units, occupations and treaty enforcement remain open. The battlefield figures portray the simulated confrontation. They have no individual casualty records.

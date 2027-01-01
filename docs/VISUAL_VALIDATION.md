@@ -1,3 +1,19 @@
+# Phase 2 visual review
+
+## Matched cameras
+
+[Before and after](validation/phase2-comparison.jpg) shows Selene on d3c7361 at left, then the Phase 2 renderer at right. [Additional gameplay](validation/phase2-scenes.jpg) covers scenes added in this release. All are browser captures from Three.js. The comparison uses the same seed 7421, 1024 × 576 viewport, 85% resolution, 0.68 range, 0.82 trees and 0.74 grass. No shadow maps or antialiasing in these captures. The browser used WebGL 2 through Linux Chromium with SwiftShader. The controls were also examined at 844 × 390. Text remains at viewport resolution. This offers software rendering evidence only.
+
+The founding band uses the first society, distance 17, pitch 0.31, yaw 0.48 and hour 10 at tick zero. The camp uses the third society, distance 22, pitch 0.55, yaw 0.38 and hour 14 after 720 ticks of independent execution. The farm uses the third society at tick 12,600 with the same angles and hour at distance 35, using a migrated save for the newer build. Clock labels can differ from sky time because the test selects a lighting hour. Controlled frames freeze simulation and explicitly move the camera or advance the animation clock. See [capture procedure](TESTING.md). Tests do not seed achievements through the renderer.
+
+## Review notes
+
+- Compared orbit, regional mountain and water views, early gathering, camp, developing village and farm. Core terrain and water styling remain largely unchanged. In early crowds, the old concentric formation gave way to paths and job pauses. Character proportions, clothing and grounded shadows vary. The new route system can omit a representative with no safe path. It does not solve crowd collision.
+- Two frames of a close citizen shot use a 0.65 motion-clock interval. A dive uses a second frame 1.2 units later. This tests animation changes under controlled inputs. It cannot establish sustained movement quality or foot locking. Feet and equipment can clip, and school members can overlap each other and the camera.
+- Reviewed the visual progression using generated histories at a conflict, an unfinished temple, a maritime route, a mature town, powered night lighting and orbital relays. Construction uses scaled forms. The denser towns still repeat buildings. Engagements are symbolic. Inspecting the coastal route does not establish that every vessel avoids every beach at all scales.
+- Reviewed mobile navigation, society and leadership, patron controls, information layers, research, orbital status, evolution, intelligence, history, jump setup and settings. The side panel scrolls in short landscapes. Long lists of succession records can still overwhelm the event mix.
+- Further checks need a real phone, sustained gestures, shadows enabled, motion at real device frame rates and long sessions. No dedicated close review of hunters, individual farming tools, cargo delivery, aircraft in motion, distinct clan ceremonies, interstellar travel or unsupported architecture. There is no dedicated hunter simulation, ceremonial system or interstellar travel in this build.
+
 # Living Planet visual review
 
 ## Capture method

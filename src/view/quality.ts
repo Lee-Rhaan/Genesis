@@ -19,6 +19,10 @@ export const defaults = {
   sensitivity: 1,
   reduced: false,
   diagnostics: false,
+  awayMode: 'Selected speed',
+  awaySpeed: 5,
+  awayLimit: 10,
+  askAway: true,
   aa: true,
 }
 export type Settings = typeof defaults
