@@ -18,14 +18,14 @@ The chronicle retains 180 samples of population, completed plots, cumulative pro
 
 ## Seven-day run
 
-Node 24 Linux, four CPU quota cores, with concurrent browser work. The first history survey ran 12,600 ticks per seed. Defaults were 100 wildlife, six bands, standard separation, three islet attempts per region, neutral temperature offset and 1.0 water and resource factors. Runtimes include world creation. The test checks living people against founders plus births minus deaths. It accounts for every food ration across opening stocks, production, consumption, spoilage, final stores and shipments, with a tolerance of 0.0001. It also checks animal accounting, finite nonnegative stocks, valid positions and bounded records every 60 ticks. All three passed.
+Node 24 Linux, four CPU quota cores, with concurrent browser work. The release survey at 6e206bc ran 12,600 ticks per seed. Defaults were 100 wildlife, six bands, standard separation, three islet attempts per region, neutral temperature offset and 1.0 water and resource factors. Runtimes include world creation. The test checks living people against founders plus births minus deaths. It accounts for every food ration across opening stocks, production, consumption, spoilage, final stores and shipments, with a tolerance of 0.0001. It also checks animal accounting, finite nonnegative stocks, valid positions and bounded records every 60 ticks. All three passed.
 
 | Seed | People | Born / died | Living groups | New permanent sites | Food produced / consumed | Cultivated | Migrations / abandonments | Contacts / deliveries | Lost groups | End wildlife | Wall time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7421 | 162 → 156 | 79 / 85 | 5 | 8 | 4350 / 2951 | 1683 | 3 / 4 | 3 / 13 | 1 | 214 | 44.12 s |
-| 113 | 152 → 196 | 108 / 64 | 6 | 6 | 4513 / 3053 | 1551 | 0 / 0 | 3 / 22 | 0 | 50 | 49.23 s |
-| 1947 | 163 → 231 | 130 / 62 | 6 | 6 | 4983 / 3633 | 1782 | 2 / 1 | 3 / 23 | 0 | 95 | 24.49 s |
+| 7421 | 162 → 156 | 79 / 85 | 5 | 8 | 4350 / 2951 | 1683 | 3 / 4 | 2 / 13 | 1 | 214 | 52.37 s |
+| 113 | 152 → 196 | 108 / 64 | 6 | 6 | 4513 / 3053 | 1551 | 0 / 0 | 3 / 22 | 0 | 50 | 28.56 s |
+| 1947 | 163 → 231 | 130 / 62 | 6 | 6 | 4983 / 3633 | 1782 | 2 / 1 | 2 / 23 | 0 | 95 | 34.15 s |
 
-Food is rounded to units. Cultivated food is included in total production. Establishments count first huts at each site including resettlements. Abandoned sites can include camps. Shairi disappeared in the 7421 run. The remaining groups ranged from a camp with three members to a town with 49. Four survivors had all seven skills and the camp had four. In seed 113 all six survived with seven skills each. Early discovery can converge too quickly. The observations are a small sample and do not imply balanced long-run survival. A later change distinguishes renewed contact from first contact and scales footpath wear by labour.
+Food is rounded to units. Cultivated food is included in total production. Establishments count first huts at each site including resettlements. Abandoned sites can include camps. Shairi disappeared in the 7421 run. The remaining groups ranged from a camp with three members to a town with 49. Four survivors had all seven skills and the camp had four. In seed 113 all six survived with seven skills each. Early discovery can converge too quickly. The observations are a small sample and do not imply balanced long-run survival. Only unique first contacts are counted. The first survey counted restored links as new contacts, reporting one extra on seeds 7421 and 1947. Population and resource totals matched in both runs.
 
 Reproduce with node --import tsx scripts/history.ts. Pass a tick count as the last argument to extend the run. The script writes selected seeded states to qa for visual review. See CIVILISATIONS.md for rules and costs.

@@ -6,7 +6,7 @@
 
 [Pages destination](https://lee-rhaan.github.io/Genesis/) · [Validation](https://github.com/Lee-Rhaan/Genesis/actions) · [Phase 0 status](docs/PHASE_0_STATUS.md) · [Limitations](docs/KNOWN_LIMITATIONS.md)
 
-The Pages destination requires the GitHub Actions source enabled on the repository and a successful main deployment. The application runs locally in a WebGL 2 browser. No account, API, remote assets or ongoing connection are needed after loading.
+The public site uses the validated Vite artifact deployed by GitHub Actions on main. If the branch source is also enabled, visitors may briefly see an update message during release. The application runs locally in a WebGL 2 browser. No account, API, remote assets or ongoing connection are needed after loading.
 
 ## Observe
 

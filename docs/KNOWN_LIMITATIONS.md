@@ -1,6 +1,6 @@
 # Known limitations
 
-- Pages must serve the compiled artifact under /Genesis/. If raw repository HTML is published, /src/main.ts fails. Check both the workflow and live worker path.
+- Pages must serve the compiled artifact under /Genesis/. Branch publishing can put raw HTML online during an update. That page checks for the compiled artifact up to 12 times, then offers manual retry. If a branch build finishes after CI, verify the live worker path and rerun the publish job.
 - The renderer implements WebGL 2 only. No hardware performance, battery, thermal or sustained 30-minute result is available. SwiftShader is slow. Benchmark sample sizes there are small. Low FPS, high time acceleration and repeated tab suspension can produce visual jumps.
 - The camera hides likely occluders, but terrain, trees, rocks and neighbouring animals can still obscure a shot. Crowns and distant animals visibly change detail. Feet can slip, knees can fold through steep slopes, juveniles mainly differ by scale, and multi-part skins can show seams. There is no full skeletal solver or gait-specific foot lock.
 - Terrain shares a designed basin and coast scheme. It lacks explicit erosion, evolving geology, global drainage, marine currents, physical river flow and a full atmospheric model. Clouds and water are approximate. Dry periods affect forage, not lake volume.
