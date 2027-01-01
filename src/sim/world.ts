@@ -42,7 +42,7 @@ export class World {
     this.total = this.h.capacity.reduce((a, b) => a + b, 0)
     this.r = new Random(saved?.rng ?? seed + 47)
     this.s = saved ?? {
-      version: 3,
+      version: 4,
       age: eraState(seed),
       config,
       civic: community(seed, config.planet ? 3 : 1),

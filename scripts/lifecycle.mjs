@@ -127,7 +127,7 @@ try {
   await click('pause')
   await waitClock(0)
   const start = (await slot('Autosave')).state
-  assert.equal(start.version, 3)
+  assert.equal(start.version, 4)
   assert(start.tick >= legacy.tick)
   assert.equal(start.age.stats.wars, 0)
   console.log('v' + legacy.version + ' backup export equal, migrated at', legacy.tick, 'now', start.tick)

@@ -1,3 +1,4 @@
+import { capability } from './sim/urban'
 import { charter, eraState } from './sim/age'
 import { ideas } from './sim/development'
 import { record } from './sim/history'
@@ -12,7 +13,11 @@ export function validate(data: unknown): State {
   const raw = data as State
   const v = Number(raw?.version)
   const s: State =
-    v === 1 || v === 2 ? { ...structuredClone(raw), version: 3, age: eraState(raw.seed) } : raw
+    v === 1 || v === 2
+      ? { ...structuredClone(raw), version: 4, age: eraState(raw.seed) }
+      : v === 3
+        ? { ...structuredClone(raw), version: 4 }
+        : raw
   if (v === 1) {
     s.config = { ...classic }
     s.civic = community(s.seed, 1)
@@ -39,7 +44,7 @@ export function validate(data: unknown): State {
   )
   const half = cfg.planet ? 360 : 216
   const point = (p: { x: number; z: number }) => number(p.x, -half, half) && number(p.z, -half, half)
-  require(s?.version === 3 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
+  require(s?.version === 4 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
   require(
     [s.tick, s.nextId, s.serial, s.births, s.deaths, s.introduced, s.generation, s.interventions].every(
       id,
@@ -134,7 +139,15 @@ export function validate(data: unknown): State {
   const list = (xs: unknown[], limit: number) => Array.isArray(xs) && xs.length <= limit
   require(list(c.knownPairs, 2048) && c.knownPairs.every(id))
   const plot = (b: Plot) =>
-    point(b) && Object.hasOwn(costs, b.kind) && ok(b.work) && ok(b.crop) && ok(b.visits)
+    point(b) &&
+    Object.hasOwn(costs, b.kind) &&
+    ok(b.work) &&
+    ok(b.crop) &&
+    ok(b.visits) &&
+    [b.design, b.previous].every((k) => k === undefined || (id(k) && k <= 8)) &&
+    [b.started, b.finished, b.renewals, b.invested, b.damage, b.abandoned].every(
+      (k) => k === undefined || ok(k),
+    )
   require(
     [c.rng, c.founders, c.contacts, c.migrations, c.abandoned, c.exchanges].every(id) &&
       list(c.societies, 64) &&
@@ -189,7 +202,8 @@ export function validate(data: unknown): State {
         g.tasks.every(id) &&
         list(g.route, 2400) &&
         g.route.every(point) &&
-        list(g.plots, 56) &&
+        list(g.plots, 180) &&
+        (g.retrySite === undefined || id(g.retrySite)) &&
         g.plots.every(plot) &&
         list(g.crafts, 7) &&
         g.crafts.every((k) => crafts.includes(k)) &&
@@ -383,6 +397,17 @@ export function validate(data: unknown): State {
   for (const life of a.lines)
     require(number(life.variance) && number(life.base) && id(life.parent) && id(life.born))
   require([a.universe.inhabitants, a.universe.contact, a.universe.signals, a.universe.relay].every(ok))
+  if (v < 4) {
+    for (const g of c.societies) for (const p of g.plots) p.design = capability(s, g)
+    if (v === 3)
+      record(
+        s,
+        'rules',
+        'Visible World introduced',
+        'Existing architecture inferred from working facilities. Historic build dates unknown.',
+        v,
+      )
+  }
   return s
 }
 import type { Checkpoint } from './sim/passage'

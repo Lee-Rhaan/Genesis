@@ -122,7 +122,7 @@ export interface Remains {
   cause: string
 }
 export interface State {
-  version: 3
+  version: 4
   age: import('./age').Age
   config: Config
   civic: Community

@@ -171,7 +171,11 @@ function work(s: State, h: Habitat, g: Society, r: Random) {
   b.food -= spoil
   g.spoiled += spoil
   const deficit = clamp(1 - dinner / need + Math.max(0, 0.33 - g.water) * 2 + (flood ? 0.45 : 0))
-  g.pressure = clamp(g.pressure * 0.943 + deficit * 0.094 + Math.max(0, n - 54) * 0.001)
+  g.pressure = clamp(
+    g.pressure * 0.943 +
+      deficit * 0.094 +
+      Math.max(0, n - 54 - g.plots.filter((q) => ['House', 'Hut'].includes(q.kind)).length * 10) * 0.001,
+  )
   g.cohesion = clamp(
     g.cohesion + 0.004 + (has(g, 'Hall') ? 0.004 : 0) - 0.027 * deficit - 0.003 * g.pressure,
   )
@@ -438,7 +442,17 @@ function aggregateWork(s: State, h: Habitat, g: Society, r: Random, years: numbe
   const periods = Math.max(0, years * 360 - 1)
   const capacity =
     18 +
-    g.plots.filter((q) => complete(q) && ['House', 'Hut'].includes(q.kind)).length * 9 +
+    Math.min(
+      170 + g.soil * 235,
+      g.plots.reduce(
+        (v, q) =>
+          v +
+          ((complete(q) || q.previous !== undefined) && ['House', 'Hut'].includes(q.kind)
+            ? 9 + Math.max(0, (q.design ?? 1) - 4) * 1.2
+            : 0),
+        0,
+      ),
+    ) +
     p.colony.filter((q) => q.work >= 100).length * 18
   const water = clamp(g.water + (g.crafts.includes('Irrigation') ? 0.14 : 0))
   const crops = g.plots.filter((q) => q.kind === 'Field' && complete(q)).length

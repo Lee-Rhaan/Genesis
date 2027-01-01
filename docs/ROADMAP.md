@@ -1,13 +1,13 @@
 # Roadmap
 
-These are research and engineering directions. The owner authorised Phase 2, The Age of Intelligence. Work now spans political, biological, industrial, orbital and historical foundations. See [the register](PHASE_2_STATUS.md) for the implemented subset. The later phases retain the deeper systems.
+These are research and engineering directions. The owner authorised Phase 3, The Visual Civilisation Engine. Work now spans political, biological, industrial, orbital and historical foundations. See [the register](PHASE_2_STATUS.md) for the implemented subset. The later phases retain the deeper systems.
 
 | Phase | Goal |
 | --- | --- |
 | 0 | Foundational prototype, procedural island, two autonomous species, intelligence, persistence, graphics and mobile feasibility |
 | 1 | Living Planet, regional rendering, climate, intelligent founders, settlement growth, early exchange and chronicles |
-| 2 | Active. Persistent figures, local economies, contested ground, branching technology, marine populations, deep time, recovery and energy. Continue drainage, weather and geology research |
-| 3 | Richer wildlife, mobility and decision-making |
+| 2 | Persistent figures, local economies, contested ground, branching technology, marine populations, deep time, recovery and energy. Continue drainage, weather and geology research |
+| 3 | Active. Architecture, working streets, visible transport and conflict, touch navigation, historical observation, richer wildlife movement |
 | 4 | Adaptation, selection, speciation, ancestry and extinction |
 | 5 | Conditions in which intelligence may emerge |
 | 6 | Settlements, agriculture, domestication and infrastructure |

@@ -99,12 +99,6 @@ export function landmark(kind: Structure) {
         kind === 'School' ? 0x9b4425 : copper,
       )
       if (kind === 'Library') tower(h + 1, 1.8, 0.57, 0.01, gold)
-      if (kind === 'Mill')
-        for (let i = 0; i < 4; i++) {
-          const tip = (r: number, a: number) =>
-            new V(Math.sin(i * 1.571 + a) * r, 4.1 + Math.cos(i * 1.571 + a) * r, 1.95)
-          s.tri(tip(0, 0), tip(2.52, 0), tip(2.52, 0.2), chalk)
-        }
     }
   }
   return s.mesh(true)
