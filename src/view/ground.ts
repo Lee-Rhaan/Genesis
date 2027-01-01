@@ -32,12 +32,14 @@ export function ground(map: Island, scene: Scene) {
     index = []
   const color = new Color(),
     rock = new Color(),
+    sediment = new Color(0xc2b7a2),
+    mud = new Color(0x826043),
     r = new Random(map.seed)
-  const sand = new Color(0xf9dc98),
+  const sand = new Color(0xeac58e),
     snow = new Color(0xf6f5ef),
-    dry = new Color(0xd5ac48),
-    light = new Color(0xaac54b),
-    forest = new Color(0x327342)
+    dry = new Color(0xcf9453),
+    light = new Color(0xb2ba60),
+    forest = new Color(0x316446)
   for (let i = 0; i < n * n; i++) {
     const x = (i % n) - map.half,
       z = Math.floor(i / n) - map.half,
@@ -52,10 +54,11 @@ export function ground(map: Island, scene: Scene) {
       .copy(dry)
       .lerp(light, smooth(-0.12, 0.34, wet + d * 0.16))
       .lerp(forest, smooth(0.2, 0.92, wet + d * 0.17))
-    color.lerp(sand, smooth(2.4, 0.28, y - map.waters[i] + d * 0.67))
-    rock.set(0x605651).lerp(new Color(0xb2a79a), clamp(0.4 + d * 0.32 + fine * 0.16 + (y % 3) * 0.055))
-    color.lerp(rock, Math.max(smooth(0.41, 1.08, s + 0.25 * d + 0.1 * fine), smooth(26, 49, y)))
-    color.lerp(snow, smooth(39, 61, y - s * 2.6 + d * 5))
+    color.lerp(mud, smooth(0.59, 0.97, wet) * smooth(3, 0, y - map.waters[i]))
+    color.lerp(sand, smooth(2.7, 0.18, y - map.waters[i] + d * 0.67) * (map.waters[i] > 0.12 ? 0.24 : 1))
+    rock.set(0x484447).lerp(sediment, clamp(0.4 + d * 0.32 + fine * 0.16 + (y % 3) * 0.055))
+    color.lerp(rock, Math.max(smooth(0.37, 0.85, s + 0.25 * d + 0.1 * fine), smooth(26, 49, y)))
+    color.lerp(snow, smooth(37, 51, y - s * 5 + d * 6 + 10 * (0.5 - map.temperature(x, z))))
     color.multiplyScalar(0.97 + 0.17 * fine + r.range(-0.066, 0.066) + 0.09 * d)
     color.toArray(colors, i * 3)
   }
@@ -74,7 +77,15 @@ export function ground(map: Island, scene: Scene) {
       0,
       255,
     )
-    pixels.set([v, v, v, 255], i)
+    pixels.set(
+      [
+        v,
+        clamp(130 + 105 * map.noise(x / 8, z / 8), 0, 255),
+        clamp(170 + 58 * map.noise(x / 12, z / 1.5) + r.range(-24, 24), 0, 255),
+        255,
+      ],
+      i,
+    )
   }
   const tex = new DataTexture(pixels, 256, 256)
   tex.wrapS = tex.wrapT = RepeatWrapping
@@ -96,15 +107,19 @@ export function ground(map: Island, scene: Scene) {
       shader.fragmentShader.replace(
         '#include <color_fragment>',
         `#include <color_fragment>
+
+ vec3 normalGeo=normalize(abs(cross(dFdx(terrain),dFdy(terrain))));
  vec2 p=terrain.xz+terrain.y*vec2(.26,.62);
- float cliff=smoothstep(18.,42.,terrain.y);
- vec2 face=terrain.xz*vec2(.023,.017)+terrain.y*vec2(.002,.004);
- float crack=texture2D(grain,face).r-.84;
- float vein=texture2D(grain,face*vec2(2.,.33)).r-.84;
- diffuseColor.rgb*=1.+cliff*clamp(crack*3.+vein*2.6,-.53,.85);
- diffuseColor.rgb+=vec3(.26,.25,.215)*smoothstep(42.,67.,terrain.y+vein*54.);
- 
- diffuseColor.rgb*=texture2D(grain,p*.083).r*texture2D(grain,p*.42).r*1.33;`,
+ float cliff=smoothstep(.13,.52,1.-normalGeo.y);
+ vec3 micro=texture2D(grain,p*.27).rgb;
+ vec3 grainy=texture2D(grain,p*.066).rgb;
+ vec2 face=vec2(dot(terrain.xz,vec2(.83,.53)),terrain.y+.17*terrain.x+.4*grainy.g);
+ vec3 seam=texture2D(grain,face*vec2(.033,.021)).rgb;
+ float fracture=smoothstep(.41,.56,seam.g)*.24+.82;
+ float stone=fracture*mix(.64,1.21,seam.b)*(.55+.94*grainy.g);
+ float grit=(micro.r-.855)*1.46+(grainy.r-.855)*1.08;
+ diffuseColor.rgb*=mix(vec3(1.)+vec3(.22,.115,.01)*(grainy.g-.5),vec3(stone),cliff);
+ diffuseColor.rgb*=max(.48,.99+grit);`,
       )
   }
   const mesh = new Mesh(g, mat)

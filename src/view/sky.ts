@@ -17,7 +17,7 @@ import {
 import type { Island } from '../world/island'
 import { smooth } from '../world/math'
 
-const noise = `
+export const noise = `
 float hash(vec2 p){
  vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
  p3+=dot(p3,p3.yzx+33.33);
@@ -74,25 +74,31 @@ void main(){
  float dis=length(eye);eye/=dis;
  vec2 p=v.xz;
  float k=t*mix(.68,1.65,wet);
- float f=noise(p*.37+vec2(k*.22,-k*.4));
- float g=noise(p*vec2(.85,2.)+vec2(-k*.34,k*.48));
- float ripples=sin(p.y*6.+k*2.+g*5.+f*4.)*.5+.5;
- float detail=quality>.45?noise(p*vec2(3.,10.)+vec2(k,k*1.8)):g;
- vec3 n=normalize(vec3(.13*(g-.5)+.15*(f-.5),1.,.13*(detail-.5)+.11*(ripples-.5)));
- vec3 reflected=reflect(-eye,n);
- float glint=max(dot(reflected,sun),.0);
- float d=max(.0,depth+.12*(f+g-1.)+.08*sin(k+depth*4.+p.x*.4));
- vec3 lagoon=mix(vec3(.095,.78,.62),vec3(.008,.39,.43),smoothstep(.05,3.,d));
- vec3 c=mix(lagoon,vec3(.005,.065,.156),smoothstep(2.,12.,d));
- c*=.9+.22*g+.08*detail;
+
+ float river=smoothstep(.02,.55,v.y);
+ p.y-=river*k*.83;
+ float atten=1.-smoothstep(38.,210.,dis);
+ float f=noise(p*vec2(.141,.25)+vec2(k*.12,-k*.31));
+ float g=noise(p*vec2(.58,1.04)+vec2(-k*.29,k*.24));
+ float wave=sin(p.x*.46+p.y*1.2+k*1.24+f*4.);
+ float small=quality>.45?noise(p*vec2(1.4,4.)+vec2(k,k*1.8)):g;
+ float detail=mix(.5,small,atten);
+ vec3 n=normalize(vec3(.09*(f-.5)+atten*.11*(g-.5),1.,.13*(detail-.5)+.04*wave)*vec3(1.-.52*river,1.,1.-.52*river));
+ float glint=max(dot(reflect(-eye,n),sun),.0);
+ float d=max(.0,depth+.09*(f+g-1.)+.06*sin(k+depth*4.+p.x*.4));
+ vec3 deep=vec3(.006,.061,.144);
+ vec3 shelf=mix(vec3(.06,.54,.46),vec3(.009,.22,.29),smoothstep(.04,3.,d));
+ vec3 c=mix(deep,shelf,exp(-.36*d));
+ c=mix(c,mix(vec3(.12,.32,.205),vec3(.015,.119,.125),smoothstep(.0,1.9,d)),river);
+ c*=.91+.15*f+.11*detail;
  float fres=pow(1.-max(0.,dot(n,eye)),3.);
- c=mix(c,mix(vec3(.14,.47,.7),haze,.57),.07+.71*fres);
- float foam=1.-smoothstep(.01,.39,d+(.5-detail)*.46);
- foam+=smoothstep(.82,1.,sin(d*12.-k*1.9+f*4.))*(1.-smoothstep(.1,1.,d))*detail;
- c=mix(c,vec3(.95,1.,.99),min(1.,foam+.45*smoothstep(.85,.99,detail)*ripples));
- c*=mix(vec3(.15,.21,.36),vec3(1.),day);
- c+=vec3(1.,.86,.61)*day*(2.6*pow(glint,460.)+.24*pow(glint,18.));
- c=mix(c,haze,max(smoothstep(395.,820.,dis)*smoothstep(.45,.085,eye.y),1.-exp(-dis*dis*.000006/(1.+max(0.,cameraPosition.y-28.)*.088))));
+ c=mix(c,mix(vec3(.14,.47,.7),haze,.57),.075+.76*fres);
+ float foam=(1.-smoothstep(.01,.38,d+(.5-detail)*.37))*(1.-river*.88);
+ foam+=.26*smoothstep(.82,1.,sin(d*9.-k*1.9+f*4.))*(1.-smoothstep(.1,1.2,d))*atten;
+ c=mix(c,vec3(.87,.97,1.),foam*.75);
+ c*=mix(vec3(.14,.22,.38),vec3(1.),day);
+ c+=vec3(1.,.8,.55)*day*((.13+.56*atten)*pow(glint,74.+152.*atten)+.085*pow(glint,14.));
+ c=mix(c,haze,max(smoothstep(395.,820.,dis)*(1.-smoothstep(.085,.45,eye.y)),1.-exp(-dis*dis*.000006/(1.+max(0.,cameraPosition.y-28.)*.088))));
  gl_FragColor=vec4(c,clamp(.43+foam+d*.38,.42,1.));
  #include <colorspace_fragment>
 }`
@@ -143,7 +149,7 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
       map.waters[j],
       z === 0 ? -1000 : z === n - 1 ? 1000 : z - map.half,
     )
-    depth.push(map.waters[j] - map.heights[j])
+    depth.push(x === 0 || z === 0 || x === n - 1 || z === n - 1 ? 24 : map.waters[j] - map.heights[j])
     if (
       x &&
       z &&
@@ -184,16 +190,16 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
       uniforms.gold.value = gold
       uniforms.t.value = t
       uniforms.wet.value = rain
-      fog.color.set(0x49618a).lerp(new Color(0xc5e4ef), day).lerp(new Color(0xffb581), gold)
-      fog.density = (0.0031 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0095)
-      ambient.color.set(0x819edf).lerp(new Color(0xc4dfff), day)
-      ambient.groundColor.set(0x7e6966)
-      ambient.intensity = 0.86 + day * 1.14
+      fog.color.set(0x49618a).lerp(new Color(0xc1dae3), day).lerp(new Color(0xffac71), gold)
+      fog.density = (0.0041 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0088)
+      ambient.color.set(0x819edf).lerp(new Color(0xcddfff), day)
+      ambient.groundColor.set(0x908577)
+      ambient.intensity = 0.96 + day * 0.85
       sun.color
         .set(0xfff0ce)
         .lerp(new Color(0xff9845), gold)
         .lerp(new Color(0x809eff), 1 - day)
-      sun.intensity = 0.55 + day * 2.18
+      sun.intensity = 0.55 + day * 2.52
       sun.position.copy(focus).addScaledVector(vec, 250)
       sun.position.y = focus.y + Math.max(44, Math.abs(vec.y) * 250)
       sun.target.position.copy(focus)
