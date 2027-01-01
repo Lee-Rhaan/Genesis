@@ -1,8 +1,23 @@
-import {BackSide,BufferAttribute,BufferGeometry,Color,DirectionalLight,FogExp2,HemisphereLight,Mesh,PCFShadowMap, type Scene,ShaderMaterial,SphereGeometry,Vector3,type WebGLRenderer} from 'three'
-import type {Island} from '../world/island'
-import {smooth} from '../world/math'
+import {
+  BackSide,
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  DirectionalLight,
+  FogExp2,
+  HemisphereLight,
+  Mesh,
+  PCFShadowMap,
+  type Scene,
+  ShaderMaterial,
+  SphereGeometry,
+  Vector3,
+  type WebGLRenderer,
+} from 'three'
+import type { Island } from '../world/island'
+import { smooth } from '../world/math'
 
-const noise=`
+const noise = `
 float hash(vec2 p){
  vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
  p3+=dot(p3,p3.yzx+33.33);
@@ -16,12 +31,15 @@ float fbm(vec2 p){
  return noise(p)*.52+noise(p*2.05)*.26+noise(p*4.2)*.135+noise(p*8.3)*.065+noise(p*16.4)*.035;
 }
 `
-const common=`
+const common = `
 uniform float t,day,gold,quality,wet;
 uniform vec3 sun,haze;
 varying vec3 v;
 `
-const skyFragment=common+noise+`
+const skyFragment =
+  common +
+  noise +
+  `
 void main(){
  vec3 d=normalize(v);
  float y=max(d.y,.001),s=max(0.,dot(d,sun));
@@ -46,7 +64,10 @@ void main(){
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }`
-const oceanFragment=common+noise+`
+const oceanFragment =
+  common +
+  noise +
+  `
 varying float depth;
 void main(){
  vec3 eye=cameraPosition-v;
@@ -75,47 +96,120 @@ void main(){
  gl_FragColor=vec4(c,clamp(.43+foam+d*.38,.42,1.));
  #include <colorspace_fragment>
 }`
-export function atmosphere(renderer:WebGLRenderer,scene:Scene,map:Island){
- const sun=new DirectionalLight(),ambient=new HemisphereLight()
- const fog=new FogExp2(0xc1e7ed,.0035)
- scene.fog=fog
- scene.add(sun,ambient,sun.target)
- sun.castShadow=true;sun.shadow.bias=-.00032;sun.shadow.normalBias=.032
- renderer.shadowMap.type=PCFShadowMap
- const uniforms={sun:{value:new Vector3()},haze:{value:fog.color},t:{value:0},day:{value:1},gold:{value:0},quality:{value:1},wet:{value:0}}
- const sky=new Mesh(new SphereGeometry(950,32,18),new ShaderMaterial({uniforms,side:BackSide,depthWrite:false,
- vertexShader:common+`void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,fragmentShader:skyFragment}))
- sky.frustumCulled=false;sky.renderOrder=10;scene.add(sky)
- const geo=new BufferGeometry(),pos=[],depth=[],index=[]
- const n=map.n
- for(let j=0;j<n*n;j++){
- const x=j%n,z=Math.floor(j/n)
- pos.push(x===0?-1000:x===n-1?1000:x-map.half,map.waters[j],z===0?-1000:z===n-1?1000:z-map.half)
- depth.push(map.waters[j]-map.heights[j])
- if(x&&z&&!(x%3||z%3)&&Math.max(depth[j],depth[j-3],depth[j-n*3],depth[j-n*3-3])>-2.5)index.push(j-n*3-3,j-3,j-n*3,j-n*3,j-3,j)
- }
- geo.setIndex(index);geo.setAttribute('position',new BufferAttribute(new Float32Array(pos),3));geo.setAttribute('level',new BufferAttribute(new Float32Array(depth),1))
- scene.add(new Mesh(geo,new ShaderMaterial({uniforms,transparent:true,vertexShader:common+`
+export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
+  const sun = new DirectionalLight(),
+    ambient = new HemisphereLight()
+  const fog = new FogExp2(0xc1e7ed, 0.0035)
+  scene.fog = fog
+  scene.add(sun, ambient, sun.target)
+  sun.castShadow = true
+  sun.shadow.bias = -0.00032
+  sun.shadow.normalBias = 0.032
+  renderer.shadowMap.type = PCFShadowMap
+  const uniforms = {
+    sun: { value: new Vector3() },
+    haze: { value: fog.color },
+    t: { value: 0 },
+    day: { value: 1 },
+    gold: { value: 0 },
+    quality: { value: 1 },
+    wet: { value: 0 },
+  }
+  const sky = new Mesh(
+    new SphereGeometry(950, 32, 18),
+    new ShaderMaterial({
+      uniforms,
+      side: BackSide,
+      depthWrite: false,
+      vertexShader:
+        common +
+        `void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,
+      fragmentShader: skyFragment,
+    }),
+  )
+  sky.frustumCulled = false
+  sky.renderOrder = 10
+  scene.add(sky)
+  const geo = new BufferGeometry(),
+    pos = [],
+    depth = [],
+    index = []
+  const n = map.n
+  for (let j = 0; j < n * n; j++) {
+    const x = j % n,
+      z = Math.floor(j / n)
+    pos.push(
+      x === 0 ? -1000 : x === n - 1 ? 1000 : x - map.half,
+      map.waters[j],
+      z === 0 ? -1000 : z === n - 1 ? 1000 : z - map.half,
+    )
+    depth.push(map.waters[j] - map.heights[j])
+    if (
+      x &&
+      z &&
+      !(x % 3 || z % 3) &&
+      Math.max(depth[j], depth[j - 3], depth[j - n * 3], depth[j - n * 3 - 3]) > -2.5
+    )
+      index.push(j - n * 3 - 3, j - 3, j - n * 3, j - n * 3, j - 3, j)
+  }
+  geo.setIndex(index)
+  geo.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3))
+  geo.setAttribute('level', new BufferAttribute(new Float32Array(depth), 1))
+  scene.add(
+    new Mesh(
+      geo,
+      new ShaderMaterial({
+        uniforms,
+        transparent: true,
+        vertexShader:
+          common +
+          `
  attribute float level;varying float depth;
  void main(){v=position;v.y+=min(1.,max(0.,level))*.047*(sin(t+v.z*1.4)+cos(v.x+t*.81));depth=level;
- gl_Position=projectionMatrix*viewMatrix*vec4(v,1.);}`,fragmentShader:oceanFragment})))
- const vec=uniforms.sun.value
- return {uniforms,update(hour:number,t:number,rain:number,focus:Vector3,distance:number,resolution:number){
- const a=(hour-6)*Math.PI/12,elev=Math.sin(a),day=smooth(-.23,.19,elev),gold=smooth(-.2,.05,elev)*smooth(.56,.04,elev)
- vec.set(-Math.cos(a),elev,-.44).normalize()
- uniforms.day.value=day;uniforms.gold.value=gold;uniforms.t.value=t;uniforms.wet.value=rain
- fog.color.set(0x49618a).lerp(new Color(0xc5e4ef),day).lerp(new Color(0xffb581),gold)
- fog.density=(.0031+gold*.0008+rain*.00034)/(1+Math.max(0,distance-24)*.0095)
- ambient.color.set(0x819edf).lerp(new Color(0xc4dfff),day)
- ambient.groundColor.set(0x7e6966);ambient.intensity=.86+day*1.14
- sun.color.set(0xfff0ce).lerp(new Color(0xff9845),gold).lerp(new Color(0x809eff),1-day)
- sun.intensity=.55+day*2.18
- sun.position.copy(focus).addScaledVector(vec,250);sun.position.y=focus.y+Math.max(44,Math.abs(vec.y)*250)
- sun.target.position.copy(focus)
- const cam=sun.shadow.camera,size=distance>95?186:distance>28?78:25
- if(cam.top!==size||sun.shadow.mapSize.x!==resolution){
- cam.top=cam.right=size;cam.left=cam.bottom=-size;cam.far=640;cam.updateProjectionMatrix()
- if(sun.shadow.mapSize.x!==resolution){sun.shadow.mapSize.setScalar(resolution);sun.shadow.map?.dispose();sun.shadow.map=null}
- }
- }}
+ gl_Position=projectionMatrix*viewMatrix*vec4(v,1.);}`,
+        fragmentShader: oceanFragment,
+      }),
+    ),
+  )
+  const vec = uniforms.sun.value
+  return {
+    uniforms,
+    update(hour: number, t: number, rain: number, focus: Vector3, distance: number, resolution: number) {
+      const a = ((hour - 6) * Math.PI) / 12,
+        elev = Math.sin(a),
+        day = smooth(-0.23, 0.19, elev),
+        gold = smooth(-0.2, 0.05, elev) * smooth(0.56, 0.04, elev)
+      vec.set(-Math.cos(a), elev, -0.44).normalize()
+      uniforms.day.value = day
+      uniforms.gold.value = gold
+      uniforms.t.value = t
+      uniforms.wet.value = rain
+      fog.color.set(0x49618a).lerp(new Color(0xc5e4ef), day).lerp(new Color(0xffb581), gold)
+      fog.density = (0.0031 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0095)
+      ambient.color.set(0x819edf).lerp(new Color(0xc4dfff), day)
+      ambient.groundColor.set(0x7e6966)
+      ambient.intensity = 0.86 + day * 1.14
+      sun.color
+        .set(0xfff0ce)
+        .lerp(new Color(0xff9845), gold)
+        .lerp(new Color(0x809eff), 1 - day)
+      sun.intensity = 0.55 + day * 2.18
+      sun.position.copy(focus).addScaledVector(vec, 250)
+      sun.position.y = focus.y + Math.max(44, Math.abs(vec.y) * 250)
+      sun.target.position.copy(focus)
+      const cam = sun.shadow.camera,
+        size = distance > 95 ? 186 : distance > 28 ? 78 : 25
+      if (cam.top !== size || sun.shadow.mapSize.x !== resolution) {
+        cam.top = cam.right = size
+        cam.left = cam.bottom = -size
+        cam.far = 640
+        cam.updateProjectionMatrix()
+        if (sun.shadow.mapSize.x !== resolution) {
+          sun.shadow.mapSize.setScalar(resolution)
+          sun.shadow.map?.dispose()
+          sun.shadow.map = null
+        }
+      }
+    },
+  }
 }

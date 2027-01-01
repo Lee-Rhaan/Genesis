@@ -1,0 +1,198 @@
+import type { Slot } from '../storage'
+import type { View } from '../view/scene'
+import type { Settings } from '../view/quality'
+import type { Report } from '../benchmark'
+import type { Snapshot } from '../sim/worker'
+import { stamp, seconds } from '../sim/model'
+import { cell } from '../sim/grid'
+import type { Point } from '../world/math'
+import { DEFAULT } from '../world/island'
+import { layers } from '../view/ground'
+import { btn, line, speedRow, tool, escapeHTML } from './html'
+import { header, head, history, inspect, intelligence, results, settings } from './panels'
+
+interface Context {
+  view: View
+  q: Settings
+  point: Point
+  speed: number
+  slots: Slot[]
+  snap: Snapshot
+  report?: Report
+  selected: number
+}
+export function menuContents(
+  menu: string,
+  { view, q, point, speed, slots, snap, report, selected }: Context,
+) {
+  const s = snap.state,
+    l = view.lens
+  let title = menu,
+    body = ''
+  const a =
+    s.animals.find((v) => v.id === selected) ?? s.dead.find((d) => d.animal.id === selected)?.animal
+  switch (menu) {
+    case 'world':
+      title = 'Worlds'
+      body =
+        line('Seed', s.seed) +
+        line('Status', s.interventions ? s.interventions + ' interventions' : 'Untouched World') +
+        btn('save', 'Save World', 'Save', 'primary') +
+        btn('load', 'Load World', 'FolderOpen') +
+        btn('export', 'Export save', 'Download') +
+        btn('create', 'Create World', 'Plus') +
+        btn('home', 'Main menu', 'ArrowLeft')
+      break
+    case 'load':
+      title = 'Load World'
+      body =
+        (slots.length
+          ? slots
+              .map(
+                (slot, i) =>
+                  '<div class="row">' +
+                  btn(
+                    'slot:' + i,
+                    escapeHTML(slot.key) + ' · ' + slot.state.seed + '<br>' + stamp(seconds(slot.state)),
+                    'Globe2',
+                  ) +
+                  tool('delete:' + i, 'Delete save', 'Trash2') +
+                  '</div>',
+              )
+              .join('')
+          : '<p>No saved worlds on this browser yet.</p>') +
+        btn('import', 'Import save', 'Upload') +
+        '<p>Browser storage can be cleared. Export important worlds to keep a portable copy.</p>'
+      break
+    case 'create':
+      title = 'Create World'
+      body =
+        header('Island seed') +
+        '<div class="row"><input type="number" inputmode="numeric" id="seed" aria-label="World seed" value="' +
+        DEFAULT +
+        '">' +
+        tool('shuffle', 'Random seed', 'Shuffle') +
+        '</div>' +
+        btn('defaultSeed', 'Aurelia · Curated seed', 'Mountain') +
+        '<p>New worlds begin with 88 Ridgehorn and 12 Duskfang. Your current world will be kept in Recovery.</p>' +
+        btn('new', 'Create World', 'Plus', 'primary')
+      break
+    case 'Observe':
+      title = 'Observe'
+      body =
+        btn('director', l.director ? 'End Director Mode' : 'Director Mode', 'Video') +
+        btn('orbit', l.orbit ? 'End orbit' : 'Cinematic orbit', 'Orbit') +
+        header('Wildlife') +
+        (['Ridgehorn', 'Duskfang'] as const)
+          .map((kind) => {
+            const group = s.animals.filter((a) => a.kind === kind)
+            return group.length
+              ? btn(
+                  'inspect:' + group[0].id,
+                  kind + ' · ' + group.length,
+                  kind === 'Ridgehorn' ? 'Rabbit' : 'PawPrint',
+                )
+              : line(kind, 'Extinct')
+          })
+          .join('') +
+        btn('herd', 'Follow herd', 'Users') +
+        s.animals
+          .filter((a) => a.tracked)
+          .map((a) => btn('inspect:' + a.id, a.kind + ' #' + a.id, 'MapPin'))
+          .join('') +
+        '<p>Tap an animal or the land to inspect. Double tap to focus. Drag to pan, pinch to zoom and twist or slide two fingers to orbit or tilt.</p>'
+      break
+    case 'Layers':
+      body =
+        layers
+          .map((name, i) =>
+            btn('layer:' + i, name, i === view.layer ? 'Check' : 'Layers', view.layer === i ? 'on' : ''),
+          )
+          .join('') +
+        (view.layer
+          ? '<p>Low to high</p><div style="height:7px;background:linear-gradient(90deg,#162951,#1bd8b7,#ffb836)"></div>'
+          : '')
+      break
+    case 'History':
+      body = history(s)
+      break
+    case 'Intervene':
+      body =
+        line('World', s.interventions ? 'Altered' : 'Untouched World') +
+        btn('change:Rainfall', 'Trigger rainfall', 'CloudRain') +
+        btn('change:Dry period', 'Start dry period', 'Sun') +
+        btn('change:Restore vegetation', 'Restore vegetation here', 'TreePine') +
+        header('Introduce near camera centre') +
+        btn('change:Ridgehorn', '4 Ridgehorn', 'Plus') +
+        btn('change:Duskfang', '4 Duskfang', 'Plus') +
+        header('Time control') +
+        speedRow(speed) +
+        btn('reset', 'Reset world', 'RotateCcw', 'warn')
+      break
+    case 'site': {
+      const { x, z } = point,
+        h = view.map.height(x, z),
+        fresh = view.map.fresh(x, z)
+      title = view.map.biome(x, z)
+      const k =
+        Math.floor((x + view.map.half) / cell) +
+        (Math.floor((z + view.map.half) / cell) * view.map.half * 2) / cell
+      body =
+        line('East / south', Math.round(x) + ' / ' + Math.round(z) + ' m') +
+        line('Elevation', h.toFixed(1) + ' m') +
+        line('Soil moisture', Math.round(view.map.wet(x, z) * 100) + '%') +
+        line('Forage', (s.food[k] ?? 0).toFixed(2)) +
+        line('Water', fresh ? 'Fresh' : h < view.map.water(x, z) ? 'Salt' : 'Land') +
+        btn('siteFocus', 'Focus here', 'Focus') +
+        btn('restore', 'Restore local vegetation', 'TreePine')
+      break
+    }
+    case 'animal':
+    case 'lineage':
+      title = a ? a.kind + ' #' + a.id : 'Individual'
+      body = a ? inspect(s, a, l.follow === a.id, menu === 'lineage') : 'Record no longer available'
+      break
+    case 'camera':
+      title = 'Camera'
+      body =
+        '<div class="row">' +
+        btn('in', 'Zoom in', 'Plus') +
+        btn('out', 'Zoom out', 'Minus') +
+        '</div>' +
+        btn('overview', 'Reset camera', 'Globe2') +
+        btn('orbit', l.orbit ? 'Stop orbit' : 'Cinematic orbit', 'Orbit') +
+        btn('hide', 'Hide interface', 'EyeOff') +
+        '<p>Drag to pan. Right drag to rotate and tilt. Use WASD to move, Q/E to rotate, Space to pause and H to hide the interface.</p>'
+      break
+    case 'speed':
+      title = 'Simulation speed'
+      body =
+        speedRow(speed) +
+        '<p>At 1×, one day lasts three minutes. Effective speed ' +
+        (snap.tps / 10).toFixed(1) +
+        '×.</p>'
+      break
+    case 'intelligence':
+      title = 'World Intelligence'
+
+      body = intelligence(s)
+      break
+    case 'settings':
+      title = 'Settings'
+      body = settings(q)
+      break
+    case 'benchmark':
+      title = 'Benchmark'
+      body =
+        '<p>Run a repeatable camera route on a separate copy of Aurelia. Keep this tab in the foreground. Your world is paused during the run.</p>' +
+        btn('run:72', 'Quick · 72 seconds', 'Gauge', 'primary') +
+        btn('run:1800', 'Stability · 30 minutes', 'Clock3') +
+        (report ? btn('results', 'Last results', 'Activity') : '')
+      break
+    case 'results':
+      title = 'Benchmark results'
+      body = results(report!)
+      break
+  }
+  return head(title) + body
+}

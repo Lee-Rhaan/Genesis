@@ -1,32 +1,33 @@
 {
- "name": "genesis",
- "version": "0.1.0",
- "private": true,
- "type": "module",
- "scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview",
-  "check": "tsc --noEmit",
-  "lint": "biome lint src tests",
-  "test": "vitest run",
-  "smoke": "node scripts/smoke.mjs",
-  "survey": "node --import tsx scripts/survey.ts"
- },
- "dependencies": {
-  "@fontsource-variable/manrope": "6.0.1",
-  "@fontsource-variable/space-grotesk": "6.0.2",
-  "lucide": "0.544.0",
-  "three": "0.180.0"
- },
- "devDependencies": {
-  "@biomejs/biome": "2.6.12",
-  "@types/node": "24.19.5",
-  "@types/three": "0.180.0",
-  "playwright": "1.66.1",
-  "tsx": "4.23.18",
-  "typescript": "5.9.3",
-  "vite": "7.3.8",
-  "vitest": "4.1.12"
- }
+  "name": "genesis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "lint": "biome lint src tests",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "survey": "node --import tsx scripts/survey.ts",
+    "portable": "node scripts/portable.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "6.0.1",
+    "@fontsource-variable/space-grotesk": "6.0.2",
+    "lucide": "0.544.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "@types/three": "0.180.0",
+    "playwright": "1.66.1",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
 }
