@@ -63,6 +63,25 @@ export function phenomena(s: State, out: Scene[]) {
       })
     }
   }
+  for (const q of r.myth.signs ?? []) {
+    if (q.until <= s.tick) continue
+    const c = s.age.polities[q.group]?.people.find((c) => c.id === q.actor)
+    if (!c) continue
+    const sky = q.kind !== 'Dream',
+      p = sky ? q : locate(s, c)
+    out.push({
+      kind: 'Magic',
+      key: 'sign:' + q.id,
+      owner: q.group,
+      x: p.x,
+      z: p.z,
+      title: q.kind,
+      detail: c.name,
+      distance: sky ? 21 : 5,
+      lift: sky ? 4.9 : (c.gift?.body?.lift ?? 0),
+      progress: clamp((s.tick - q.since) / (q.until - q.since)),
+    })
+  }
   for (const q of r.myth.scenes) {
     if (q.until <= s.tick || !s.age.polities[q.group]) continue
     const actor = s.age.polities[q.group].people.find((c) => c.id === q.actor)

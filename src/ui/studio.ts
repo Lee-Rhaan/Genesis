@@ -31,6 +31,7 @@ interface Client {
 export class Studio {
   private editor?: Atelier
   private savedRate = 0
+  private shelf = 0
   private story = initial(0)
   private page = 0
   private flying = false
@@ -132,7 +133,7 @@ export class Studio {
       case 'life':
         return lifePanel(s, v.subject)
       case 'creator':
-        return toolkit(s, c)
+        return toolkit(s, c, this.shelf)
       case 'journal':
         return journal(s, home)
       case 'lab':
@@ -291,6 +292,12 @@ export class Studio {
           this.mount()
         }
         break
+      case 'bodyset':
+        if (this.editor) {
+          this.editor.capability(id)
+          this.mount()
+        }
+        break
       case 'gift':
         if (this.editor) {
           const scroll = this.panel.querySelector('.scroll')!.scrollTop
@@ -309,11 +316,14 @@ export class Studio {
         if (
           n > 1 &&
           !confirm(
-            'Replace traits and powers for ' + n + ' named adults? Each keeps their name and age.',
+            'Replace traits and powers for ' +
+              n +
+              ' named adults? Only the selected resident can change name and age.',
           )
         )
           break
         post({ act: { id: editor.source.id, op: 'edit', profile: editor.data, scope: editor.scope } })
+        this.shelf = 0
         this.focus(editor.source.id)
         open('creator')
         break
@@ -335,6 +345,19 @@ export class Studio {
         open('creator')
         break
       }
+      case 'shelf':
+        this.shelf = id
+        this.panel.scrollTop = 0
+        this.mount()
+        break
+      case 'sign':
+        send('sign', b === 'sky' ? 'Sky sign' : 'Dream')
+        if (c) {
+          view.lens.stop()
+          view.lens.focus(locate(s, c), b === 'sky' ? 21 : 5, 0.16)
+          view.lens.elevation = b === 'sky' ? 4.9 : (c.gift?.body?.lift ?? 0)
+        }
+        break
       case 'cast':
         send('cast', abilities[Number(b)])
         if (!this.pilot) this.focus(id)
@@ -407,7 +430,22 @@ export class Studio {
         if (!(await enter(this.story))) break
         this.focus(this.client().s.age.realm.focus)
         Object.assign(this.client().view.lens.current, this.client().view.lens.anchor)
-        open(this.story.preset === 2 ? 'life' : 'person')
+        open(this.story.preset === 2 || !this.client().s.age.realm.focus ? 'life' : 'person')
+        break
+      case 'experimentProfile': {
+        if (!this.editor || !validProfile(this.editor.data)) {
+          notify('Check the profile values')
+          break
+        }
+        const template = structuredClone(this.editor.data)
+        this.story = { ...initial(15, s.seed), magic: !!template.powers.length, profile: template }
+        this.page = 2
+        open('lab')
+        break
+      }
+      case 'forgetProfile':
+        delete this.story.profile
+        this.mount()
         break
       case 'saveStory':
         if (validScenario(this.story)) download('Genesis-experiment.json', this.story)

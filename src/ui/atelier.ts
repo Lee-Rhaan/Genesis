@@ -29,7 +29,7 @@ const groups = [
   ['lifespan', 'ageing', 'inheritance', 'affinity', 'sensitivity', 'control'],
 ]
 const show = (k: string, n: number) =>
-  ['age', 'hair', 'lifespan', 'groups', 'wildlife', 'islands'].includes(k)
+  ['age', 'hair', 'lifespan', 'groups', 'wildlife', 'islands', 'prologue'].includes(k)
     ? Math.floor(n)
     : Math.round(n * 100) + '%'
 export function field(k: string, title: string, value: number, min = 0, max = 1, step = 0.01) {
@@ -119,6 +119,13 @@ export class Atelier {
       Object.assign(this.data, { [k]: v })
     this.update()
   }
+  capability(index: number) {
+    const factor = [1, 1.5, 2.4, 4][index]
+    if (!factor) return
+    for (const key of ['strength', 'speed', 'endurance', 'recovery'] as const)
+      this.data.values[key] = Math.min(talents[key][1], factor)
+    this.update()
+  }
   toggle(a: Ability) {
     const d = this.data
     if (d.powers.includes(a)) d.powers = d.powers.filter((k) => k !== a)
@@ -173,6 +180,13 @@ export class Atelier {
             .join('') +
           '</div><p>Granting gifts enables magic. The first new gift manifests if its conditions are met.</p>'
         : '') +
+      (this.tab === 1
+        ? '<div class="row">' +
+          ['Normal', 'Enhanced', 'Extreme', 'Supernatural']
+            .map((v, i) => btn('bodyset:' + i, v))
+            .join('') +
+          '</div><p>Adjust strength, walking speed, endurance and recovery together. Gifts are separate.</p>'
+        : '') +
       groups[this.tab]
         .map((k) => {
           const [min, max] =
@@ -192,10 +206,11 @@ export class Atelier {
         })
         .join('') +
       (this.tab === 4
-        ? '<p>Immortality stops age-related death. Invulnerability protects against harm. Inheritance is rolled separately for each gift.</p>'
+        ? '<p>Immortality stops age-related death. Invulnerability protects against harm. Inheritance is rolled separately for each gift.</p>' +
+          btn('experimentProfile', 'Use in Experiment Lab', 'FlaskConical')
         : '') +
       '</div><div class="commit">' +
-      options('scope', 'Apply to', this.scope, ['person', 'family', 'clan', 'world']) +
+      options('scope', 'Apply to', this.scope, ['person', 'family', 'bloodline', 'clan', 'world']) +
       btn('applyEdit', 'Apply · ' + n, 'Check', 'primary') +
       '</div></section></div>'
     )

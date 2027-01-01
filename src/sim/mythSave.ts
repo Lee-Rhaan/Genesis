@@ -46,7 +46,7 @@ export function validMyth(m: Myth): boolean {
             count(q.actor) &&
             count(q.until) &&
             q.until > q.since &&
-            ['Dream', 'Sky sign'].includes(q.kind),
+            ['Dream', 'Sky sign', 'Neris visitor'].includes(q.kind),
         ))) &&
     Array.isArray(m.accounts) &&
     m.accounts.length <= 192 &&

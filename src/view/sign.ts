@@ -96,6 +96,45 @@ function apparition(dream: boolean) {
   return geo
 }
 
+// The Neris skiff has a fluted upper carapace and a luminous skirt.
+// Rings form a continuous surface with two contrast bands.
+function vessel() {
+  const p: number[] = [],
+    c: number[] = [],
+    ix: number[] = []
+  const rings = [
+    [0, -3, 0x7fffff, 0],
+    [1, -0.8, 0x62fccc, 0.35],
+    [1.6, -0.47, 0x233d58, 1],
+    [4.4, -0.21, 0x618bad, 1],
+    [4.5, 0, 0xfaf4af, 1],
+    [4.48, 0.09, 0x8affff, 1],
+    [2.6, 0.44, 0x142740, 1],
+    [1.6, 0.55, 0x34637f, 1],
+    [1.45, 0.99, 0x7fffff, 1],
+    [1.39, 1.14, 0xafdfe9, 1],
+    [0, 1.7, 0x285775, 1],
+  ]
+  for (const [j, [r, y, color, alpha]] of rings.entries()) {
+    for (let i = 0; i < 72; i++) {
+      const angle = (i * Math.PI) / 36,
+        radius = r * (1 + 0.137 * Math.cos(3 * angle)),
+        tone = new Color(color).multiplyScalar(i % 6 === 0 ? 0.65 : 1)
+      p.push(Math.cos(angle) * radius, y, Math.sin(angle) * radius)
+      c.push(tone.r, tone.g, tone.b, alpha)
+      if (j) {
+        const a = j * 72 + i,
+          b = j * 72 + ((i + 1) % 72)
+        ix.push(a - 72, b - 72, a, a, b - 72, b)
+      }
+    }
+  }
+  const geo = new BufferGeometry()
+  geo.setAttribute('position', new BufferAttribute(new Float32Array(p), 3))
+  geo.setAttribute('color', new BufferAttribute(new Float32Array(c), 4))
+  geo.setIndex(ix)
+  return geo
+}
 export class Signs {
   private shapes = new Map<string, BufferGeometry>()
   private pool: Mesh<BufferGeometry, MeshBasicMaterial>[] = []
@@ -103,7 +142,7 @@ export class Signs {
   private shape(kind: Sign['kind']) {
     let geometry = this.shapes.get(kind)
     if (!geometry) {
-      geometry = apparition(kind === 'Dream')
+      geometry = kind === 'Neris visitor' ? vessel() : apparition(kind === 'Dream')
       this.shapes.set(kind, geometry)
     }
     return geometry
@@ -145,6 +184,10 @@ export class Signs {
       const fade = Math.min(1, (sign.until - tick) / 28)
       const y = height(at.x, at.z) + (dream ? 1.64 + (resident?.gift?.body?.lift ?? 0) : 8.85)
       mesh.position.set(at.x, y + Math.sin(phase * 2.6) * (dream ? 0.15 : 0.34), at.z)
+      if (sign.kind === 'Neris visitor') {
+        const u = (tick - sign.since) / (sign.until - sign.since)
+        mesh.position.y += 35 * Math.max(0, 1 - u * 5, 1 - (1 - u) * 5) ** 2
+      }
       mesh.rotation.set(Math.cos(phase) * (dream ? 0.21 : 0.085), phase, Math.sin(phase) * 0.08)
       mesh.scale.setScalar((0.88 + 0.12 * fade) * (1 + 0.045 * Math.sin(phase * 2)))
       mesh.material.opacity = fade * (0.88 + 0.1 * Math.cos(phase * 2.8))

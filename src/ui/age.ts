@@ -150,6 +150,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
       all = Object.values(a.polities),
       watts = all.reduce((v, o) => v + o.power, offWorldBalance(s).watts)
     return (
+      spaceSettlements(s) +
       '<div class="summary"><small>' +
       u.star +
       ' system</small><b>' +
@@ -162,7 +163,6 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
         all.reduce((v, x) => v + x.orbit, 0),
       ) +
       line('Moon', u.moon) +
-      spaceSettlements(s) +
       (u.site
         ? line('Polar basin', u.site.latitude + '° N · ' + u.site.temperature + ' °C') +
           line('Ice deposit', u.site.reserve + ' units') +

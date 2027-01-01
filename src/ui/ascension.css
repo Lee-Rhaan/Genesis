@@ -59,6 +59,11 @@ main.launch {
   background: linear-gradient(114deg, #533577ba, #222340d6);
   border-color: #c5a3fc66;
 }
+.sheet .glyph svg {
+  width: 48%;
+  height: 48%;
+  stroke-width: 1.45;
+}
 .launchgrid .arcane svg {
   color: var(--violet);
 }
@@ -80,6 +85,14 @@ aside[data-full] {
 }
 .group button {
   border-radius: 14px;
+}
+.triggers button {
+  font-size: 13px;
+  padding: 0 10px;
+  gap: 5px;
+}
+.pilotbar button:last-child {
+  color: var(--mint);
 }
 .group button[data-do="creator"] {
   color: var(--gold);
@@ -108,6 +121,14 @@ body:has(aside:not([hidden])) #story {
   gap: 5px;
   scrollbar-width: none;
   margin: 6px 0 10px;
+}
+#panel .commit button {
+  width: auto;
+  justify-content: center;
+  min-width: 112px;
+}
+#panel .sheet button {
+  justify-content: center;
 }
 #panel .strips button {
   display: flex;
@@ -370,11 +391,6 @@ body:has(#panel:is([data-page="edit"], [data-page="lab"]):not([hidden])) :is(#hu
   border-top: 1px solid var(--edge);
   padding-top: 5px;
 }
-#panel .commit button {
-  width: auto;
-  justify-content: center;
-  min-width: 112px;
-}
 #panel .commit .check {
   font-size: 0.94em;
   border: 0;
@@ -405,11 +421,6 @@ body:has(#panel:is([data-page="edit"], [data-page="lab"]):not([hidden])) :is(#hu
   top: -12%;
   border-color: #fff2c47d;
 }
-.sheet .glyph svg {
-  width: 48%;
-  height: 48%;
-  stroke-width: 1.45;
-}
 .sheet small {
   color: var(--gold);
 }
@@ -418,9 +429,6 @@ body:has(#panel:is([data-page="edit"], [data-page="lab"]):not([hidden])) :is(#hu
 }
 .sheet .row {
   width: 100%;
-}
-#panel .sheet button {
-  justify-content: center;
 }
 .storygrid {
   display: grid;
@@ -471,17 +479,9 @@ body:has(#panel:is([data-page="edit"], [data-page="lab"]):not([hidden])) :is(#hu
   top: var(--top);
   left: var(--left);
 }
-.pilotbar button:last-child {
-  color: var(--mint);
-}
 .triggers {
   right: var(--right);
   bottom: var(--bottom);
-}
-.triggers button {
-  font-size: 13px;
-  padding: 0 10px;
-  gap: 5px;
 }
 #stick {
   left: calc(var(--left) + 18px);

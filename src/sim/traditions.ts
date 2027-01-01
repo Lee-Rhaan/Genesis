@@ -160,7 +160,7 @@ export interface Ceremony extends Site {
 export interface Sign extends Site {
   actor: number
   until: number
-  kind: 'Dream' | 'Sky sign'
+  kind: 'Dream' | 'Sky sign' | 'Neris visitor'
 }
 export interface Myth {
   signs: Sign[]

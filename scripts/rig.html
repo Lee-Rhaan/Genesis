@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Genesis · Subject framing test</title>
+<style>*{margin:0}canvas{display:block;width:100vw;height:100dvh}</style>
+<canvas></canvas>
+<script type="module">
+// Development camera only. Production world model, drawing, materials and animation.
+import {World} from '../src/sim/world'
+import {initial, begin, configOf} from '../src/sim/scenario'
+import {lifeScene} from '../src/sim/lives'
+import {mythPose} from '../src/sim/traditions'
+import {intervene} from '../src/sim/miracles'
+import {scenes} from '../src/presentation/activity'
+import {readAgent} from '../src/sim/minds'
+import {View,renderer} from '../src/view/scene'
+import {defaults} from '../src/view/quality'
+const d=initial(11)
+const q={...defaults,shadowSize:1024,shadows:false,vegetation:.72,range:.84}
+const v=new View(renderer(document.querySelector('canvas'),false),new World(d.seed,undefined,undefined,configOf(d)).s)
+v.prepareEnvironment()
+v.prepareCreatures()
+v.resize(q)
+let w
+let previous=-1,source=0
+window.start=(state)=>{
+  if(typeof state==='number'){
+    const d=initial(state)
+    w=new World(d.seed,undefined,undefined,configOf(d))
+    begin(w,d)
+  }else w=new World(state.seed,state)
+  previous=-1
+  source+=17
+}
+window.capture=(key,n,i)=>{
+  const {s}=w
+  function look(who,d,e=0,tilt=.16,yaw=-.36,light=14){
+    const l=v.lens
+    l.stop()
+    l.focus(who,d,tilt,yaw)
+    l.elevation=e
+    const t=s.tick/10+source
+    if(previous<0)v.motion=t
+    const dt=previous<0 ? .1 : t-previous
+    v.draw(s,q,dt,t,1,false,light,true)
+    previous=t
+    const gpu=v.gpu.info.render
+    return {data:v.gpu.domElement.toDataURL('image/jpeg',.962),tick:s.tick,people:v.towns.people,triangles:gpu.triangles,calls:gpu.calls}
+  }
+  const m=s.age.realm.myth
+  if(key==='engage'||key==='duel'){
+    if(key==='duel')w.step()
+    const battle=scenes(s).find(x=>x.kind==='Conflict'&&x.detail.startsWith('Engagement'))
+    if(!battle)throw Error('No active engagement')
+    // The east side of this front backs onto a granary. Look across the ranks from the west.
+    return look(battle,7.3,.08,.34,-1.49,15)
+  }
+  if(key==='encounter'){
+    for(let j=0;j<200;j++)w.step()
+    const craft=scenes(s).find(x=>x.title==='Neris visitor')
+    if(!craft)throw Error('No active visitor')
+    return look(craft,14.8,5.9,.26,-.57,17.6)
+  }
+  if(key==='sequence'){key='flight';n=i}
+  if(key==='flight'||key==='giant'){
+    const c=s.age.polities[s.civic.societies[0].id].people.find(c=>c.id===s.age.realm.focus)
+    for(let i=0;i<(n?2:0);i++)w.step()
+    const a=c.gift?.body??readAgent(c,s.tick)??s.civic.societies[0]
+    if(key==='flight'&&!a.lift) throw Error('Flight not active')
+    return key==='flight'?look(a,5.4,a.lift,.018,a.yaw-.54):look(a,14.5,3.21,.13,(a.yaw??0)-.51)
+  }
+  if(key.startsWith('myth-')){
+    if(key.endsWith('Statue')||key.endsWith('Sculpting'))return look(m.monuments[0],10,2.1,.207,-.31)
+    const q=m.scenes.find(x=>key.endsWith(x.kind))
+    if(!q)throw Error('Missing activity '+key)
+    // Step the actual state up to the middle of the recorded action.
+    const target=Math.floor((q.since+q.until)/2)
+    while(s.tick<target)w.step()
+    const a=mythPose(s,q.actor)
+    if(!a)throw Error('Activity ended before the selected instant')
+    return key.endsWith('Build')?look(a,6.3,.86,.45,a.yaw+2.19):look(a,4.1,.1,.24,a.yaw-.97)
+  }
+  const g=s.civic.societies.find(x=>x.id===n)
+  if(key==='procession'||key==='eclipse'){
+    const d=s.age.polities[g.id].kin.graves[0]
+    if(key==='eclipse'&&!i)intervene(s,w.h,{op:'return',id:d.id,value:'0'})
+    if(i)for(let j=0;j<(key==='procession'?13:17);j++)w.step()
+    if(key==='eclipse')return look(d,5.1,0,.26,-.38,19.7)
+    const a=lifeScene(s,g).find(m=>m.kind==='Mourner')??d
+    return look(a,7.48,.21,.35,-.45,15)
+  }
+  const marks=lifeScene(s,g)
+  const a=marks.find(x=>x.kind!=='Child')??marks[0]
+  if(key==='parenting'){
+    const child=marks.find(x=>x.kind==='Child')
+    if(!child||a.kind!=='Partner')throw Error('Missing household')
+    const site=s.age.polities[g.id].kin.ceremony.site
+    // Face the child from the open side of the home, clear of the workshop to the west.
+    return look({x:site.x,z:(site.z+child.z)/2},3.68,-.12,.24,.155)
+  }
+  const couple=a.kind==='Partner'
+  if(couple)return look(s.age.polities[g.id].kin.ceremony.site,4.42,.026,.214,-.42)
+  const magic=['spirit','undead','rising'].includes(key)
+  return look(a,magic?3.98:5.7,key==='rising'?-.362:0,.244,a.heading-.462,magic?19.13:14)
+}
+</script>
+</html>

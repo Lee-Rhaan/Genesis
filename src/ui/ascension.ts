@@ -65,54 +65,78 @@ export function lifePanel(s: State, id: number) {
         btn('tracked', 'Favourites', 'Flag'))
   )
 }
-export function toolkit(s: State, c?: Person) {
+export function toolkit(s: State, c: Person | undefined, page: number) {
   const r = s.age.realm
+  const headbar = head('Creator toolbox') + tabs(['Gifts', 'Society', 'Divine', 'World'], 'shelf', page)
+  const subject = c ? personCard(c) : '<p>No named resident here.</p>'
+  const missing = btn('life', 'Choose someone', 'Users')
+  if (page === 3)
+    return (
+      headbar +
+      btn('laws', 'World laws', 'Orbit') +
+      btn('Intervene', 'Terrain and wildlife', 'Mountain') +
+      btn('lab', 'Experiment Lab', 'FlaskConical') +
+      btn('experiments', 'Compare timelines', 'GitBranch') +
+      btn('leapMenu', 'Travel through time', 'History') +
+      btn('journal', 'Discovery journal', 'BookOpen')
+    )
+  if (page === 1)
+    return (
+      headbar +
+      '<div class="tilegrid">' +
+      [
+        ['myth:accounts:0', 'Witnesses', 'ScanEye'],
+        ['myth:studies:0', 'Magic', 'Sparkles'],
+        ['myth:orders:0', 'Orders', 'Users'],
+        ['myth:faiths:0', 'Beliefs', 'Sun'],
+        ['myth:prayers:0', 'Prayers', 'BookOpen'],
+        ['myth:relics:0', 'Artefacts', 'Dna'],
+        ['myth:monuments:0', 'Monuments', 'Building2'],
+        ['kin', 'Memorials', 'History'],
+      ]
+        .map(([k, title, x]) => btn(k, title, x as Parameters<typeof icon>[0]))
+        .join('') +
+      '</div>'
+    )
+  if (page === 2)
+    return (
+      headbar +
+      subject +
+      (!c
+        ? missing
+        : !r.magic
+          ? btn('laws', 'Enable magic in world laws', 'Sparkles')
+          : '<div class="row">' +
+            btn('sign:' + c.id + ':sky', 'Sky sign', 'Sun') +
+            btn('sign:' + c.id + ':dream', 'Send dream', 'Sparkles') +
+            '</div>' +
+            '<div class="row">' +
+            btn('myth:accounts:0', 'Witnesses', 'ScanEye') +
+            btn('myth:prayers:0', 'Prayers', 'BookOpen') +
+            '</div>' +
+            header('Entrust an artefact') +
+            '<div class="powers">' +
+            objects.map((k, i) => btn('relic:' + c.id + ':' + i, k)).join('') +
+            '</div>')
+    )
   return (
-    head('Creator toolbox') +
-    '<div class="strips">' +
-    btn('laws', 'World laws', 'Orbit') +
-    btn('Intervene', 'Terrain & life', 'Mountain') +
-    btn('lab', 'Experiments', 'FlaskConical') +
-    '</div>' +
+    headbar +
     (c
       ? '<div class="focusbox">' +
-        personCard(c) +
+        subject +
         '<div class="row">' +
         btn('edit:' + c.id, 'Edit gifts', 'Dna') +
         btn('possess:' + c.id, 'Possess', 'Focus') +
-        btn('clone:' + c.id, 'Clone', 'Plus') +
+        btn('clone:' + c.id, 'Copy traits', 'Plus') +
         '</div></div>' +
         powers(c) +
         (c.gift?.last ? '<p>' + esc(c.gift.last) + '</p>' : '') +
         '<div class="row">' +
         btn('life:' + c.home, 'Change subject', 'Users') +
         btn('family:' + c.id + ':tree', 'Family', 'GitBranch') +
-        '</div>'
-      : '') +
-    '<div class="tilegrid">' +
-    [
-      ['myth:studies:0', 'Magic', 'Sparkles'],
-      ['myth:orders:0', 'Orders', 'Users'],
-      ['myth:faiths:0', 'Beliefs', 'Sun'],
-      ['myth:prayers:0', 'Prayers', 'BookOpen'],
-      ['myth:relics:0', 'Artefacts', 'Dna'],
-      ['myth:monuments:0', 'Monuments', 'Building2'],
-      ['kin', 'Memorials', 'History'],
-      ['experiments', 'Timelines', 'GitBranch'],
-    ]
-      .map(([k, title, x]) => btn(k, title, x as Parameters<typeof icon>[0]))
-      .join('') +
-    '</div>' +
-    (c
-      ? header('Entrust an artefact') +
-        (r.magic
-          ? '<div class="powers">' +
-            objects.map((k, i) => btn('relic:' + c.id + ':' + i, k)).join('') +
-            '</div>'
-          : btn('laws', 'Enable magic to create relics', 'Sparkles')) +
-        header('Mortality') +
+        '</div>' +
         btn('death:' + c.id, 'End this life…', 'History', 'warn')
-      : '')
+      : missing)
   )
 }
 export function laws(s: State) {
@@ -194,9 +218,11 @@ export function experiments(d: Scenario, page: number) {
           field('islands', 'Islands', d.islands, 0, 8, 1) +
           field('resources', 'Resources', d.resources, 0.5, 1.6, 0.05) +
           field('climate', 'Climate offset', d.climate, -0.25, 0.25, 0.01) +
+          field('prologue', 'Head start · years', d.prologue ?? 0, 0, 50, 1) +
           field('water', 'Water', d.water, 0.6, 1.4, 0.05) +
           checkBox('aliens', 'Outer world inhabitants', d.aliens)
-        : checkBox('magic', 'Magic', d.magic) +
+        : (d.profile ? btn('forgetProfile', 'Remove profile · ' + d.profile.name, 'X') : '') +
+          checkBox('magic', 'Magic', d.magic) +
           checkBox('spirits', 'Ancestral spirits', d.spirits) +
           checkBox('undead', 'Undead returns', d.undead) +
           field('abundance', 'Magical supply', d.abundance, 0, 3, 0.1) +

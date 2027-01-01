@@ -39,7 +39,7 @@ function diagram(b: Outpost, tick: number) {
       ')"><path d="M-5-2L-8-5V5L-5 2Z" fill="#6af0d1"/><path d="M-4-3H0L6 0L0 3H-4Z" fill="#f3efe4"/></g>'
     : ''
   return (
-    '<svg viewBox="0 0 260 94" style="display:block;width:100%;max-height:125px" role="img" aria-label="Habitat diagram · ' +
+    '<svg viewBox="0 0 260 94" style="display:block;width:100%;height:auto;max-height:112px;stroke:none;stroke-width:1" role="img" aria-label="Habitat diagram · ' +
     b.modules +
     ' modules">' +
     '<rect width="260" height="94" rx="11" fill="#0a1827"/>' +
@@ -130,10 +130,29 @@ function panel(s: State, m: Mission) {
 export function spaceSettlements(s: State) {
   const d = offWorldBalance(s),
     journeys = s.age.universe.site?.journeys ?? []
-  const occupied = journeys.filter((m) => m.base || (m.report && m.samples))
+  const weight = (m: Mission) =>
+    m.base?.flight ? 4 : m.base?.selfRule ? 3 : m.base?.people ? 2 : m.base ? 1 : 0
+  const occupied = journeys
+    .filter((m) => m.base || (m.report && m.samples))
+    .sort((a, b) => weight(b) - weight(a))
   return (
-    (occupied.length ? line('Residents · travelling', d.people + ' · ' + d.transport) : '') +
+    (occupied.length
+      ? line(s.age.universe.moon + ' · residents / transit', d.people + ' / ' + d.transport)
+      : '') +
+    (occupied[0] ? panel(s, occupied[0]) : '') +
     btn('overview', 'View in orbit', 'Globe2') +
-    occupied.map((m) => panel(s, m)).join('')
+    occupied
+      .slice(1)
+      .map(
+        (m) =>
+          '<details><summary>' +
+          esc(m.origin) +
+          ' · ' +
+          (m.base ? m.base.people + ' residents' : 'Crew requirements') +
+          '</summary>' +
+          panel(s, m) +
+          '</details>',
+      )
+      .join('')
   )
 }

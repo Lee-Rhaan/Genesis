@@ -5,7 +5,7 @@ import type { Habitat } from './grid'
 import { type Person, lookup, remember } from './age'
 import { abilities, type Ability, gift, hasGift, scaleOfPerson, talents } from './ascension'
 import { ensureKin, killPerson, promote, triggerReturn } from './lives'
-import { advanceMyth, answer, artefact, witness } from './myth'
+import { omen, advanceMyth, answer, artefact, witness } from './myth'
 import { mythPose, objects } from './traditions'
 import { readAgent } from './minds'
 import { type State, seconds } from './model'
@@ -40,7 +40,7 @@ export function milestone(s: State, c: Person, text: string) {
     if (journal.length > 96) journal.pop()
   }
 }
-export type Scope = 'person' | 'family' | 'clan' | 'world'
+export type Scope = 'person' | 'family' | 'bloodline' | 'clan' | 'world'
 export interface Profile {
   name: string
   hair: number
@@ -133,21 +133,40 @@ export function imprint(c: Person, d: Profile, personal = true) {
   }
 }
 export function targets(s: State, c: Person, scope: Scope) {
-  const family = c.life
-  return Object.values(s.age.polities)
-    .flatMap((p) => p.people)
-    .filter(
-      (x) =>
-        x === c ||
-        scope === 'world' ||
-        (scope === 'clan' && x.home === c.home) ||
-        (scope === 'family' &&
-          family &&
-          (family.partner === x.id ||
-            family.parents.includes(x.id) ||
-            family.children.includes(x.id) ||
-            x.life?.parents.some((id) => family.parents.includes(id)))),
-    )
+  // Worker snapshots replace person objects. A selection may outlive any
+  // particular snapshot, including while the editor is paused.
+  const living = Object.values(s.age.polities).flatMap((p) => p.people)
+  const selected = living.find((x) => x.id === c.id)
+  if (!selected) return []
+  const family = selected.life
+  if (scope === 'bloodline') {
+    // Only follow recorded parent edges, never shared surnames or guardians.
+    // Include archived intermediates. Children inherit at birth and cannot be
+    // overwritten by a bulk adult profile.
+    const next = new Map<number, number[]>()
+    for (const x of [...living, ...s.age.past]) {
+      for (const parent of x.life?.parents ?? []) {
+        const ids = next.get(parent) ?? []
+        ids.push(x.id)
+        next.set(parent, ids)
+      }
+    }
+    const line = new Set([c.id])
+    for (const id of line) for (const child of next.get(id) ?? []) line.add(child)
+    return living.filter((x) => line.has(x.id))
+  }
+  return living.filter(
+    (x) =>
+      x.id === selected.id ||
+      scope === 'world' ||
+      (scope === 'clan' && x.home === selected.home) ||
+      (scope === 'family' &&
+        family &&
+        (family.partner === x.id ||
+          family.parents.includes(x.id) ||
+          family.children.includes(x.id) ||
+          x.life?.parents.some((id) => family.parents.includes(id)))),
+  )
 }
 function safe(h: Habitat, s: State, p: Point, scale: number) {
   return (
@@ -234,7 +253,8 @@ export function cast(
     .sort((x, y) => (x.life?.health ?? 1) - (y.life?.health ?? 1))[0]
   const grave = p.kin?.graves.find((x) => x.stage === 'Buried')
   const personal = c.life!
-  const duration = kind === 'Flight' ? 180 : kind === 'Protective barriers' ? 720 : 140
+  let landing: Point | undefined
+  let duration = kind === 'Flight' ? 180 : kind === 'Protective barriers' ? 720 : 140
   switch (kind) {
     case 'Cloning':
       if (!clone(s, g, c)) return false
@@ -289,16 +309,30 @@ export function cast(
     case 'Gravity manipulation':
     case 'Flight':
     case 'Teleportation': {
-      const target = c.mind?.destination ?? g
+      const m = c.mind
+      const leg = m?.ops[m.step]
+      const target = m?.path.at(-1) ?? m?.destination ?? g
       const yaw = dist(target, at) > 2 ? Math.atan2(target.x - at.x, target.z - at.z) : at.yaw
-      f.origin = { x: at.x, z: at.z }
+      if (kind === 'Flight' && leg === 'travel' && m && !f.body && dist(at, target) > 2 && !manual) {
+        // The worker can still perform the destination action when this leg
+        // ends. Do not discard the plan or award the cargo on takeoff.
+        const remaining = m.lengths[m.step] - Math.max(0, s.tick - m.since)
+        if (remaining <= 60 || !h.walk(target.x, target.z)) return false
+        duration = Math.max(60, Math.min(180, 60 * Math.floor(remaining / 120)))
+        landing = { x: target.x, z: target.z }
+        m.since = s.tick
+        m.lengths[m.step] = duration
+        m.activity = 'Fly to ' + m.location
+      }
       const dest = { x: at.x + Math.sin(yaw) * 7, z: at.z + Math.cos(yaw) * 7 }
       if (kind === 'Teleportation' && !safe(h, s, dest, scaleOfPerson(c))) {
-        delete f.origin
         return false
       }
+      const pilot = f.body && !f.origin
+      const from = { x: at.x, z: at.z }
+      if (!pilot) f.origin = from
       f.body = {
-        ...(kind === 'Teleportation' ? dest : f.origin),
+        ...(kind === 'Teleportation' ? dest : from),
         lift: kind === 'Teleportation' ? 0 : kind === 'Flight' ? 4.3 : 2,
         yaw,
         moving: kind === 'Flight',
@@ -349,7 +383,18 @@ export function cast(
       personal.fear *= 0.35
       break
   }
-  f.active = { kind, start: s.tick, end: s.tick + duration, x: at.x, z: at.z }
+  if (f.origin && !['Gravity manipulation', 'Flight', 'Teleportation'].includes(kind)) {
+    delete f.body
+    delete f.origin
+  }
+  f.active = {
+    ...(landing ? { landing } : {}),
+    kind,
+    start: s.tick,
+    end: s.tick + duration,
+    x: at.x,
+    z: at.z,
+  }
   f.cooldown = s.tick + Math.floor(800 - 330 * f.control)
   f.uses++
   f.last = reason
@@ -397,6 +442,17 @@ export function advanceRealm(s: State, h: Habitat, years: number) {
       if (c.mind?.ops[c.mind.step] === 'travel' && c.mind.path.length > 3)
         offer('Flight', 0.45 + c.vision, 'Long journey to ' + c.mind.location)
       if (c.life.grief > 0.5) offer('Dream manipulation', c.life.grief, 'Finding hope after loss')
+      if (c.life.grief > 0.38 && r.spirits && p.kin?.graves.some((d) => d.stage === 'Buried'))
+        offer('Spirit communication', c.life.grief + c.vision, 'Seeking memories after a bereavement')
+      if (g.stock.food < g.adults && g.pressure > 0.24)
+        for (const ability of ['Elemental manipulation', 'Reality alteration'] as const)
+          offer(ability, g.pressure + c.empathy, 'Food stores are running low')
+      if (p.power > 0 && p.stored < 400)
+        offer('Energy projection', 0.45 + c.skill, 'Public energy reserve is low')
+      if (c.mind?.beliefs.some((v) => s.tick - v.seen > 7000))
+        offer('Exceptional memory', 0.37 + c.vision * 0.4, 'Recall earlier field visits')
+      if (c.mind?.job === 'Teach' && c.skill < 0.75)
+        offer('Enhanced intelligence', 1 - c.skill, 'Prepare for a community lesson')
       if (c.mind?.blocked) offer('Supernatural perception', 0.75, 'Rechecking blocked resources')
       if (c.life.fear > 0.65) offer('Invisibility', c.life.fear, 'Seeking safety')
       if (c.mind && c.mind.energy < 0.4)
@@ -413,6 +469,7 @@ export interface Intervention {
     | 'cast'
     | 'death'
     | 'return'
+    | 'sign'
     | 'relic'
     | 'answer'
     | 'laws'
@@ -523,6 +580,12 @@ export function intervene(s: State, h: Habitat, tx: Intervention) {
         artefact(s, g, c, tx.value as (typeof objects)[number])
       )
         result = tx.value + ' entrusted to ' + c.name
+      else if (
+        tx.op === 'sign' &&
+        (tx.value === 'Sky sign' || tx.value === 'Dream') &&
+        omen(s, g, c, tx.value)
+      )
+        result = tx.value + ' · ' + c.name
       else if (tx.op === 'possess') {
         const q = locate(s, c)
         delete gift(c).origin

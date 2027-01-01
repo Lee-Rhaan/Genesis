@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Scene, Mesh } from 'three'
+import { Scene, type Mesh } from 'three'
 import { Signs } from '../src/view/sign'
 import { World } from '../src/sim/world'
 import { dawn } from '../src/world/planet'
@@ -375,7 +375,7 @@ describe('Study and social evidence', () => {
   })
 })
 
-it('distinguishes private dreams and public sky signs, their costs and visual lifetimes', () => {
+it('distinguishes private dreams and public sky signs, their witness effects and visual lifetimes', () => {
   const { s, g, p, m, hero, student } = fixture()
   hero.life!.grief = 0.72
   hero.life!.hope = 0.32

@@ -407,6 +407,11 @@ export function think(s: State, h: Habitat, g: Society, years: number, learning 
     const ritual = s.age.realm.myth.scenes.find(
       (x) => x.until > s.tick && (x.actor === c.id || x.participant === c.id),
     )
+    if (c.gift?.active?.landing && c.gift.body) {
+      if (s.tick < c.gift.active.end) continue
+      delete c.gift.body
+      delete c.gift.origin
+    }
     const reserved = c.gift?.body
       ? 'Journey'
       : (ritual?.kind ?? ((c.life?.holdUntil ?? 0) > s.tick ? c.life?.hold : undefined))

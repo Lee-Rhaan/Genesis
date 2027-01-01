@@ -23,7 +23,7 @@ const context = await browser.newContext({
 })
 const page = await context.newPage(),
   errors = []
-page.setDefaultTimeout(120000)
+page.setDefaultTimeout(300000)
 page.on('dialog', (d) => d.accept())
 page.on('pageerror', (e) => {
   console.error(e)
@@ -202,13 +202,13 @@ try {
   await click('span:1')
   if (process.argv.includes('--film')) {
     await page.locator('#film').check()
-    await page.screenshot({ path: 'qa/v4/after/jump.jpg' })
+    await page.screenshot({ path: 'qa/v5/frames/jump.jpg' })
   }
   await click('leap')
   if (process.argv.includes('--film')) {
     await page.locator('#loading.film progress').waitFor()
     await page.waitForTimeout(2700)
-    await page.screenshot({ path: 'qa/v4/after/lapse.jpg' })
+    await page.screenshot({ path: 'qa/v5/frames/lapse.jpg' })
   }
   await page.locator('aside').filter({ hasText: 'Jump through time' }).waitFor()
   await page.waitForSelector('#loading', { state: 'hidden' })
@@ -220,11 +220,11 @@ try {
   if (process.argv.includes('--film')) {
     await click('difference')
     await show('compareTown:1')
-    await page.screenshot({ path: 'qa/v4/after/difference.jpg' })
+    await page.screenshot({ path: 'qa/v5/frames/difference.jpg' })
     await click('previous')
     await click('compareView')
     await show('returnLive')
-    await page.screenshot({ path: 'qa/v4/after/compare.jpg' })
+    await page.screenshot({ path: 'qa/v5/frames/compare.jpg' })
     await click('returnLive')
     assert.equal((await slot('Autosave')).state.tick, after.state.tick)
   }

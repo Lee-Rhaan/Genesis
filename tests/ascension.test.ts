@@ -3,6 +3,7 @@ import { World } from '../src/sim/world'
 import { dawn } from '../src/world/planet'
 import { abilities, bestow, gift, hasGift, scaleOfPerson } from '../src/sim/ascension'
 import {
+  targets,
   advanceRealm,
   intervene,
   profile,
@@ -158,3 +159,95 @@ it('a wild animal cannot cross a new building, but can escape from a plot raised
   expect(h.wildlifeStep(b, { x: b.x + 1, z: b.z })).toBe(true)
   cityMap(h, source.s)
 }, 30000)
+
+it('a working flight ends at the assigned patch and preserves the collection plan', async () => {
+  const { think, readAgent } = await import('../src/sim/minds')
+  const { s, h, g, p } = world(),
+    c = p.people[0]
+  p.people = [c]
+  s.age.realm.magic = true
+  s.tick = 60
+  think(s, h, g, 1 / 360)
+  const m = c.mind!
+  expect(m.job).toBe('Gather')
+  const dest = m.path.at(-1)!
+  const arrival = m.lengths[m.step]
+  expect(arrival).toBeGreaterThan(60)
+  bestow(c, 'Flight')
+  expect(cast(s, h, g, c, 'Flight', 'Travelling to the food patch')).toBe(true)
+  const flight = gift(c).active!
+  expect(flight.landing).toEqual(dest)
+  expect(flight.end - s.tick).toBeLessThan(arrival)
+  const site = m.site
+  while (s.tick < flight.end) {
+    s.tick += 60
+    think(s, h, g, 1 / 360)
+  }
+  expect(m.site).toBe(site)
+  expect(m.ops[m.step]).toBe('collect')
+  expect(dist(readAgent(c, s.tick)!, dest)).toBeLessThan(0.1)
+  expect(m.cargo).toBe(0)
+  expect(gift(c).body).toBeUndefined()
+}, 30000)
+it('prologue advances actual time and retains contrasting siblings without a political outcome', () => {
+  const d = initial(12)
+  d.prologue = 1
+  const w = new World(d.seed, structuredClone(source.s))
+  begin(w, d)
+  const { s } = w,
+    p = s.age.polities[1],
+    brother = actor(s, s.age.realm.focus)!
+  expect(s.tick).toBe(21600)
+  expect(p.people.filter((c) => c.life?.parents.includes(brother.life!.parents[0]))).toHaveLength(2)
+  expect(s.civic.societies.some((g) => g.plots.length > 0)).toBe(true)
+  expect(validate(structuredClone(s)).age.realm.experiment).toBe('The Rival Brothers')
+}, 60000)
+
+it('keeps a refreshed editor target and finds descendants through archived parents only', () => {
+  const { s, p, c } = world()
+  const archived = structuredClone(p.people[0])
+  archived.id = 90000
+  archived.life!.parents = [c.id]
+  s.age.past.push(archived)
+  p.people[2].life!.parents = [archived.id]
+  c.life!.partner = p.people[0].id
+  const old = structuredClone(c)
+  expect(targets(s, old, 'person')).toEqual([c])
+  expect(targets(s, old, 'bloodline').map((q) => q.id)).toEqual([c.id, p.people[2].id])
+  expect(targets(s, old, 'family').map((q) => q.id)).toContain(p.people[0].id)
+  p.people.splice(1, 1)
+  expect(targets(s, old, 'world')).toEqual([])
+})
+
+it('historical experiments preserve the census and require real circumstances', () => {
+  for (const index of [16, 17, 18, 19]) {
+    const scenario = initial(index, 7421)
+    const w = new World(scenario.seed, undefined, undefined, configOf(scenario))
+    const s = w.s,
+      g = s.civic.societies[0],
+      p = s.age.polities[g.id],
+      seat = p.seat,
+      r = s.age.realm
+    const before = population(g)
+    if (index === 18) scenario.prologue = 0
+    begin(w, scenario)
+    if (index === 16) {
+      expect(p.kin?.graves.find((q) => q.id === seat)?.stage).toBe('Restored')
+      expect(actor(s, seat)?.life?.achievements.some((x) => x.includes('Held office'))).toBe(true)
+    } else if (index === 17) {
+      expect(population(g)).toBe(1)
+      expect(g.deaths).toBe(before - 1)
+      expect(p.kin?.deaths).toBe(g.deaths)
+      expect(hasGift(p.people[0], 'Immortality')).toBe(true)
+    } else if (index === 18) {
+      expect(r.myth.faiths).toHaveLength(0)
+      expect(s.age.past).toHaveLength(0)
+    } else {
+      expect(r.myth.signs[0].kind).toBe('Neris visitor')
+      expect(r.myth.accounts.length).toBeGreaterThan(0)
+      expect(r.myth.relics[0].owner).toBe(r.focus)
+      expect(s.age.universe.inhabitants).toBeGreaterThan(0)
+    }
+    validate(JSON.parse(JSON.stringify(s)))
+  }
+}, 60000)
