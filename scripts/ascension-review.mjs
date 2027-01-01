@@ -17,6 +17,17 @@ try {
     if (!r.url().startsWith(url)) remote.push(r.url())
   })
   await page.goto(url)
+  // Make sure the preview is tappable on a cold load, even before a lazy
+  // image is decoded. Forcing eager loading first can conceal zero-size links.
+  await page.getByRole('link', { name: 'Create', exact: true }).tap()
+  const previewLink = page.locator('figure a').first()
+  const rect = await previewLink.boundingBox()
+  assert.ok(rect && rect.height >= 44 && rect.width >= 44)
+  const src = await previewLink.getAttribute('href')
+  await previewLink.tap()
+  await page.waitForURL(url + src)
+  await page.locator('img').evaluate((img) => img.decode())
+  await page.goBack()
   const record = await page.evaluate(async () => {
     const images = Array.from(document.images)
     for (const img of images) {
