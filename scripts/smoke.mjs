@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert'
 import { chromium } from 'playwright'
 import { existsSync, mkdirSync } from 'node:fs'
 import { preview } from 'vite'
+import { checkPublication } from './publication.mjs'
 
 const server = process.env.GENESIS_URL
   ? null
@@ -14,6 +15,7 @@ const b = await chromium.launch({
 })
 const errors = []
 try {
+  if (server) await checkPublication(b)
   const page = await b.newPage({
     viewport: { width: 844, height: 390 },
     hasTouch: true,
