@@ -69,6 +69,35 @@ export class Lens {
     }
     this.anchor = { x: p.x, z: p.z, d, tilt, yaw }
   }
+  // Look in from the open water. A fixed shore-facing boom can surface or
+  // clip the shelf. Select an unobstructed line of sight to the real habitat.
+  habitat(p: Point & { family: number }) {
+    this.elevation = 0
+    if (p.family % 2) {
+      this.focus(p, p.family === 1 ? 22 : 8, 0.12, 0)
+      return
+    }
+    const bottom = this.map.height(p.x, p.z)
+    const target = p.family === 4 ? bottom + 0.94 : Math.max(bottom + 0.8, -3.74)
+    let yaw = 0,
+      best = -Infinity
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8
+      let clearance = 0
+      for (let d = 1; d <= 9; d++) {
+        const floor = this.map.height(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d)
+        const gap = target + d * 0.21 - floor
+        clearance += Math.min(2, gap) - Math.max(0, 0.9 - gap) * 18
+      }
+      if (clearance > best) {
+        yaw = a
+        best = clearance
+      }
+    }
+    this.focus(p, 7.8, 0.21, yaw)
+    this.dive = true
+    this.elevation = target - Math.max(-5.4, bottom) - 1
+  }
   overview() {
     this.stop()
     if (this.map.atlas) return this.globe()
@@ -217,12 +246,13 @@ export class Lens {
       this.center.y + c.d * Math.sin(c.tilt),
       c.z + span * Math.cos(c.yaw),
     )
-    p.y = Math.max(level(p.x, p.z) + 0.52, p.y)
-    const base = this.center.y - (c.d < 14 ? 0.91 : 0)
+    const floor = this.dive ? (x: number, z: number) => this.map.height(x, z) : level
+    p.y = Math.max(floor(p.x, p.z) + 0.52, p.y)
+    const base = this.center.y - (c.d < 14 && !this.dive ? 0.91 : 0)
     if (c.d < 128)
       for (let j = 1; j <= 8; j++) {
         const u = j / 9
-        p.y = Math.max(p.y, base + (level(mix(c.x, p.x, u), mix(c.z, p.z, u)) + 0.14 - base) / u)
+        p.y = Math.max(p.y, base + (floor(mix(c.x, p.x, u), mix(c.z, p.z, u)) + 0.14 - base) / u)
       }
     if (!this.dive && c.d < 85) {
       for (const g of s.civic.societies) {

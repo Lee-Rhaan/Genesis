@@ -16,6 +16,9 @@ import { readAgent } from '../src/sim/minds'
 import { satellite } from '../src/sim/lunar'
 import { initialiseLedger } from '../src/sim/continuity'
 
+import { anchor } from '../src/sim/passage'
+import { journey } from '../src/sim/deep'
+
 const source = new World(7421, undefined, undefined, { ...classic, groups: 2, wildlife: 0 })
 
 it('pays for a lunar lander and waits for the physical trip and a powered receiver', () => {
@@ -124,4 +127,33 @@ it('imports a version 4 settlement without rewriting its only copy or inventing 
   initialiseLedger(s, g)
   p.ledger!.peak = -1
   expect(() => validate(s)).toThrow()
+})
+it('keeps absolute jump cursors on reload while fencing fresh relative jumps', () => {
+  const s = source.s
+  const job = { ...journey(s, 21600000, 'Jump through time', 'war'), visual: true }
+  const later = { ...s, tick: s.tick + 28080 }
+  expect(anchor(later, job, true)).toEqual(job)
+  expect(anchor(later, job, false)).toEqual({
+    ...job,
+    target: later.tick + 21600000,
+    before: { ...job.before, tick: later.tick },
+  })
+  const away = journey(s, 40000, 'While you were away')
+  expect(anchor(later, away, false)).toEqual(away)
+})
+
+it('frames shelf grazers below the water and above real ground at three reef sites', async () => {
+  const { dawn } = await import('../src/world/planet')
+  const w = new World(7421, undefined, undefined, dawn)
+  const lens = new Lens(w.h.map)
+  const sites = w.s.age.lines.filter((line) => line.family === 4)
+  expect(sites).toHaveLength(3)
+  for (const line of sites) {
+    lens.habitat(line)
+    lens.update(w.s, 0.1, 0, false, true)
+    const { x, y, z } = lens.camera.position
+    expect(lens.center.y).toBeCloseTo(w.h.map.height(line.x, line.z) + 0.94)
+    expect(y).toBeLessThan(0)
+    expect(y).toBeGreaterThan(w.h.map.height(x, z))
+  }
 })

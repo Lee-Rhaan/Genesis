@@ -5,7 +5,7 @@ import { readAgent } from './sim/minds'
 import { reconstruction } from './presentation/replay'
 import { claim, checkpoint, protect, returnJob, travel, compare } from './passport'
 import { journey, type Journey } from './sim/deep'
-import { type Checkpoint, resolution } from './sim/passage'
+import { anchor, type Checkpoint, resolution } from './sim/passage'
 import { YEAR } from './sim/age'
 import { markers } from './ui/markers'
 import { scenes as activities, type Scene } from './presentation/activity'
@@ -102,7 +102,7 @@ function freezeWorld() {
     post({ speed: 0, fence })
   })
 }
-async function advance(job: Journey, fork = false) {
+async function advance(job: Journey, fork = false, pending = false) {
   if (busy || benchmark) return
   if (!writable) {
     notify('A writable backup is required for advancement. Try a secure browser tab.')
@@ -124,12 +124,22 @@ async function advance(job: Journey, fork = false) {
   progress('Saving a recovery copy')
   try {
     const original = await freezeWorld()
-    if (job.kind === 'Jump through time' && job.before.tick !== original.tick)
-      job = {
-        ...journey(original, job.target - job.before.tick, job.kind, job.stop),
-        visual: job.visual,
+    job = anchor(original, job, pending)
+    let prior: State | undefined = original
+    if (pending && original.tick > job.before.tick) {
+      const key = job.kind === 'While you were away' ? 'Before catch-up' : 'Before jump'
+      const saved = (await storage('list')).find((slot) => slot.key === key)
+      prior = undefined
+      if (saved && saved.state.tick === job.before.tick && saved.state.seed === original.seed) {
+        try {
+          prior = validate(saved.state)
+        } catch {
+          notify('The earlier view could not be restored')
+        }
       }
+    }
     if (original.tick >= job.target) {
+      $('loading').classList.remove('film')
       await persist('Autosave', original, checkpoint(original, q, speed), true)
       await start(original.seed, original)
       return
@@ -142,7 +152,7 @@ async function advance(job: Journey, fork = false) {
     }
     const result = await travel(original, job, q, speed, $('stage'), fork, preview)
     $('loading').classList.remove('film')
-    if (!result.cancelled) summary = compare(result.state, job, result.elapsed)
+    if (!result.cancelled) summary = compare(result.state, job, result.elapsed, original.tick)
     await persist('Autosave', result.state, checkpoint(result.state, q, speed), true)
     await start(result.state.seed, result.state)
     if (!result.cancelled && job.kind !== 'While you were away') {
@@ -153,17 +163,16 @@ async function advance(job: Journey, fork = false) {
         .sort((a, b) => population(b) - population(a))
         .slice(0, 3)
       summary =
-        btn('compareView', 'Compare this view', 'ScanEye') +
+        (prior ? btn('compareView', 'Compare this view', 'ScanEye') : '') +
         btn('archive', 'Battle archive', 'History') +
         summary +
         largest
           .map((g) => btn('society:' + g.id, g.name + ' · ' + g.plots.length + ' plots', 'Building2'))
           .join('')
-      beforeJump = original
     }
     if (!result.cancelled) {
-      beforeJump = original
-      summary = btn('difference', 'What changed?', 'GitBranch', 'primary') + summary
+      beforeJump = prior
+      if (prior) summary = btn('difference', 'What changed?', 'GitBranch', 'primary') + summary
       open('passage')
     } else notify('Advancement cancelled')
   } catch (e) {
@@ -177,7 +186,7 @@ async function advance(job: Journey, fork = false) {
 }
 async function recover(c: Checkpoint) {
   const task = returnJob(snap.state, c)
-  if (task) await advance(task)
+  if (task) await advance(task, false, !!c.pending)
   else {
     post({ speed })
     backgroundSave()
@@ -801,9 +810,7 @@ async function action(key: string) {
       }
       view.item = life.id
       l.stop()
-      l.focus(life, life.family === 1 ? 22 : 8, 0.12, 0)
-      l.dive = life.family % 2 === 0
-      if (life.family === 4) l.elevation = Math.min(0, life.depth + 4.95)
+      l.habitat(life)
       view.layer = 0
       open('')
       break

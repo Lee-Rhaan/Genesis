@@ -107,157 +107,180 @@ try {
     }, action)
     await shot(k)
   }
-  if (!process.env.EXTRAS) await shot('home')
+  if (!process.env.EXTRAS && !process.env.REEF) await shot('home')
   await p.evaluate(async () => {
     await qa.action('enter')
     await qa.action('pause')
   })
-  await p.waitForTimeout(300)
-  await p.evaluate(async () => {
-    const { World } = await import('/Genesis/src/sim/world.ts')
-    window.m = await import('/Genesis/src/sim/minds.ts')
-    window.w = new World(7421, undefined, undefined, qa.s.config)
-    window.forward = (n) => {
-      for (let j = 0; j < n; j++) w.step()
-      Object.assign(qa.s, w.s)
-    }
-    forward(760)
-    qa.view.lens.overview()
-    qa.draw(15)
-  })
-  await shot('orbit')
-  await focus('early', 1, 37)
-  await panel('agent', 'person:1')
-  if (process.env.MOTION) {
-    mkdirSync('qa/v4/sequence', { recursive: true })
-    await p.evaluate(async () => {
-      const c =
-        Object.values(w.s.age.polities)
-          .flatMap((p) => p.people)
-          .find((c) => m.readAgent(c, w.s.tick)?.moving && c.mind.job === 'Build') ??
-        w.s.age.polities[1].people[0]
-      await qa.action('followPerson:' + c.id)
-      window.subject = c
-    })
-    for (let frame = 0; frame < 45; frame++) {
-      const [jpg, id, activity] = await p.evaluate((i) => {
-        w.step()
-        qa.view.draw(w.s, qa.q, 0.1, 8 + i / 10, 1, false, 15, i === 0)
-        return [
-          document.querySelector('canvas').toDataURL('image/jpeg', 0.93),
-          subject.id,
-          subject.mind.activity,
-        ]
-      }, frame)
-      writeFileSync('qa/v4/sequence/' + frame + '.jpg', Buffer.from(jpg.split(',')[1], 'base64'))
-      if (frame % 5 === 0) console.log('Captured', frame, id, activity)
-    }
-    await p.evaluate(() => Object.assign(qa.s, w.s))
-  }
-  await panel('watch', 'followPerson:2')
-  await panel('agent3', 'person:3')
-  await panel('council', 'agenda:1')
-  await panel('ui', 'society:1')
-  await panel('find', 'find')
-  await p.locator('#query').fill('farmer')
-  await shot('search')
-  await p.evaluate(async () => {
-    qa.open('')
-    forward(3960)
-    window.agent = Object.values(qa.s.age.polities)
-      .flatMap((p) => p.people)
-      .sort((a, b) => (b.mind?.attempts ?? 0) - (a.mind?.attempts ?? 0))[0]
-    await qa.action('person:' + agent.id)
-    qa.draw(15)
-  })
-  await shot('plan')
-  await panel('learn', 'beliefs:' + (await p.evaluate(() => agent.id)))
-  await p.evaluate(async () => {
-    qa.open('')
-    await qa.action('hide')
-  })
-  await focus('camp', 1, 40)
-  if (process.env.BASELINE) await load(process.env.BASELINE)
-  else await load('s7421-1001')
-
-  await focus('newCity', 1, 64)
-  await focus('newCity2', 1, 98, 15, 0.44, -0.41)
-  await focus('newCity3', 1, 86, 21, 0.49, -0.41)
-  await focus('newCity4', 1, 42, 9, 0.22, 1.91)
-  if (!process.env.MOTION) {
-    await p.evaluate(async () => {
-      await qa.action('hide')
-      qa.open('')
-    })
+  if (process.env.REEF) {
     await load('s7421-1001')
-    for (const y of [5, 13, 50, 1001]) {
-      await load('s7421-' + y)
-      await focus('progress' + y, 1, 69, 15, 0.68, -0.32)
-    }
-    await focus('skyline', 1, 103, 16, 0.48, 0.27)
-    await focus('lights', 1, 106, 21, 0.47, 0.27)
-    await panel('ledger', 'legacy:1')
     const decline = await p.evaluate(
       () =>
         Object.values(qa.s.age.polities).flatMap((p) =>
-          p.ledger.entries.filter((e) => e.kind === 'decline').map((e) => 'cause:' + p.id + ':' + e.id),
+          p.ledger.entries
+            .filter((e) => e.kind === 'decline' && e.title.includes('damaged'))
+            .map((e) => 'cause:' + p.id + ':' + e.id),
         )[0],
     )
     if (decline) await panel('decline', decline)
-    await panel('prototype', 'prototypes:1')
-    await panel('space', 'cosmos')
-    await panel('reef', 'habitat:13')
-    await panel('lineage', 'line:13')
-    await load('s7421-13')
+    for (const id of [13, 14, 15]) {
+      await panel(id === 13 ? 'reef' : 'reef' + id, 'habitat:' + id)
+      const view = await p.evaluate(() => [qa.view.lens.camera.position.y, qa.view.oceanLife.picks.size])
+      console.log('dive', id, view)
+      if (view[0] >= 0 || !view[1]) throw Error('Missed submerged habitat')
+      if (id === 13) await panel('lineage', 'line:13')
+    }
+    process.exitCode = 0
+  } else {
+    await p.waitForTimeout(300)
     await p.evaluate(async () => {
-      const g = group()
-      look(g, 46)
-      await qa.action('interest:People')
+      const { World } = await import('/Genesis/src/sim/world.ts')
+      window.m = await import('/Genesis/src/sim/minds.ts')
+      window.w = new World(7421, undefined, undefined, qa.s.config)
+      window.forward = (n) => {
+        for (let j = 0; j < n; j++) w.step()
+        Object.assign(qa.s, w.s)
+      }
+      forward(760)
+      qa.view.lens.overview()
       qa.draw(15)
     })
-    await shot('film')
-    await p.evaluate(() => {
-      qa.view.lens.nextCut = 0
+    await shot('orbit')
+    await focus('early', 1, 37)
+    await panel('agent', 'person:1')
+    if (process.env.MOTION) {
+      mkdirSync('qa/v4/sequence', { recursive: true })
+      await p.evaluate(async () => {
+        const c =
+          Object.values(w.s.age.polities)
+            .flatMap((p) => p.people)
+            .find((c) => m.readAgent(c, w.s.tick)?.moving && c.mind.job === 'Build') ??
+          w.s.age.polities[1].people[0]
+        await qa.action('followPerson:' + c.id)
+        window.subject = c
+      })
+      for (let frame = 0; frame < 45; frame++) {
+        const [jpg, id, activity] = await p.evaluate((i) => {
+          w.step()
+          qa.view.draw(w.s, qa.q, 0.1, 8 + i / 10, 1, false, 15, i === 0)
+          return [
+            document.querySelector('canvas').toDataURL('image/jpeg', 0.93),
+            subject.id,
+            subject.mind.activity,
+          ]
+        }, frame)
+        writeFileSync('qa/v4/sequence/' + frame + '.jpg', Buffer.from(jpg.split(',')[1], 'base64'))
+        if (frame % 5 === 0) console.log('Captured', frame, id, activity)
+      }
+      await p.evaluate(() => Object.assign(qa.s, w.s))
+    }
+    await panel('watch', 'followPerson:2')
+    await panel('agent3', 'person:3')
+    await panel('council', 'agenda:1')
+    await panel('ui', 'society:1')
+    await panel('find', 'find')
+    await p.locator('#query').fill('farmer')
+    await shot('search')
+    await p.evaluate(async () => {
+      qa.open('')
+      forward(3960)
+      window.agent = Object.values(qa.s.age.polities)
+        .flatMap((p) => p.people)
+        .sort((a, b) => (b.mind?.attempts ?? 0) - (a.mind?.attempts ?? 0))[0]
+      await qa.action('person:' + agent.id)
       qa.draw(15)
     })
-    await shot('film2')
-    await panel('politics', 'cabinet:1')
-    for (const [file, kind] of [
-      ['engage', 'Conflict'],
-      ['ship', 'Freight'],
-      ['air7421', 'Freight'],
-      ['rail', 'Freight'],
-      ['surveyor', 'Launch'],
-      ['temple', 'Construction'],
-    ]) {
-      if (!existsSync('qa/two/' + file + '.json')) continue
-      await load(file)
-      const result = await p.evaluate(
-        ([file, kind]) => {
-          const list = run.scenes(qa.s)
-          const a =
-            list.find(
-              (a) =>
-                a.kind === kind &&
-                a.title.includes(
-                  {
-                    ship: 'Ship',
-                    air7421: 'Aircraft',
-                    rail: 'Train',
-                    temple: 'Temple',
-                    surveyor: 'lander',
-                  }[file] ?? '',
-                ),
-            ) ?? list.find((a) => a.kind === kind)
-          if (!a) return
-          look(a, a.distance, 15, kind === 'Launch' ? 0.19 : 0.54, 0.6, a.lift)
-          return a.title + ' / ' + a.detail
-        },
-        [file, kind],
+    await shot('plan')
+    await panel('learn', 'beliefs:' + (await p.evaluate(() => agent.id)))
+    await p.evaluate(async () => {
+      qa.open('')
+      await qa.action('hide')
+    })
+    await focus('camp', 1, 40)
+    if (process.env.BASELINE) await load(process.env.BASELINE)
+    else await load('s7421-1001')
+
+    await focus('newCity', 1, 64)
+    await focus('newCity2', 1, 98, 15, 0.44, -0.41)
+    await focus('newCity3', 1, 86, 21, 0.49, -0.41)
+    await focus('newCity4', 1, 42, 9, 0.22, 1.91)
+    if (!process.env.MOTION) {
+      await p.evaluate(async () => {
+        await qa.action('hide')
+        qa.open('')
+      })
+      await load('s7421-1001')
+      for (const y of [5, 13, 50, 1001]) {
+        await load('s7421-' + y)
+        await focus('progress' + y, 1, 69, 15, 0.68, -0.32)
+      }
+      await focus('skyline', 1, 103, 16, 0.48, 0.27)
+      await focus('lights', 1, 106, 21, 0.47, 0.27)
+      await panel('ledger', 'legacy:1')
+      const decline = await p.evaluate(
+        () =>
+          Object.values(qa.s.age.polities).flatMap((p) =>
+            p.ledger.entries
+              .filter((e) => e.kind === 'decline' && e.title.includes('damaged'))
+              .map((e) => 'cause:' + p.id + ':' + e.id),
+          )[0],
       )
-      if (result) {
-        console.log(file, result)
-        await shot(file)
+      if (decline) await panel('decline', decline)
+      await panel('prototype', 'prototypes:1')
+      await panel('space', 'cosmos')
+      await panel('reef', 'habitat:13')
+      await panel('lineage', 'line:13')
+      await load('s7421-13')
+      await p.evaluate(async () => {
+        const g = group()
+        look(g, 46)
+        await qa.action('interest:People')
+        qa.draw(15)
+      })
+      await shot('film')
+      await p.evaluate(() => {
+        qa.view.lens.nextCut = 0
+        qa.draw(15)
+      })
+      await shot('film2')
+      await panel('politics', 'cabinet:1')
+      for (const [file, kind] of [
+        ['engage', 'Conflict'],
+        ['ship', 'Freight'],
+        ['air7421', 'Freight'],
+        ['rail', 'Freight'],
+        ['surveyor', 'Launch'],
+        ['temple', 'Construction'],
+      ]) {
+        if (!existsSync('qa/two/' + file + '.json')) continue
+        await load(file)
+        const result = await p.evaluate(
+          ([file, kind]) => {
+            const list = run.scenes(qa.s)
+            const a =
+              list.find(
+                (a) =>
+                  a.kind === kind &&
+                  a.title.includes(
+                    {
+                      ship: 'Ship',
+                      air7421: 'Aircraft',
+                      rail: 'Train',
+                      temple: 'Temple',
+                      surveyor: 'lander',
+                    }[file] ?? '',
+                  ),
+              ) ?? list.find((a) => a.kind === kind)
+            if (!a) return
+            look(a, a.distance, 15, kind === 'Launch' ? 0.19 : 0.54, 0.6, a.lift)
+            return a.title + ' / ' + a.detail
+          },
+          [file, kind],
+        )
+        if (result) {
+          console.log(file, result)
+          await shot(file)
+        }
       }
     }
   }

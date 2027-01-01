@@ -186,12 +186,14 @@ export function audit(s: State, g: Society) {
     )
   }
   if (n < l.census * 0.78 && l.census >= 8) {
+    // A same-tick truce or damaged structure is not evidence of the
+    // cause of a cumulative demographic drop. Keep only measured factors.
     const loss = l.entries.find(
-      (e) => ['split', 'conflict', 'decline'].includes(e.kind) && e.tick === s.tick,
+      (e) => (e.kind === 'split' || e.title.startsWith('Cohort contraction')) && e.tick === s.tick,
     )
-    const context =
-      loss?.title ??
-      'Water ' +
+    const context = loss
+      ? 'Same interval · ' + loss.title + ' · ' + loss.reason
+      : 'At census · water ' +
         Math.round(g.water * 100) +
         '% · food reserves ' +
         g.stock.food.toFixed(1) +

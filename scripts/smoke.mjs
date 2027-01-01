@@ -76,7 +76,7 @@ try {
     false,
   )
   if (process.env.GENESIS_URL) {
-    mkdirSync('qa/v3', { recursive: true })
+    mkdirSync('qa/v4', { recursive: true })
     await page.screenshot({ path: 'qa/v4/published.jpg' })
   }
   assert(await page.evaluate(() => !!document.querySelector('canvas').getContext('webgl2')))

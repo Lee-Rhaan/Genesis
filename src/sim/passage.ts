@@ -1,5 +1,16 @@
 import { YEAR } from './age'
-import type { Journey } from './deep'
+import { journey, type Journey } from './deep'
+import type { State } from './model'
+
+// Only a fresh relative request can move with queued simulation ticks.
+// A durable cursor and an elapsed-wall-time request already have an absolute deadline.
+export function anchor(s: State, request: Journey, pending: boolean): Journey {
+  if (pending || request.kind !== 'Jump through time' || request.before.tick === s.tick) return request
+  return {
+    ...journey(s, request.target - request.before.tick, request.kind, request.stop),
+    visual: request.visual,
+  }
+}
 
 export interface Checkpoint {
   wall: number

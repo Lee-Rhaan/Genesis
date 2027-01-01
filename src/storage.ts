@@ -14,6 +14,18 @@ import { costs, crafts, goods, type Plot } from './sim/society'
 import { activities, species, traits, type State } from './sim/model'
 import { Habitat } from './sim/grid'
 import { Island } from './world/island'
+// The validator only reads geography. Reuse the last survey when comparing or
+// importing related branches, without keeping a second permanent world alive.
+let survey: { key: string; ref: WeakRef<Habitat> } | undefined
+function geography(seed: number, config: State['config']) {
+  const key = JSON.stringify([seed, config])
+  const cached = survey?.key === key && survey.ref.deref()
+  if (cached) return cached
+  const terrain = new Habitat(new Island(seed, { ...config }))
+  if (typeof WeakRef === 'function') survey = { key, ref: new WeakRef(terrain) }
+  return terrain
+}
+
 export function validate(data: unknown): State {
   const raw = data as State
   const v = Number(raw?.version)
@@ -59,7 +71,7 @@ export function validate(data: unknown): State {
       number(s.weatherUntil, 0, 1e14) &&
       number(s.lastMigration, 0, 1e14),
   )
-  const h = new Habitat(new Island(s.seed, cfg))
+  const h = geography(s.seed, cfg)
   require(
     Array.isArray(s.food) &&
       s.food.length === h.capacity.length &&

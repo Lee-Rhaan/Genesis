@@ -249,3 +249,14 @@ it('funds a connected street only after ordinary sites run out and both budgets 
   expect(l.entries[0].title).toContain('infill')
   expect(l.entries[0].event).toBe(s.events[0].id)
 }, 30000)
+
+it('distinguishes loss observations from unrelated events in the same block', () => {
+  const s = copy(),
+    g = s.civic.societies[0]
+  const l = ledger(s, g)
+  l.census = 80
+  note(s, g, 'conflict', 'Truce with a neighbour', 'Terms signed', 'Trade resumed')
+  audit(s, g)
+  expect(l.entries[0].reason).toContain('At census')
+  expect(l.entries[0].reason).not.toContain('Truce')
+})

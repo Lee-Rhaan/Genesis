@@ -69,7 +69,7 @@ export function returnJob(s: State, clock: Checkpoint) {
     return
   return journey(s, missing, 'While you were away')
 }
-export function compare(s: State, job: Journey, ms: number) {
+export function compare(s: State, job: Journey, ms: number, start = job.before.tick) {
   const before = job.before,
     after = digest(s)
   const keys = [
@@ -104,7 +104,7 @@ export function compare(s: State, job: Journey, ms: number) {
     '</b>' +
     ((after.tick - before.tick) / 1800).toFixed(2) +
     ' days · ' +
-    (((after.tick - before.tick) * 100) / Math.max(1, ms)).toFixed(1) +
+    (((after.tick - start) * 100) / Math.max(1, ms)).toFixed(1) +
     '× effective</div>' +
     '<p>' +
     resolution(job.target - before.tick) +

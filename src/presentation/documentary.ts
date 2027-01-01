@@ -97,9 +97,7 @@ export class Documentary {
       l.globe(s.civic.societies.find((g) => s.age.polities[g.id]?.orbit) ?? l.map.lake)
       l.caption = Object.values(s.age.polities).reduce((n, p) => n + p.orbit, 0) + ' orbital relays'
     } else if (life && (theme === 'Oceans' || (pauseForLife && l.shot % 12 === 4))) {
-      l.focus(life, 8, 0.09, 0.3)
-      l.dive = true
-      if (life.family === 4) l.elevation = Math.min(0, life.depth + 4.95)
+      l.habitat(life)
       l.caption = life.name + ' · ' + life.count + ' in regional population'
     } else if (
       a &&
