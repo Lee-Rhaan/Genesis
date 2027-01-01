@@ -278,7 +278,7 @@ export function villages(scene: Scene, map: Island) {
     }
     for (const link of s.civic.links) {
       if (link.trades || layer === 14) {
-        let previous: Point = s.civic.societies[link.a - 1]
+        let previous: Point = s.civic.societies.find(v=>v.id===link.a)!
         for (const q of link.path) {
           path(previous, q, layer === 14 ? 2 : 0.79)
           previous = q

@@ -11,6 +11,9 @@ export function record(
   ids: number[] = [],
   severity: Entry['severity'] = 'info',
 ) {
+  if (category === 'climate' && s.events.some((e) => e.text === text && seconds(s) - e.time < 2160))
+    return
+  if (category === 'life' && text.endsWith(' died') && severity === 'info' && s.deaths > 1) return
   s.events.unshift({
     id: ++s.serial,
     time: seconds(s),
@@ -26,7 +29,7 @@ export function record(
   if (s.events.length > 256) {
     const i = s.events.findLastIndex(
       (e) =>
-        e.severity === 'info' &&
+        (e.severity === 'info' || e.category === 'climate') &&
         !e.groups &&
         e.category !== 'intervention' &&
         !e.text.startsWith('First'),

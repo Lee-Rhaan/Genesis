@@ -160,7 +160,7 @@ export class Lens {
       return
     }
     if (this.watched) {
-      const g = s.civic.societies[this.watched - 1]
+      const g = s.civic.societies.find(v=>v.id===this.watched)
       if (g) {
         this.anchor.x = g.x
         this.anchor.z = g.z

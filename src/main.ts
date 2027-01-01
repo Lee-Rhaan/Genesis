@@ -377,7 +377,7 @@ async function action(key: string) {
     case 'territory':
     case 'visit':
     case 'followGroup': {
-      const g = s.civic.societies[id - 1]
+      const g = s.civic.societies.find(v=>v.id===id)
       if (!g) break
       view.subject = id
       if (cmd === 'watch') {
@@ -796,7 +796,7 @@ function frame(now: number) {
         snap.state.events.some(
           (e) =>
             e.id > seen &&
-            (importance(e) >= 2 || e.groups?.some((id) => snap.state.civic.societies[id - 1].tracked)),
+            (importance(e) >= 2 || e.groups?.some((id) => snap.state.civic.societies.find(v=>v.id===id)?.tracked)),
         )
       )
         overlay.querySelector('[data-do=intelligence]')?.classList.add('ping')

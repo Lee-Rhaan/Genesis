@@ -62,7 +62,7 @@ self.onmessage = ({ data: c }: MessageEvent<Command>) => {
     last = performance.now()
   }
   if (c.watch) {
-    const g = world.s.civic.societies[c.watch - 1]
+    const g = world.s.civic.societies.find((g) => g.id === c.watch)
     if (g) g.tracked = !g.tracked
   }
   if (c.track) {

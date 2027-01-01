@@ -65,6 +65,7 @@ export function menuContents(
                       stamp(seconds(slot.state)),
                     'Globe2',
                   ) +
+                  tool('original:'+i,'Export this version','Download')+
                   tool('delete:' + i, 'Delete save', 'Trash2') +
                   '</div>',
               )
@@ -80,7 +81,7 @@ export function menuContents(
     case 'society':
     case 'settlement':
     case 'chronicle': {
-      const g = s.civic.societies[view.subject - 1]
+      const g = s.civic.societies.find(v=>v.id===view.subject)
       if (!g) break
       title = g.name
       body =

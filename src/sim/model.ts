@@ -95,6 +95,14 @@ export interface Entry extends Point {
     | 'discovery'
     | 'economy'
     | 'extinction'
+    | 'leadership'
+    | 'conflict'
+    | 'culture'
+    | 'space'
+    | 'exploration'
+    | 'evolution'
+    | 'rules'
+    | 'technology'
   groups?: number[]
   severity: 'info' | 'warning' | 'critical'
   ids: number[]
@@ -114,7 +122,8 @@ export interface Remains {
   cause: string
 }
 export interface State {
-  version: 2
+  version: 3
+  age: import('./age').Age
   config: Config
   civic: Community
   seed: number

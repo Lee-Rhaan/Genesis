@@ -1,3 +1,5 @@
+import { seedLife, evolve } from './biosphere'
+import { eraState } from './age'
 import { classic, type Config } from '../world/planet'
 import { community, weather } from './regions'
 import { found } from './settlements'
@@ -40,7 +42,8 @@ export class World {
     this.total = this.h.capacity.reduce((a, b) => a + b, 0)
     this.r = new Random(saved?.rng ?? seed + 47)
     this.s = saved ?? {
-      version: 2,
+      version: 3,
+      age: eraState(seed),
       config,
       civic: community(seed, config.planet ? 3 : 1),
       seed,
@@ -66,6 +69,7 @@ export class World {
       herd: { x: 34, z: 90 },
       lastMigration: 0,
     }
+    if (!saved) seedLife(this.s, this.h)
     if (saved) {
       for (const a of saved.animals) this.ids.set(a.id, a)
       return
@@ -156,8 +160,8 @@ export class World {
       father.children++
       mother.ready = (kind === 'Ridgehorn' ? 128 : 282) * mother.genes.maturity
       father.ready = 30
-      mother.energy -= 0.23
-      mother.hunger += 0.19
+      mother.energy = clamp(mother.energy - 0.23)
+      mother.hunger = clamp(mother.hunger + 0.19)
       s.births++
       if (s.births === 1 || generation > s.generation) {
         record(
@@ -261,6 +265,11 @@ export class World {
     if (seconds(s) >= s.weatherUntil) this.weather(r.next(), r.range(65, 145))
     if (s.tick % 60 === 0) {
       if (s.config.planet || s.config.groups) weather(s, h)
+      if (s.tick % 600 === 0) {
+        const stream = new Random(s.age.rng)
+        evolve(s, stream, 1 / 36)
+        s.age.rng = stream.state
+      }
       if (s.civic.societies.length) {
         const start = performance.now()
         civilStep(s, h)

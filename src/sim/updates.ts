@@ -27,7 +27,7 @@ export class Publisher {
   }
   pack(force = false) {
     const s = this.world.s
-    const { food, events, samples, civic, dead, ...hot } = s
+    const { food, events, samples, civic, age, dead, ...hot } = s
     const initial = this.last < 0
     const advance = (period: number) => Math.floor(s.tick / period) !== Math.floor(this.last / period)
     const frame: Omit<Packet, keyof Metrics> = { state: hot }
@@ -44,7 +44,10 @@ export class Publisher {
     }
     if (initial || this.serial !== s.serial) frame.state.events = events
     if (advance(150)) frame.state.samples = samples
-    if (force || advance(60)) frame.state.civic = civic
+    if (force || advance(60)) {
+      frame.state.civic = civic
+      frame.state.age = age
+    }
     this.last = s.tick
     this.serial = s.serial
     this.deaths = s.deaths

@@ -119,7 +119,7 @@ function plot(values: number[], color: string) {
 export function journal(s: State, g?: Society) {
   const c = s.civic
   const values = c.chronicle.map((d) =>
-    g ? (d.people[g.id - 1] ?? 0) : d.people.reduce((a, b) => a + b, 0),
+    g ? (d.people[d.ids?.indexOf(g.id)??g.id - 1] ?? 0) : d.people.reduce((a, b) => a + b, 0),
   )
   const sum = (k: 'births' | 'deaths' | 'produced') =>
     g ? g[k] : c.societies.reduce((a, b) => a + b[k], 0)
@@ -144,7 +144,7 @@ export function journal(s: State, g?: Society) {
           .slice(-16)
           .reverse()
           .map((d) => {
-            const amount = (v: number[]) => (g ? (v[g.id - 1] ?? 0) : v.reduce((a, b) => a + b, 0))
+            const amount = (v: number[]) => (g ? (v[d.ids?.indexOf(g.id)??g.id - 1] ?? 0) : v.reduce((a, b) => a + b, 0))
             return line(
               'Day ' + number(d.day),
               amount(d.houses) + ' built · ' + Math.round(amount(d.production)) + ' food',
@@ -223,7 +223,7 @@ export function feed(s: State, filter: string, last = 0, group = 0) {
 }
 export function inspectSociety(s: State, g: Society) {
   const c = s.civic
-  const past = c.chronicle.at(-4)?.people[g.id - 1] ?? population(g)
+  const past = c.chronicle.at(-4)?.people[c.chronicle.at(-4)?.ids?.indexOf(g.id)??g.id - 1] ?? population(g)
   return (
     '<div class="summary">' +
     emblem(g) +
@@ -271,7 +271,7 @@ export function inspectSociety(s: State, g: Society) {
       .filter((l) => l.a === g.id || l.b === g.id)
       .map(
         (l) =>
-          groupRow(c.societies[(l.a === g.id ? l.b : l.a) - 1]) +
+          groupRow(c.societies.find(x=>x.id===(l.a===g.id?l.b:l.a))!) +
           line('Trust ' + pct(l.trust), l.trades + ' deliveries'),
       )
       .join('') || '<p>No current contacts</p>')
