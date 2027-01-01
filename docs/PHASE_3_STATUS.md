@@ -42,7 +42,7 @@ Each identifier follows the order of section 29 of the owner brief. Verified mea
 | F3 | Verified | Historical worker jump, sampled preview and comparison in Chromium. Advanced original loaded with correct powered skyline. |
 | F4 | Partial | Presentation reads worker snapshots and never drives outcomes. Motion and reconstructions are illustrative. Jump granularity changes histories. |
 | F5 | Verified | Type check, lint, tests, production Vite build and browser smoke. |
-| F6 | Release check | Check the main workflow for the merged SHA, published HTML digest and live smoke. This gate cannot be certified by a pre-merge commit. |
+| F6 | Verified | [Main publication](https://github.com/Lee-Rhaan/Genesis/actions/runs/53187634223) confirmed the compiled HTML. Live Chromium created seed 113, imported v3 Year 1001, opened Maesh at 233 people and advanced through the historical worker to Year 1002. |
 
 ## Next implementation
 
