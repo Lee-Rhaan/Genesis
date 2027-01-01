@@ -77,6 +77,23 @@ function anatomy(a: Animal, fine: boolean) {
     0,
     (_i, _j, _y, col) => col.multiplyScalar(0.91),
   )
+  if (fine) {
+    for (let j = 0; j < 13; j++) {
+      const f = j / 13,
+        z = 0.34 + f * 0.49,
+        top = y + 0.371 + f * (stag ? 0.54 : 0.13)
+      const w = 0.041 - 0.015 * f
+      s.sweep(
+        [
+          [0, top - 0.115, z, w * 1.3],
+          [0, top + 0.029, z - 0.02, w],
+          [0, top + 0.09 + 0.043 * Math.sin(j * 8.4), z - 0.064, 0.002],
+        ],
+        j % 3 ? dark : 0x5b3928,
+        5,
+      )
+    }
+  }
   // Neck ridge and throat blaze
   s.sweep(
     [
@@ -114,6 +131,8 @@ function anatomy(a: Animal, fine: boolean) {
     0,
     (_i, _j, v, col) => {
       if (v < h - 0.135) col.set(pale)
+      if (v > h + 0.172) col.lerp(new Color(pale), 0.44)
+      if (v < h - 0.07 && _i > 2 && _i < 5) col.multiplyScalar(0.81)
     },
   )
   for (const side of [-1, 1]) {

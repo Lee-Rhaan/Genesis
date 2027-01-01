@@ -25,7 +25,11 @@ await page.addInitScript(() =>
 )
 await page.goto('http://127.0.0.1:5173/Genesis/')
 await page.waitForFunction(() => window.qa)
-await page.evaluate(() => qa.freeze())
+await page.evaluate(async () => {
+  const { classic } = await import('/Genesis/src/world/planet.ts')
+  await qa.start(7421, undefined, undefined, classic)
+  qa.freeze()
+})
 const capture = async (name, cb, arg) => {
   if (cb) await page.evaluate(cb, arg)
   await page.waitForTimeout(300)

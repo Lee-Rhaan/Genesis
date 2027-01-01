@@ -4,13 +4,15 @@ import type { Animal } from './model'
 export const cell = 4
 export class Habitat {
   readonly n: number
+  readonly regions: number[] = []
   readonly capacity: number[] = []
   readonly water = new Set<number>()
   readonly pass = new Set<number>()
   readonly land: number[] = []
   readonly route: Int32Array
   readonly bank: Int32Array
-  readonly bins = new Map<number, Animal[]>()
+  readonly bins: Animal[][] = []
+  readonly used: Animal[][] = []
   readonly obstacles = new Set<number>()
   readonly dirs: number[]
   constructor(readonly map: Island) {
@@ -22,7 +24,7 @@ export class Habitat {
       const { x, z } = this.pixel(i)
       if (!this.walk(x, z)) continue
       valid[i] = 1
-      if (map.basin(x, z) < 1.75 && z < 116) {
+      if (map.inland(x, z, 1.75)) {
         this.bank[i] = i
         edge.push(i)
       }
@@ -42,12 +44,15 @@ export class Habitat {
     for (const rock of map.rocks) this.obstacles.add(this.key(rock))
     for (let i = 0; i < n * n; i++) {
       const { x, z } = this.center(i)
+      this.regions[i] = map.zone(x, z)
       const ok = this.walk(x, z)
-      this.capacity[i] = ok ? clamp(0.09 + map.wet(x, z) * 1.32 - map.slope(x, z) * 0.36, 0.05, 1) : 0
+      this.capacity[i] = ok
+        ? clamp((0.09 + map.wet(x, z) * 1.32 - map.slope(x, z) * 0.36) * map.config.resources, 0.05, 1)
+        : 0
       if (!ok) continue
       this.pass.add(i)
       if (this.capacity[i] > 0.24) this.land.push(i)
-      if (map.basin(x, z) < 4.4 && z < 115) this.water.add(i)
+      if (map.inland(x, z, 4.4, 115)) this.water.add(i)
     }
     this.route = new Int32Array(n * n).fill(-1)
     const queue = [...this.water]
@@ -65,7 +70,7 @@ export class Habitat {
     return { x: (i % this.map.n) - this.map.half, z: Math.floor(i / this.map.n) - this.map.half }
   }
   drink(p: Point) {
-    return this.map.basin(p.x, p.z) < 2.1 && p.z < 117
+    return this.map.inland(p.x, p.z, 2.1, 117)
   }
   shoreline(p: Point) {
     const n = this.map.n,
@@ -99,15 +104,17 @@ export class Habitat {
   }
   insert(a: Animal) {
     const k = this.key(a)
-    let list = this.bins.get(k)
+    let list = this.bins[k]
     if (!list) {
       list = []
-      this.bins.set(k, list)
+      this.bins[k] = list
     }
+    if (!list.length) this.used.push(list)
     list.push(a)
   }
   rebuild(animals: Animal[]) {
-    for (const list of this.bins.values()) list.length = 0
+    for (const list of this.used) list.length = 0
+    this.used.length = 0
     for (const a of animals) this.insert(a)
   }
   near(p: Point, r: number, fn: (a: Animal, d: number) => void) {
@@ -115,7 +122,7 @@ export class Habitat {
       m = Math.ceil(r / cell)
     for (let y = -m; y <= m; y++)
       for (let x = -m; x <= m; x++) {
-        const list = this.bins.get(k + y * this.n + x)
+        const list = this.bins[k + y * this.n + x]
         if (list)
           for (const a of list) {
             if (a === p || a.health <= 0) continue

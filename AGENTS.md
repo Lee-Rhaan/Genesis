@@ -1,6 +1,8 @@
 # Working on Genesis
 
-Current phase is **0, foundational engine and technical feasibility**. Read docs/PHASE_0_STATUS.md, docs/KNOWN_LIMITATIONS.md and the relevant design notes before changing systems. Do not start Phase 1 without the owner's direction.
+The owner authorised **Phase 1, The Living Planet**. Read docs/PHASE_1_STATUS.md, docs/PHASE_0_STATUS.md, docs/KNOWN_LIMITATIONS.md and the relevant design notes before changing systems. Preserve open Phase 0 issues. Do not move to another phase without owner direction.
+
+Prioritise autonomous planetary change and the history of independent civilisations. Wildlife shares land, food, freshwater and climate with communities. Keep individual wildlife observation available within this wider system. Dawn of Intelligence deliberately introduces intelligent founders. Primordial keeps them absent. Never describe seeded founders as evolved intelligence or a drawn cohort member as a persistent citizen. Preserve Classic Aurelia, v1 import, v2 deterministic continuation and portable builds. Run node --import tsx scripts/history.ts for material civic or ecological changes. Inspect the actual globe, mobile panels, settlements and matched classic camera views.
 
 Genesis is a mobile-first autonomous world simulator. The world should develop while an observer watches or looks away. Over the long term, geography, ecosystems, inheritance, knowledge and institutions should permit independent civilisations, industry and spaceflight. Never script a winner, assume humans or guarantee progress. Use original procedural assets and designs. Preserve existing systems, saves, history and behaviour unless a measured problem justifies a change. Never invent events, telemetry, progress, dashboard data or population floors.
 

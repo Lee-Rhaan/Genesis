@@ -1,6 +1,10 @@
+import { planet } from './planet'
+import { villages } from './village'
+import type { Point } from '../world/math'
 import { Contact } from './contact'
 import { Distant } from './distant'
 import {
+  type BufferAttribute,
   DoubleSide,
   Frustum,
   type Material,
@@ -40,6 +44,10 @@ export class View {
   farPoints = new Map<number, Vector3>()
   actors = new Map<number, Creature>()
   terrain
+  globe
+  towns
+  subject = 0
+  motion = 0
   sky!: ReturnType<typeof atmosphere>
   plants!: ReturnType<typeof flora>
   lens
@@ -60,8 +68,10 @@ export class View {
     readonly gpu: WebGLRenderer,
     s: State,
   ) {
-    this.map = new Island(s.seed)
+    this.map = new Island(s.seed, s.config)
     this.lens = new Lens(this.map)
+    this.globe = this.map.atlas ? planet(this.map) : undefined
+    this.towns = villages(this.scene, this.map)
     this.terrain = ground(this.map, this.scene)
   }
   prepareEnvironment() {
@@ -97,6 +107,24 @@ export class View {
     lens.sensitivity = q.sensitivity
     lens.reduced = q.reduced
     lens.update(s, dt, t, home, snap || this.frame === 0)
+    if (this.lastPaint !== this.layer || (this.layer > 2 && this.lastTime !== Math.floor(t))) {
+      this.terrain.paint(this.layer, s)
+      this.lastPaint = this.layer
+      this.lastTime = Math.floor(t)
+    }
+    if (this.globe && lens.space) {
+      this.lastBatch = -1
+      this.visible = this.towns.people = this.towns.buildings = 0
+      this.globe.draw(
+        gpu,
+        lens,
+        this.terrain.mesh.geometry.getAttribute('color') as BufferAttribute,
+        t,
+        home,
+        this.layer,
+      )
+      return
+    }
     const eye = camera.position
     this.sky.uniforms.quality.value = Number(q.water)
     this.terrain.lod(lens.current.d, lens.center)
@@ -107,6 +135,11 @@ export class View {
         if (o instanceof Mesh) o.material.needsUpdate = true
       })
     }
+    this.frustum.setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    )
+    gpu.shadowMap.autoUpdate = false
+    gpu.shadowMap.needsUpdate = q.shadows && (snap || this.frame % 2 === 0 || lens.current.d < 25)
     if (t - this.lastBatch > 0.31 || snap) {
       this.plants(
         eye,
@@ -115,17 +148,12 @@ export class View {
         this.layer ? 0 : q.grass,
         q.range,
         s,
+        this.frustum,
       )
       this.lastBatch = t
     }
-    if (this.lastPaint !== this.layer || (this.layer > 2 && this.lastTime !== Math.floor(t * 2))) {
-      this.terrain.paint(this.layer, s)
-      this.lastPaint = this.layer
-      this.lastTime = Math.floor(t * 2)
-    }
-    this.frustum.setFromProjectionMatrix(
-      new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
-    )
+    if (speed) this.motion += dt * Math.min(2, Math.sqrt(speed))
+    this.towns.draw(s, eye, this.frustum, this.motion, this.sky.uniforms.day.value, this.layer)
     this.visible = 0
     this.frame++
     this.ring.visible = false
@@ -140,7 +168,7 @@ export class View {
         fine = distance < q.detail || this.selected === a.id
       let actor = this.actors.get(a.id)
       const seen = this.frustum.containsPoint(p)
-      if (!fine && distance > 70) {
+      if (!fine && distance > (q.range < 0.8 ? 46 : 70)) {
         if (actor) {
           actor.dispose(scene)
           this.actors.delete(a.id)
@@ -192,7 +220,15 @@ export class View {
     }
     gpu.render(scene, camera)
   }
+  project(p: Point) {
+    if (this.lens.space) return this.globe?.project(p)
+    const v = new Vector3(p.x, this.map.height(p.x, p.z) + 3.5, p.z)
+    if (!this.frustum.containsPoint(v)) return
+    v.project(this.lens.camera)
+    return { x: (0.5 + 0.5 * v.x) * innerWidth, y: (0.5 - 0.5 * v.y) * innerHeight }
+  }
   pick(x: number, y: number) {
+    if (this.lens.space) return { id: 0, point: this.globe?.pick(x, y) }
     const ray = new Raycaster()
     ray.setFromCamera(new Vector2((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2), this.lens.camera)
     let best = 22,
@@ -234,6 +270,8 @@ export class View {
       }
       if ('shadow' in o) (o as import('three').DirectionalLight).shadow.dispose()
     })
+    this.towns.dispose()
+    this.globe?.dispose()
     this.terrain.dispose()
     for (const m of materials) {
       if ('map' in m) (m as MeshBasicMaterial).map?.dispose()

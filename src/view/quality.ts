@@ -1,4 +1,4 @@
-export const tiers = ['Low', 'Medium', 'High', 'Ultra']
+export const tiers = ['Performance', 'Balanced', 'High', 'Ultra']
 export function preset(i: number) {
   return {
     resolution: [0.68, 0.84, 1, 1.28][i],

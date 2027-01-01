@@ -1,0 +1,180 @@
+.summary {
+  background: linear-gradient(116deg, #18453f, #102a32);
+  border: 1px solid #83f5cc22;
+  padding: 14px 16px;
+  border-radius: 13px;
+  margin: 7px 0 12px;
+  font-size: 0.92em;
+  color: #bfdfdf;
+}
+.summary b {
+  display: block;
+  font:
+    500 23px Space,
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 5px 0;
+  color: white;
+}
+.summary svg {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.society span {
+  margin-left: auto;
+  font-size: 0.87em;
+  color: var(--soft);
+}
+.society b {
+  font-weight: 600;
+}
+.rates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+aside .rates button:not(.tool) {
+  justify-content: center;
+  padding: 0;
+}
+aside .primary:not(.tool) {
+  background: var(--mint);
+  color: #0b2533;
+}
+details > summary {
+  cursor: pointer;
+  display: list-item;
+  padding: 12px 0;
+  color: var(--mint);
+}
+#names {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#names button {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  pointer-events: auto;
+  background: #071825dc;
+  border: 1px solid #c6e9e340;
+  font:
+    600 12px Space,
+    sans-serif;
+  min-height: 31px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  box-shadow: 0 3px 8px #0003;
+  gap: 5px;
+}
+#names button:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 1px;
+  height: 12px;
+  background: currentColor;
+}
+#names button:before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 10px);
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: currentColor;
+}
+#names svg {
+  width: 16px;
+  height: 16px;
+}
+#names b {
+  color: white;
+}
+#story {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--bottom) + 62px);
+  pointer-events: none;
+  max-width: 80vw;
+  text-align: center;
+}
+#story:not(:empty) {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #091928db;
+  font:
+    500 14px Space,
+    sans-serif;
+}
+body:has(aside:not([hidden])) .controls,
+body:has(aside:not([hidden])) .corner.top.right {
+  visibility: hidden;
+}
+aside select {
+  max-width: 67%;
+}
+aside[data-full] {
+  max-height: calc(100dvh - var(--bottom) - var(--top));
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  aside[data-full] {
+    top: var(--top);
+    transform: none;
+    width: min(319px, 45vw);
+  }
+  .brand {
+    letter-spacing: 0.06em;
+  }
+  .controls {
+    max-width: 44vw;
+  }
+}
+@media (orientation: portrait) {
+  #time {
+    font-size: 11px;
+  }
+  .clock {
+    left: 43%;
+  }
+  .brand {
+    padding: 0;
+  }
+  .corner.top.right .tool {
+    width: 32px;
+  }
+  .clock button {
+    padding: 0 3px;
+  }
+  aside[data-full] {
+    max-height: 63dvh;
+  }
+  .dock button {
+    padding: 0 4px;
+  }
+  .shade {
+    background: linear-gradient(0deg, #031221ef 15%, #0611218a 70%, #06182922);
+  }
+}
+@media (orientation: landscape) and (max-width: 1100px) {
+  body:has(aside:not([hidden])) .clock {
+    left: 39%;
+  }
+  body:has(aside:not([hidden])) .brand strong {
+    display: none;
+  }
+  body:has(aside:not([hidden])) .brand {
+    padding: 0 6px;
+  }
+}
+@media (orientation: landscape) and (max-width: 720px) {
+  body:has(aside:not([hidden])) .clock {
+    left: 33%;
+  }
+  body:has(aside:not([hidden])) .clock button {
+    padding: 0 3px;
+  }
+}

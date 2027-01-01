@@ -1,3 +1,4 @@
+import type { Frustum } from 'three'
 import { canopy } from './canopy'
 import {
   Color,
@@ -33,7 +34,32 @@ function plant(kind: string, r: Random, low: boolean) {
     )
   }
   if (kind === 'stone') {
-    crown(0, 0.12, 0, 1, rand(0.7, 1.5), r.next() > 0.4 ? 0x908678 : 0x676961)
+    const h = rand(0.42, 1.04)
+    const c = r.next() > 0.42 ? 0x938778 : 0x696864
+    s.sweep(
+      [
+        [0, -0.66, 0, 0.64, 0.59],
+        [0, 0.06, 0, 1.18, 0.79],
+        [0.19, h * 0.75, 0.07, 0.91, 0.67],
+        [0.31, h, 0.12, 0.66, 0.42],
+        [0.3, h + 0.02, 0.13, 0.002],
+      ],
+      c,
+      7,
+      0.135,
+      (i, _j, _y, col) => col.multiplyScalar([0.45, 0.74, 0.89, 1.16, 1.1][i]),
+    )
+    s.sweep(
+      [
+        [-0.69, -0.3, 0.17, 0.48],
+        [-0.73, 0.27, 0.21, 0.52],
+        [-0.69, 0.39, 0.27, 0.31],
+        [-0.68, 0.4, 0.28, 0.01],
+      ],
+      c,
+      6,
+      0.13,
+    )
   } else if (kind === 'grass' || kind === 'reed' || kind === 'bloom') {
     const reed = kind === 'reed',
       flowers = kind === 'bloom'
@@ -88,7 +114,7 @@ function plant(kind: string, r: Random, low: boolean) {
     const pine = kind === 'pine',
       dead = kind === 'dead',
       flat = kind === 'acacia',
-      h = pine ? 8 : flat ? 4 : 5
+      h = pine ? 8 : flat ? 4 : rand(4.1, 6.9)
     const lean = pine ? rand(-0.3, 0.3) : rand(-0.94, 0.94)
     s.sweep(
       [
@@ -102,11 +128,24 @@ function plant(kind: string, r: Random, low: boolean) {
       low ? 4 : 7,
       0.16,
     )
-    if (pine) {
-      const count = low ? 3 : 8
+    if (kind === 'palm') {
+      for (let i = 0; i < 13; i++) {
+        const a = i * 2.4,
+          u = Math.cos(a),
+          v = Math.sin(a),
+          height = h + rand(0.32, 1.48)
+        const tip = new Vector3(lean + u * 3, height - rand(1, 2.4), v * 3)
+        const base = new Vector3(lean, h - 0.4, 0)
+        const l = new Vector3(lean + u * 1.66 - v * 0.51, height, v * 1.66 + u * 0.51)
+        const m = new Vector3(lean + u * 1.66 + v * 0.51, height, v * 1.66 - u * 0.51)
+        s.tri(base, l, m, 0x296245, 0x53833a)
+        s.tri(l, m, tip, 0x53833a, 0x9aaf49)
+      }
+    } else if (pine) {
+      const count = low ? 3 : 11
       for (let i = 0; i < count; i++) {
         const y = (i / count) * 5 + 2.1,
-          w = (1 - i / count) * 1.6 + 0.43,
+          w = (1 - i / count) * rand(1.15, 1.86) + 0.35,
           x = (lean * y) / h
         const path: Ring[] = [
           [x, y + 0.08, 0, 0.05],
@@ -119,11 +158,11 @@ function plant(kind: string, r: Random, low: boolean) {
         )
       }
     } else {
-      for (let i = 0; i < (low ? 4 : 9); i++) {
+      for (let i = 0; i < (low ? 4 : 7); i++) {
         const t = i * 2.4,
           x = Math.cos(t) * rand(1, flat ? 3.7 : 2.44),
           z = Math.sin(t) * rand(1, flat ? 3.7 : 2.44),
-          y = h + rand(-1.4, 0.63)
+          y = h + (flat ? rand(-0.5, 0.45) : rand(-1.56, 1.03))
         if (!low || dead)
           s.sweep(
             [
@@ -136,7 +175,21 @@ function plant(kind: string, r: Random, low: boolean) {
           )
         if (dead) continue
         const c = flat ? 0x92a32b : [0x55892e, 0x78a832, 0x34833e, 0x478630][i % 4]
-        crown(lean + x, y, z, flat ? 2.3 : 1.69, flat ? 0.76 : 1.68, c)
+        crown(lean + x, y, z, flat ? 2.3 : 1.59, flat ? 0.76 : 1.48, c)
+        for (let leaf = 0; leaf < 46; leaf++) {
+          const a = r.next() * 6.28,
+            d = rand(0.75, flat ? 2.42 : 1.96)
+          const lx = lean + x + d * Math.cos(a),
+            lz = z + d * Math.sin(a)
+          const ly = y + rand(-0.91, 1.32) * (flat ? 0.52 : 1)
+          s.tri(
+            new Vector3(lx - 0.25, ly - 0.27, lz + 0.18),
+            new Vector3(lx + 0.35, ly - 0.22, lz - 0.25),
+            new Vector3(lx, ly + 0.48, lz + 0.25),
+            c,
+            0x90b953,
+          )
+        }
         if (!low)
           for (let j = 0; j < 3; j++)
             crown(
@@ -202,9 +255,9 @@ export function flora(
     })
   }
   for (const p of map.rocks) add('stone', p.x, p.z, r.range(0.67, 3.1))
-  for (let i = 0; i < 53000; i++) {
-    const x = r.range(-190, 190),
-      z = r.range(-175, 175),
+  for (let i = 0; i < (map.atlas ? 142000 : 62000); i++) {
+    const x = map.atlas ? r.range(-328, 329) : r.range(-190, 190),
+      z = map.atlas ? r.range(-310, 304) : r.range(-175, 175),
       h = map.height(x, z),
       w = map.wet(x, z),
       s = map.slope(x, z),
@@ -215,19 +268,34 @@ export function flora(
       else if (map.fresh(x, z) && s < 0.53) add('reed', x, z, r.range(0.64, 1.4))
       continue
     }
-    const meadow = Math.hypot(x - 34, z - 90) < 17
-    if (i < 11200 && !meadow && h > 3 && w + r.range(-0.16, 0.16) > 0.31) {
+    const meadow = !map.atlas && Math.hypot(x - 34, z - 90) < 17
+    if (
+      i < (map.atlas ? 23500 : 11200) &&
+      !meadow &&
+      h > 3 &&
+      w + 0.19 * map.noise(x * 0.058, z * 0.058) + r.range(-0.2, 0.2) > 0.39
+    ) {
       add(
-        r.next() < 0.045 ? 'dead' : h > 17 || w > 0.69 ? 'pine' : w < 0.42 ? 'acacia' : 'tree',
+        r.next() < 0.044
+          ? 'dead'
+          : map.temperature(x, z) > 0.6
+            ? w > 0.56
+              ? 'palm'
+              : 'acacia'
+            : h > 18 || map.temperature(x, z) < 0.29
+              ? 'pine'
+              : w < 0.39
+                ? 'acacia'
+                : 'tree',
         x,
         z,
         r.range(0.48, 1.46),
       )
-    } else if (i < 15100 && w > 0.27 && !meadow)
+    } else if (i < (map.atlas ? 33000 : 15100) && w > 0.27 && !meadow)
       add(r.next() < 0.1 ? 'branch' : 'bush', x, z, r.range(0.26, 0.85))
     else if (w > 0.08 && level > 1.4) add(r.next() < 0.09 ? 'bloom' : 'grass', x, z, r.range(0.64, 1.58))
   }
-  for (let i = 0; i < 1800; i++)
+  for (let i = 0; i < (map.atlas ? 0 : 1800); i++)
     add(r.next() < 0.1 ? 'bloom' : 'grass', r.range(24, 44), r.range(79, 102), r.range(0.58, 1.21))
   const batches: {
     near: InstancedMesh
@@ -240,7 +308,7 @@ export function flora(
   for (const [tag, data] of groups) {
     const name = tag.split(' ')[0],
       grass = ['reed', 'grass', 'bloom'].includes(name),
-      tree = ['tree', 'pine', 'acacia'].includes(name)
+      tree = ['tree', 'pine', 'acacia', 'palm'].includes(name)
     const near = new InstancedMesh(plant(name, r, false), mat, data.length)
     scene.add(near)
     near.receiveShadow = true
@@ -262,7 +330,10 @@ export function flora(
     grassDensity: number,
     range: number,
     s: State,
+    frustum: Frustum,
   ) => {
+    const here = new Vector3()
+    const clearings = s.civic.societies.filter((g) => g.children + g.adults + g.elders)
     const vx = focus.x - eye.x,
       vz = focus.z - eye.z,
       vy = focus.y - eye.y,
@@ -281,6 +352,22 @@ export function flora(
           (ds < 1.25 * 1.25 && !grass)
         )
           continue
+        here.set(a.x, a.y + (tree ? 4 : 0), a.z)
+        if (
+          frustum.planes.some(
+            (plane) => plane.distanceToPoint(here) < -Math.max(10, Math.sqrt(ds) * 0.24),
+          )
+        )
+          continue
+        if (
+          clearings.some((g) => {
+            const d = (a.x - g.x) ** 2 + (a.z - g.z) ** 2
+            if (d > 900) return false
+            if (d < (grass ? 5 : 99)) return true
+            return g.plots.some((b) => (b.x - a.x) ** 2 + (b.z - a.z) ** 2 < (tree ? 48 : 7))
+          })
+        )
+          continue
         if (!grass && ds < 56 ** 2) {
           const f = Math.max(
             0,
@@ -289,23 +376,27 @@ export function flora(
           const h = eye.y + vy * f - a.y
           if (
             h > -2 &&
-            h < (tree ? 9 : 2) * a.size &&
+            h < (tree ? 12 : 2) * a.size &&
             Math.hypot(a.x - eye.x - f * vx, a.z - eye.z - f * vz) <
-              (tree ? (name === 'acacia' ? 5.2 : 3.7) : 1.22) * a.size + 0.72
+              (tree ? (name === 'acacia' ? 5.8 : 4.6) : 1.22) * a.size + 0.72
           )
             continue
         }
-        const mesh = far && ds > (26 * range) ** 2 ? far : near
+        const mesh = far && ds > (22 * range) ** 2 ? far : near
         dummy.position.set(a.x, a.y - 0.03, a.z)
         dummy.rotation.y = mesh === far ? Math.atan2(eye.x - a.x, eye.z - a.z) : a.rotation
         const k = grass && name !== 'reed' ? Math.min(1, 0.22 + 1.8 * (s.food[a.key] || 0)) : 1
-        dummy.scale.setScalar(a.size * k)
+        dummy.scale.set(a.size * k, a.size * k * (tree ? 0.74 + 0.42 * a.tint : 1), a.size * k)
         dummy.updateMatrix()
         mesh.setMatrixAt(mesh.count, dummy.matrix)
         mesh.setColorAt(mesh.count++, tint.setRGB(a.tint, a.tint * 0.94 + 0.06, 0.91 * a.tint + 0.09))
       }
       for (const mesh of [near, far])
         if (mesh) {
+          mesh.visible = mesh.count > 0
+          if (!mesh.visible) continue
+          mesh.instanceMatrix.clearUpdateRanges()
+          mesh.instanceMatrix.addUpdateRange(0, mesh.count * 16)
           mesh.instanceMatrix.needsUpdate = true
           if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
         }

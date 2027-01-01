@@ -1,6 +1,6 @@
 # Phase 0 requirement register
 
-Phase 0 remains open. Read the evidence and gaps with each row. Feature groups follow the original numbered brief. The acceptance matrix below tracks the separate acceptance checks. Future civilisation work remains intentionally outside the implementation.
+Phase 0 remains open. Read the evidence and gaps with each row. Feature groups follow the original numbered brief. The acceptance matrix below tracks the separate acceptance checks. This register records Phase 0 scope. See PHASE_1_STATUS.md for later work.
 
 | Key | Status |
 |---|---|
@@ -48,10 +48,10 @@ Phase 0 remains open. Read the evidence and gaps with each row. Feature groups f
 | 29 · Automated validation | P | Headless and browser checks, production paths and multi-viewport gestures. Full physical and exhaustive import, fullscreen and lifecycle matrix outstanding. |
 | 30 · Visual QA | V | Inspected home, aerial, mountain forest, coast, dawn, dusk, night, both species, moving herd frames, inspection, intelligence, history, moisture, settings and benchmark. Corrected occlusion, haze, river and lighting compositions. |
 | 31 · Build and workflow | V | Branch and PR, lockfile, checks, smoke, subpath, icons, manifest, worker and official Pages actions. No service worker. |
-| 31 · Publish and verify | B | Pages disabled. POST /repos/Lee-Rhaan/Genesis/pages returned HTTP 403 Resource not accessible by integration. Public URL returned 404. Requires GitHub Actions selected in repository Pages settings and validated main deployment. |
+| 31 · Publish and verify | V | Resolved after the initial review. Actions run 53147634311 published 873f0c4. Chromium entered the live world and the Phase 1 baseline reconfirmed it. |
 | 32 · Quality controls | V | Incremental commits, honest test evidence and bounded scope. No invented outcomes. |
 | 33 · Acceptance | P | See matrix. |
-| 34 · Delivery | P | Code, screenshots, benchmark evidence and operator directions supplied. Live Pages deployment blocked above. |
+| 34 · Delivery | P | Code, screenshots, benchmark evidence and operator directions supplied. Pages subsequently verified. Hardware testing remains open. |
 | 35 · Phase boundary | V | Work confined to Phase 0. |
 
 ## Acceptance matrix
@@ -84,7 +84,7 @@ Phase 0 remains open. Read the evidence and gaps with each row. Feature groups f
 | 24 | Built-in benchmark | D |
 | 25 | Automated tests | V |
 | 26 | Production build | V |
-| 27 | GitHub Pages deployment | B |
+| 27 | GitHub Pages deployment | V |
 | 28 | No additional paid services | V |
 | 29 | Permanent documentation | V |
 | 30 | Foundations for future civilisation systems | V |

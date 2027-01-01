@@ -25,9 +25,16 @@ export function record(
   })
   if (s.events.length > 256) {
     const i = s.events.findLastIndex(
-      (e) => e.severity === 'info' && e.category !== 'intervention' && !e.text.startsWith('First'),
+      (e) =>
+        e.severity === 'info' &&
+        !e.groups &&
+        e.category !== 'intervention' &&
+        !e.text.startsWith('First'),
     )
-    s.events.splice(i, 1)
+    s.events.splice(
+      i >= 0 ? i : s.events.findLastIndex((e) => !e.groups && e.category !== 'intervention'),
+      1,
+    )
   }
 }
 export function census(s: State, total: number) {

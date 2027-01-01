@@ -13,11 +13,11 @@ Terrain uses a shared index buffer with a high-detail patch. Grass is range-limi
 3. Scroll the results panel to Export JSON, or use Copy results. Save a report for each browser. When comfortable with performance, repeat with Stability for 30 minutes.
 4. Compare identical settings and routes. If late intervals consistently slow down, repeat at fixed resolution and compare shadow and vegetation costs before changing biological logic.
 
-The route requests eight nine-second sections from a fresh seeded world. It includes overview, forest, coast, herd, predator, animal close-up, a sunset lighting override and 10×. The observer's state is held separately and restored. Actual subjects depend on survival. The camera adapts to available subjects. Browser throttling and overload can shorten individual shots.
+The Phase 1 route requests nine eight-second sections from a fresh Selene. It samples orbit, a continent, canopy, shoreline, wildlife, a growing settlement, inhabitants, night and maximum requested speed. Lighting overrides isolate sunset and night. The observer's state is held separately and restored. Actual subjects depend on survival. The camera adapts to available subjects. Browser throttling and overload can shorten individual shots.
 
 Average FPS is 1000 divided by mean frame milliseconds. The 1% low uses the same calculation over the slowest rounded-up 1% of frames. Percentiles use the sorted nearest rank. Early and late rates use the first and last rounded-up fifths. Differences can reflect different scene content. The remaining resource and simulation counters describe the last frame. Where available, memory means the reported JS heap only. No temperatures, GPU load or system RAM estimates are inferred.
 
-## Cloud reference run
+## Phase 0 cloud reference run
 
 The extended Playwright flow exercised the production build in headless Chromium 156 on Linux, forced ANGLE SwiftShader, four CPU quota cores, 844 × 390 emulated touch viewport. The 447 × 206 custom drawing buffer used 0.53 scale, no MSAA or shadow maps, 53% tree density, 28% grass density, detailed water, 0.62 range and 28 m animal detail.
 
@@ -34,3 +34,26 @@ The extended Playwright flow exercised the production build in headless Chromium
 | Context losses / exceptions | 0 / 0 |
 
 This software run falls well below the rendering target. It establishes the need for real hardware profiling. An earlier pre-refinement Low test at 573 × 265 averaged 0.74 fps. These sessions used different settings and CPU contention, so they cannot establish an optimisation factor. The next experiments should isolate alpha overdraw and shadow cost, worker snapshot transfer cost and the close-range high-geometry route on a physical device.
+
+## Phase 1 cloud measurement
+
+An isolated Quick run on Linux headless Chromium 156 with WebGL 2 over ANGLE SwiftShader, four CPU quota cores, 844 × 390 touch emulation and the Performance preset used a 573 × 265 drawing buffer. It ran 72.59 s, 265 frames. No hardware GPU or Galaxy result is implied.
+
+| Measurement | Result |
+| --- | --- |
+| Average / slowest 1% | 3.65 / 0.45 fps |
+| Median / P95 / P99 / worst | 50.0 / 1099.9 / 1983.3 / 2616.5 ms |
+| First / last fifth by frame count | 29.83 / 1.29 fps |
+| Draw calls / triangles in last frame | 36 / 292642 |
+| Wildlife / in frustum | 331 / 113 |
+| Societies / permanent settlements | 6 / 6 |
+| Regional cohort counts | 79 / 53 / 77 |
+| Rendered people / buildings | 32 / 21 |
+| Tick cost / civic portion | 7.69 / 0.050 ms |
+| Final throughput | 100.38 ticks/s · 10.04× achieved · 0.056 days/s |
+| Sample payload / reported JS heap | 380.24 KiB / 78.44 MiB |
+| Context losses / exceptions | 0 / 0 |
+
+This run missed both rendering targets. Early frames are dominated by orbit and late frames include heavy terrain and village work. The intervals cannot establish thermal degradation. The route uses elapsed time so different throughput can change counts at the end. The payload sample approximates size by counting UTF-8 JSON for structured sections and bytes for transferred arrays. It is sampled once per profiling window. Civic cost is the average per tick spent in civilStep. The balance includes wildlife, climate, census, grid maintenance and clock overhead. It excludes serialization. The heap value is the browser JS heap counter only.
+
+The renderer thins and frustum-filters instances, uploads only active vegetation matrices, reuses flame sprites, allocates the water surface on its coarser lattice, and updates shadow maps every second frame outside close shots. The worker transfers forage and incrementally updates mortalities. The next measurements should isolate overdraw and mesh submissions by route section on the phone, reduce distant terrain and building triangles and profile herd queries at 300+ animals. Do not infer speedup across Phase 0 and Phase 1 from different routes or simulated populations.
