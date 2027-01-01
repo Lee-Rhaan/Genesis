@@ -310,8 +310,8 @@ export function creation() {
     choices.map((x, i) => '<option value="' + values[i] + '">' + x + '</option>').join('') +
     '</select></label>'
   return (
-    '<div class="summary"><small>Recommended · Selene</small><b>Living Planet</b>Three regions · six founding groups</div>' +
-    select('planet', 'World', ['Living Planet', 'Classic Aurelia'], [1, 0]) +
+    '<div class="summary"><small>Starting world</small><b id="configuration">Selene · 3 regions · 6 groups</b></div>' +
+    select('worldType', 'World', ['Living Planet', 'Classic Aurelia'], [1, 0]) +
     select('founding', 'Start', ['Dawn of Intelligence', 'Primordial ecosystem'], [1, 0]) +
     '<div class="row"><input type="number" inputmode="numeric" id="seed" aria-label="World seed" value="7421">' +
     btn('shuffle', 'Random', 'Shuffle') +

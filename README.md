@@ -1,6 +1,8 @@
 # Genesis
 
-A browser-based, autonomous island ecology. Phase 0 starts on Aurelia with 88 Ridgehorn and 12 Duskfang. Explore the mountain coast, follow a herd, watch populations diverge and inspect the actual events behind those changes.
+**The Living Planet · Phase 1** is a browser simulation of small societies sharing a changing ecosystem. On Selene six independent founder bands seek water, construct shelters, discover skills and sometimes exchange goods or disappear. The world keeps moving as you look around.
+
+[Phase 1 status](docs/PHASE_1_STATUS.md) · [World generation](docs/WORLD_GENERATION.md) · [Civilisations](docs/CIVILISATIONS.md) · [Measured histories](docs/HISTORICAL_SIMULATION.md) · [Visual validation](docs/VISUAL_VALIDATION.md)
 
 [Pages destination](https://lee-rhaan.github.io/Genesis/) · [Validation](https://github.com/Lee-Rhaan/Genesis/actions) · [Phase 0 status](docs/PHASE_0_STATUS.md) · [Limitations](docs/KNOWN_LIMITATIONS.md)
 
@@ -8,7 +10,7 @@ The Pages destination requires the GitHub Actions source enabled on the reposito
 
 ## Observe
 
-Choose Enter World or Continue. Drag to pan, pinch to zoom and slide two fingers vertically or twist to change the angle. Tap land or an animal to inspect, double tap to focus, or hold for more controls. On desktop use the wheel, right drag, WASD, Q/E, Space and H. The globe returns to the island. Observe lists the first available animals and tracked individuals. The video camera enters Director Mode.
+Choose Enter Living Planet for the recommended 5× start. If a saved world opens, choose Create World to start Selene. Select Classic Aurelia and Primordial ecosystem for the original wildlife island. Primordial has no intelligent founders. Dawn of Intelligence introduces them explicitly. Drag to pan, pinch to zoom and slide two fingers vertically or twist to change the angle. Tap land or an animal to inspect, double tap to focus, or hold for more controls. On desktop use the wheel, right drag, WASD, Q/E, Space and H. The globe returns to orbit on Selene. Drag to rotate and tap to descend. Pick a population marker or use Observe to find a society, visit its settlement, view its chronicle or inspect wildlife. Try 20× for a nine-second day when your device keeps up. The video camera enters Director Mode.
 
 The clock controls pause and speed. Layers colours the landscape using measured data. History plots the population and trait samples. World Intelligence opens through the pulse icon. Intervene changes actual conditions. The logo opens world management. Export important worlds before clearing browser data or changing browsers. A save file carries simulation state, not display settings. A closed tab advances no time.
 

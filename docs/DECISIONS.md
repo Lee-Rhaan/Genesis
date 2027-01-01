@@ -6,3 +6,11 @@
 4. The default seed is 7421. Candidate renders also included 113 and 1947. Aurelia has a legible dominant peak, winding outlet and open foreground ranges. The landform generator shares constraints across seeds.
 5. Use IndexedDB and portable JSON. Local browser storage is subject to eviction. Use content-hashed assets, a fresh HTML entry point and no service worker. Refresh discovers new assets without touching worlds.
 6. Deployment is limited to the public Genesis repository on GitHub Pages. Standard Linux GitHub-hosted runners validate PRs. Main builds a short-lived artifact for the Pages environment. No external runtime calls, paid dependencies, analytics, Cloudflare or remote simulation.
+
+## Phase 1
+
+1. Keep Three.js, the pinned toolchain, WebGL 2, local procedural assets, IndexedDB, the public Pages workflow and the independent portable build. No service or account is needed at runtime.
+2. Use Selene as the Living Planet preset with seed 7421. Keep the numeric seed and generation configuration separate. Classic Aurelia under the same seed preserves the earlier map. Explicitly distinguish seeded founders from evolutionary emergence.
+3. Use a real projected terrain atlas plus a perspective regional scene. Geometry is loaded once for this bounded atlas. It supports a much cheaper orbit view. Global spherical ground tiles and continuous cross-scale terrain remain future experiments.
+4. Keep individuals for wildlife and aggregate cohorts for intelligent populations. Only the worker can change counts. Representatives are visual samples. Use a separate civic RNG so changes to graphics never influence demography.
+5. Migrate v1 on read. Store complete v2 state, preserving previous slots and the recovery mechanism. Transfer changing forensic data selectively, using the same indices as the worker. Verify reconstructed snapshots against complete headless state.

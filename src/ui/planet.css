@@ -159,3 +159,22 @@ aside[data-full] {
     background: linear-gradient(0deg, #031221ef 15%, #0611218a 70%, #06182922);
   }
 }
+@media (orientation: landscape) and (max-width: 1100px) {
+  body:has(aside:not([hidden])) .clock {
+    left: 39%;
+  }
+  body:has(aside:not([hidden])) .brand strong {
+    display: none;
+  }
+  body:has(aside:not([hidden])) .brand {
+    padding: 0 6px;
+  }
+}
+@media (orientation: landscape) and (max-width: 720px) {
+  body:has(aside:not([hidden])) .clock {
+    left: 33%;
+  }
+  body:has(aside:not([hidden])) .clock button {
+    padding: 0 3px;
+  }
+}

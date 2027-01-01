@@ -205,9 +205,10 @@ function updateHUD() {
   if ($('time'))
     $('time').textContent =
       (s.config.groups || s.config.planet
-        ? dateAt(seconds(s)) + (innerWidth >= 720 ? ' · ' + stamp(seconds(s)).slice(-5) : '')
+        ? dateAt(seconds(s)) +
+          (innerWidth >= (menu ? 990 : 720) ? ' · ' + stamp(seconds(s)).slice(-5) : '')
         : stamp(seconds(s))) +
-      (speed > 1 && snap.tps < speed * 9 && innerWidth > 680
+      (speed > 1 && snap.tps > 0 && snap.tps < speed * 9 && innerWidth > 820 && !menu
         ? ' · ' + (snap.tps / 10).toFixed(1) + '×'
         : '')
   if ($('location'))
@@ -496,6 +497,7 @@ async function action(key: string) {
         await replace(s.seed, undefined, true, s.config)
       break
     case 'defaultSeed':
+      panel.scrollTop = 0
       panel.replaceChildren()
       drawPanel()
       break
@@ -510,7 +512,7 @@ async function action(key: string) {
       }
       const value = (key: string) => Number(($(key) as HTMLSelectElement).value)
       const config = {
-        ...(value('planet') ? dawn : classic),
+        ...(value('worldType') ? dawn : classic),
         groups: value('founding') * value('groups'),
         wildlife: value('wildlife'),
         resources: value('resources'),
@@ -629,10 +631,19 @@ panel.onchange = (e) => {
   const input = e.target as HTMLInputElement,
     k = input.dataset.setting as keyof Settings
   if (menu === 'create') {
-    if (input.id === 'planet') ($('founding') as HTMLSelectElement).value = input.value
+    if (input.id === 'worldType') {
+      ;($('founding') as HTMLSelectElement).value = input.value
+      ;($('pace') as HTMLSelectElement).value = input.value === '0' ? '1' : '5'
+    }
     for (const id of ['climate', 'spread', 'islands', 'water'])
-      ($(id) as HTMLSelectElement).disabled = ($('planet') as HTMLSelectElement).value === '0'
-    ;($('groups') as HTMLSelectElement).disabled = ($('founding') as HTMLSelectElement).value === '0'
+      ($(id) as HTMLSelectElement).disabled = ($('worldType') as HTMLSelectElement).value === '0'
+    const intelligent = ($('founding') as HTMLSelectElement).value === '1'
+    ;($('groups') as HTMLSelectElement).disabled = !intelligent
+    const planet = ($('worldType') as HTMLSelectElement).value === '1'
+    $('configuration').textContent =
+      (planet ? 'Selene · 3 regions' : 'Aurelia · 1 island') +
+      ' · ' +
+      (intelligent ? ($('groups') as HTMLSelectElement).value + ' groups' : 'wildlife only')
   }
   if (!k) return
   if (k === 'mode') {
