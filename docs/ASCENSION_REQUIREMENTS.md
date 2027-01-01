@@ -1,0 +1,3 @@
+# Ascension contract
+
+Each authored input line under implementation maps a numbered owner section to independent requirements, in order. Append only. A13-002 is Immortality. Inspect implementation/ascension-requirements.json for the per-leaf contract and references. Modules are intended integration points until verified against a concrete symbol. Status covers the full Ascension acceptance bar, including inherited functionality. Use npm run ascension:status for names and totals, append -- --write to refresh reports. npm run ascension:verify must fail on any open work. File checks supplement review of actual tests and captures.

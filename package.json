@@ -12,7 +12,9 @@
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
     "survey": "node --import tsx scripts/survey.ts",
-    "portable": "node scripts/portable.mjs"
+    "portable": "node scripts/portable.mjs",
+    "ascension:status": "node scripts/ascension.mjs",
+    "ascension:verify": "node scripts/ascension.mjs --verify"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "6.0.1",
