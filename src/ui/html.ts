@@ -148,6 +148,6 @@ export function hud(
   return `<div class="corner top left group"><button data-do="world" aria-label="World menu" class="brand">${brand.replace('GENESIS', name)}${icon('ChevronDown')}</button></div>
  <div class="group clock top">${tool('pause', speed ? 'Pause' : 'Play', speed ? 'Pause' : 'Play')}<span id="time"></span>${btn('speed', speed + '×', 'ChevronDown', 'reverse')}</div>
  <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('settings', 'Settings', 'Settings')}</div>
- <div class="corner left bottom group dock">${(['Observe', 'Layers', 'History', 'Intervene'] as const).map((name, i) => btn(name, name==='Intervene'?'Powers':name==='Layers'?'Map':name, (['ScanEye', 'Layers', 'History', 'Sparkles'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
+ <div class="corner left bottom group dock">${(['Observe', 'Layers', 'History', 'Intervene'] as const).map((name, i) => btn(name, name === 'Intervene' ? 'Powers' : name === 'Layers' ? 'Map' : name, (['ScanEye', 'Layers', 'History', 'Sparkles'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
  <div class="corner bottom right group controls"><span id="location"></span>${tool('director', 'Director Mode', 'Video', director ? 'on' : '')}${tool('overview', 'World overview', 'Globe2')}${tool('camera', 'Camera controls', 'Focus')}</div>`
 }

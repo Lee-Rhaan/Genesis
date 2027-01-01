@@ -61,6 +61,7 @@ export interface Cargo {
   amount: number
   path: Route
   index: number
+  air?: boolean
   sea?: boolean
 }
 export interface Society extends Point {
@@ -176,16 +177,18 @@ export function news(
 export const importance = (e: Entry) =>
   e.category === 'conflict' || e.category === 'space' || e.category === 'evolution'
     ? 7
-    : e.category === 'climate'
-      ? 1
-      : e.category === 'technology' || e.category === 'leadership' || e.category === 'culture'
-        ? 5
-        : e.severity === 'critical'
-          ? 6
-          : e.category === 'diplomacy' || e.category === 'civilisation'
-            ? 5
-            : e.groups || e.category === 'intervention'
-              ? 4
-              : e.severity === 'warning'
-                ? 3
-                : 1
+    : e.category === 'leadership' && e.text.includes('took office')
+      ? 2
+      : e.category === 'climate'
+        ? 1
+        : e.category === 'technology' || e.category === 'leadership' || e.category === 'culture'
+          ? 5
+          : e.severity === 'critical'
+            ? 6
+            : e.category === 'diplomacy' || e.category === 'civilisation'
+              ? 5
+              : e.groups || e.category === 'intervention'
+                ? 4
+                : e.severity === 'warning'
+                  ? 3
+                  : 1

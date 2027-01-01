@@ -22,6 +22,22 @@ export class Contact {
   reset() {
     this.mesh.count = 0
   }
+  shadow(map: Island, x: number, z: number, size: number) {
+    if (this.mesh.count >= 512) return
+    const o = this.transform
+    o.position.set(x, map.height(x, z) + 0.055, z)
+    o.rotation.set(
+      -Math.PI / 2 - Math.atan(map.height(x, z + 0.5) - map.height(x, z - 0.5)),
+      0,
+      0,
+      'YXZ',
+    )
+    o.rotateY(-Math.atan(map.height(x + 0.5, z) - map.height(x - 0.5, z)))
+    o.scale.set(size, size, 1)
+    o.updateMatrix()
+    this.mesh.setMatrixAt(this.mesh.count++, o.matrix)
+    this.mesh.instanceMatrix.needsUpdate = true
+  }
   add(map: Island, a: Creature) {
     const { x, z } = a.mesh.position
     if (this.mesh.count >= 512) return

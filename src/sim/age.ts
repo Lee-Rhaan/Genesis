@@ -132,6 +132,7 @@ export function eraState(seed: number) {
       winner: number
     })[],
     yearClimate: 0,
+    climateBias: 0,
     geology: 0,
     cycles: 0,
     detail: 3,
@@ -160,6 +161,7 @@ export function eraState(seed: number) {
       space: 0,
       largest: 0,
       scouts: 0,
+      flights: 0,
     },
   }
 }
@@ -261,6 +263,7 @@ export function compact(s: State) {
   a.retiredBirths += g.births
   a.retiredDeaths += g.deaths
   a.retiredFood += g.stock.food + g.consumed + g.spoiled - g.produced
+  c.links = c.links.filter((l) => l.a !== g.id && l.b !== g.id)
   delete a.polities[g.id]
   a.pairs = a.pairs.filter((l) => l.a !== g.id && l.b !== g.id)
   c.knownPairs = c.knownPairs.filter((k) => Math.floor(k / 100000) !== g.id && k % 100000 !== g.id)

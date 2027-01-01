@@ -61,6 +61,10 @@ void main(){
  vec3 cloud=mix(vec3(.033,.054,.12),mix(vec3(.39,.57,.74),vec3(1.,1.,.94),light),day);
  c=mix(c,cloud+gold*vec3(.63,.18,.05),mask*.94);
  }
+ if(cameraPosition.y<-.08){
+ float beam=sin(d.x*14.+sin(d.z*23.+t*.72)+t*.29);
+ c=mix(vec3(.003,.055,.096),vec3(.085,.52,.56),smoothstep(-.3,.98,y))*(.76+.14*beam)*(.35+.65*day);
+ }
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }`
@@ -186,7 +190,15 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
   const vec = uniforms.sun.value
   return {
     uniforms,
-    update(hour: number, t: number, rain: number, focus: Vector3, distance: number, resolution: number) {
+    update(
+      hour: number,
+      t: number,
+      rain: number,
+      focus: Vector3,
+      distance: number,
+      resolution: number,
+      depth = 0,
+    ) {
       const a = ((hour - 6) * Math.PI) / 12,
         elev = Math.sin(a),
         day = smooth(-0.23, 0.19, elev),
@@ -200,6 +212,12 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
       fog.density = (0.0041 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0088)
       ambient.color.set(0x819edf).lerp(new Color(0xcddfff), day)
       ambient.groundColor.set(0x908577)
+      if (depth > 0.08) {
+        fog.color.set(0x13536b)
+        fog.density = 0.051 + Math.min(0.065, depth * 0.004)
+        ambient.color.set(0x7ed7f4)
+        ambient.groundColor.set(0x368191)
+      }
       ambient.intensity = 0.96 + day * 0.85
       sun.color
         .set(0xfff0ce)

@@ -1,3 +1,60 @@
+.counters,
+.spans,
+.clans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0;
+}
+.counters div {
+  font-size: 0.77em;
+  color: #b7cbd1;
+  text-align: center;
+  padding: 9px 0;
+  background: #91eac60d;
+  border-radius: 9px;
+}
+.counters b {
+  font:
+    500 20px Space,
+    sans-serif;
+  display: block;
+  color: var(--mint);
+  margin-bottom: 3px;
+}
+aside .spans button:not(.tool),
+aside .clans button:not(.tool) {
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+.clans {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.treaty {
+  border: 1px solid #ffffff16;
+  background: #141f2f77;
+  border-radius: 11px;
+  margin: 8px 0;
+  padding: 2px 12px;
+}
+#stage:has(progress) {
+  width: min(75vw, 420px);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#stage progress {
+  width: 100%;
+  accent-color: var(--mint);
+}
+aside input[type="number"] {
+  width: 124px;
+  background: #061623;
+  color: #fff;
+  border: 1px solid #85edc633;
+  border-radius: 8px;
+  padding: 10px;
+}
 .summary {
   background: linear-gradient(116deg, #18453f, #102a32);
   border: 1px solid #83f5cc22;
@@ -178,13 +235,11 @@ aside[data-full] {
     padding: 0 3px;
   }
 }
-.counters,.spans,.clans {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0}
-.counters div {font-size:.77em;color:#b7cbd1;text-align:center;padding:9px 0;background:#91eac60d;border-radius:9px}
-.counters b {font:500 20px Space;display:block;color:var(--mint);margin-bottom:3px}
-aside .spans button:not(.tool),aside .clans button:not(.tool){justify-content:center;margin:0;padding:0}
-.clans {grid-template-columns:repeat(2,minmax(0,1fr))}
-.treaty{border:1px solid #ffffff16;background:#141f2f77;border-radius:11px;margin:8px 0;padding:2px 12px}
-#stage:has(progress){width:min(75vw,420px);font-size:14px;line-height:1.5}
-#stage progress {width:100%;accent-color:var(--mint)}
-#stage button {margin:auto;min-height:46px;color:#fff;background:#ffffff14;padding:8px 22px;border-radius:20px}
-aside input[type=number]{width:124px;background:#061623;color:#fff;border:1px solid #85edc633;border-radius:8px;padding:10px}
+#stage button {
+  margin: auto;
+  min-height: 46px;
+  color: #fff;
+  background: #ffffff14;
+  padding: 8px 22px;
+  border-radius: 20px;
+}

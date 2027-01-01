@@ -1,6 +1,8 @@
 import { Vector3 } from 'three'
 import type { Structure } from '../sim/society'
 import { Shape } from './shape'
+import { landmark } from './landmarks'
+import { projects } from '../sim/age'
 const timber = 0x76452d
 export function beam(s: Shape, a: number[], b: number[], w = 0.06, c = timber) {
   s.sweep(
@@ -14,6 +16,7 @@ export function beam(s: Shape, a: number[], b: number[], w = 0.06, c = timber) {
   )
 }
 export function building(kind: Structure) {
+  if (projects[kind]) return landmark(kind)
   const s = new Shape()
   const camp = kind === 'Camp',
     field = kind === 'Field'
@@ -148,9 +151,9 @@ export function grain() {
     }
   return s.mesh().rotateY(Math.PI / 4)
 }
-export function settler() {
+export function settler(variant = 0) {
   const s = new Shape(),
-    skin = 0xba7451
+    skin = [0xe6a581, 0x9c6549, 0xcf8868, 0xb87f5d][variant]
   for (const side of [-1, 1]) {
     const x = side * 0.124
     s.sweep(
@@ -237,5 +240,40 @@ export function settler() {
   beam(s, [-0.039, 1.275, 0.166], [0.039, 1.275, 0.166], 0.008, 0x5e322c)
   for (const sign of [-1, 1])
     beam(s, [sign * 0.066, 1.358, 0.16], [sign * 0.065, 1.393, 0.16], 0.018, 0x291c1c)
+  if (variant === 1)
+    s.sweep(
+      [
+        [0, 1.48, 0, 0.278],
+        [0, 1.54, 0, 0.26],
+        [0, 1.77, 0, 0.01],
+      ],
+      0xe2b655,
+      14,
+    )
+  if (variant === 2) {
+    s.sweep(
+      [
+        [0, 1.05, 0, 0.24],
+        [0, 1.15, 0, 0.255],
+        [0, 1.25, 0, 0.09],
+      ],
+      0x385968,
+    )
+    s.sweep(
+      [
+        [0, 1.19, 0.14, 0.02],
+        [0, 1.32, 0.1, 0.117],
+      ],
+      0x402425,
+    )
+  }
+  if (variant === 3)
+    s.sweep(
+      [
+        [0, 0.42, 0, 0.31],
+        [0, 0.89, 0, 0.19],
+      ],
+      0xa5532b,
+    )
   return s.mesh()
 }

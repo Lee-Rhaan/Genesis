@@ -1,6 +1,6 @@
 import { develop } from './development'
 import { survey, control, council, relation } from './frontiers'
-import { developed } from './age'
+import { developed, milestone } from './age'
 import { clamp, dist, Random } from '../world/math'
 import type { Habitat } from './grid'
 import { seconds, type State } from './model'
@@ -204,7 +204,35 @@ export function dispatch(
     return false
   from.stock[good] -= amount
   const sea = s.civic.links.find((l) => [l.a, l.b].includes(from.id) && [l.a, l.b].includes(to.id))?.sea
-  s.civic.cargo.push({ sea, from: from.id, to: to.id, good, amount, path, index: 0 })
+  const runway = (g: Society) =>
+    has(g, 'Airfield') && developed(s, g, 'Flight') && s.age.polities[g.id].power >= 4000
+  const air =
+    path.length > 32 && runway(from) && runway(to) && from.stock.wood >= 3 && from.stock.tools >= 0.1
+  if (air) {
+    from.stock.wood -= 3
+    from.stock.tools -= 0.1
+    const dest = to.plots.find((b) => b.kind === 'Airfield' && complete(b))!
+    const origin = from.plots.find((b) => b.kind === 'Airfield' && complete(b))!
+    const steps = Math.ceil(dist(origin, dest) / 6)
+    path = Array.from({ length: steps + 1 }, (_, i) => ({
+      x: origin.x + ((dest.x - origin.x) * i) / steps,
+      z: origin.z + ((dest.z - origin.z) * i) / steps,
+    }))
+    s.age.stats.flights++
+    if (s.age.stats.flights === 1) {
+      milestone(s, 'First flight', from.id)
+      news(
+        s,
+        from,
+        'technology',
+        'First cargo flight to ' + to.name,
+        amount.toFixed(1) + ' ' + good + ' · two powered airfields',
+        amount,
+        to,
+      )
+    }
+  }
+  s.civic.cargo.push({ air, sea, from: from.id, to: to.id, good, amount, path, index: 0 })
   return true
 }
 export function deliver(s: State, steps = 1) {
@@ -212,13 +240,18 @@ export function deliver(s: State, steps = 1) {
   c.cargo = c.cargo.filter((load) => {
     const owner = s.civic.societies.find((g) => g.id === load.from)!
     load.index +=
-      steps * (load.sea ? 3 : has(owner, 'Station') ? 5 : developed(s, owner, 'Cartage') ? 2 : 1)
+      steps *
+      (load.air ? 8 : load.sea ? 3 : has(owner, 'Station') ? 5 : developed(s, owner, 'Cartage') ? 2 : 1)
     if (load.index < load.path.length) return true
     const dest = c.societies.find((g) => g.id === load.to)!,
       source = c.societies.find((g) => g.id === load.from)!
     if (
       population(dest) &&
-      (load.sea ? !!s.age.polities[dest.id].fleet : dist(dest, load.path.at(-1)!) < 7)
+      (load.air
+        ? has(dest, 'Airfield') && dist(dest, load.path.at(-1)!) < 68
+        : load.sea
+          ? !!s.age.polities[dest.id].fleet
+          : dist(dest, load.path.at(-1)!) < 7)
     ) {
       dest.stock[load.good] += load.amount
       c.exchanges++
@@ -351,7 +384,8 @@ export function civilStep(s: State, h: Habitat, years = 1 / 360) {
   const c = s.civic,
     r = new Random(c.rng)
   deliver(s, Math.max(1, Math.floor(years * 360)))
-  const detailed = years <= 1 / 360, due = Math.floor(s.tick / 300) !== Math.floor((s.tick-years*21600)/300)
+  const detailed = years <= 1 / 360,
+    due = Math.floor(s.tick / 300) !== Math.floor((s.tick - years * 21600) / 300)
   for (const g of c.societies.slice()) {
     if (detailed) work(s, h, g, r)
     else aggregateWork(s, h, g, r, years)

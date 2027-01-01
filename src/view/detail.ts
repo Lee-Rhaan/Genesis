@@ -29,7 +29,7 @@ export function detail(g: BufferGeometry, map: Island) {
     for (let z = 0; z < n - 1; z += 3)
       for (let x = 0; x < n - 1; x += 3) {
         const a = x + z * n
-        if (map.heights[a] < -9) continue
+        if (map.heights[a] < -9 && focus.y >= 0) continue
         if (fine(x, z)) {
           for (let u = 0; u < 3; u++) for (let v = 0; v < 3; v++) quad(a + u + n * v, 1)
         } else if (Math.abs(x - cx) <= 48 && Math.abs(z - cz) <= 48) {

@@ -32,7 +32,11 @@ export function weather(s: State, h: Habitat) {
   for (const [i, c] of s.civic.climates.entries()) {
     const l = h.map.atlas?.continents[i]
     const phase = (dayAt(t) * Math.PI) / 6 + i * 2.1
-    c.heat = s.age.yearClimate + 0.13 * Math.sin(phase) + 0.15 * Math.max(0, 0.4 - s.rain)
+    c.heat =
+      s.age.yearClimate +
+      (s.age.climateBias ?? 0) +
+      0.13 * Math.sin(phase) +
+      0.15 * Math.max(0, 0.4 - s.rain)
     c.rain = clamp(s.rain + 0.145 * Math.cos(phase) + [0, -0.16, 0.08][i])
     c.water = clamp(
       c.water * 0.92 + c.rain * 0.118 * s.config.water - 0.009 - Math.max(0, c.heat) * 0.027,

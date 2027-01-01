@@ -230,16 +230,24 @@ export class World {
         amount < 0.16 ? 'warning' : 'info',
       )
   }
-  intervene(change: Change, p: Point) {
+  intervene(change: Change, p: Point, radius = 22) {
     const s = this.s
     s.interventions++
     let n = 0
     if (change === 'Rainfall' || change === 'Dry period') this.weather(change === 'Rainfall' ? 1 : 0, 95)
-    else if (change === 'Restore vegetation') {
+    else if (change === 'Warming' || change === 'Cooling') {
+      n = s.age.climateBias = clamp(
+        (s.age.climateBias ?? 0) + (change === 'Warming' ? 0.08 : -0.08),
+        -0.32,
+        0.32,
+      )
+      weather(s, this.h)
+    } else if (change === 'Restore vegetation' || change === 'Strip forage') {
       for (const i of this.h.pass)
-        if (dist(p, this.h.center(i)) < 22) {
-          n += this.h.capacity[i] - s.food[i]
-          s.food[i] = this.h.capacity[i]
+        if (dist(p, this.h.center(i)) < clamp(radius, 4, 64)) {
+          const target = change === 'Strip forage' ? 0 : this.h.capacity[i]
+          n += Math.abs(target - s.food[i])
+          s.food[i] = target
         }
     } else if (change !== 'Reset') {
       for (let i = 0; i < 4; i++) {
@@ -252,7 +260,9 @@ export class World {
       s,
       'intervention',
       change + (n && species.some((k) => k === change) ? ' introduced' : ''),
-      'Observer intervention',
+      change === 'Restore vegetation' || change === 'Strip forage'
+        ? radius + ' m radius · ' + n.toFixed(1) + ' food changed'
+        : 'Observer intervention',
       n,
       p,
     )

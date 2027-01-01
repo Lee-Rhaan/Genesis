@@ -29,6 +29,8 @@ import { dist, clamp, type Point } from '../world/math'
 import { building, grain, settler } from './architecture'
 import { Shape } from './shape'
 
+import { walking } from './paths'
+import { vessel, plane } from './landmarks'
 function citizens() {
   const material = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
   // Per-instance gait is stored in the otherwise unused homogeneous row.
@@ -72,7 +74,8 @@ function firelight() {
   ctx.fillRect(0, 0, 64, 64)
   return new SpriteMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false })
 }
-export function villages(scene: Scene, map: Island) {
+import type { Contact } from './contact'
+export function villages(scene: Scene, map: Island, contact: Contact) {
   const mat = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
   const batches = new Map<string, InstancedMesh>()
   const light = firelight(),
@@ -81,6 +84,8 @@ export function villages(scene: Scene, map: Island) {
     color = new Color(),
     p = new Vector3()
   const api = {
+    picks: new Map<number, Vector3>(),
+    blocked: 0,
     buildings: 0,
     people: 0,
     draw,
@@ -108,7 +113,24 @@ export function villages(scene: Scene, map: Island) {
     scene.add(mesh)
     return mesh
   }
-  const people = batch('person', settler, citizens())
+  const walk = walking(map)
+  const folk = [0, 1, 2, 3].map((i) => batch('person' + i, () => settler(i), citizens()))
+  const aircraft = batch('plane', plane)
+  const ship = batch('ship', vessel)
+  const cream = new Color(0xffdfbe)
+  const shield = batch('shield', () =>
+    new Shape()
+      .sweep(
+        [
+          [0, 0, 0, 0.29],
+          [0, 0, 0.08, 0.23],
+          [0, 0, 0.12, 0.01],
+        ],
+        0xaf6939,
+        9,
+      )
+      .mesh(),
+  )
   const trail = batch(
     'trail',
     () => new PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
@@ -185,6 +207,8 @@ export function villages(scene: Scene, map: Island) {
   function draw(s: State, eye: Vector3, frustum: Frustum, t: number, day: number, layer: number) {
     for (const b of batches.values()) b.count = 0
     for (const l of lights) l.visible = false
+    api.picks.clear()
+    api.blocked = 0
     lightIndex = api.buildings = api.people = 0
     const terrain = (a: Point) => map.height(a.x, a.z)
     const structure = (b: Plot, g?: Society) => {
@@ -199,6 +223,24 @@ export function villages(scene: Scene, map: Island) {
         color.set(g ? 0xffffff : 0x776c5f).multiplyScalar(0.91 + 0.14 * Math.cos(b.x)),
       )
       api.buildings++
+      if (eye.distanceTo(p) < 112) contact.shadow(map, b.x, b.z, 2.9)
+      if (
+        g &&
+        day < 0.58 &&
+        complete(b) &&
+        s.age.polities[g.id].adopted.includes('Electricity') &&
+        s.age.polities[g.id].power > 4000 &&
+        b.kind !== 'Field' &&
+        b.kind !== 'Camp'
+      ) {
+        for (let i = 0; i < 4; i++)
+          sprite(
+            b.x + Math.sin(yaw + i * 1.571) * 1.79,
+            y + 1.61,
+            b.z + Math.cos(yaw + i * 1.571) * 1.79,
+            3.5 * (1 - day),
+          )
+      }
       if (!g || !complete(b)) return
       if (b.kind === 'Field') {
         put(batch('grain', grain), b.x, y + 0.21, b.z, yaw, 1, 0.19 + b.crop * 0.078, 1, g.id)
@@ -219,7 +261,21 @@ export function villages(scene: Scene, map: Island) {
     for (const g of s.civic.societies) {
       const n = population(g),
         d = eye.distanceTo(p.set(g.x, terrain(g), g.z))
-      if (!n || d > 430) continue
+      if (!n) continue
+      const civ = s.age.polities[g.id],
+        port = civ.coast.at(-1)
+      if (port && civ.fleet) put(ship, port.x, Math.sin(t * 1.8) * 0.07, port.z, 0.75, 1, 1, 1, g.id)
+      const scout = civ.scouts[Math.floor(civ.index)]
+      if (scout && dist(eye, scout) < 112) {
+        put(folk[1], scout.x, terrain(scout), scout.z)
+        folk[1].setColorAt(folk[1].count - 1, color.set(g.color).lerp(cream, 0.65))
+        api.people++
+      }
+      for (const o of civ.colony) {
+        structure({ ...o, kind: 'House', crop: 0, visits: 0, work: (o.work * costs.House[3]) / 100 }, g)
+        if (d < 150) for (let i = 1; i < o.road.length; i++) path(o.road[i - 1], o.road[i], 0.92)
+      }
+      if (d > 430) continue
       for (const b of g.plots) {
         structure(b, g)
         if (b.visits > 3 && d < 105) path(g, b, 0.32 + (0.54 * b.visits) / 100)
@@ -227,58 +283,65 @@ export function villages(scene: Scene, map: Island) {
       if (d > 112) continue
       const count = Math.min(n, d < 43 ? 24 : 10)
       for (let j = 0; j < count; j++) {
-        const a = 2.4 * j + g.id,
-          phase = t * 0.34 + j * 1.81
-        const target = g.plots[j % g.plots.length]
-        const span = target ? Math.atan2(target.x - g.x, target.z - g.z) : a
-        const resting = j % 5 === 0
-        const speed = resting ? 0 : Math.cos(phase)
-        const step = resting ? 0.17 : 0.5 + 0.5 * Math.sin(phase)
-        const reach = target && dist(g, target) > 4 ? dist(g, target) - 2.35 : 4 + (j % 4)
-        const r = 2.61 + step * (reach - 2.61)
-        const yaw = reach < 5.1 ? a : span + 0.12 * Math.sin(a)
-        const x = g.x + Math.sin(yaw) * r,
-          z = g.z + Math.cos(yaw) * r
-        if (!map.habitable(x, z) || g.plots.some((b) => (x - b.x) ** 2 + (z - b.z) ** 2 < 4.25)) continue
+        const person = civ.people[j],
+          coord = walk(g, j, t)
+        if (!coord) {
+          api.blocked++
+          continue
+        }
+        const { x, z, rest, work, stride, yaw } = coord
+        if (coord.blocked) api.blocked++
         const y = map.height(x, z)
         if (!frustum.containsPoint(p.set(x, y + 0.8, z))) continue
-        const size = j % 7 === 6 ? 0.75 : 0.96 + 0.05 * Math.sin(a)
-        put(
-          people,
-          x,
-          y,
-          z,
-          resting ? yaw + Math.PI : speed < 0 ? yaw + Math.PI : yaw,
-          size,
-          resting ? size * 0.83 : size,
-          size,
-          g.id,
-        )
+        const size =
+          person?.shape !== undefined
+            ? 0.9 + person.shape * 0.22
+            : j % 7 === 6
+              ? 0.76
+              : 0.98 + 0.05 * Math.sin(j)
+        const people = folk[person?.hair ?? (j + g.id) % 4]
+        contact.shadow(map, x, z, 0.51)
+        if (person) api.picks.set(person.id, p.clone())
+        put(people, x, y, z, yaw, size, rest ? size * 0.86 : size, size, g.id)
         const i = people.count - 1,
           m = people.instanceMatrix.array
-        const working =
-          step > 0.76 &&
-          (!target || target.kind === 'Field' || !complete(target) || target.kind === 'Workshop')
-        m[i * 16 + 3] = Math.sin(t * 5.5 + j) * 0.39 * Math.abs(speed)
-        m[i * 16 + 7] = working
-          ? 0.39 + 0.19 * Math.sin(t * 4)
-          : j % 5 === 0
-            ? 0.14 * Math.sin(t * 2)
+        m[i * 16 + 3] = stride
+        m[i * 16 + 7] = work
+          ? 0.38 + 0.25 * Math.sin(t * (3 + (j % 3)) + j)
+          : rest
+            ? 0.12 * Math.sin(t + j)
             : 0.04
-        people.setColorAt(i, color.set(g.color).lerp(new Color(0xffe9d3), 0.35 + 0.32 * Math.cos(a)))
-        if (j % 4 === 1)
-          put(
-            sack,
-            x - Math.sin(yaw) * 0.23 * Math.sign(speed),
-            y + size,
-            z - Math.cos(yaw) * 0.23 * Math.sign(speed),
-          )
+        people.setColorAt(i, color.set(g.color).lerp(cream, 0.63 + 0.2 * Math.cos(j + g.id)))
+        if (j % 4 === 1 || person?.job === 'Merchant')
+          put(sack, x - Math.sin(yaw) * 0.23, y + size, z - Math.cos(yaw) * 0.23)
         api.people++
       }
     }
     for (const link of s.civic.links) {
-      if (link.trades || layer === 14) {
-        let previous: Point = s.civic.societies.find(v=>v.id===link.a)!
+      const battle = s.age.pairs.find((v) => v.a === link.a && v.b === link.b && v.war)
+      if (battle && !link.sea) {
+        const k = Math.floor(link.path.length / 2)
+        for (const side of [-1, 1]) {
+          const v = link.path[k + side] ?? link.path[k]
+          if (!v || dist(v, eye) > 134) continue
+          const group = s.civic.societies.find((g) => g.id === (side < 0 ? link.a : link.b))!
+          const a = Math.atan2(link.path[k].x - v.x, link.path[k].z - v.z)
+          for (let j = -2; j < 3; j++) {
+            const x = v.x + Math.cos(a) * j + Math.sin(a) * Math.sin(t + j),
+              z = v.z - Math.sin(a) * j + Math.cos(a) * Math.sin(t + j)
+            if (!map.habitable(x, z)) continue
+            const b = folk[2]
+            put(b, x, map.height(x, z), z, a)
+            b.setColorAt(b.count - 1, color.set(group.color))
+            b.instanceMatrix.array[(b.count - 1) * 16 + 7] = 0.24 * Math.sin(t * 3 + j)
+            contact.shadow(map, x, z, 0.51)
+            put(shield, x + 0.43 * Math.sin(a), map.height(x, z) + 0.91, z + 0.43 * Math.cos(a), a)
+            api.people++
+          }
+        }
+      }
+      if (!link.sea && (layer === 14 || (link.trades && link.path.some((p) => dist(p, eye) < 100)))) {
+        let previous: Point = s.civic.societies.find((v) => v.id === link.a)!
         for (const q of link.path) {
           path(previous, q, layer === 14 ? 2 : 0.79)
           previous = q
@@ -287,7 +350,19 @@ export function villages(scene: Scene, map: Island) {
     }
     for (const c of s.civic.cargo) {
       const q = c.path[c.index]
-      put(sack, q.x, terrain(q) + 0.52, q.z, 0, 2)
+      if (!q) continue
+      const to = c.path[c.index + 1] ?? q
+      const yaw = Math.atan2(to.x - q.x, to.z - q.z)
+      if (c.air) {
+        const u = c.index / c.path.length
+        put(aircraft, q.x, terrain(q) + 4 + Math.sin(u * Math.PI) * 80, q.z, yaw, 1.6)
+      } else if (c.sea) put(ship, q.x, 0.05, q.z, yaw)
+      else {
+        put(sack, q.x, terrain(q) + 0.52, q.z, yaw, 2)
+        put(folk[1], q.x, terrain(q), q.z, yaw)
+        folk[1].setColorAt(folk[1].count - 1, cream)
+        api.people++
+      }
     }
     for (const b of batches.values()) {
       b.visible = b.count > 0

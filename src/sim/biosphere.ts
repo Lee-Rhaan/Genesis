@@ -148,9 +148,23 @@ export function catchFish(s: State, zone: number, wanted: number) {
   let n = 0
   for (const l of s.age.lines)
     if (l.zone === zone && l.family === 0 && l.count > 0) {
-      const caught = Math.min(wanted - n, Math.max(0, l.count - 1))
+      const caught = Math.min(wanted - n, l.count)
       n += caught
       l.count -= caught
+      if (!l.count) {
+        l.extinct = s.tick
+        s.age.stats.extinctions++
+        record(
+          s,
+          'extinction',
+          l.name + ' lost locally',
+          'Final school caught by coastal fisheries',
+          caught,
+          l,
+          [],
+          'warning',
+        )
+      }
     }
   return n
 }

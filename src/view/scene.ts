@@ -1,10 +1,14 @@
 import { planet } from './planet'
+import { ecosystems } from './oceanLife'
 import { villages } from './village'
 import type { Point } from '../world/math'
 import { Contact } from './contact'
 import { Distant } from './distant'
 import {
-  type BufferAttribute,
+  BufferAttribute,
+  BufferGeometry,
+  LineLoop,
+  LineBasicMaterial,
   DoubleSide,
   Frustum,
   type Material,
@@ -46,13 +50,19 @@ export class View {
   terrain
   globe
   towns
+  oceanLife
   subject = 0
-  item=0
+  item = 0
   motion = 0
   sky!: ReturnType<typeof atmosphere>
   plants!: ReturnType<typeof flora>
   lens
   map
+  radius = 22
+  brush = new LineLoop(
+    new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(192), 3)),
+    new LineBasicMaterial({ color: 0x9fffea, transparent: true, opacity: 0.94, depthTest: false }),
+  )
   ring = new Mesh(
     new RingGeometry(0.98, 1.02, 64),
     new MeshBasicMaterial({ color: 0x83f5cc, side: DoubleSide }),
@@ -72,7 +82,8 @@ export class View {
     this.map = new Island(s.seed, s.config)
     this.lens = new Lens(this.map)
     this.globe = this.map.atlas ? planet(this.map) : undefined
-    this.towns = villages(this.scene, this.map)
+    this.oceanLife = ecosystems(this.scene, this.map)
+    this.towns = villages(this.scene, this.map, this.contact)
     this.terrain = ground(this.map, this.scene)
   }
   prepareEnvironment() {
@@ -83,7 +94,9 @@ export class View {
   prepareCreatures() {
     this.distant = new Distant(this.scene, this.map)
     this.ring.rotation.x = -Math.PI / 2
-    this.scene.add(this.ring)
+    this.scene.add(this.ring, this.brush)
+    this.brush.visible = false
+    this.brush.frustumCulled = false
   }
   resize(q: Settings) {
     const { camera } = this.lens
@@ -109,7 +122,7 @@ export class View {
     lens.reduced = q.reduced
     lens.update(s, dt, t, home, snap || this.frame === 0)
     if (this.lastPaint !== this.layer || (this.layer > 2 && this.lastTime !== Math.floor(t))) {
-      this.terrain.paint(this.layer,s,this.subject)
+      this.terrain.paint(this.layer, s, this.subject)
       this.lastPaint = this.layer
       this.lastTime = Math.floor(t)
     }
@@ -123,13 +136,15 @@ export class View {
         t,
         home,
         this.layer,
+        s,
       )
       return
     }
     const eye = camera.position
     this.sky.uniforms.quality.value = Number(q.water)
     this.terrain.lod(lens.current.d, lens.center)
-    this.sky.update(light, t, s.rain, lens.center, lens.current.d, q.shadowSize)
+    this.terrain.tide.value = t
+    this.sky.update(light, t, s.rain, lens.center, lens.current.d, q.shadowSize, -eye.y)
     if (q.shadows !== gpu.shadowMap.enabled) {
       gpu.shadowMap.enabled = q.shadows
       scene.traverse((o) => {
@@ -154,12 +169,23 @@ export class View {
       this.lastBatch = t
     }
     if (speed) this.motion += dt * Math.min(2, Math.sqrt(speed))
+    this.oceanLife.draw(s, eye, this.motion)
+    this.contact.reset()
     this.towns.draw(s, eye, this.frustum, this.motion, this.sky.uniforms.day.value, this.layer)
     this.visible = 0
     this.frame++
     this.ring.visible = false
+    if (this.brush.visible) {
+      const attr = this.brush.geometry.getAttribute('position')
+      for (let j = 0; j < 64; j++) {
+        const x = lens.center.x + this.radius * Math.sin((Math.PI * j) / 32),
+          z = lens.center.z + this.radius * Math.cos((Math.PI * j) / 32)
+        attr.setXYZ(j, x, Math.max(this.map.height(x, z), this.map.water(x, z)) + 0.2, z)
+      }
+      attr.needsUpdate = true
+    }
     this.distant.reset()
-    this.contact.reset()
+
     const p = new Vector3()
     const living = new Set<number>()
     for (const a of s.animals) {
@@ -228,6 +254,23 @@ export class View {
     v.project(this.lens.camera)
     return { x: (0.5 + 0.5 * v.x) * innerWidth, y: (0.5 - 0.5 * v.y) * innerHeight }
   }
+  nearby(x: number, y: number) {
+    if (this.lens.space || this.lens.current.d > 56) return ''
+    let best = 22,
+      action = ''
+    for (const targets of [this.towns.picks, this.oceanLife.picks]) {
+      for (const [id, point] of targets) {
+        const p = point.clone().project(this.lens.camera)
+        if (p.z > 1 || p.z < 0) continue
+        const d = Math.hypot((p.x + 1) * innerWidth * 0.5 - x, (1 - p.y) * innerHeight * 0.5 - y)
+        if (d < best) {
+          best = d
+          action = targets === this.towns.picks ? 'person:' + id : 'line:' + Math.floor(id / 100)
+        }
+      }
+    }
+    return action
+  }
   pick(x: number, y: number) {
     if (this.lens.space) return { id: 0, point: this.globe?.pick(x, y) }
     const ray = new Raycaster()
@@ -271,6 +314,8 @@ export class View {
       }
       if ('shadow' in o) (o as import('three').DirectionalLight).shadow.dispose()
     })
+    this.brush.geometry.dispose()
+    this.brush.material.dispose()
     this.towns.dispose()
     this.globe?.dispose()
     this.terrain.dispose()

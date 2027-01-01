@@ -1,4 +1,4 @@
-import {power} from './powers'
+import { power } from './powers'
 import { Publisher } from './updates'
 export type { Snapshot } from './updates'
 import { dawn, type Config } from '../world/planet'
@@ -14,10 +14,11 @@ export interface Command {
   speed?: number
   track?: number
   change?: Change
+  radius?: number
   point?: Point
   ack?: boolean
-  power?:string
-  subject?:number
+  power?: string
+  subject?: number
 }
 let publisher: Publisher,
   snapshotBytes = 0,
@@ -32,8 +33,8 @@ let world: World,
   tps = 0,
   next = 0,
   waiting = false
-import {block} from './deep'
-let credit=0
+import { block } from './deep'
+let credit = 0
 const clock = new Clock()
 function send(force = false) {
   const frame = publisher.pack(force)
@@ -63,11 +64,11 @@ self.onmessage = ({ data: c }: MessageEvent<Command>) => {
     clock.pending = 0
   }
   if (c.speed !== undefined) {
-    credit=clock.pending=0
+    credit = clock.pending = 0
     speed = c.speed
     last = performance.now()
   }
-  if(c.power)power(world.s,c.power,c.subject??0)
+  if (c.power) power(world.s, c.power, c.subject ?? 0)
   if (c.watch) {
     const g = world.s.civic.societies.find((g) => g.id === c.watch)
     if (g) g.tracked = !g.tracked
@@ -76,19 +77,20 @@ self.onmessage = ({ data: c }: MessageEvent<Command>) => {
     const a = world.ids.get(c.track)
     if (a) a.tracked = !a.tracked
   }
-  if (c.change && c.point) world.intervene(c.change, c.point)
-  send(!!c.change || !!c.watch||!!c.power)
+  if (c.change && c.point) world.intervene(c.change, c.point, c.radius)
+  send(!!c.change || !!c.watch || !!c.power)
 }
 setInterval(() => {
   if (!world) return
   const now = performance.now()
-  if(speed>80){
-    credit=Math.min(2400,credit+(now-last)*speed/100)
-    const start=world.s.tick,target=start+Math.floor(credit/600)*600
-    while(target-world.s.tick>=600&&performance.now()-now<12)block(world,target)
-    credit-=world.s.tick-start
-    ticks+=world.s.tick-start
-  }else ticks += clock.advance((now - last) / 1000, speed, () => world.step())
+  if (speed > 80) {
+    credit = Math.min(2400, credit + ((now - last) * speed) / 100)
+    const start = world.s.tick,
+      target = start + Math.floor(credit / 600) * 600
+    while (target - world.s.tick >= 600 && performance.now() - now < 12) block(world, target)
+    credit -= world.s.tick - start
+    ticks += world.s.tick - start
+  } else ticks += clock.advance((now - last) / 1000, speed, () => world.step())
   cost += performance.now() - now
   last = now
   if (now - measure >= 1000) {

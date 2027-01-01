@@ -210,7 +210,9 @@ export function validate(data: unknown): State {
     )
   for (const t of c.cargo)
     require(
-      group(t.from) &&
+      (t.air === undefined || typeof t.air === 'boolean') &&
+        (t.sea === undefined || typeof t.sea === 'boolean') &&
+        group(t.from) &&
         group(t.to) &&
         goods.includes(t.good) &&
         ok(t.amount) &&
@@ -251,6 +253,8 @@ export function validate(data: unknown): State {
       list(a.conflicts, 96) &&
       list(a.claims, 2 * h.capacity.length) &&
       a.claims.every(id) &&
+      a.claims.length % 2 === 0 &&
+      a.borders.every(id) &&
       list(a.borders, h.capacity.length),
   )
   require(
@@ -284,6 +288,15 @@ export function validate(data: unknown): State {
         ].every(ok) &&
         [p.scouts, p.coast].every((q) => list(q, 4800) && q.every(point)) &&
         list(p.known, 150) &&
+        p.known.every(id) &&
+        id(p.index) &&
+        p.index <= p.scouts.length &&
+        id(p.seat) &&
+        id(p.reports) &&
+        number(p.tradition) &&
+        ok(p.folklore) &&
+        ok(p.shortage) &&
+        ok(p.defense) &&
         list(p.practice, ideas.length) &&
         p.practice.every(ok) &&
         [p.adopted, p.concepts].every(
@@ -296,6 +309,15 @@ export function validate(data: unknown): State {
     for (const person of [...p.people])
       require(
         id(person.id) &&
+          id(person.hair) &&
+          person.hair < 4 &&
+          id(person.home) &&
+          id(person.parent) &&
+          number(person.empathy) &&
+          number(person.shape) &&
+          number(person.skill) &&
+          typeof person.name === 'string' &&
+          typeof person.goal === 'string' &&
           number(person.born, -1e6, 1e14) &&
           [person.vision, person.courage, person.shape, person.skill, person.wealth].every(ok) &&
           list(person.memories, 6),
@@ -330,6 +352,37 @@ export function validate(data: unknown): State {
     return true
   }
   require(safe(a, 0))
+  const template = eraState(s.seed)
+  a.climateBias ??= 0
+  require(number(a.climateBias, -0.32, 0.32))
+  require(
+    Object.keys(a.polities).length === c.societies.length &&
+      id(a.nextLine) &&
+      ok(a.retiredBirths) &&
+      ok(a.retiredDeaths) &&
+      Number.isFinite(a.retiredFood) &&
+      number(a.yearClimate, -1, 1),
+  )
+  for (const k of Object.keys(template.stats) as (keyof typeof a.stats)[]) require(id(a.stats[k]))
+  for (const entry of a.past) require(id(entry.id) && id(entry.home) && list(entry.memories, 6))
+  for (const item of a.conflicts) require(point(item) && id(item.start) && id(item.end))
+  for (const t of a.pairs)
+    require(
+      [
+        t.dependence,
+        t.war,
+        t.losses,
+        t.rounds,
+        t.lastTrades,
+        t.cooldown,
+        t.since,
+        t.aid,
+        t.transfer,
+      ].every(ok),
+    )
+  for (const life of a.lines)
+    require(number(life.variance) && number(life.base) && id(life.parent) && id(life.born))
+  require([a.universe.inhabitants, a.universe.contact, a.universe.signals, a.universe.relay].every(ok))
   return s
 }
 import type { Checkpoint } from './sim/passage'

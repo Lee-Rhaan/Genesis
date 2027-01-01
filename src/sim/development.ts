@@ -301,6 +301,7 @@ export function industry(s: State, g: Society, p: Polity, years: number) {
       )
     } else if (u.signals && !u.contact && u.aliens && u.relay > 4) {
       u.contact = s.tick
+      milestone(s, 'First radio contact', g.id)
       p.mentors += 1
       news(
         s,
