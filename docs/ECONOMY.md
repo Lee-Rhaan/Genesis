@@ -1,0 +1,7 @@
+# Supplies, exchange and production
+
+Adult cohorts divide work among wild gathering, materials, construction and cultivation. Animal and human foraging use common stocks. A fish catch removes fish and yields two food units per catch. Forge labour converts stone to a limited store of processed ore and can convert ore to tools. Powered factories consume timber. Production rates approximate timber, fibre and stone availability. Deposits are not individually depleted.
+
+For every step the food invariant is initial rations plus production equals stocks plus food in transit, consumption and spoilage, including archived adjustments. Patron provisions are external inputs recorded under production. Construction debits material once, followed by labour. Flight additionally consumes timber and tools. The local ration index is population plus four divided by food plus two, bounded to 0.2–8. Market receipts from local output fund representative wages. Deliveries between markets transfer funds up to the buyer's balance. This is a ration-based public ledger. There are no household accounts, firms, currency markets, monetary inflation or full commodity pricing.
+
+Goods move through debited consignments. Cartage quickens road transit, stations increase capacity to move along land links, ships carry maritime cargo, and long routes between powered airfields can switch to a direct flight. Aircraft use a sampled arc. There are no physical rail networks or flight timetables.

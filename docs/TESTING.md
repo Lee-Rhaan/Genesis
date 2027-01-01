@@ -1,5 +1,12 @@
 # Validation
 
+## Phase 2 release exercises
+
+- `node --import tsx scripts/history.ts` checks three seven-day detailed runs and writes the early 7421 render fixtures. `node --import tsx scripts/ages.ts` runs the longer demographic and evolutionary experiments and writes later snapshots. See [checkpoint results](LONG_RUN_TESTS.md).
+- After both simulations, `node scripts/age-views.mjs` launches a temporary development server and captures actual browser frames under qa/two/after. The review used a migrated 7421 tick 12,600 fixture under qa/two/converted.json for a matched farm comparison. With no migrated fixture, the script loads the current run at the same tick. See [review](VISUAL_VALIDATION.md).
+- `node scripts/lifecycle.mjs path/to/legacy.json` uses an isolated Chromium profile with an existing version 2 world in IndexedDB. Use a Dawn export with elapsed ticks and no PII. The release test used seed 113 at tick 259,200 from d3c7361. Run npm run build first. It compares original data and browser download, opens a second tab, pauses and reloads, synthesises visibility events with a shifted clock, interrupts and reloads an advancement, cancels and completes a one-year jump. Append --short to skip the interrupted 1,000-year jump. GENESIS_URL can point to Pages. This does not reproduce actual phone sleep.
+- Unit coverage includes migration, background target accounting, replay boundaries, cooperation and conflict, intervention logging, terrain tile visibility, lineage branching and power gating. The long tests, manual recovery suite and visual benchmark stay outside routine Actions. Keep the historic notes below for comparisons to earlier phases.
+
 Use Node 24 with npm ci. The routine gate runs npm run check, npm run lint, npm test, npm run build and npm run smoke. The smoke script starts a local preview on port 4173 by default. Set CHROME to an installed Chromium or Google Chrome executable. GENESIS_URL overrides the preview with a deployed site. CI uses the standard Linux runner's Chrome. The tests explicitly use WebGL 2 with ANGLE SwiftShader.
 
 ## Repeatable checks

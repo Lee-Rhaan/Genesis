@@ -1,4 +1,12 @@
-# Rendering and assets
+# Phase 2 graphics
+
+Retain Three.js, WebGL 2, the Selene map and the original Aurelia terrain. New geometry includes stepped temples, masonry towers, industrial stacks, observatory domes, launchpads, sails, flight silhouettes and working roles with headwear and proportion variation. Visible labour uses cached paths to entrances. Body stride is tied to walk distance. Activity pauses and contact shadows reduce apparent floating. Some poses, shadows and obstruction cases remain approximate. Maritime and airborne shipments use simulated path indices. The underwater view adds depth haze, moving highlights, procedural flora and animated instanced schools. Orbital relays correspond to actual counts and night emission uses powered plot locations. See [visual review](VISUAL_VALIDATION.md).
+
+Terrain draw indices now skip whole off-camera tiles. Both regional grid sizes divide into 36-metre tiles. Height extrema define conservative bounds and adjacent tiles share their edge vertices. Keep this divisibility or add explicit partial-tile handling when introducing other region sizes.
+
+## Earlier development record
+
+The following measurements and scope notes document preceding releases. The Phase 2 record above supersedes older version and feature limits.
 
 The application requests WebGL 2 and reports a startup error when unavailable. Three.js supplies the camera, buffers, material lighting, shadow map and draw submission. Original GLSL produces the sky, sun, moon, stars, wind, terrain grain, ripples, water attenuation, near-shore foam and a view-dependent sun highlight. The water uses depth samples, approximate normals and a Fresnel term. It has no reflection camera, refraction pass or fluid solver. The inclined river uses a freshwater colour, lower normal amplitude and downstream texture motion within the same shader.
 

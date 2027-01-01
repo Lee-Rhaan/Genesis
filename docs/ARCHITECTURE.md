@@ -1,4 +1,14 @@
-# Runtime boundaries
+# Phase 2 runtime
+
+The Three.js WebGL 2 view consumes ordered worker updates. Biology and civic state live in World. Camera, projected figures and cached work routes cannot write into demographic state. Acknowledged packets bound queued updates. Resources use transferred buffers. The age and civic registries update at the community cadence. These are still sizeable structured clones. See [performance](PERFORMANCE.md).
+
+The age module holds identities, roles, universe, bounded archives and counters. Economy invokes settlements, development and frontiers. Biosphere models regional lineages. The worker clock uses detailed ticks through 80× and demographic blocks at 240×. An independent jump worker owns a copy during explicit and recovery jumps. Vite emits both workers for Pages. The portable build embeds the workers. See [deep time](DEEP_TIME.md).
+
+Saves are version 3. Validate recreates the habitat, checks bounded state and migrates a clone. v1 starts with Classic ecology and an empty civic registry. v2 retains communities, routes and seven early skills. Old pair keys are converted to a larger numeric stride. A deterministic stream initialises councils, starting traits and marine cohorts at the migration date. A rules event marks that date. No earlier political events are added. Read [background progression](BACKGROUND_PROGRESSION.md) before changing timestamps or storage.
+
+## Earlier development record
+
+The following measurements and scope notes document preceding releases. The Phase 2 record above supersedes older version and feature limits.
 
 - src/world supplies seeded fields and point queries in metres. The region is centred at the origin, X east and Z south, Y up. Island implements Terrain. Region parameters and triangle interpolation live here. Atlas maps a shared field to three catchments. Orthographic globe rays use reversible longitude and latitude transforms. See WORLD_GENERATION.md.
 - src/sim runs without Three.js or the DOM. World owns the serializable state, mutable ID index and Habitat. Habitat stores local forage ceilings, spatial buckets, obstacles and water routes. Random draws are explicit. The same world runs in the worker and in headless tests.

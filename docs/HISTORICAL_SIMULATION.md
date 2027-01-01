@@ -1,4 +1,10 @@
-# Calendar and evidence
+# Phase 2 historical simulation
+
+See [deep time](DEEP_TIME.md) for the step schedule and [long runs](LONG_RUN_TESTS.md) for results. The ledger keeps recent events, sampled settlement totals and selected milestones separately. History exposes the time tool and Records. Relations provides pair histories. World Intelligence groups routine reports, including repeated successions. Use All or a local chronicle for detail. At high speeds histories are sampled. Branching means a named loadable world copy. No reconstruction between snapshots is available.
+
+## Earlier development record
+
+The following measurements and scope notes document preceding releases. The Phase 2 record above supersedes older version and feature limits.
 
 The world begins on the first spring day at 09:00. A tick is 0.1 simulation seconds. A day is 1,800 ticks, three days form a season and 12 form a compressed year. The displayed year starts at 1. Animal generations count genealogical depth. Inhabitants use cohorts rather than a human lifespan model. The labels Wild ecology, First journeys, Settled life, Cultivation and Town societies reflect currently living communities and completed structures. They can regress.
 
