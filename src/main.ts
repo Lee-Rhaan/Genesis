@@ -1,7 +1,10 @@
 import { comparison, lab } from './ui/lab'
 import { visited, results } from './ui/finder'
 import { findPerson } from './ui/inspector'
-import { readAgent } from './sim/minds'
+import { locate } from './sim/miracles'
+import { scaleOfPerson } from './sim/ascension'
+import { configOf, type Scenario } from './sim/scenario'
+import { Studio } from './ui/studio'
 import { reconstruction } from './presentation/replay'
 import { claim, checkpoint, protect, returnJob, travel, compare } from './passport'
 import { journey, type Journey } from './sim/deep'
@@ -24,6 +27,7 @@ import './ui/responsive.css'
 import './ui/planet.css'
 import './ui/visible.css'
 import './ui/rebirth.css'
+import './ui/ascension.css'
 import { DEFAULT } from './world/island'
 import type { Point } from './world/math'
 import { type Change, seconds, type State, stamp } from './sim/model'
@@ -217,13 +221,38 @@ let time = 0,
   fps = 0,
   frames = 0
 const post = (cmd: Command) => worker.postMessage(cmd)
+const studio = new Studio(panel, () => ({
+  view,
+  s: snap.state,
+  menu,
+  home: isHome,
+  speed,
+  post,
+  open,
+  remember,
+  notify,
+  speedTo: setSpeed,
+  enter: async (d) => {
+    if (started && !confirm('Begin a new timeline? The current world will be kept in Recovery.'))
+      return false
+    await replace(d.seed, undefined, false, configOf(d), 1, d)
+    return true
+  },
+}))
 function setSpeed(n: number) {
   if (n) resume = n
   speed = n
   post({ speed: isHome || document.hidden ? 0 : speed, commitRate: true })
   drawHUD()
 }
-async function start(seed: number, load?: State, change?: Change, config: Config = dawn) {
+async function start(
+  seed: number,
+  load?: State,
+  change?: Change,
+  config: Config = dawn,
+  scenario?: Scenario,
+) {
+  studio.reset()
   busy = true
   beforeJump = undefined
   nav.length = 0
@@ -255,13 +284,23 @@ async function start(seed: number, load?: State, change?: Change, config: Config
       clearTimeout(timeout)
       if (worker !== owner) return
       snap = receiver.merge(data)
+      if (data.result) {
+        lastStatic = ''
+        view.lastPaint = -1
+        view.lastBatch = -1
+        notify(data.result)
+        if (data.result.startsWith('Profile copied') || data.result.endsWith('entered the record'))
+          void action('person:' + snap.state.age.realm.focus)
+        else studio.refresh()
+        if (!busy && started && writable) backgroundSave()
+      }
       if (data.fence) fences.get(data.fence)?.(snap.state)
       post({ ack: true })
       // Save the worker's final paused frame, including ticks already in transit.
       if (data.committedRate === speed) backgroundSave()
       resolve()
     }
-    post({ seed, load, change, config, point: { x: 0, z: 0 } })
+    post({ seed, load, change, config, scenario, point: { x: 0, z: 0 } })
   })
   if (
     !view ||
@@ -336,18 +375,23 @@ function drawHUD() {
   lastStatic = ''
   overlay.innerHTML = benchmark
     ? `<div class="benchmark"><span>${scenes[benchmark.index] || 'Benchmark'}</span><progress max="${benchmark.duration}" value="${benchmark.elapsed}"></progress>${Math.floor(benchmark.elapsed)} / ${benchmark.duration} s${btn('stop', 'Stop')}</div>`
-    : isHome
-      ? home(s.seed, started, worldName(s), living(s).length, people(s), dateAt(seconds(s)))
-      : hud(
-          speed,
-          hidden,
-          menu === 'civs' || menu === 'Layers' || menu === 'History' || menu === 'Intervene'
-            ? menu
-            : 'Observe',
-          view.lens.director,
-          s.events.some((e) => e.id > seen && importance(e) >= 2),
-          worldName(s),
-        )
+    : studio.pilot
+      ? studio.pilotHud(s)
+      : isHome
+        ? home(s.seed, started, worldName(s), living(s).length, people(s), dateAt(seconds(s)))
+        : hud(
+            speed,
+            hidden,
+            ['life', 'creator', 'lab', 'family', 'myth'].includes(menu)
+              ? menu
+              : menu === 'civs' || menu === 'Layers' || menu === 'History' || menu === 'Intervene'
+                ? menu
+                : 'Observe',
+            view.lens.director,
+            s.events.some((e) => e.id > seen && importance(e) >= 2),
+            worldName(s),
+          )
+  studio.bind()
   updateHUD()
   drawPanel()
 }
@@ -387,6 +431,7 @@ function checkpointView() {
     view.lens
   return {
     menu,
+    tab: studio.tab,
     subject: view.subject,
     item: view.item,
     layer: view.layer,
@@ -421,6 +466,7 @@ panel.addEventListener('input', (e) => {
 })
 function open(name: string) {
   if (name === 'intelligence' && menu !== name) lastSeen = seen
+  studio.leave(name)
   menu = name
   view.brush.visible = menu === 'Intervene'
   drawHUD()
@@ -434,11 +480,11 @@ function patchPanel(markup: string) {
   while (panel.childElementCount > children.length) panel.lastElementChild!.remove()
   for (const [i, node] of children.entries()) {
     const old = panel.children[i]
+    // Align user-owned state before comparing. Recreating open disclosures
+    // on each HUD refresh loses draft inputs, focus and in-progress touch.
+    if (old instanceof HTMLDetailsElement && node instanceof HTMLDetailsElement) node.open = old.open
     if (!old) panel.append(node)
-    else if (!old.isEqualNode(node)) {
-      if (old instanceof HTMLDetailsElement && node instanceof HTMLDetailsElement) node.open = old.open
-      old.replaceWith(node)
-    }
+    else if (!old.isEqualNode(node)) old.replaceWith(node)
   }
 }
 function drawPanel() {
@@ -453,6 +499,15 @@ function drawPanel() {
     'data-full',
     isHome ||
       [
+        'life',
+        'lab',
+        'creator',
+        'edit',
+        'family',
+        'myth',
+        'journal',
+        'laws',
+        'castMenu',
         'prototypes',
         'agenda',
         'legacy',
@@ -499,25 +554,31 @@ function drawPanel() {
         'site',
       ].includes(menu),
   )
+  const special = studio.render(snap.state, isHome, menu, view)
+  if (special && ['edit', 'lab'].includes(menu)) {
+    studio.mount()
+    return
+  }
   patchPanel(
-    menu === 'experiments'
-      ? lab(snap.state, slots, beforeJump)
-      : menu === 'difference' && beforeJump
-        ? comparison(beforeJump, snap.state)
-        : menu === 'passage'
-          ? '<div class="row"><b>Timeline report</b>' + btn('close', 'Close', 'X') + '</div>' + summary
-          : menuContents(menu, {
-              view,
-              q,
-              point,
-              speed,
-              slots,
-              snap,
-              report,
-              selected,
-              filter,
-              last: lastSeen,
-            }),
+    special ??
+      (menu === 'experiments'
+        ? lab(snap.state, slots, beforeJump)
+        : menu === 'difference' && beforeJump
+          ? comparison(beforeJump, snap.state)
+          : menu === 'passage'
+            ? '<div class="row"><b>Timeline report</b>' + btn('close', 'Close', 'X') + '</div>' + summary
+            : menuContents(menu, {
+                view,
+                q,
+                point,
+                speed,
+                slots,
+                snap,
+                report,
+                selected,
+                filter,
+                last: lastSeen,
+              })),
   )
   if (menu === 'find') refreshResults()
   panel.scrollTop = scroll
@@ -538,13 +599,14 @@ async function replace(
   reset = false,
   config: Config = state?.config ?? dawn,
   pace = 1,
+  scenario?: Scenario,
 ) {
   if (started && writable) await save('Recovery')
   returning = suspended = undefined
   started = true
   isHome = false
   speed = pace
-  await start(seed, state, reset ? 'Reset' : undefined, config)
+  await start(seed, state, reset ? 'Reset' : undefined, config, scenario)
   if (writable) await persist('Autosave', snap.state, checkpoint(snap.state, q, speed), true)
 }
 function inspectId(id: number, focus = true) {
@@ -566,6 +628,7 @@ async function action(key: string) {
     return
   }
   if (busy || (benchmark && cmd !== 'stop')) return
+  if (await studio.handle(key)) return
   const l = view.lens,
     s = snap.state
   if (
@@ -681,6 +744,7 @@ async function action(key: string) {
       view.layer = prev.layer
       selected = view.selected = prev.selected
       point = prev.point
+      studio.tab = prev.tab
       open(prev.menu)
       break
     }
@@ -757,12 +821,12 @@ async function action(key: string) {
       const c = findPerson(s, id)
       view.item = id
       if (c && (cmd === 'person' || cmd === 'followPerson')) {
-        const pos = readAgent(c, s.tick)
+        const pos = c.died === undefined ? locate(s, c) : undefined
         view.subject = c.home
         if (pos) {
           stopWatch()
           l.stop()
-          l.frameCitizen(s, c.id, pos)
+          l.frameCitizen(s, c.id, pos, Math.max(3.8, 5.2 * scaleOfPerson(c)))
           view.layer = view.selected = 0
         }
       }
@@ -1270,7 +1334,8 @@ controls(
   canvas,
   () => view.lens,
   (x, y, focus, context) => {
-    if (benchmark || isHome || busy || playback) return
+    if (benchmark || isHome || busy || playback || studio.pilot || menu === 'edit' || menu === 'lab')
+      return
     view.lens.director = false
     if (menu === 'Intervene' && !view.lens.space) {
       const hit = view.pick(x, y)
@@ -1452,6 +1517,9 @@ function events() {
           (q.alerts === 'Major' &&
             (a.kind === 'Conflict' ||
               a.kind === 'Launch' ||
+              a.kind === 'Family' ||
+              a.key.startsWith('rites:') ||
+              a.key.startsWith('gift:') ||
               /Temple|Library|Dynamo|Airfield|Station|Train|Aircraft/.test(a.title))),
       )
     if (banner) {
@@ -1547,6 +1615,12 @@ function staticKey() {
 function frame(now: number) {
   requestAnimationFrame(frame)
   if (busy || manual || document.hidden || now - last < 1000 / q.target - 1) return
+  studio.draw(now)
+  // Draw only the model until the editor closes. The main camera is paused.
+  if (menu === 'edit' && !resizePending) {
+    last = now
+    return
+  }
   // Pausing also freezes water and foliage. Avoid resubmitting an identical
   // static scene, but keep menus responsive and preserve moving camera gestures.
   const l = view.lens,
@@ -1607,6 +1681,10 @@ function frame(now: number) {
       events()
       if (
         [
+          'life',
+          'family',
+          'myth',
+          'journal',
           'prototypes',
           'agenda',
           'legacy',

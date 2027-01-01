@@ -53,7 +53,7 @@ try {
     (await response.text()).match(/assets\/index-[^"]+\.js/)?.[0],
   )
   await check('enter').waitFor()
-  assert.match(await p.locator('.identity .tag').first().innerText(), /IV/)
+  assert.match(await p.locator('.identity .tag').first().innerText(), /ASCENSION.*V/i)
   assert(await p.evaluate(() => !!document.querySelector('canvas').getContext('webgl2')))
   assert.equal(
     await p.evaluate(() =>

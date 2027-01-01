@@ -1,9 +1,11 @@
-import { writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { offWorldBalance } from '../src/sim/outpost'
+import { complete, goods, population, stage } from '../src/sim/society'
 import { World } from '../src/sim/world'
-import { dawn } from '../src/world/planet'
-import { population, stage, goods, complete } from '../src/sim/society'
 import { validate } from '../src/storage'
+import { dawn } from '../src/world/planet'
+
 mkdirSync('qa', { recursive: true })
 const ticks = Number(process.argv[2] || 12600)
 for (const seed of [7421, 113, 1947]) {
@@ -27,9 +29,14 @@ for (const seed of [7421, 113, 1947]) {
     assert(s.food.every((v, i) => v >= 0 && v <= w.h.capacity[i] + 1e-6))
     const sum = (f: (g: (typeof c.societies)[number]) => number) =>
       c.societies.reduce((v, g) => v + f(g), 0)
-    assert.equal(sum(population), c.founders + sum((g) => g.births - g.deaths))
+    assert.equal(
+      sum(population) + offWorldBalance(s).net - s.age.retiredBirths + s.age.retiredDeaths,
+      c.founders + sum((g) => g.births - g.deaths),
+    )
     assert(c.societies.every((g) => goods.every((k) => g.stock[k] >= 0 && Number.isFinite(g.stock[k]))))
     const accounted =
+      s.age.retiredFood +
+      offWorldBalance(s).food +
       sum((g) => g.stock.food + g.consumed + g.spoiled - g.produced) +
       c.cargo.reduce((a, l) => a + (l.good === 'food' ? l.amount : 0), 0)
     assert(Math.abs(accounted - 36 * dawn.groups) < 0.0001, 'food imbalance')

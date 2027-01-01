@@ -95,6 +95,61 @@ export function building(kind: Structure, variant = 0, far = false) {
     (i, k, _y, col) => col.multiplyScalar((i === 0 ? 0.6 : 1) + 0.17 * Math.cos(k * 2.42)),
   )
   if (!far) {
+    // Overlapping courses, pegged battens and woven skirt. Staggering each
+    // seam keeps the thatch edge readable as the observer walks around it.
+    if (!camp) {
+      const bank = w * 0.84
+      for (let j = 0; j < 4; j++) {
+        const q = j / 4
+        const y = h + 0.307 + (peak - h - 0.493) * q
+        const radius = bank - (bank - 0.327) * q
+        s.sweep(
+          [
+            [0, y - 0.042, 0, radius + 0.141],
+            [0, y + 0.069, 0, radius + 0.019],
+          ],
+          j % 2 ? 0xbd8c4d : 0xc19953,
+          n * 2,
+          0.017,
+        )
+        for (let k = 0; k < 18; k++) {
+          const a = ((k + j * 0.5) * Math.PI) / 9
+          const strand = (off: number, d: number, r: number) =>
+            new Vector3(Math.sin(a + off) * r, y + d, Math.cos(a + off) * r)
+          s.tri(
+            strand(-0.09, 0.044, radius + 0.058),
+            strand(0.093, 0.044, radius + 0.058),
+            strand(0.022, -0.106, radius + 0.146),
+            k % 2 ? shade : 0xc99949,
+          )
+        }
+      }
+      s.sweep(
+        [
+          [0, -0.462, 0, w + 0.032],
+          [0, 0.233, 0, w + 0.062],
+          [0, 0.296, 0, w + 0.018],
+        ],
+        0x664334,
+        n,
+        0.022,
+      )
+      s.sweep(
+        [
+          [0, 0.291, 0, w + 0.046],
+          [0, 0.414, 0, w + 0.046],
+        ],
+        accent,
+        n,
+      )
+      for (let i = 1; i < n; i++) {
+        const a = (i * Math.PI * 2) / n
+        const place = (r: number, d: number, h: number) =>
+          new Vector3(Math.sin(a + d) * r, h, Math.cos(a + d) * r)
+        const w0 = w * (1 - 0.5 / n)
+        s.tri(place(w0, -0.147, 0.47), place(w + 0.058, 0, 0.695), place(w0, 0.147, 0.47), accent)
+      }
+    }
     for (let i = 0; i < n; i++) {
       const a = (i * Math.PI * 2) / n,
         x = Math.sin(a),

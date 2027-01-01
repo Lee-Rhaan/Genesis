@@ -1,7 +1,8 @@
 import { milestone, type Polity } from './age'
-import { has, news, population } from './society'
 import { note } from './continuity'
 import type { State } from './model'
+import { advanceOutposts, type Outpost, validOutpost } from './outpost'
+import { has, news, population } from './society'
 
 export interface Mission {
   owner: number
@@ -12,6 +13,7 @@ export interface Mission {
   arrival?: number
   report?: number
   samples: number
+  base?: Outpost
 }
 export function satellite(seed: number) {
   return {
@@ -52,7 +54,8 @@ export function validSatellite(d: ReturnType<typeof satellite>, s: State) {
         (x.report === undefined ||
           (x.arrival !== undefined && valid(x.report) && x.report >= x.arrival && x.report <= s.tick)) &&
         valid(x.samples) &&
-        x.samples <= 2,
+        x.samples <= 2 &&
+        validOutpost(s, x),
     ) &&
     d.reserve + d.journeys.reduce((n, x) => n + x.samples, 0) === satellite(s.seed).reserve
   )
@@ -159,4 +162,5 @@ export function expedition(s: State, years: number) {
       }
     }
   }
+  advanceOutposts(s, years)
 }

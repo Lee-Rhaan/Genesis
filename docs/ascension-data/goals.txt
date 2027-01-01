@@ -1,0 +1,16 @@
+Worker http://127.0.0.1:5185/Genesis/assets/worker-CN_qhKBE.js
+lab
+presetStory:0
+storytab:1
+Frame target
+beginStory
+Worker http://127.0.0.1:5185/Genesis/assets/worker-CN_qhKBE.js
+Frame ordinary
+close
+creator
+shelf:3
+journal
+Frame journal
+removeGoal:0
+Custom target reached and removed
+Frame goals-last

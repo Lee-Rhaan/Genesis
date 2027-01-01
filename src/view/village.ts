@@ -15,23 +15,33 @@ import {
   Vector3,
 } from 'three'
 import { formation, freightId, scenes, shipment } from '../presentation/activity'
-import { readAgent } from '../sim/minds'
+import { lifeScene } from '../sim/lives'
 import type { State } from '../sim/model'
 import { costs, type Plot, population, type Society } from '../sim/society'
+import type { Monument } from '../sim/traditions'
 import { capability, electrified, phase, style } from '../sim/urban'
 import type { Island } from '../world/island'
 import { clamp, dist, type Point } from '../world/math'
+import { activeForm, assignment, type Character, kinPose } from './actors'
 import { grain } from './architecture'
 import { architecture, designVariant, Fabric, scaleOf } from './fabric'
 import { facades } from './facades'
 import { fitted, fixture } from './fixtures'
 import { rocket, standard, track, wagon } from './freight'
 import { gesture, hand, type Intent, type Motion, motion, move } from './gesture'
+import { institution, lost, rites } from './institutions'
 import { plane, vessel } from './landmarks'
+import { cottage, remnant, surround, tradition } from './localCraft'
+import { abilityFX, book } from './manifestations'
+import { familyScenes } from './memorials'
+import { equip } from './muster'
 import { activity, network } from './paths'
-import { citizens, figureDepth, resident } from './resident'
+import { breadth, dress, form, stature } from './portrait'
+import { channels, citizens, figureDepth, resident } from './resident'
 import { road } from './road'
+import { effigy, sculpture } from './sculpture'
 import { Shape } from './shape'
+import { Stagecraft } from './stagecraft'
 import { axle, furnace, heraldry, insignia, rotor } from './works'
 
 function firelight() {
@@ -75,12 +85,14 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     people: 0,
     draw,
     dispose() {
+      stage.dispose()
       light.map?.dispose()
       light.dispose()
       depth.dispose()
       unlit.dispose()
       lit.dispose()
       bodyMaterial.dispose()
+      spectre.dispose()
       for (const v of lights) scene.remove(v)
     },
   }
@@ -106,6 +118,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     scene.add(mesh)
     return mesh
   }
+  const stage = new Stagecraft(map, batch, api.objects)
   const darkness = { value: 0 }
   const lit = facades(darkness),
     unlit = facades({ value: 0 })
@@ -153,7 +166,8 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     f.box(0, 0.205, 0, 0.18, 0.055, 4, 0x44989e)
     return f.mesh()
   })
-  const bodyMaterial = citizens()
+  const bodyMaterial = citizens(),
+    spectre = citizens(true)
   const walk = new Map<string, Motion>()
   const hoe = batch('hoe', () => {
     const h = new Fabric()
@@ -189,19 +203,6 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
   const aircraft = batch('plane', plane)
   const ship = batch('ship', vessel)
   const cream = new Color(0xffdfbe)
-  const shield = batch('shield', () =>
-    new Shape()
-      .sweep(
-        [
-          [0, 0, 0, 0.29],
-          [0, 0, 0.08, 0.23],
-          [0, 0, 0.12, 0.01],
-        ],
-        0xaf6939,
-        9,
-      )
-      .mesh(),
-  )
   const trail = batch('trail', () => new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), road(), 4800)
   const sack = batch('pack', () =>
     new Shape()
@@ -282,6 +283,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     frame++
     // Only interpolate the most recent ordinary step. Never extrapolate through a
     // plan boundary, a travel interruption, a pause or a historical transition.
+    if (t < lastMotion) walk.clear()
     if (s.tick !== lastTick) {
       advancing = s.tick === lastTick + 1
       if (s.tick < lastTick || s.tick - lastTick > 90) walk.clear()
@@ -297,6 +299,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     lightIndex = api.buildings = api.people = 0
     const terrain = (a: Point) => map.height(a.x, a.z)
     api.objects.clear()
+    stage.update(eye, frustum, t, poseTick)
     api.unreachable = api.roadLength = 0
     darkness.value = clamp((0.72 - day) * 2.2)
     if (walk.size > 512) walk.clear()
@@ -310,34 +313,61 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
       a: Intent,
       owner: number,
       lift = 0,
-      person?: number,
+      look?: Character,
     ) => {
       const { x, z } = a
       const y = map.height(x, z)
       p.set(x, y + lift + size * 0.95, z)
       const range = eye.distanceTo(p)
-      if (range > 130 || !frustum.containsPoint(p)) return
-      if (person) api.picks.set(person, p.clone())
-      const far = range > 33
+      if (range > 130 * Math.max(1, size) || !stage.visible(x, p.y, z, 130 * Math.max(1, size), size))
+        return
+      const c = look?.human
+      if (look) {
+        const center = p.clone()
+        api.picks.set(look.member, center)
+        api.objects.set('named' + look.member, center)
+      }
+      const far = range > 33 * Math.max(1, size)
+      const width = breadth(c)
+      const spectral = look?.mode === form.spirit || look?.mode === form.invisible
       const b = batch(
-        'person-' + age + '-' + variant + (far ? '-distant' : ''),
+        (spectral ? 'mist-' : 'person-') + age + '-' + variant + (far ? '-distant' : ''),
         () => resident(variant, age, 96, far),
-        bodyMaterial,
+        spectral ? spectre : bodyMaterial,
         96,
       )
+      if (spectral) b.castShadow = false
       if (b.count >= b.instanceMatrix.count) return
       const m = walk.get(id) ?? motion(a, t, seed)
       walk.set(id, m)
       move(m, a, t, seed, size)
       const i = b.count
-      put(b, x, y + lift, z, m.yaw, size, size, size, owner)
-      b.setColorAt(i, tint)
+      put(b, x, y + lift, z, m.yaw, size * width, size, size, owner)
+      b.setColorAt(i, dress(b.geometry, i, look?.mode ?? form.living, seed, tint, c))
       gesture(b.geometry, i, m, map, y, size, seed)
       api.people++
-      if (range < 65) {
+      if (range < 65 && lift < 0.21 && lift > -0.09) {
         contact.shadow(map, x, z, 0.64 * size, Math.max(lift, 0.058))
         if (range < 16) contact.shadow(map, x, z, 0.29 * size, Math.max(lift, 0.056))
       }
+      if (a.job === 'Guard' || a.job === 'Fight') {
+        if (range < 69)
+          equip(
+            stage,
+            m,
+            y + lift,
+            tint.getHex(),
+            s.age.polities[owner]?.adopted.includes('Smelting'),
+            a.job === 'Fight',
+          )
+        return
+      }
+      if (c?.gift && look?.mode !== form.undead && look?.mode !== form.spirit)
+        abilityFX(stage, s, c, m, y + lift, size, width)
+      if (!far && a.working && (a.job === 'Study' || a.job === 'Teaching' || a.job === 'Discovery'))
+        book(stage, m, y + lift, size, width)
+      if (!far && c && look?.mode === form.living)
+        rites(stage, s.age.realm.myth, c.id, m, y + lift, size, width, a.job, a.working)
       if (a.carrying) {
         const h = hand(m, y + lift, size, true)
         put(sack, h.x, h.y, h.z, m.yaw, size)
@@ -345,7 +375,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         const tool =
           a.job === 'Build' ? mallet : a.job === 'Fish' ? rod : a.job === 'Farm' ? hoe : undefined
         if (!tool || tool.count >= tool.instanceMatrix.count) return
-        const h = hand(m, y + lift, size)
+        const h = hand(m, y + lift, size, false, width)
         put(tool, h.x, h.y, h.z, m.yaw, size)
         const angle = m.right + m.flex + m.lean
         dummy.rotateX(tool === mallet ? angle + 2.27 : tool === rod ? angle + 1.86 : angle - 0.19)
@@ -372,6 +402,14 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           ? Math.atan2(g.x - b.x, g.z - b.z)
           : 0
       const progress = g ? phase(b) : b.kind === 'Temple' ? 7 : 2
+      if (!g && b.kind !== 'Temple') {
+        remnant(stage, b, y)
+        if (distance < 78) contact.shadow(map, b.x, b.z, 2.44)
+        return
+      }
+      const vernacular =
+        g && progress === 7 && b.kind === 'Hut' && l < 2 ? tradition(map, b, g.id) : undefined
+      const crafted = vernacular && vernacular !== 'Wattle' && v !== 0 ? vernacular : undefined
       const far = distance > 115
       const core = [
         'Camp',
@@ -394,10 +432,11 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         progress,
         far && (!core || b.kind === 'Camp'),
         powered,
+        crafted,
       ].join('-')
       const mesh = batch(
         key,
-        () => architecture(b.kind, l, variant, progress, far),
+        () => (crafted ? cottage(crafted, v, far) : architecture(b.kind, l, variant, progress, far)),
         powered ? lit : facade ? unlit : mat,
         128,
       )
@@ -416,6 +455,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
       api.buildings++
       if (distance < 118) contact.shadow(map, b.x, b.z, 3.26)
       if (!g || progress !== 7) return
+      if (distance < 94) surround(stage, b, y, yaw, l, v, g.color)
       if (b.kind === 'Field') {
         put(
           batch('grain', grain),
@@ -433,6 +473,11 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
             put(cornstalk, b.x + side * 1.83 * Math.cos(yaw), y, b.z - side * 1.83 * Math.sin(yaw), yaw)
       }
       const polity = s.age.polities[g.id]
+      if (
+        distance < 167 &&
+        ['Hall', 'Library', 'School', 'Observatory', 'Temple', 'Camp', 'Workshop'].includes(b.kind)
+      )
+        institution(stage, s.age.realm.myth, b, g.id, y, yaw, level > 1, s.age.realm.reveal)
       if (b.kind === 'Hall' && distance < 150) {
         const mark = heraldry(polity.government)
         const pennant = batch('hall-' + mark, () => insignia(new Fabric(), mark), mat, 96)
@@ -499,9 +544,45 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     for (const g of s.civic.societies) {
       const n = population(g),
         d = eye.distanceTo(p.set(g.x, terrain(g), g.z))
+      const civ = s.age.polities[g.id]
+      if (!civ) continue
+      const kin = civ.kin
+      if (kin) familyScenes(stage, g, kin)
+      const marks = kin ? lifeScene(s, g, poseTick) : []
+      const level = n ? capability(s, g) : 0
+      const wardrobe = level >= 7 ? 3 : level >= 6 ? 2 : level >= 3 ? 1 : 0
+      for (const mark of marks) {
+        const child = mark.kind === 'Child'
+        if (!child && mark.kind !== 'Undead' && mark.kind !== 'Spirit') continue
+        const c = child
+          ? kin?.children.find((q) => q.id === mark.id)
+          : s.age.past.find((q) => q.id === mark.id)
+        const mode = child ? form.living : mark.kind === 'Undead' ? form.undead : form.spirit
+        const size = c ? stature(c) : child ? 0.65 : 1
+        const grave = !child ? kin?.graves.find((q) => q.id === mark.grave) : undefined
+        const lift =
+          grave?.stage === 'Rising'
+            ? -1.76 * size * (1 - mark.progress)
+            : mode === form.spirit
+              ? 0.31 + 0.09 * Math.sin(t * 1.78)
+              : 0.026
+        const a = kinPose(mark)
+        if (grave?.stage === 'Rising') a.job = 'Rise'
+        actor(
+          'life' + mark.id,
+          mark.id,
+          c?.hair ?? mark.id % 4,
+          wardrobe,
+          color.set(g.color).lerp(cream, 0.39),
+          size,
+          a,
+          g.id,
+          lift,
+          { member: mark.id, human: c, mode },
+        )
+      }
       if (!n) continue
-      const civ = s.age.polities[g.id],
-        port = civ.coast.at(-1)
+      const port = civ.coast.at(-1)
       if (port && civ.fleet) put(ship, port.x, Math.sin(t * 1.8) * 0.07, port.z, 0.75, 1, 1, 1, g.id)
       const scout = civ.scouts[Math.floor(civ.index)]
       if (scout && dist(eye, scout) < 112) {
@@ -528,9 +609,8 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         structure({ ...o, kind: 'House', crop: 0, visits: 0, work: (o.work * costs.House[3]) / 100 }, g)
         if (d < 150) for (let i = 1; i < o.road.length; i++) path(o.road[i - 1], o.road[i], 0.92)
       }
-      if (d > 430) continue
-      const level = capability(s, g),
-        grid = electrified(s, g)
+      if (d > 430 && !civ.people.some((c) => c.gift?.body)) continue
+      const grid = electrified(s, g)
       const net = d < 255 ? streets(g) : undefined
       if (net) {
         api.unreachable += net.blocked
@@ -558,32 +638,22 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         }
       }
       for (const [i, b] of g.plots.entries()) structure(b, g, i, net?.doors[i], grid, level)
-      const count = Math.min(
-        n,
-        d < 43 ? Math.min(32, 5 + g.plots.length * 2) : d < 132 ? 12 : civ.people.length,
+      const count = Math.max(
+        civ.people.length,
+        Math.min(
+          n - (kin?.children.length ?? 0),
+          d < 43 ? Math.min(32, 5 + g.plots.length * 2) : d < 132 ? 12 : civ.people.length,
+        ),
       )
-      const wardrobe = level >= 7 ? 3 : level >= 6 ? 2 : level >= 3 ? 1 : 0
       const occupied: Point[] = []
       for (let j = 0; j < count; j++) {
         const person = civ.people[j]
         let intent: Intent | undefined
         if (person) {
-          const plan = readAgent(person, poseTick)
-          if (plan?.blocked) api.blocked++
-          intent = plan
-          // During relocation no job site exists. Keep the named member at the group.
-          if (!plan) {
-            const yaw = person.id * 2.39
-            intent = {
-              x: g.x + Math.sin(yaw) * 0.65,
-              z: g.z + Math.cos(yaw) * 0.65,
-              yaw,
-              moving: false,
-              carrying: false,
-              working: false,
-              job: 'Rest',
-            }
-          }
+          const mark = marks.find((q) => q.id === person.id)
+          const a = assignment(s, g, person, poseTick, mark)
+          if (a.blocked) api.blocked++
+          intent = a
         } else if (net) {
           // Unnamed walkers illustrate assigned labour cohorts only. Never present one as a named plan.
           const a = activity(g, net, j, t)
@@ -597,7 +667,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
               job: a.rest ? 'Rest' : a.job,
             }
         }
-        if (!intent || !map.habitable(intent.x, intent.z)) {
+        if (!intent || (!person?.gift?.body && !map.habitable(intent.x, intent.z))) {
           api.blocked++
           continue
         }
@@ -608,12 +678,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         )
           continue
         occupied.push(here)
-        const size =
-          person?.shape !== undefined
-            ? 0.9 + person.shape * 0.22
-            : j % 7 === 6
-              ? 0.76
-              : 0.98 + 0.05 * Math.sin(j)
+        const size = person ? stature(person) : j % 7 === 6 ? 0.76 : 0.98 + 0.05 * Math.sin(j)
         const r = level >= 7 ? 1.19 : level >= 3 ? 0.975 : 0.455
         const onRoad = net?.edges.some(([a, b]) => {
           const dx = b.x - a.x,
@@ -633,11 +698,33 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           size,
           intent,
           g.id,
-          onRoad ? 0.074 : 0.015,
-          person?.id,
+          person?.gift?.body
+            ? Math.max(0, map.water(intent.x, intent.z) - terrain(intent)) +
+                person.gift.body.lift +
+                (onRoad ? 0.074 : 0.015)
+            : onRoad
+              ? 0.074
+              : 0.015,
+          person ? { member: person.id, human: person, mode: activeForm(person, s.tick) } : undefined,
         )
       }
     }
+    const cast = (b: Monument, y: number, size: number, yaw: number) => {
+      const far = !stage.visible(b.x, y + 1.18, b.z, 69, 5)
+      const model = batch(
+        'person-1-' + b.hair + (far ? '-distant' : ''),
+        () => resident(b.hair, 1, 96, far),
+        bodyMaterial,
+        96,
+      )
+      if (model.count >= model.instanceMatrix.count) return
+      const i = model.count
+      put(model, b.x, y, b.z, yaw, size * b.width * (0.875 + 0.25 * b.shape), size, size, b.group)
+      effigy(model.geometry, i, b)
+      model.setColorAt(i, color.setHSL(b.cloth, 0.57, 0.51))
+    }
+    for (const b of s.age.realm.myth.monuments) sculpture(stage, b, cast)
+    lost(stage, s.age.realm.myth)
     const active = scenes(s)
     for (const a of active) {
       if (a.kind === 'Construction') continue
@@ -673,6 +760,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           battle.front ?? Math.floor(link.path.length / 2),
           s.tick - (battle.war || battle.since),
           retreat,
+          s.civic.societies,
         )
         for (const side of [-1, 1]) {
           const g = side < 0 ? left : right
@@ -681,20 +769,21 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           const yaw = v.yaw + (side > 0 ? Math.PI : 0),
             moving = u.progress > 0 && u.progress < 1
           const count = Math.min(14, Math.ceil(g.adults * 0.28))
+          const uniform = capability(s, g) >= 6 ? 2 : 1
           for (let j = 0; j < count; j++) {
-            const column = ((j % 5) - 2) * 0.79,
+            const column = ((j % 5) - 0.5 * (Math.min(5, count) - 1)) * 0.89,
               row = Math.floor(j / 5) * 0.92
-            const hit = u.stage === 'Engagement' && row === 0
+            const hit = u.stage === 'Engagement' && j < 5
             const x = v.x + Math.cos(yaw) * column - Math.sin(yaw) * row,
               z = v.z - Math.sin(yaw) * column - Math.cos(yaw) * row
-            if (!map.habitable(x, z)) continue
-            const y = map.height(x, z),
-              pose = hit ? Math.max(0, Math.sin(t * 4.3 + j * 1.63 + side)) : 0
+            if (!map.habitable(x, z) || u.blocked.some((t) => Math.hypot(x - t.x, z - t.z) < 2.6))
+              continue
+            const y = map.height(x, z)
             actor(
               'guard' + g.id + ':' + j,
               j + side,
               (g.id + j) % 4,
-              capability(s, g) >= 6 ? 2 : 1,
+              uniform,
               color.set(g.color),
               1,
               {
@@ -703,14 +792,12 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
                 yaw: yaw + (retreat ? Math.PI : 0),
                 moving,
                 carrying: false,
-                working: hit,
-                job: 'Fight',
+                working: !moving,
+                job: hit ? 'Fight' : 'Guard',
               },
               g.id,
               0.044,
             )
-            const k = (0.36 + pose * 0.29) * (retreat ? -1 : 1)
-            put(shield, x + k * Math.sin(yaw), y + 0.88 + 0.12 * pose, z + k * Math.cos(yaw), yaw)
             if (j === 0) {
               put(banner, x, y, z, yaw)
               banner.setColorAt(banner.count - 1, color.set(g.color))
@@ -787,8 +874,8 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         }
         continue
       }
-      if (b.material === bodyMaterial) {
-        for (const name of ['legs', 'arms', 'spine']) {
+      if (b.material === bodyMaterial || b.material === spectre) {
+        for (const name of channels) {
           const a = b.geometry.getAttribute(name)
           if ('clearUpdateRanges' in a) {
             a.clearUpdateRanges()

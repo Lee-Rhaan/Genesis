@@ -60,11 +60,11 @@ export function menuContents(
   } else
     switch (menu) {
       case 'world':
-        title = 'Worlds · IV'
+        title = 'Worlds · V'
         body =
           line('Seed', s.seed) +
-          line('Status', s.interventions ? s.interventions + ' interventions' : 'Untouched World') +
-          btn('experiments', 'Compare timelines', 'GitBranch') +
+          line('Status', s.interventions ? s.interventions + (s.interventions === 1 ? ' intervention' : ' interventions') : 'Untouched World') +
+          btn('journal','Discovery journal','BookOpen') + btn('lab','Experiment Lab','FlaskConical') +btn('experiments', 'Compare timelines', 'GitBranch') +
           btn('save', 'Save World', 'Save', 'primary') +
           btn('load', 'Load World', 'FolderOpen') +
           btn('export', 'Export save', 'Download') +
@@ -176,7 +176,7 @@ export function menuContents(
       case 'Intervene':
         title = 'Powers'
         body =
-          '<div class="tiles">' +
+          '<div class="row">'+btn('creator','Personal gifts','Sparkles')+btn('laws','World laws','Orbit')+'</div><div class="tiles">' +
           btn('change:Rainfall', 'Rainfall', 'CloudRain') +
           btn('change:Dry period', 'Dry season', 'Sun') +
           btn('change:Cooling', 'Cool', 'Wind') +
@@ -276,6 +276,7 @@ export function menuContents(
             'Conflict',
             'Space',
             'Freight',
+      'Family','Magic',
             'Construction',
             'Tracked',
           ]

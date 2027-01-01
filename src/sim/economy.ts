@@ -1,10 +1,12 @@
+import { exchangeReports } from './beliefs'
+import {advanceRealm} from './miracles'
 import { expedition } from './lunar'
 import { clamp, dist, Random } from '../world/math'
 import { developed, milestone } from './age'
 import { audit, ledger, note } from './continuity'
 import { develop } from './development'
 import { control, council, relation, survey } from './frontiers'
-import type { Habitat } from './grid'
+import {type Habitat,cityMap } from './grid'
 import { think } from './minds'
 import { type State, seconds } from './model'
 import { housing } from './projects'
@@ -66,11 +68,12 @@ function labour(s: State, g: Society) {
 function demography(s: State, g: Society, r: Random, deficit: number) {
   const n = population(g)
   const housed = housing(g)
-  if (g.children && r.next() < g.children * 0.011) {
+  const polity=s.age.polities[g.id]
+  if (g.children>(polity.kin?.children.length??0) && r.next() < g.children * 0.011) {
     g.children--
     g.adults++
   }
-  if (g.adults && r.next() < g.adults * 0.0017) {
+  if (g.adults>polity.people.length && r.next() < g.adults * 0.0017) {
     g.adults--
     g.elders++
   }
@@ -319,6 +322,7 @@ export function deliver(s: State, steps = 1) {
       const link = c.links.find(
         (l) => l.a + l.b === dest.id + source.id && [dest.id, source.id].includes(l.a),
       )
+      if (link && link.trust > 0.42 && s.age.realm.magic) exchangeReports(s, source, dest, link.trust)
       if (link && ++link.trades === 1) {
         news(
           s,
@@ -417,7 +421,7 @@ function contact(s: State, h: Habitat, r: Random, years: number) {
         if (
           link.trust > 0.64 &&
           from.pressure > 0.55 &&
-          from.adults > 4 &&
+          from.adults > Math.max(4,s.age.polities[from.id].people.length) &&
           to.pressure < 0.18 &&
           r.next() < 0.16
         ) {
@@ -500,6 +504,8 @@ export function civilStep(s: State, h: Habitat, years = 1 / 360) {
     })
     if (c.chronicle.length > 180) c.chronicle.shift()
   }
+  cityMap(h,s)
+  advanceRealm(s,h,years)
   c.rng = r.state
 }
 

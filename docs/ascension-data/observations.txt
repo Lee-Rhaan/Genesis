@@ -1,0 +1,18 @@
+0.07 {"people":18,"studies":0,"masters":0,"accounts":0,"faiths":0,"orders":0,"schools":0,"requests":0,"relics":0,"monuments":[],"disciplines":[],"mythBytes":923}
+0.2 {"people":18,"studies":1,"masters":0,"accounts":0,"faiths":0,"orders":0,"schools":0,"requests":0,"relics":0,"monuments":[],"disciplines":["Divination"],"mythBytes":1138}
+Study tick 5160 group 4 subject 10 x -196.5974690402224 z -31.32815094866751
+0.4 {"people":18,"studies":2,"masters":0,"accounts":0,"faiths":0,"orders":0,"schools":0,"requests":0,"relics":0,"monuments":[],"disciplines":["Divination","Nature"],"mythBytes":1360}
+Discovery tick 10440 group 2 subject 4 x 96.12563164666749 z -77.9495798143105
+0.7 {"people":18,"studies":2,"masters":0,"accounts":6,"faiths":0,"orders":1,"schools":0,"requests":0,"relics":0,"monuments":[],"disciplines":["Divination","Nature"],"mythBytes":3225}
+1 {"people":18,"studies":4,"masters":1,"accounts":6,"faiths":0,"orders":1,"schools":0,"requests":0,"relics":0,"monuments":[],"disciplines":["Divination","Nature","Healing","Nature"],"mythBytes":3624}
+Ritual tick 28800 group 2 subject 4 x 106 z -98
+2 {"people":18,"studies":4,"masters":3,"accounts":37,"faiths":1,"orders":3,"schools":0,"requests":0,"relics":2,"monuments":[],"disciplines":["Divination","Nature","Healing","Nature"],"mythBytes":14330}
+Teaching tick 45000 group 3 subject 7 x 38 z 222
+Build tick 66600 group 4 subject 10 x -193.5986849590314 z -55.691694704121275
+Sculpting tick 66600 group 4 subject 10 x -193.5986849590314 z -55.691694704121275
+Statue tick 72000 group 4 subject 10 x -193.5986849590314 z -55.691694704121275
+Prayer tick 75600 group 2 subject 6 x 106 z -98
+Petition tick 75600 group 2 subject 6 x 106 z -98
+5 {"people":18,"studies":6,"masters":6,"accounts":82,"faiths":2,"orders":4,"schools":3,"requests":1,"relics":4,"monuments":[1],"disciplines":["Divination","Nature","Healing","Nature","Divination","Spatial"],"mythBytes":30723}
+13 {"people":18,"studies":6,"masters":6,"accounts":91,"faiths":2,"orders":4,"schools":4,"requests":1,"relics":4,"monuments":[1,1,1],"disciplines":["Divination","Nature","Healing","Nature","Divination","Spatial"],"mythBytes":34411}
+Loaded 219

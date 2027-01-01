@@ -11,7 +11,7 @@ for (const filename of files) {
   const data = JSON.parse(readFileSync(filename, 'utf8'))
   const copy = structuredClone(data)
   const s = validate(data)
-  assert.equal(s.version, 5)
+  assert.equal(s.version, 6)
   assert.equal(s.seed, copy.seed)
   assert.equal(s.tick, copy.tick)
   assert.deepEqual(data, copy)

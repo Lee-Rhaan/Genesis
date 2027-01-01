@@ -1,9 +1,10 @@
-import { experiment } from './experiments'
 import { clamp, dist, type Random } from '../world/math'
-import { leader, milestone, notable, type Polity, remember, YEAR } from './age'
+import { leader, milestone, type Polity, remember } from './age'
 import { catchFish } from './biosphere'
 import { ledger, note } from './continuity'
+import { experiment } from './experiments'
 import type { Habitat } from './grid'
+import { live } from './lives'
 import { type State, seconds } from './model'
 import { trail } from './regions'
 import { viable } from './settlements'
@@ -33,25 +34,12 @@ export const ideas: Idea[] = [
   ['Rocketry', ['Flight', 'Computing'], 112, 'Airfield', 12000],
   ['Telemetry', ['Astronomy', 'Computing'], 125, 'Observatory', 9000],
 ]
-export function manage(s: State, g: Society, r: Random, years: number) {
+export function manage(s: State, h: Habitat, g: Society, r: Random, years: number) {
   const a = s.age,
     p = a.polities[g.id],
-    n = Math.min(a.detail, g.adults)
-  const old = leader(p)
-  for (const c of [...p.people].reverse()) {
-    if ((s.tick - c.born) / YEAR > 2.3 + c.empathy || p.people.length > n) {
-      c.died = s.tick
-      if (!c.tracked) delete c.mind
-      a.past.unshift(c)
-      p.people.splice(p.people.indexOf(c), 1)
-      if (a.past.length > 240)
-        a.past.splice(
-          a.past.findLastIndex((x) => !x.tracked),
-          1,
-        )
-    }
-  }
-  while (p.people.length < n) p.people.push(notable(s, g, r, old))
+    old = leader(p)
+  live(s, h, g, r, years)
+  const n = p.people.length
   p.legitimacy = clamp(
     0.62 * g.cohesion +
       0.25 * (1 - g.pressure) +
@@ -98,11 +86,11 @@ export function manage(s: State, g: Society, r: Random, years: number) {
       (regime === 'Republic' ? c.empathy : c.courage) +
       (regime === 'Dynasty' && c.parent === old?.id ? 3 : 0)
     const next = p.people.filter((c) => c !== old).sort((x, y) => score(y) - score(x))[0] ?? p.people[0]
-    if (old) old.job = 'Naturalist'
+    if (old && old.died === undefined) old.job = 'Naturalist'
     p.seat = next.id
     next.job = 'Speaker'
     a.stats.reigns++
-    const reason = old ? (old.died ? 'End of tenure' : 'Low legitimacy') : 'Adult cohort restored'
+    const reason = old ? (old.died ? 'Death of ' + old.name : 'Low legitimacy') : 'Adult cohort restored'
     remember(next, reason + ' · chosen by ' + regime)
     news(
       s,
@@ -137,6 +125,10 @@ export function manage(s: State, g: Society, r: Random, years: number) {
               : c.job === 'Navigator'
                 ? 'Survey a route'
                 : 'Teach a skill'
+    if (c.life && c.life.holdUntil > s.tick) {
+      c.goal = c.life.hold
+      continue
+    }
     c.skill = clamp(c.skill + years * 0.27 * g.cohesion)
     const wage = Math.min(p.treasury, years * (1 + c.skill))
     p.treasury -= wage
@@ -272,6 +264,7 @@ function developFrontier(s: State, g: Society, p: Polity, h: Habitat, r: Random,
   }
 }
 export function industry(s: State, g: Society, p: Polity, years: number, allocated = 0) {
+  const crewLaunch = s.age.universe.site?.journeys.find((m) => m.owner === g.id)?.base?.flight?.launch
   const a = s.age,
     n = population(g),
     b = g.stock
@@ -299,6 +292,7 @@ export function industry(s: State, g: Society, p: Polity, years: number, allocat
     b.stone >= 25 &&
     b.tools >= 1 &&
     p.orbit < 3 &&
+    (crewLaunch === undefined || s.tick - crewLaunch >= 360) &&
     (p.launched === undefined || s.tick - p.launched > 360) &&
     p.ore >= 7
   ) {
@@ -348,9 +342,9 @@ export function industry(s: State, g: Society, p: Polity, years: number, allocat
 }
 export function develop(s: State, h: Habitat, g: Society, r: Random, years: number, allocated = 0) {
   const a = s.age,
-    p = a.polities[g.id],
-    n = population(g)
-  manage(s, g, r, years)
+    p = a.polities[g.id]
+  manage(s, h, g, r, years)
+  const n = population(g)
   if (!n || g.route.length) return
   const b = g.stock
   a.stats.largest = Math.max(a.stats.largest, n)

@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert'
 import { readFileSync, mkdirSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
-const dir = 'qa/v4/final/'
+const dir = process.env.GENESIS_BENCH_DIR || 'qa/v4/final/'
 mkdirSync(dir, { recursive: true })
 const server = await preview({
   build: { outDir: process.env.GENESIS_DIST || 'dist' },

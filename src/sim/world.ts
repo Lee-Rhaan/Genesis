@@ -1,3 +1,5 @@
+import { airborne } from './scenario'
+import { ensureKin } from './lives'
 import { seedLife, evolve } from './biosphere'
 import { eraState } from './age'
 import { classic, type Config } from '../world/planet'
@@ -7,7 +9,7 @@ import { civilStep } from './economy'
 import { Island } from '../world/island'
 import { clamp, dist, type Point, Random } from '../world/math'
 import { decide, move } from './behavior'
-import { Habitat } from './grid'
+import { Habitat, cityMap } from './grid'
 import { census, record } from './history'
 import {
   type Animal,
@@ -42,7 +44,7 @@ export class World {
     this.total = this.h.capacity.reduce((a, b) => a + b, 0)
     this.r = new Random(saved?.rng ?? seed + 47)
     this.s = saved ?? {
-      version: 5,
+      version: 6,
       age: eraState(seed),
       config,
       civic: community(seed, config.planet ? 3 : 1),
@@ -71,6 +73,7 @@ export class World {
     }
     if (!saved) seedLife(this.s, this.h)
     if (saved) {
+      cityMap(this.h, saved)
       for (const a of saved.animals) this.ids.set(a.id, a)
       return
     }
@@ -92,6 +95,7 @@ export class World {
     const c = this.s.civic,
       r = new Random(c.rng)
     for (let i = 0; i < config.groups; i++) found(this.s, this.h, r, i % c.climates.length)
+    for (const g of c.societies) ensureKin(this.s, g)
     c.rng = r.state
     if (config.planet && this.s.animals.length)
       this.s.herd = { x: this.s.animals[0].x, z: this.s.animals[0].z }
@@ -120,6 +124,7 @@ export class World {
     return h.center([...h.water][0])
   }
   add(kind: Species, p: Point, mother?: Animal, father?: Animal) {
+    p = this.h.refuge(p)
     const s = this.s,
       r = this.r,
       { genes, mutations } = genome(r, mother?.genes, father?.genes)
@@ -272,6 +277,7 @@ export class World {
     const { s, h, r } = this,
       dt = rules.dt
     s.tick++
+    airborne(this)
     if (seconds(s) >= s.weatherUntil) this.weather(r.next(), r.range(65, 145))
     if (s.tick % 60 === 0) {
       if (s.config.planet || s.config.groups) weather(s, h)

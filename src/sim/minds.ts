@@ -1,3 +1,4 @@
+import { hasGift, scaleOfPerson } from './ascension'
 import { clamp, dist, mix, type Point } from '../world/math'
 import { remember, type Person, type Polity } from './age'
 import type { State } from './model'
@@ -144,12 +145,26 @@ function alternatives(
     need: 1,
     why,
   })
-  if (m.energy < 0.18) return [rest('Tired after consecutive shifts')]
+  if (m.energy < 0.18 + (c.life?.grief ?? 0) * 0.32) return [rest('Tired after consecutive shifts')]
   const food = g.stock.food / Math.max(1, population(g))
   const wet = g.water < 0.42 ? 'dry' : 'wet'
   const need = 0.54 + clamp(1.35 - food) * (0.95 + c.empathy * 0.35) + g.pressure * 0.2
   const store = Math.floor(g.stock.food) + ' food for ' + population(g) + ' people'
   function offer(o: Option) {
+    if (
+      scaleOfPerson(c) > 2 &&
+      o.route.some((q) => g.plots.some((b) => b.kind !== 'Field' && dist(b, q) < 3.4))
+    )
+      return
+    if (c.life) {
+      o.need *=
+        o.job === 'Teach'
+          ? 1 + c.life.sociability * 0.35 + c.life.affection * 0.3
+          : o.job === 'Build'
+            ? 1 + c.life.ambition * 0.3 + c.life.hope * 0.2
+            : 1 + c.life.loyalty * 0.13
+      o.need /= 1 + c.life.fear * 0.08 * o.route.length
+    }
     if (o.key !== avoid && o.route.length && o.route.length <= 96) {
       // Existing demand for the same resource reduces its marginal usefulness.
       const rivals = p.people.filter((v) => v !== c && v.mind?.key === o.key).length
@@ -336,7 +351,10 @@ function execute(s: State, h: Habitat, g: Society, p: Polity, c: Person, m: Mind
     if (!b || dist(b, m.destination) > 6) return 'Site moved'
     if (m.job === 'Build') {
       // Leave the last fraction for construct(), which owns completion events.
-      const value = Math.min(costs[b.kind][3] - b.work - 0.01, 1 + c.skill * 1.6)
+      const value = Math.min(
+        costs[b.kind][3] - b.work - 0.01,
+        (1 + c.skill * 1.6) * (c.gift?.strength ?? 1) * (hasGift(c, 'Super strength') ? 3 : 1),
+      )
       if (value <= 0) return 'Project already finished'
       b.work += value
       observe(m, s.tick, value / 2.6)
@@ -386,6 +404,28 @@ export function think(s: State, h: Habitat, g: Society, years: number, learning 
   for (const c of p.people) {
     c.mind ??= initialMind(g, c.id, s.seed, s.tick)
     const m = c.mind
+    const ritual = s.age.realm.myth.scenes.find(
+      (x) => x.until > s.tick && (x.actor === c.id || x.participant === c.id),
+    )
+    if (c.gift?.active?.landing && c.gift.body) {
+      if (s.tick < c.gift.active.end) continue
+      delete c.gift.body
+      delete c.gift.origin
+    }
+    const reserved = c.gift?.body
+      ? 'Journey'
+      : (ritual?.kind ?? ((c.life?.holdUntil ?? 0) > s.tick ? c.life?.hold : undefined))
+    if (reserved) {
+      if (m.cargo) deposit(s, g, c, m, learning)
+      delete m.retreat
+      m.step = 0
+      m.lengths = []
+      m.ops = []
+      m.steps = []
+      m.path = [m.origin]
+      c.goal = m.goal = m.activity = reserved
+      continue
+    }
     if (g.route.length || dist(g, m.origin) > 0.1) {
       if (m.path.length && m.ops.length) note(m, s.tick, 'Left workplace during migration')
       delete m.retreat
@@ -421,7 +461,8 @@ export function think(s: State, h: Habitat, g: Society, years: number, learning 
       note(m, s.tick, failed + ' · ' + m.location)
       observe(m, s.tick, 0)
     }
-    if (m.ops.length && m.job !== 'Rest') m.energy = clamp(m.energy - 0.125 - 0.008 * m.path.length)
+    if (m.ops.length && m.job !== 'Rest')
+      m.energy = clamp(m.energy - (0.125 + 0.008 * m.path.length) / (c.gift?.endurance ?? 1))
     m.blocked = false
     net ??= info(g)
     const options = alternatives(s, h, g, p, c, m, net, failed ? m.key : '')

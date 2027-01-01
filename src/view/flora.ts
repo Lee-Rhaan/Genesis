@@ -1,10 +1,12 @@
 import type { Frustum } from 'three'
 import {
+  CanvasTexture,
   Color,
   DoubleSide,
   InstancedMesh,
   MeshLambertMaterial,
   Object3D,
+  RepeatWrapping,
   type Scene,
   Vector3,
 } from 'three'
@@ -15,6 +17,58 @@ import { Random } from '../world/math'
 import { canopy } from './canopy'
 import { type Ring, Shape } from './shape'
 
+// Small, tileable sprays break up the canopy silhouettes at eye level.
+// Red is the sunward side of a leaflet. Blue carries clumping at the edge.
+function foliage() {
+  const paper = document.createElement('canvas')
+  paper.width = paper.height = 256
+  const p = paper.getContext('2d')!
+  const r = new Random(87)
+  p.fillStyle = 'rgb(95,0,0)'
+  p.fillRect(0, 0, 256, 256)
+  for (let i = 0; i < 122; i++) {
+    const x = r.next() * 256,
+      y = r.next() * 256,
+      a = r.next() * Math.PI * 2,
+      l = r.range(0.52, 1.42)
+    const light = Math.floor(r.range(104, 217))
+    for (const u of [-256, 0, 256])
+      for (const v of [-256, 0, 256]) {
+        const tx = x + u,
+          ty = y + v
+        if (tx < -46 || ty < -46 || tx > 302 || ty > 302) continue
+        p.save()
+        p.translate(tx, ty)
+        p.rotate(a)
+        p.scale(l, l)
+        p.strokeStyle = 'rgb(100,0,255)'
+        p.lineWidth = 1.6
+        p.beginPath()
+        p.moveTo(0, -16)
+        p.lineTo(0, 21)
+        p.stroke()
+        for (let j = 0; j < 5; j++) {
+          p.save()
+          const side = j % 2 ? 1 : -1
+          p.translate(0, 15 - j * 6)
+          p.rotate(side * (0.95 - j * 0.12))
+          for (const half of [-1, 1]) {
+            p.fillStyle = 'rgb(' + (light + half * 34) + ',0,255)'
+            p.beginPath()
+            p.moveTo(0, 0)
+            p.quadraticCurveTo(half * 9, -4, 0, -18)
+            p.lineTo(0, 0)
+            p.fill()
+          }
+          p.restore()
+        }
+        p.restore()
+      }
+  }
+  const tex = new CanvasTexture(paper)
+  tex.wrapS = tex.wrapT = RepeatWrapping
+  return tex
+}
 const bark = 0x62412b
 function plant(kind: string, r: Random, low: boolean) {
   const s = new Shape(),
@@ -279,16 +333,32 @@ export function flora(
   shade: (x: number, z: number, r: number) => void,
 ) {
   const mat = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
+  const spray = foliage()
+  mat.addEventListener('dispose', () => spray.dispose())
   mat.onBeforeCompile = (shader) => {
+    shader.uniforms.spray = { value: spray }
+    shader.fragmentShader =
+      'uniform sampler2D spray; varying vec3 vSprig;\n' +
+      shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+    if(vSprig.z>.37){
+      vec3 spraySample=texture2D(spray,vSprig.xy).rgb;
+      if(spraySample.b<.28) discard;
+      diffuseColor.rgb*=.47+1.03*spraySample.r;
+      diffuseColor.g*=1.08;
+    }`,
+      )
     shader.uniforms.time = t
     shader.vertexShader =
-      'uniform float time;\n' +
+      'uniform float time; varying vec3 vSprig;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
  float wind=time*1.38+instanceMatrix[3].x*.69+instanceMatrix[3].z*.418;
  float height=max(0.,position.y);
  float leaf=step(color.r*.89,color.g);
+ vSprig=vec3(.64*(position.xy+vec2(position.z*.615,position.z*.82-position.x*.14)),leaf*step(.55,height)*step(color.b*1.18,color.g));
  transformed.x+=leaf*height*(.018*sin(wind+height)+.009*sin(wind*2.63+position.z*5.));
  transformed.z+=leaf*.009*height*sin(wind*1.33+position.x);
  vColor.rgb*=.86+.19*clamp((position.y+.23)*.31,0.,1.);
@@ -417,6 +487,11 @@ export function flora(
       for (const b of g.plots) clear(b)
       for (const b of s.age.polities[g.id].colony) clear(b)
     }
+    for (const b of s.age.realm.myth.monuments) clear(b)
+    for (const p of Object.values(s.age.polities)) {
+      for (const d of p.kin?.graves ?? [])
+        if ((d.x - eye.x) ** 2 + (d.z - eye.z) ** 2 < 148 ** 2) clear(d)
+    }
     // Keep track beds and established caravan routes free of boulders.
     for (const link of s.civic.links) {
       if (
@@ -464,7 +539,7 @@ export function flora(
             )
         )
           continue
-        if (!grass && ds < 56 ** 2) {
+        if (!grass && ds < 60 ** 2) {
           const f = Math.max(
             0,
             Math.min(0.97, ((a.x - eye.x) * vx + (a.z - eye.z) * vz) / Math.max(0.0001, span)),

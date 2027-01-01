@@ -1,6 +1,6 @@
 # Roadmap
 
-These are research and engineering directions. The owner authorised Phase 4, Genesis Rebirth. See [the current acceptance register](PHASE_4_STATUS.md). Work now spans political, biological, industrial, orbital and historical foundations. See [the Phase 3 register](PHASE_3_STATUS.md) and [earlier register](PHASE_2_STATUS.md) for the implemented subset. The later phases retain the deeper systems.
+These are research and engineering directions. The owner authorised Phase 5, Genesis Ascension. See [the current contract](ASCENSION_REQUIREMENTS.md), [open work](ASCENSION_REMAINING.md) and [Rebirth acceptance](PHASE_4_STATUS.md). Work now spans political, biological, industrial, orbital and historical foundations. See [the Phase 3 register](PHASE_3_STATUS.md) and [earlier register](PHASE_2_STATUS.md) for the implemented subset. The later phases retain the deeper systems.
 
 | Phase | Goal |
 | --- | --- |
@@ -8,8 +8,8 @@ These are research and engineering directions. The owner authorised Phase 4, Gen
 | 1 | Living Planet, regional rendering, climate, intelligent founders, settlement growth, early exchange and chronicles |
 | 2 | Persistent figures, local economies, contested ground, branching technology, marine populations, deep time, recovery and energy. Continue drainage, weather and geology research |
 | 3 | Architecture, working streets, visible transport and conflict, touch navigation, historical observation, richer wildlife movement |
-| 4 | Active. Adaptive inhabitants, historical continuity, community decisions, world transformation and direct exploration. Adaptation, selection, speciation, ancestry and extinction |
-| 5 | Conditions in which intelligence may emerge |
+| 4 | Adaptive inhabitants, historical continuity, community decisions, world transformation and direct exploration. Adaptation, selection, speciation, ancestry and extinction |
+| 5 | Active development. Ascension covers interactive lives, relationships, beliefs, fictional magic, Creator tools, lasting change, and conditions in which intelligence may emerge |
 | 6 | Settlements, agriculture, domestication and infrastructure |
 | 7 | Economies, trade, language, culture and knowledge transmission |
 | 8 | Institutions, governments, diplomacy, alliances and conflict |

@@ -1,0 +1,10 @@
+v5 backup export equal, migrated at 1800 now 1802
+Second tab blocked
+Paused world survived hide and reload
+Synthetic visibility round trip once 1821 1866
+Waiting for checkpoint
+Checkpoint advanced 1901 21601901
+Restored home
+Saving a recovery copy
+Pending jump restored on reload and cancelled
+Completed one-year worker jump 4661 26261

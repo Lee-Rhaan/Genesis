@@ -1,14 +1,16 @@
-import { writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { capability, families, electrified } from '../src/sim/urban'
-import { streets, activity } from '../src/view/paths'
-import { dist } from '../src/world/math'
-import { World } from '../src/sim/world'
-import { dawn } from '../src/world/planet'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { YEAR } from '../src/sim/age'
 import { block, digest } from '../src/sim/deep'
-import { goods, population, complete } from '../src/sim/society'
+import { offWorldBalance } from '../src/sim/outpost'
+import { complete, goods, population } from '../src/sim/society'
+import { capability, electrified, families } from '../src/sim/urban'
+import { World } from '../src/sim/world'
 import { validate } from '../src/storage'
+import { activity, streets } from '../src/view/paths'
+import { dist } from '../src/world/math'
+import { dawn } from '../src/world/planet'
+
 mkdirSync('qa/two', { recursive: true })
 for (const seed of process.argv.length > 2
   ? process.argv.slice(2).map(Number)
@@ -39,12 +41,12 @@ for (const seed of process.argv.length > 2
     while (s.tick < target) {
       block(w, target)
       const delta = c.societies.reduce((v, g) => v + population(g) - g.births + g.deaths, 0)
-      assert.equal(delta - a.retiredBirths + a.retiredDeaths, c.founders)
+      assert.equal(delta - a.retiredBirths + a.retiredDeaths + offWorldBalance(s).net, c.founders)
       assert.equal(s.animals.length, 100 + s.births - s.deaths)
       const ledger =
         c.societies.reduce(
           (v, g) => v + g.stock.food + g.consumed + g.spoiled - g.produced,
-          a.retiredFood,
+          a.retiredFood + offWorldBalance(s).food,
         ) + c.cargo.reduce((v, t) => v + (t.good === 'food' ? t.amount : 0), 0)
       assert(Math.abs(ledger - 216) < 0.005, 'food imbalance ' + ledger)
       for (const g of c.societies) {
@@ -67,6 +69,9 @@ for (const seed of process.argv.length > 2
           ship,
           rail,
           cart: c.cargo.some((t) => t.cart),
+          outpost: a.universe.site?.journeys.some((m) => m.base?.people),
+          lunarFlight: a.universe.site?.journeys.some((m) => m.base?.flight),
+          outpostCouncil: a.universe.site?.journeys.some((m) => m.base?.selfRule),
           surveyor: a.universe.site?.journeys.some((m) => m.launch === s.tick),
           prototype: c.societies.some((g) =>
             a.polities[g.id].experiment?.designs.some((d) => d.batches),
@@ -137,6 +142,7 @@ for (const seed of process.argv.length > 2
         g.plots.filter(complete).length,
         a.polities[g.id].adopted.length,
       ]),
+      offWorld: offWorldBalance(s),
       lunar: a.universe.site?.journeys.map((m) => [m.origin, m.start, m.launch, m.arrival, m.samples]),
       inventions: c.societies.map((g) =>
         a.polities[g.id].experiment?.designs.map((d) => [d.name, d.batches, Math.round(d.output)]),

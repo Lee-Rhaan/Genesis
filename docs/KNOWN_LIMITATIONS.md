@@ -1,5 +1,18 @@
 # Current limitations
 
+## Ascension development
+
+The [open register](ASCENSION_REMAINING.md) includes incomplete implementation, missing evidence and physical checks. Read each line before treating a control, numeric result or capture as proof of a full feature.
+
+- The editor acts on named adults. Cohort promotion is bounded. Family and bloodline bulk changes reach recorded living adults. Unrecorded ancestors cannot be reconstructed.
+- A gift can be persistent, timed or contextual. Some effects share rendering and work mechanics. Gift-specific autonomous decisions, restrictions, inheritance and visual coverage remain incomplete. Realistic worlds default to magic off.
+- The journal samples conditions at civic intervals. A long historical sample may miss short-lived conditions. Household and memorial archives have bounds. Person-level histories of entire populations, unrestricted reincarnation and causal replay of missing legacy data are unavailable.
+- The battle renderer can move ranks around nearby buildings. Crews can bunch, particularly near roads. An existing legacy animal can be present on an active front. The settlement plateaus in the tested regional view after Year 50.
+- The Ia outpost has an aggregate population. It has no free-roam surface. The Neris visitor preset uses an observed craft and an artefact. It has no independently controllable visitor or full interplanetary migration system.
+- A physical Galaxy S26 Ultra, Android tab eviction and Samsung Internet have not been tested. Use portable exports to keep separate copies. Changing browser, origin or standalone file can change local storage access.
+
+Earlier status entries describe their corresponding versions.
+
 ## Rebirth
 
 Read [Phase 4 acceptance](PHASE_4_STATUS.md) and [measured runs](REBIRTH_VALIDATION.md). Current worlds write v5. Named actors receive plans, while most residents remain demographic cohorts. There is one portable contact technique. The bounded search and learning model is specific to its action set. Regional routes are approximate and crews can bunch at entrances. The 32-entry civic ledger prioritises eight declines and cannot explain an unrecorded past. All five measured seeds retained their founders at Year 1001. Several filled their land and reached a technical plateau well before that. Long epochs sample decisions. Geological time does not reshape continents. Robotic surveys transmit data from Ia. Human settlement there remains future work. Physical Android performance and long-term storage still need testing.

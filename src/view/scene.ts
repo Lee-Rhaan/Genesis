@@ -1,3 +1,4 @@
+import { Signs } from './sign'
 import { planet } from './planet'
 import { ecosystems } from './oceanLife'
 import { villages } from './village'
@@ -43,6 +44,7 @@ export function renderer(canvas: HTMLCanvasElement, aa: boolean) {
 }
 export class View {
   scene = new Scene()
+  signs = new Signs(this.scene)
   contact = new Contact(this.scene)
   distant!: Distant
   farPoints = new Map<number, Vector3>()
@@ -171,6 +173,7 @@ export class View {
     }
     if (speed) this.motion += dt * Math.min(2, Math.sqrt(speed))
     this.oceanLife.draw(s, eye, this.motion)
+    this.signs.update(s, s.tick, this.motion, (x, z) => this.map.height(x, z))
     this.contact.reset()
     this.towns.draw(s, eye, this.frustum, this.motion, this.sky.uniforms.day.value, this.layer)
     this.visible = 0
@@ -276,7 +279,17 @@ export class View {
       const d = Math.hypot((p.x + 1) * innerWidth * 0.5 - x, (1 - p.y) * innerHeight * 0.5 - y)
       if (d < best) {
         best = d
-        action = id.startsWith('plot:') ? id : 'show:' + id
+        action = id.startsWith('named')
+          ? 'person:' + id.slice(5)
+          : id.startsWith('grave')
+            ? 'family:' + id.slice(5) + ':grave'
+            : id.startsWith('monument')
+              ? 'myth:monuments:' + id.slice(8)
+              : id.startsWith('relic')
+                ? 'myth:relics:' + id.slice(5)
+                : id.startsWith('plot:') || id.startsWith('myth:') || id.startsWith('family:')
+                  ? id
+                  : 'show:' + id
       }
     }
     return action
@@ -326,6 +339,7 @@ export class View {
     })
     this.brush.geometry.dispose()
     this.brush.material.dispose()
+    this.signs.dispose()
     this.towns.dispose()
     this.globe?.dispose()
     this.terrain.dispose()

@@ -145,3 +145,28 @@ it('retains recognisable industrial and civic silhouettes when the camera pulls 
   expect(wheel.index!.count / 3).toBeLessThan(100)
   wheel.dispose()
 })
+
+it('sequences separate bows, a shared reach and a celebration once per recorded wedding', async () => {
+  const { kinPose } = await import('../src/view/actors')
+  const pose = (progress: number, side: number) => {
+    const intent = kinPose({
+      id: 1,
+      kind: 'Partner',
+      action: 'Wedding gathering',
+      heading: (side * Math.PI) / 2,
+      moving: false,
+      x: 0,
+      z: 0,
+      grave: 0,
+      progress,
+    })
+    const m = motion(intent, 0, 1)
+    move(m, intent, 1, 1, 1)
+    return m
+  }
+  expect(pose(0.135, 1).lean).toBeGreaterThan(pose(0.135, -1).lean + 0.2)
+  expect(pose(0.295, -1).lean).toBeGreaterThan(pose(0.295, 1).lean + 0.2)
+  expect(pose(0.56, -1).left).toBeCloseTo(pose(0.56, 1).left)
+  expect(pose(0.86, -1).openLeft).toBeGreaterThan(1)
+  expect(pose(1, -1).openLeft).toBeLessThan(0.1)
+})

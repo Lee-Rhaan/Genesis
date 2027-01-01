@@ -289,6 +289,7 @@ function fight(s: State, p: Treaty, g: Society, o: Society, r: Random) {
     (troops + Number(has(g, 'Bastion')) * 3) *
     (g.cohesion + 0.22) *
     (ally ? 1.36 : 1) *
+    (v.people.some(c=>c.gift?.active?.kind==='Protective barriers'&&c.gift.active.end>=s.tick)?1.29:1) *
     r.range(0.59, 1.47)
   )
 }

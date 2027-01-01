@@ -1,0 +1,31 @@
+{
+  "initial": "Dusk haze",
+  "match": {
+    "x": -152.05329130590872,
+    "z": -80.44962532216366,
+    "owner": 1,
+    "kind": "Magic",
+    "key": "gift:2:60",
+    "title": "Lurain · Supernatural healing",
+    "detail": "Tirial · 42% → 100% health at treatment",
+    "lift": 0,
+    "distance": 6,
+    "progress": 0
+  },
+  "effect": {
+    "patient": 1,
+    "before": 0.42,
+    "kind": "Supernatural healing",
+    "start": 60,
+    "end": 200,
+    "x": -151.59048226426435,
+    "z": -80.15245905393618
+  },
+  "reason": "Responding to Tirial · Dusk haze",
+  "health": 1,
+  "memories": [
+    "Seen · Supernatural healing · Gratitude",
+    "Healed by Lurain"
+  ],
+  "healer": 2
+}

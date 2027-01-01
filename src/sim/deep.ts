@@ -4,15 +4,17 @@ import { evolve } from './biosphere'
 import { civilStep } from './economy'
 import { census } from './history'
 import { type State, seconds, species } from './model'
+import { offWorldBalance } from './outpost'
 import { weather } from './regions'
 import { has, population } from './society'
 import type { World } from './world'
 
 export function digest(s: State) {
-  const c = s.civic
+  const c = s.civic,
+    lunar = offWorldBalance(s)
   return {
     tick: s.tick,
-    people: c.societies.reduce((v, g) => v + population(g), 0),
+    people: c.societies.reduce((v, g) => v + population(g), lunar.people + lunar.transport),
     societies: c.societies.filter(population).length,
     towns: c.societies.filter((g) => has(g, 'Hut')).length,
     animals: s.animals.length,
@@ -62,6 +64,9 @@ function herds(w: World, years: number) {
     const females = list.filter((a) => a.female),
       males = list.filter((a) => !a.female)
     for (const a of list) {
+      const patch = w.h.refuge(a)
+      a.x = patch.x
+      a.z = patch.z
       a.age += span
       a.cool = a.ready = 0
       a.other = 0

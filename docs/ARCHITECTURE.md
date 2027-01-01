@@ -1,4 +1,16 @@
-# Rebirth runtime
+# Genesis runtime
+
+## Ascension
+
+The simulation owns every persistent resident. `age.polities[id].people` is a subset of adults. Named children are a subset of the younger cohort. A death affects the census once and transfers a person to the archive. A supported restoration reuses their ID. See [Lives](LIVES.md).
+
+- `scenario.ts` validates initial conditions before a new world is started. The worker applies the design once. A head start uses the ordinary history integrator. A session releases manual steering on load.
+- `miracles.ts` owns profile changes and commands. The atelier edits a detached draft. Recipients are resolved by ID at commit time. Short input messages drive manual movement. `updates.ts` carries pose deltas between broader snapshots.
+- `goals.ts` records bounded observations without changing choices or marking the world influenced. `myth.ts` advances study and institutions on a separate random stream. Read [beliefs and evidence](MYTHOLOGY.md).
+- `phenomena.ts` exposes observed activities to the director. `memorials.ts`, `institutions.ts`, `sign.ts` and the citizen rigs consume actual state. Camera framing and staging do not resolve outcomes.
+- The [Ia census](IA.md) separates departures, arrivals, births, consumption and deaths from surface accounting. Existing version 1 through 5 files migrate to version 6 without inferring prior supernatural events. Preserve the original IndexedDB entry before replacing it.
+
+## Earlier foundation
 
 The simulation worker owns the clock, habitat, state, plans and economy. A separate jump worker consumes a cloned checkpoint. Worker fences preserve authoritative ordering across pause, branching, catch-up and background snapshots. Version 5 imports clone legacy saves. The validator may weakly reuse its last read-only terrain survey. A matching configuration and seed are required.
 

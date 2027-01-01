@@ -29,6 +29,8 @@ export function proposals(s: State, g: Society): Proposal[] {
     (k) => (k.a === g.id || k.b === g.id) && (k.war || k.grievance > 0.5),
   )
   const count = (k: Structure) => g.plots.filter((b) => b.kind === k).length
+  const faith = s.age.realm.myth.faiths.find((f) => f.group === g.id)
+  const learners = s.age.realm.myth.studies.filter((t) => t.group === g.id).length
   const options: Proposal[] = []
   function offer(kind: Structure, score: number, reason: string) {
     const [wood, stone, fibre, labour] = costs[kind]
@@ -118,11 +120,23 @@ export function proposals(s: State, g: Society): Proposal[] {
       else if (k === 'Temple')
         offer(
           k,
-          3 + p.tradition * 3 + (1 - g.cohesion) * 4,
-          rationale + 'cohesion ' + Math.round(g.cohesion * 100) + '%',
+          3 +
+            p.tradition * 3 +
+            (1 - g.cohesion) * 4 +
+            (faith?.followers ? 1.8 + faith.followers / n : 0),
+          rationale +
+            (faith?.followers
+              ? faith.followers + ' followers of ' + faith.name
+              : 'cohesion ' + Math.round(g.cohesion * 100) + '%'),
         )
       else if (['School', 'Library', 'Observatory'].includes(k))
-        offer(k, 5.8 + ingenuity * 2 + care, rationale + 'research and instruction')
+        offer(
+          k,
+          5.8 + ingenuity * 2 + care + learners * 0.25,
+          rationale +
+            'research and instruction' +
+            (learners ? ' · ' + learners + ' arcane scholars' : ''),
+        )
       else if (['Airfield', 'Station'].includes(k))
         offer(k, 3 + trade.length + g.openness, rationale + trade.length + ' connected communities')
       else if (['Factory', 'Mill', 'Dynamo'].includes(k))

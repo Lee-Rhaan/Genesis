@@ -29,7 +29,7 @@ function value(a: Animal, s: State) {
 }
 
 function notice(a: Animal, s: State, h: Habitat, key: number, source: number) {
-  if (!h.pass.has(key) || h.obstacles.has(key)) return
+  if (!h.pass.has(key) || h.obstacles.has(key) || h.urban.has(key)) return
   const amount = s.food[key]
   if (amount < 0.04) {
     if (a.forage?.cell === key) delete a.forage
@@ -94,6 +94,20 @@ export function decide(a: Animal, s: State, h: Habitat, r: Random) {
     a.target = { x: p.x, z: p.z }
     a.other = id
   }
+  // Avoid a busy centre before contact. Ignore this preference for acute thirst or pursuit.
+  if (!danger && a.thirst < 0.8 && a.hunger < 0.86)
+    for (const town of s.civic.societies) {
+      if (!town.adults || town.plots.length < 2) continue
+      const limit = Math.min(38, 7 + Math.sqrt(town.plots.length) * 3)
+      const d = dist(town, a)
+      if (d >= limit) continue
+      const yaw = d < 0.1 ? a.id : Math.atan2(a.x - town.x, a.z - town.z)
+      a.path = []
+      return go('Explore', {
+        x: town.x + Math.sin(yaw) * (limit + 4),
+        z: town.z + Math.cos(yaw) * (limit + 4),
+      })
+    }
   if (h.drink(a)) a.memory = key
   if (danger) {
     a.fear = 1
@@ -134,7 +148,7 @@ export function decide(a: Animal, s: State, h: Habitat, r: Random) {
     // Keep the same random search budget even with a remembered alternative.
     // Do not query remote food here. An outdated belief can still cost a trip.
     const patch = a.forage
-    if (patch && patch.cell !== key && !h.obstacles.has(patch.cell)) {
+    if (patch && patch.cell !== key && !h.obstacles.has(patch.cell) && !h.urban.has(patch.cell)) {
       const travel = dist(a, h.center(patch.cell))
       if (travel < 24 * g.senses && value(a, s) > s.food[best] + 0.009 * travel) best = patch.cell
     }
@@ -203,7 +217,11 @@ export function move(a: Animal, h: Habitat, r: Random) {
     const t = a.heading + offset,
       x = a.x + Math.sin(t) * a.speed * rules.dt,
       z = a.z + Math.cos(t) * a.speed * rules.dt
-    if (h.walk(x, z) && (!h.shoreline(a) || h.shoreline({ x, z }))) {
+    if (
+      (!h.urban.size || h.wildlifeStep(a, { x, z })) &&
+      h.walk(x, z) &&
+      (!h.shoreline(a) || h.shoreline({ x, z }))
+    ) {
       a.x = x
       a.z = z
       a.heading = t

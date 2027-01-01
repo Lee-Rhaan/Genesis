@@ -1,3 +1,5 @@
+import { type Gift, realm } from './ascension'
+import type { Life, Household } from './lives'
 import type { Experiment } from './experiments'
 import type { Mind } from './minds'
 import type { Ledger } from './continuity'
@@ -8,6 +10,8 @@ import { population, type Society, type Structure } from './society'
 export const YEAR = 21600
 export const jobs = ['Speaker', 'Builder', 'Naturalist', 'Merchant', 'Navigator', 'Farmer'] as const
 export interface Person {
+  gift?: Gift
+  life?: Life
   mind?: Mind
   id: number
   name: string
@@ -34,6 +38,7 @@ export interface Province extends Point {
   since: number
 }
 export interface Polity {
+  kin?: Household
   experiment?: Experiment
   ledger?: Ledger
   launched?: number
@@ -120,6 +125,7 @@ export function eraState(seed: number) {
   const rng = new Random(seed ^ 0x3027)
   return {
     rng: rng.state,
+    realm: realm(),
     next: 1,
     nextPerson: 1,
     polities: {} as Record<number, Polity>,
@@ -162,7 +168,7 @@ export function eraState(seed: number) {
     universe: {
       star: 'Eidon',
       moon: 'Ia',
-      site: undefined as ReturnType<typeof import('./lunar').satellite>|undefined,
+      site: undefined as ReturnType<typeof import('./lunar').satellite> | undefined,
       outer: 'Neris',
       aliens: false,
       inhabitants: 0,

@@ -1,5 +1,7 @@
 # Genesis, Evolution and Infinity
 
+Phase 5 is authorised. The world remains the protagonist. Give an existing person a gift, watch people react to what they experience, look for the effect on their families, institutions and landscape, then try a different branch. Observation must also remain rewarding with every supernatural law disabled. All extraordinary phenomena are fictional and optional. Consult the [Ascension contract](ASCENSION_REQUIREMENTS.md) before changing the implementation.
+
 The owner authorised Rebirth. Connect autonomous civilisation, biological evolution and persistent personal histories. Give the observer access to actual decisions, remembered failures and consequential world changes. Treat seeded intelligence and modelled learning as distinct from open-ended emergence.
 
 Phase 2 integrates three goals. Genesis follows communities whose institutions, trade and discoveries depend on their circumstances. Evolution follows descent, local adaptation and extinction. Infinity preserves particular people, places and consequences across sessions and alternate saves. The player can simply watch, introduce a pressure or support a community. Political or technological ability must never depend on appearance. Neither intelligence nor spaceflight is inevitable.
