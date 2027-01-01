@@ -110,10 +110,12 @@ writeFileSync(
   out + 'index.html',
   `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genesis · Visual field notes</title>
+<title>Genesis · Visual field notes</title><link rel="icon" href="../mark.svg">
 <style>
 *{box-sizing:border-box}body{color:#f0faf8;background:#0b151f;font:16px/1.55 system-ui;margin:auto;padding:1rem;max-width:1240px}header,section{padding:1.6em 0;border-bottom:1px solid #344448}h1,h2{margin:.25em 0;line-height:1.2}h1{font-size:clamp(32px,6vw,56px)}b,a{color:#83f5cc}b{font-size:13px;letter-spacing:.16em}p{color:#b5cbd6;max-width:72ch}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:1em}figure{margin:0;background:#132331;border-radius:14px;overflow:hidden}img{width:100%;display:block;height:auto}figcaption{padding:10px 14px;font-weight:600}nav{display:flex;gap:6px;overflow-x:auto}nav a{padding:12px;background:#142a35;white-space:nowrap;border-radius:9px;text-decoration:none}a:focus-visible{outline:3px solid orange}
 </style></head><body><header><b>GENESIS　 /　 PHASE III</b><h1>Visual field notes</h1>
 <p>Captured in the game with Chromium and WebGL 2 software rendering. Tap any image for the original frame. Controlled tests are labelled below.</p>
+<p><a href="workers.mp4">Watch workers in Year 5</a> · <a download href="progression.csv">Download the five-seed results</a></p>
+<p>The 4.5-second clip plays 45 consecutive simulation ticks at game speed. Frames were rendered offline. The CSV contains release measurements. The development captures predate final tuning.</p>
 <nav>${['Compare', 'Settlements', 'Construction', 'Freight', 'Conflict', 'Time'].map((x, i) => '<a href="#s' + i + '">' + x + '</a>').join('')}</nav></header><main>${html}</main></body></html>`,
 )
