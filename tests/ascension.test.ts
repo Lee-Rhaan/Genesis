@@ -251,3 +251,60 @@ it('historical experiments preserve the census and require real circumstances', 
     validate(JSON.parse(JSON.stringify(s)))
   }
 }, 60000)
+
+import { formation } from '../src/presentation/activity'
+it('frames opposing lines on open ground when a granary occupies the disputed trail', () => {
+  const { g } = world()
+  const path = [
+    { x: 38, z: 210 },
+    { x: 38, z: 206 },
+    { x: 38, z: 202 },
+  ]
+  g.plots = [{ x: 39.3, z: 207.2, kind: 'Granary', work: 1 } as (typeof g.plots)[number]]
+  const f = formation(path, 1, 600, false, [g])
+  expect(f.center.x).toBeLessThan(38)
+  expect(dist(f.center, g.plots[0])).toBeGreaterThan(6)
+  expect(dist(f.a, f.b)).toBeCloseTo(1.34)
+  expect(f.a.z).toBeGreaterThan(f.b.z)
+  expect(formation(path, 1, 120, false, [g]).a.x).toBe(38)
+  expect(path[1].x).toBe(38)
+})
+it('keeps optional watch goals separate from interventions, rejects corrupted records and freezes the first outcome', () => {
+  const { s, h, c, id } = world()
+  const watch = (kind: number, target = 2) =>
+    intervene(s, h, { op: 'objective', id, objective: { kind, target } })
+  expect(watch(0)).toContain('immortality')
+  expect(watch(1)).toContain('Added')
+  expect(s.interventions).toBe(0)
+  expect(watch(2, Infinity)).toContain('whole')
+  s.age.realm.magic = true
+  bestow(c, 'Immortality')
+  expect(watch(0, 10)).toContain('Added')
+  s.tick = 21600 * 2
+  advanceRealm(s, h, 0)
+  const [peace, life] = s.age.realm.goals
+  expect(peace.ended).toBe(s.tick)
+  expect(life.ended).toBeUndefined()
+  c.gift!.powers = []
+  s.tick++
+  advanceRealm(s, h, 0)
+  expect(life.failed).toBe(true)
+  expect(peace.ended).toBe(s.tick - 1)
+  const save = JSON.parse(JSON.stringify(s))
+  expect(validate(save).age.realm.goals).toEqual(s.age.realm.goals)
+  save.age.realm.goals[0].target = -3
+  expect(() => validate(save)).toThrow()
+  expect(validScenario({ ...initial(3), target: 1e12 })).toBe(false)
+}, 30000)
+it('finds connected habitat outside the city for an aggregate generation without moving live actors', () => {
+  const { s, h, g } = world()
+  const a = s.animals[0]
+  g.plots = [{ x: a.x, z: a.z, kind: 'Granary', work: 1 } as (typeof g.plots)[number]]
+  cityMap(h, s)
+  const safe = h.refuge(a)
+  expect(h.urban.has(h.key(a))).toBe(true)
+  expect(h.urban.has(h.key(safe))).toBe(false)
+  expect(h.walk(safe.x, safe.z)).toBe(true)
+  expect(h.refuge(safe)).toBe(safe)
+  cityMap(h, source.s)
+})

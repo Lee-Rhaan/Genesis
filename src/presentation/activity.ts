@@ -1,11 +1,12 @@
-import {phenomena} from './phenomena'
+import { phenomena } from './phenomena'
 import { lookup } from '../sim/age'
 import type { State } from '../sim/model'
 import { complete, costs, type Cargo, type Society } from '../sim/society'
 import { phase, stages } from '../sim/urban'
 import { clamp, type Point, mix } from '../world/math'
 
-export type SceneKind = 'Magic' | 'Family' | 'Conflict' | 'Freight' | 'Construction' | 'Launch' | 'Exploration'
+export type SceneKind =
+  'Magic' | 'Family' | 'Conflict' | 'Freight' | 'Construction' | 'Launch' | 'Exploration'
 export type Scene = Point & {
   key: string
   kind: SceneKind
@@ -39,23 +40,72 @@ export function shipment(c: Cargo, tick: number) {
     arrival: Math.ceil((c.path.length - c.index) / rate) * 6 - (tick % 60) / 10,
   }
 }
-export function formation(path: Point[], front: number, elapsed: number, retreat = false) {
+// A trade trail can predate buildings on its contested cell. Align both
+// front rows with a shared free strip rather than staging them inside a store.
+// Only presentation uses this offset. Control and losses use the original cell.
+export function battlefield(point: Point & { yaw: number }, blocks: Point[]) {
+  const dx = Math.cos(point.yaw),
+    dz = -Math.sin(point.yaw)
+  let best = point,
+    score = -Infinity
+  for (const side of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7]) {
+    const x = point.x + dx * side,
+      z = point.z + dz * side
+    let space = 6.3
+    for (const p of blocks) space = Math.min(space, Math.hypot(p.x - x, p.z - z))
+    if (space - 0.16 * Math.abs(side) > score) {
+      best = { x, z, yaw: point.yaw }
+      score = space - 0.16 * Math.abs(side)
+    }
+    if (space >= 6.3) break
+  }
+  return best
+}
+export function formation(
+  path: Point[],
+  front: number,
+  elapsed: number,
+  retreat = false,
+  groups?: Society[],
+) {
   const u = clamp((elapsed - 120) / 480)
   const f = front / Math.max(1, path.length - 1),
     gap = Math.min(0.14, 0.38 / path.length)
   const progress = retreat ? 1 - u : u
   const place = (left: boolean) => at(path, left ? (f - gap) * progress : 1 - (1 - f - gap) * progress)
+  const a = place(true),
+    b = place(false)
+  let center = at(path, f)
+  const blocked: Point[] = []
+  if (groups && progress > 0.78) {
+    for (const g of groups)
+      for (const lot of g.plots) {
+        if (lot.kind !== 'Field' && Math.abs(lot.x - center.x) < 15 && Math.abs(lot.z - center.z) < 15)
+          blocked.push(lot)
+      }
+    center = battlefield(center, blocked)
+    const blend = clamp((progress - 0.78) / 0.22)
+    for (const [rank, side] of [
+      [a, -1],
+      [b, 1],
+    ] as const) {
+      rank.x = mix(rank.x, center.x + side * Math.sin(center.yaw) * 0.67, blend)
+      rank.z = mix(rank.z, center.z + side * Math.cos(center.yaw) * 0.67, blend)
+      rank.yaw = center.yaw
+    }
+  }
   return {
-    a: place(true),
-    b: place(false),
-    center: at(path, f),
+    a,
+    b,
+    center,
+    blocked,
     progress,
     stage: retreat ? 'Withdrawal' : elapsed < 120 ? 'Muster' : u < 1 ? 'Approach' : 'Engagement',
   }
 }
 export function scenes(s: State) {
   const out: Scene[] = []
-  phenomena(s,out)
+  phenomena(s, out)
   for (const p of s.age.pairs) {
     const retreat = !p.war && p.status === 'Truce' && s.tick - p.since < 600
     if (!p.war && !retreat) continue
@@ -66,6 +116,7 @@ export function scenes(s: State) {
       p.front ?? Math.floor(path.length / 2),
       s.tick - (p.war || p.since),
       retreat,
+      s.civic.societies,
     )
     const a = lookup(s, p.a)!,
       b = lookup(s, p.b)!
@@ -93,19 +144,19 @@ export function scenes(s: State) {
     if (!p) continue
     const pad = g.plots.find((b) => b.kind === 'Launchpad')
     const m = s.age.universe.site?.journeys.find((x) => x.owner === g.id)
-    const flight=m?.base?.flight
-    if(flight&&pad&&s.tick-flight.launch<360){
-      const v=clamp((s.tick-flight.launch)/360)
+    const flight = m?.base?.flight
+    if (flight && pad && s.tick - flight.launch < 360) {
+      const v = clamp((s.tick - flight.launch) / 360)
       out.unshift({
         ...pad,
-        key:'crew:'+g.id+':'+flight.launch,
-        kind:'Launch',
-        title:g.name+' · '+(flight.crew?'Crew launch':'Supply launch'),
-        owner:g.id,
-        progress:v,
-        lift:5+v*v*156,
-        distance:26+v*35,
-        detail:flight.crew+' aboard · '+flight.provisions+' rations for '+s.age.universe.moon,
+        key: 'crew:' + g.id + ':' + flight.launch,
+        kind: 'Launch',
+        title: g.name + ' · ' + (flight.crew ? 'Crew launch' : 'Supply launch'),
+        owner: g.id,
+        progress: v,
+        lift: 5 + v * v * 156,
+        distance: 26 + v * 35,
+        detail: flight.crew + ' aboard · ' + flight.provisions + ' rations for ' + s.age.universe.moon,
       })
     }
     if (m && pad && m.launch !== undefined && s.tick - m.launch < 360) {

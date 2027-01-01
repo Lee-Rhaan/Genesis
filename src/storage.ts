@@ -1,3 +1,4 @@
+import { validWatches } from './sim/goals'
 import { realm, validGift } from './sim/ascension'
 import { ensureKin, validLife, validKin } from './sim/lives'
 import { validMyth } from './sim/myth'
@@ -504,6 +505,7 @@ export function validate(data: unknown): State {
           q.text.length < 250 &&
           !/[<>]/.test(q.text),
       ) &&
+      validWatches(r.goals, s.tick) &&
       validMyth(r.myth),
   )
   const people = new Set<number>()

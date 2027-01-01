@@ -1,3 +1,4 @@
+import { observe, validObjective } from './goals'
 import { type Ability, abilities, bestow, gift } from './ascension'
 import { actor, cast, milestone, imprint, type Profile, validProfile } from './miracles'
 import { artefact, witness } from './myth'
@@ -88,6 +89,8 @@ export interface Scenario {
   inheritance: number
   abundance: number
   powers: Ability[]
+  objective?: number
+  target?: number
   prologue?: number
   profile?: Profile
 }
@@ -126,6 +129,8 @@ export function initial(preset: number, seed = 7421): Scenario {
 export function validScenario(d: Scenario) {
   return (
     d?.schema === 1 &&
+    (d.objective === undefined || d.objective === -1 || validObjective(d.objective, d.target ?? 1)) &&
+    (d.target === undefined || validObjective(0, d.target)) &&
     (d.prologue === undefined ||
       (Number.isInteger(d.prologue) && d.prologue >= 0 && d.prologue <= 50)) &&
     Number.isInteger(d.preset) &&
@@ -271,6 +276,7 @@ export function begin(w: World, d: Scenario) {
     }
   }
   c.tracked = true
+  if (d.objective !== undefined && d.objective >= 0) observe(s, d.objective, d.target ?? 1, c.id)
   milestone(s, c, r.experiment)
   news(
     s,

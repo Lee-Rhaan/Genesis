@@ -71,7 +71,7 @@ try {
   assert.match(await page.locator('.identity .tag').first().innerText(), /ASCENSION.*V/i)
   assert.equal(
     await page.evaluate(() =>
-      performance.getEntriesByType('resource').some((r) => r.name.includes('/review/')),
+      performance.getEntriesByType('resource').some((r) => /\/(?:review|ascension)\//.test(r.name)),
     ),
     false,
   )

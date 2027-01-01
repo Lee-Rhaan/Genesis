@@ -42,6 +42,24 @@ export class Habitat {
     }
     return true
   }
+  // Aggregate generations can outlast entire neighbourhoods. Choose a
+  // reachable, unoccupied patch without consuming any new random draws.
+  refuge(origin: Point) {
+    const start = this.key(origin)
+    if (!this.urban.has(start)) return origin
+    const cells = new Set([start])
+    for (const k of cells) {
+      if (cells.size > 256) break
+      for (const delta of this.dirs) {
+        const i = k + delta
+        if (cells.has(i) || !this.pass.has(i) || !this.link(k, i)) continue
+        const p = this.center(i)
+        if (!this.urban.has(i) && !this.obstacles.has(i) && this.shoreline(p)) return p
+        cells.add(i)
+      }
+    }
+    return origin
+  }
   readonly urban = new Set<number>()
   readonly obstacles = new Set<number>()
   readonly dirs: number[]

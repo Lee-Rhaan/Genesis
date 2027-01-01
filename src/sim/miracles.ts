@@ -1,3 +1,4 @@
+import { observe, evaluate } from './goals'
 // Ascension commands run in the simulation worker. Effects own bounded, serialisable state.
 // Manual steering itself is a transient input, never a permanent agent override in a save.
 import { clamp, dist, type Point } from '../world/math'
@@ -405,6 +406,7 @@ export function cast(
 }
 export function advanceRealm(s: State, h: Habitat, years: number) {
   const r = s.age.realm
+  evaluate(s)
   if (!r.magic) return
   advanceMyth(s, h, years)
   for (const g of s.civic.societies)
@@ -463,6 +465,7 @@ export function advanceRealm(s: State, h: Habitat, years: number) {
 }
 export interface Intervention {
   op:
+    | 'objective'
     | 'edit'
     | 'promote'
     | 'clone'
@@ -479,6 +482,7 @@ export interface Intervention {
     | 'talk'
   id: number
   value?: string
+  objective?: { kind: number; target: number }
   profile?: Profile
   scope?: Scope
   laws?: Pick<
@@ -489,6 +493,8 @@ export interface Intervention {
 export function intervene(s: State, h: Habitat, tx: Intervention) {
   const r = s.age.realm,
     c = actor(s, tx.id)
+  if (tx.op === 'objective' && tx.objective)
+    return observe(s, tx.objective.kind, tx.objective.target, tx.id)
   const prayer = r.myth.requests.find((q) => q.id === tx.id)
   const group =
     tx.op === 'answer'

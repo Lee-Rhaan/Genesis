@@ -1,3 +1,4 @@
+import type { Watch } from './goals'
 import type { Person } from './age'
 import type { State } from './model'
 import { type Point, Random } from '../world/math'
@@ -71,6 +72,7 @@ export function realm() {
     abundance: 1,
     reveal: false,
     myth: mythology(),
+    goals: [] as Watch[],
     experiment: '',
     focus: 0,
     discoveries: [] as { tick: number; subject: number; text: string }[],

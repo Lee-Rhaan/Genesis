@@ -760,6 +760,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           battle.front ?? Math.floor(link.path.length / 2),
           s.tick - (battle.war || battle.since),
           retreat,
+          s.civic.societies,
         )
         for (const side of [-1, 1]) {
           const g = side < 0 ? left : right
@@ -775,7 +776,8 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
             const hit = u.stage === 'Engagement' && row === 0
             const x = v.x + Math.cos(yaw) * column - Math.sin(yaw) * row,
               z = v.z - Math.sin(yaw) * column - Math.cos(yaw) * row
-            if (!map.habitable(x, z)) continue
+            if (!map.habitable(x, z) || u.blocked.some((t) => Math.hypot(x - t.x, z - t.z) < 2.6))
+              continue
             const y = map.height(x, z)
             actor(
               'guard' + g.id + ':' + j,

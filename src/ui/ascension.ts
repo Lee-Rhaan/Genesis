@@ -1,3 +1,4 @@
+import { observationTypes } from '../sim/goals'
 import type { State } from '../sim/model'
 import { type Person, lookup } from '../sim/age'
 import { abilities } from '../sim/ascension'
@@ -154,7 +155,16 @@ export function laws(s: State) {
     btn('applyLaws', 'Apply laws', 'Check', 'primary')
   )
 }
-export function journal(s: State, home: boolean) {
+function choice(kind: number, target: number, optional: boolean) {
+  const names = optional ? ['None', ...observationTypes] : observationTypes
+  return (
+    options('objective', 'Observe', observationTypes[kind] ?? 'None', names) +
+    '<label class="check">Target<input data-parameter="target" min="1" max="10000000" type="number" value="' +
+    target +
+    '"></label>'
+  )
+}
+export function journal(s: State, home: boolean, resident?: Person) {
   const r = s.age.realm,
     m = r.myth
   const dest = (k: string, title: string, n: number) =>
@@ -168,6 +178,43 @@ export function journal(s: State, home: boolean) {
       dateAt(s.tick / 10),
       s.interventions ? s.interventions + ' interventions' : 'Untouched world',
     ) +
+    (home
+      ? ''
+      : '<details><summary>Set an observation goal</summary>' +
+        '<p>Measure progress from now. Resident goals use ' +
+        esc(resident?.name ?? 'no selection') +
+        '. Goals do not intervene in history.</p>' +
+        choice(resident?.gift?.powers.includes('Immortality') ? 0 : 1, 10, false) +
+        btn('beginGoal:' + (resident?.id ?? 0), 'Track goal', 'Plus', 'primary') +
+        '</details>') +
+    (r.goals ?? [])
+      .map((q, i) => {
+        const state =
+          q.ended === undefined
+            ? 'Watching'
+            : (q.failed ? 'Ended' : 'Reached') + ' · ' + dateAt(q.ended / 10)
+        const detail =
+          (q.name ? esc(q.name) + ' · ' : '') +
+          Number(q.value.toFixed(2)).toLocaleString('en') +
+          ' / ' +
+          q.target.toLocaleString('en')
+        return (
+          '<details><summary>' +
+          observationTypes[q.kind] +
+          ' · ' +
+          state +
+          '</summary><p>' +
+          detail +
+          '</p>' +
+          (home
+            ? ''
+            : (q.subject && actor(s, q.subject)
+                ? btn('person:' + q.subject, 'Find resident', 'Focus')
+                : '') + btn('removeGoal:' + i, 'Stop tracking', 'X')) +
+          '</details>'
+        )
+      })
+      .join('') +
     r.discoveries
       .slice(0, 12)
       .map((d) => {
@@ -220,7 +267,8 @@ export function experiments(d: Scenario, page: number) {
           field('climate', 'Climate offset', d.climate, -0.25, 0.25, 0.01) +
           field('prologue', 'Head start · years', d.prologue ?? 0, 0, 50, 1) +
           field('water', 'Water', d.water, 0.6, 1.4, 0.05) +
-          checkBox('aliens', 'Outer world inhabitants', d.aliens)
+          checkBox('aliens', 'Outer world inhabitants', d.aliens) +
+          choice(d.objective ?? -1, d.target ?? 1, true)
         : (d.profile ? btn('forgetProfile', 'Remove profile · ' + d.profile.name, 'X') : '') +
           checkBox('magic', 'Magic', d.magic) +
           checkBox('spirits', 'Ancestral spirits', d.spirits) +

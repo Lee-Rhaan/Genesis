@@ -629,3 +629,17 @@ body:has(#panel:is([data-page="edit"], [data-page="lab"]):not([hidden])) :is(#hu
     justify-content: center;
   }
 }
+
+/* Reserve the date independently of proportional digits, the current era
+   and the optional measured speed. Pause must stay put between frames. */
+.clock .calendar {
+  flex: 0 0 auto;
+  width: clamp(142px, 21vw, 194px);
+  font-variant-numeric: tabular-nums;
+}
+.calendar :is(#period, #time) {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

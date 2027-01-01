@@ -124,6 +124,7 @@ export class World {
     return h.center([...h.water][0])
   }
   add(kind: Species, p: Point, mother?: Animal, father?: Animal) {
+    p = this.h.refuge(p)
     const s = this.s,
       r = this.r,
       { genes, mutations } = genome(r, mother?.genes, father?.genes)

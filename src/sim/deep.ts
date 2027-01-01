@@ -64,6 +64,9 @@ function herds(w: World, years: number) {
     const females = list.filter((a) => a.female),
       males = list.filter((a) => !a.female)
     for (const a of list) {
+      const patch = w.h.refuge(a)
+      a.x = patch.x
+      a.z = patch.z
       a.age += span
       a.cool = a.ready = 0
       a.other = 0

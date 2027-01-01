@@ -1,3 +1,4 @@
+import { observationTypes } from '../sim/goals'
 import { abilities, scaleOfPerson } from '../sim/ascension'
 import { lookup } from '../sim/age'
 import { objects } from '../sim/traditions'
@@ -66,7 +67,9 @@ export class Studio {
         if (key === 'scope') this.mount()
       }
       if (menu === 'lab') {
-        if (key === 'starter') this.story.powers = abilities.filter((a) => a === x)
+        if (key === 'objective')
+          this.story.objective = (observationTypes as readonly string[]).indexOf(String(x))
+        else if (key === 'starter') this.story.powers = abilities.filter((a) => a === x)
         else Object.assign(this.story, { [key]: x })
       }
     })
@@ -135,7 +138,7 @@ export class Studio {
       case 'creator':
         return toolkit(s, c, this.shelf)
       case 'journal':
-        return journal(s, home)
+        return journal(s, home, c)
       case 'lab':
         return experiments(this.story, this.page)
       case 'laws':
@@ -217,7 +220,14 @@ export class Studio {
   refresh() {
     const { view, menu, open, s } = this.client()
     if (menu === 'person') open(menu)
-    if (menu === 'creator' || menu === 'family' || menu === 'myth' || menu === 'life') this.mount()
+    if (
+      menu === 'creator' ||
+      menu === 'journal' ||
+      menu === 'family' ||
+      menu === 'myth' ||
+      menu === 'life'
+    )
+      this.mount()
     if (view.lens.citizen && actor(s, view.lens.citizen) && !this.pilot) this.focus(view.lens.citizen)
     if (this.pilot && menu === 'castMenu') open('')
   }
@@ -343,6 +353,18 @@ export class Studio {
           },
         })
         open('creator')
+        break
+      }
+      case 'beginGoal':
+      case 'removeGoal': {
+        const selector = this.panel.querySelector<HTMLSelectElement>('[data-parameter="objective"]')
+        const amount = this.panel.querySelector<HTMLInputElement>('[data-parameter="target"]')
+        const kind =
+          cmd === 'removeGoal'
+            ? -1
+            : (observationTypes as readonly string[]).indexOf(selector?.value ?? '')
+        if (cmd === 'beginGoal' && kind === -1) break
+        post({ act: { op: 'objective', id, objective: { kind, target: amount?.valueAsNumber ?? 1 } } })
         break
       }
       case 'shelf':
