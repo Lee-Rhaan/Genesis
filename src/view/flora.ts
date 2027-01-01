@@ -354,18 +354,33 @@ export function flora(
     const here = new Vector3()
     // Bucket town footprints, including outer wards. The old 30 m radius missed
     // trees growing through outlying plots after a historical advance.
-    const grid = new Map<number, { x: number; z: number }[]>()
+    type Clearing = { x: number; z: number; kind?: string }
+    const grid = new Map<number, Clearing[]>()
     const cell = (x: number, z: number) => Math.floor(x / 12) + Math.floor(z / 12) * 512
+    const clear = (b: Clearing) => {
+      const k = cell(b.x, b.z)
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++) {
+          const n = k + i + j * 512
+          if (!grid.has(n)) grid.set(n, [])
+          grid.get(n)!.push(b)
+        }
+    }
     for (const g of s.civic.societies) {
       if (!g.adults && !g.children && !g.elders) continue
-      for (const b of [g, ...g.plots, ...s.age.polities[g.id].colony]) {
-        const k = cell(b.x, b.z)
-        for (let i = -1; i <= 1; i++)
-          for (let j = -1; j <= 1; j++) {
-            const n = k + i + j * 512
-            if (!grid.has(n)) grid.set(n, [])
-            grid.get(n)!.push(b)
-          }
+      clear(g)
+      for (const b of g.plots) clear(b)
+      for (const b of s.age.polities[g.id].colony) clear(b)
+    }
+    // Keep track beds and established caravan routes free of boulders.
+    for (const link of s.civic.links) {
+      if (
+        link.sea ||
+        (!link.trades && ![link.a, link.b].every((id) => s.age.polities[id]?.adopted.includes('Rail')))
+      )
+        continue
+      for (const q of link.path) {
+        if ((q.x - eye.x) ** 2 + (q.z - eye.z) ** 2 < 230 ** 2) clear(q)
       }
     }
     const autumn = Math.max(0, Math.sin((s.tick * Math.PI) / 10800 - Math.PI * 0.7))
@@ -397,7 +412,11 @@ export function flora(
         if (
           grid
             .get(cell(a.x, a.z))
-            ?.some((b) => (b.x - a.x) ** 2 + (b.z - a.z) ** 2 < (tree ? 34 : grass ? 8 : 14))
+            ?.some(
+              (b) =>
+                (b.x - a.x) ** 2 + (b.z - a.z) ** 2 <
+                (b.kind === 'Airfield' ? 67 : tree ? 34 : grass ? 8 : name === 'stone' ? 24 : 14),
+            )
         )
           continue
         if (!grass && ds < 56 ** 2) {

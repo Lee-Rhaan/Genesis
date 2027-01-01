@@ -71,23 +71,26 @@ try {
     }
     window.group = (id = 1) => qa.s.civic.societies.find((g) => g.id === id)
   })
-  const load = async (file) => {
+  const load = async (file, syncWorker = false) => {
     if (!file.startsWith('qa/')) file = 'qa/two/' + file + '.json'
     const s = JSON.parse(readFileSync(file))
-    await p.evaluate(async (s) => {
-      qa.open('')
-      if (qa.s.seed !== s.seed) {
-        await qa.start(s.seed, s)
-        qa.freeze()
-      }
-      Object.assign(qa.s, s.version < 4 ? io.validate(s) : s)
-      qa.view.lens.stop()
-      qa.view.layer = 0
-      qa.view.motion = 8
-      qa.view.actors.forEach((a) => a.dispose(qa.view.scene))
-      qa.view.actors.clear()
-      qa.view.lastBatch = -1
-    }, s)
+    await p.evaluate(
+      async ({ s, syncWorker }) => {
+        qa.open('')
+        if (qa.s.seed !== s.seed || syncWorker) {
+          await qa.start(s.seed, s)
+          qa.freeze()
+        }
+        Object.assign(qa.s, s.version < 4 ? io.validate(s) : s)
+        qa.view.lens.stop()
+        qa.view.layer = 0
+        qa.view.motion = 8
+        qa.view.actors.forEach((a) => a.dispose(qa.view.scene))
+        qa.view.actors.clear()
+        qa.view.lastBatch = -1
+      },
+      { s, syncWorker },
+    )
   }
   const focus = async (k, id, d, light = 15, tilt = 0.58, yaw = -0.41) => {
     await p.evaluate((args) => look(group(args[0]), ...args.slice(1)), [id, d, light, tilt, yaw])
@@ -107,7 +110,75 @@ try {
     await qa.action('pause')
   })
   await p.waitForTimeout(300)
-  if (!process.env.EXTRAS) {
+  if (process.env.PASSAGES) {
+    await load('s7421-1001', true)
+    await panel('archive', 'archive')
+    await p.evaluate(async () => {
+      const item = document.querySelector('button[data-do^="replay:"]')
+      if (!item) throw Error('No recorded front')
+      await qa.action(item.dataset.do)
+      qa.play()
+    })
+    await p.locator('[data-do=returnLive]').waitFor()
+    await shot('replay')
+    await p.evaluate(async () => {
+      await qa.action('returnLive')
+      qa.freeze()
+    })
+    await load('launch')
+    await p.evaluate(() => {
+      const a = run.scenes(qa.s).find((x) => x.kind === 'Launch')
+      look(a, 17, 15, 0.75, 2.8, 2.6)
+    })
+    await shot('pad')
+    await load('engage', true)
+    await p.evaluate(async () => {
+      const a = run.scenes(qa.s).find((x) => x.kind === 'Conflict')
+      await qa.action('trail:' + a.key)
+      qa.draw(15)
+    })
+    await shot('watch')
+    await p.evaluate(async () => {
+      await qa.action('release')
+    })
+    await load('s52-100')
+    // Controlled rail scenario. Reuse an occupied house lot in a community that has
+    // already adopted rail. The neighbouring terminus and corridor are autonomous.
+    await p.evaluate(async () => {
+      const { dispatch } = await import('/Genesis/src/sim/economy.ts')
+      const s = qa.s,
+        from = group(3),
+        to = group(6),
+        link = s.civic.links.find((l) => l.a === 3 && l.b === 6)
+      if (!link || link.sea || ![3, 6].every((id) => s.age.polities[id].adopted.includes('Rail')))
+        throw Error('Need paired rail practices')
+      const site = from.plots.find((b) => b.kind === 'House')
+      Object.assign(site, { kind: 'Station', work: 530 })
+      if (!dispatch(s, from, to, 'food', 4, link.path) || !s.civic.cargo.at(-1).rail)
+        throw Error('Train dispatch refused')
+      window.load = qa.s.civic.cargo.at(-1)
+      load.index = 13
+    })
+    for (let k = 0; k < 3; k++) {
+      await p.evaluate((k) => {
+        const a = run.shipment(load, qa.s.tick + k * 16)
+        qa.s.tick += k * 16
+        look(a, 10, 15, 0.65, a.yaw - 1.25)
+      }, k)
+      await shot('rail' + k)
+    }
+    await load('air52')
+    for (let k = 0; k < 4; k++) {
+      await p.evaluate((k) => {
+        const load = qa.s.civic.cargo.find((c) => c.air)
+        if (k === 3) load.index = Math.max(0, load.path.length - 8)
+        qa.s.tick += k === 3 ? 20 : k ? 17 : 0
+        const a = run.shipment(load, qa.s.tick)
+        look(a, 15, 16, k === 0 || k === 3 ? 1.04 : 0.56, a.yaw - 1.43, a.lift)
+      }, k)
+      await shot('flight' + k)
+    }
+  } else if (!process.env.EXTRAS) {
     for (const [k, f, id, d] of [
       ['camp', 't720', 3, 21],
       ['farm', 't12600', 3, 36],
@@ -146,7 +217,7 @@ try {
       }
     }
   }
-  if (!process.env.SERIES) {
+  if (!process.env.SERIES && !process.env.PASSAGES) {
     await load('s7421-5')
     await focus('ancient', 1, 39)
     await load('s7421-13')

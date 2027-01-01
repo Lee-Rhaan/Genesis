@@ -211,7 +211,7 @@ try {
     await show('returnLive')
     await page.screenshot({ path: 'qa/v3/after/compare.jpg' })
     await click('returnLive')
-    assert.equal((await slot('Autosave')).state.tick, after.tick)
+    assert.equal((await slot('Autosave')).state.tick, after.state.tick)
   }
   assert.deepEqual(errors, [])
 } catch (e) {

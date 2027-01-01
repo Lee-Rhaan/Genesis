@@ -1205,7 +1205,15 @@ function watch(a: Scene, track: boolean) {
   view.layer = 0
   view.subject = a.owner
   watching = { key: a.key, restore: speed, track }
-  l.focus(a, a.distance, 0.45)
+  // Look over roofs at a contested site. Near a landing strip a steeper
+  // angle keeps the cargo plane in view during the last leg of descent.
+  const conflict = a.kind === 'Conflict'
+  l.focus(
+    a,
+    a.distance,
+    conflict ? 0.82 : a.kind === 'Freight' ? 0.64 : 0.45,
+    conflict ? -0.79 : l.anchor.yaw,
+  )
   l.elevation = a.lift
   if (speed > 1) setSpeed(1)
   open('')
