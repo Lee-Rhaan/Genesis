@@ -1,6 +1,6 @@
 # Roadmap
 
-These are research and engineering directions. The owner authorised Phase 3, The Visual Civilisation Engine. Work now spans political, biological, industrial, orbital and historical foundations. See [the register](PHASE_2_STATUS.md) for the implemented subset. The later phases retain the deeper systems.
+These are research and engineering directions. The owner authorised Phase 3, The Visual Civilisation Engine. Work now spans political, biological, industrial, orbital and historical foundations. See [the Phase 3 register](PHASE_3_STATUS.md) and [earlier register](PHASE_2_STATUS.md) for the implemented subset. The later phases retain the deeper systems.
 
 | Phase | Goal |
 | --- | --- |

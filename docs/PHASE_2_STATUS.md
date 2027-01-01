@@ -1,6 +1,6 @@
 # Phase 2 implementation register
 
-The owner authorised all five waves. Phase 2 is active. Each row maps to the numbered owner brief. Where a row is partial, the last column identifies work still needed. Keep the [Phase 0](PHASE_0_STATUS.md) and [Phase 1](PHASE_1_STATUS.md) lists open for older unresolved issues.
+The owner authorised all five waves. This is the historical register before [Phase 3](PHASE_3_STATUS.md). Each row maps to the numbered owner brief. Where a row is partial, the last column identifies work still needed. Keep the [Phase 0](PHASE_0_STATUS.md) and [Phase 1](PHASE_1_STATUS.md) lists open for older unresolved issues.
 
 | Section | Status | Delivered and remaining scope |
 | --- | --- | --- |
