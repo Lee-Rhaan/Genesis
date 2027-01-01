@@ -1,5 +1,11 @@
 # Current limitations
 
+## Rebirth
+
+Read [Phase 4 acceptance](PHASE_4_STATUS.md) and [measured runs](REBIRTH_VALIDATION.md). Current worlds write v5. Named actors receive plans, while most residents remain demographic cohorts. There is one portable contact technique. The bounded search and learning model is specific to its action set. Regional routes are approximate and crews can bunch at entrances. The 32-entry civic ledger prioritises eight declines and cannot explain an unrecorded past. All five measured seeds retained their founders at Year 1001. Several filled their land and reached a technical plateau well before that. Long epochs sample decisions. Geological time does not reshape continents. Robotic surveys transmit data from Ia. Human settlement there remains future work. Physical Android performance and long-term storage still need testing.
+
+## Phase 3 record
+
 Read [Phase 3 gates](PHASE_3_STATUS.md) and [measured outcomes](VISUAL_ACCEPTANCE.md). Late urban development can plateau. Remote lots may lack access. Roads and rail can clip obstacles. Construction stages and power are local abstractions. Work poses illustrate cohorts. Conflicts use formations, launch visuals follow commissioning, and old battles cannot be replayed without route records. Navigation and performance still need physical Android validation. Mobile backups remain browser-local and should be exported.
 
 The following is the earlier baseline. Phase 3 supersedes the old mesh scaling, plot count and navigation descriptions. Unresolved limits remain open.

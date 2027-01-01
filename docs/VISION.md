@@ -1,5 +1,7 @@
 # Genesis, Evolution and Infinity
 
+The owner authorised Rebirth. Connect autonomous civilisation, biological evolution and persistent personal histories. Give the observer access to actual decisions, remembered failures and consequential world changes. Treat seeded intelligence and modelled learning as distinct from open-ended emergence.
+
 Phase 2 integrates three goals. Genesis follows communities whose institutions, trade and discoveries depend on their circumstances. Evolution follows descent, local adaptation and extinction. Infinity preserves particular people, places and consequences across sessions and alternate saves. The player can simply watch, introduce a pressure or support a community. Political or technological ability must never depend on appearance. Neither intelligence nor spaceflight is inevitable.
 
 Selene and Aurelia are the supported settings. Dawn introduces intelligent populations deliberately. Primordial leaves them absent. The present biological model cannot evolve intelligence. Future work includes deeper ecosystems, intergenerational institutions, genuine alternative timelines and travel between independently simulated worlds.

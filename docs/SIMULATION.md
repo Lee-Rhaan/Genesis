@@ -1,5 +1,7 @@
 # Phase 2 simulation
 
+Current worker rules are documented in [decisions](AGENTS_INTELLIGENCE.md), [continuity](CONTINUITY.md), [production](MATERIAL_EXPERIMENTS.md) and [time](DEEP_TIME.md). Earlier phase notes below describe historical versions.
+
 The current hierarchy is detailed land animals, named adults within demographic cohorts, travelling parties, plots, outposts, polities and relationships, regional ecology and a planetary climate phase. See [civilisations](CIVILISATIONS.md), [evolution](EVOLUTION.md), [deep time](DEEP_TIME.md) and [space](SPACE.md). Camera location never selects the simulation step. Interventions include local forage brushes, temperature and rainfall, assistance, teaching, mediation, survey supplies and optional radio inhabitants. The simulation records effects locally. Observing, bookmarking and changing speed leave the untouched status intact.
 
 ## Earlier development record

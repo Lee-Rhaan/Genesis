@@ -6,7 +6,7 @@ const b = await chromium.launch({
   executablePath: process.env.CHROME || '/usr/bin/chromium',
   args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
 })
-const url = 'https://lee-rhaan.github.io/Genesis/'
+const url = process.env.GENESIS_URL || 'https://lee-rhaan.github.io/Genesis/'
 try {
   const p = await b.newPage({ viewport: { width: 915, height: 412 }, isMobile: true, hasTouch: true })
   p.on('dialog', (d) => d.accept())
@@ -57,13 +57,18 @@ try {
   assert(await p.evaluate(() => !!document.querySelector('canvas').getContext('webgl2')))
   assert.equal(
     await p.evaluate(() =>
-      performance.getEntriesByType('resource').some((x) => x.name.includes('/review/')),
+      performance.getEntriesByType('resource').some((x) => /\/(review|rebirth)\//.test(x.name)),
     ),
     false,
   )
   await shot('published')
   await tap('enter')
   await tap('pause')
+  await tap('find')
+  await p.locator('#query').fill('Maesh')
+  await p.locator('#hits [data-do="society:1"]').tap()
+  await check('agenda:1').waitFor()
+  await tap('close')
   await tap('world')
   await tap('create')
   await p.locator('#seed').fill('113')
@@ -75,7 +80,7 @@ try {
   await tap('load')
   const picking = p.waitForEvent('filechooser')
   await tap('import')
-  await (await picking).setFiles('qa/v4/original.json')
+  await (await picking).setFiles(process.env.GENESIS_LEGACY || 'qa/v4/original.json')
   await p.waitForSelector('aside', { state: 'hidden' })
   await p.locator('#time').filter({ hasText: '1001' }).waitFor()
   await tap('pause')
@@ -113,6 +118,21 @@ try {
         i.loading = 'eager'
         return i.decode()
       }),
+    )
+  })
+  await p.evaluate(async () => {
+    const clips = [...document.querySelectorAll('video')]
+    if (clips.length !== 2) throw Error('Review clips are missing')
+    await Promise.all(
+      clips.map(
+        (clip) =>
+          new Promise((resolve, reject) => {
+            clip.onloadedmetadata = () =>
+              clip.duration > 3 ? resolve(true) : reject(Error('Short clip'))
+            clip.onerror = () => reject(Error('Clip unavailable'))
+            clip.load()
+          }),
+      ),
     )
   })
   await shot('published-review')

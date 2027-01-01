@@ -107,12 +107,53 @@ try {
     }, action)
     await shot(k)
   }
-  if (!process.env.EXTRAS && !process.env.REEF) await shot('home')
+  if (!process.env.EXTRAS && !process.env.REEF && !process.env.CITY) await shot('home')
   await p.evaluate(async () => {
     await qa.action('enter')
     await qa.action('pause')
   })
-  if (process.env.REEF) {
+  if (process.env.CITY) {
+    mkdirSync('qa/v4/growth', { recursive: true })
+    await load('s7421-1')
+    await p.evaluate(async () => {
+      const { World } = await import('/Genesis/src/sim/world.ts')
+      window.w = new World(qa.s.seed, structuredClone(qa.s))
+      window.timeline = await import('/Genesis/src/sim/deep.ts')
+      await qa.action('hide')
+      qa.open('')
+    })
+    // Year boundaries conform to the historical scheduler. Only the camera and
+    // exposure are controlled, with no edits to demographics or construction.
+    for (let i = 0; i < 30; i++) {
+      const [data, tick, plots] = await p.evaluate((i) => {
+        const target = i * 21600
+        while (w.s.tick < target) timeline.block(w, target)
+        Object.assign(qa.s, w.s)
+        look(group(1), 94, 15, 0.52, -0.41)
+        return [
+          document.querySelector('canvas').toDataURL('image/jpeg', 0.94),
+          qa.s.tick,
+          group(1).plots.length,
+        ]
+      }, i)
+      if (errors.length) throw Error(errors.join(' '))
+      console.log('growth', i, tick, plots)
+      writeFileSync('qa/v4/growth/' + i + '.jpg', Buffer.from(data.split(',')[1], 'base64'))
+    }
+    await p.evaluate(async () => {
+      await qa.action('hide')
+    })
+    await load('s7421-1001')
+    const key = await p.evaluate(
+      () =>
+        Object.values(qa.s.age.polities).flatMap((p) =>
+          p.ledger.entries
+            .filter((e) => e.kind === 'decline' && e.title.includes('damaged'))
+            .map((e) => 'cause:' + p.id + ':' + e.id),
+        )[0],
+    )
+    if (key) await panel('decline', key)
+  } else if (process.env.REEF) {
     await load('s7421-1001')
     const decline = await p.evaluate(
       () =>
