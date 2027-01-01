@@ -47,7 +47,7 @@ export function checkpoint(
 }
 export async function protect(slot: Slot) {
   const raw = slot.state
-  if (Number(raw?.version) < 4 && !slot.key.startsWith('Original ')) {
+  if (Number(raw?.version) < 5 && !slot.key.startsWith('Original ')) {
     await storage(
       'protect',
       'Original ' + slot.key + ' · v' + raw.version + ' · ' + raw.seed + ' · ' + raw.tick,
@@ -130,7 +130,12 @@ export async function travel(
 ) {
   if (s.tick === job.before.tick && job.kind !== 'While you were away') {
     await storage('put', 'Before jump', s)
-    if (fork) await storage('put', 'Branch ' + (1 + (Math.floor(Date.now() / 1000) % 5)), s)
+    if (fork) {
+      const slots = await storage('list')
+      const free = [1, 2, 3, 4, 5].map((i) => 'Branch ' + i).find((k) => !slots.some((v) => v.key === k))
+      if (!free) throw Error('Five branches in use. Export and delete one before forking.')
+      await storage('put', free, s)
+    }
   }
   if (job.kind === 'While you were away' && s.tick === job.before.tick)
     await storage('put', 'Before catch-up', s)

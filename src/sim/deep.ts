@@ -1,11 +1,11 @@
-import { YEAR } from './age'
-import { civilStep } from './economy'
-import { weather } from './regions'
-import { evolve } from './biosphere'
-import { census } from './history'
-import { species, seconds, type State } from './model'
 import { clamp, Random } from '../world/math'
-import { population, has } from './society'
+import { YEAR } from './age'
+import { evolve } from './biosphere'
+import { civilStep } from './economy'
+import { census } from './history'
+import { type State, seconds, species } from './model'
+import { weather } from './regions'
+import { has, population } from './society'
 import type { World } from './world'
 
 export function digest(s: State) {
@@ -101,17 +101,31 @@ export function block(w: World, target: number) {
     for (let i = 0; i < Math.min(8, left); i++) w.step()
     return
   }
+  // Anchor the calendar to the first aggregate advance. Duration must not
+  // select different dynamics at an otherwise identical checkpoint.
+  a.historicalEpoch ??= s.tick
+  const age = s.tick - a.historicalEpoch + Math.floor(a.historicalEpoch / YEAR) * YEAR
   const max =
-    s.tick < 7200
+    age < 7200
       ? 60
-      : s.tick < YEAR * 13
+      : age < YEAR * 13
         ? 1800
-        : s.tick < YEAR * 100
+        : age < YEAR * 100
           ? 5400
-          : s.tick < YEAR * 1000
+          : age < YEAR * 1000
             ? YEAR
-            : Math.min(YEAR * 10000, Math.max(YEAR, Math.ceil(left / (YEAR * 95)) * YEAR))
-  const dt = Math.min(left, max),
+            : age < YEAR * 2000
+              ? YEAR * 10
+              : age < YEAR * 20000
+                ? YEAR * 100
+                : age < YEAR * 200000
+                  ? YEAR * 1000
+                  : YEAR * 10000
+  // Keep whole-year boundaries relative to the first advance on imported
+  // clocks too. No short residual epoch can bill a full meal for one tick.
+  const elapsed = Math.floor((s.tick - a.historicalEpoch) / YEAR) * YEAR
+  const aligned = max > YEAR && elapsed % max !== 0 ? Math.min(max - (elapsed % max), YEAR * 10) : max
+  const dt = Math.min(left, aligned),
     years = dt / YEAR
   s.tick += dt
   a.cycles++
@@ -119,7 +133,7 @@ export function block(w: World, target: number) {
   a.yearClimate = 0.14 * Math.sin(a.geology) + 0.045 * Math.sin(a.geology * 6.31)
   if (seconds(s) >= s.weatherUntil) w.weather(r.range(0.06, 0.98), r.range(60, 160))
   weather(s, h)
-  if (a.cycles % 5 === 0 || years >= 0.25 || s.tick === target) {
+  if (a.cycles % 5 === 0 || years >= 0.25) {
     for (const i of h.pass) {
       const water = s.civic.climates[h.regions[i]].water
       s.food[i] = clamp(s.food[i] + h.capacity[i] * (water * 0.37 - 0.055), 0, h.capacity[i])
@@ -130,7 +144,7 @@ export function block(w: World, target: number) {
   evolve(s, stream, years)
   a.rng = stream.state
   herds(w, years)
-  if (a.cycles % 6 === 0 || s.tick === target) census(s, w.total)
+  if (a.cycles % 6 === 0) census(s, w.total)
   s.rng = r.state
 }
 export function reached(s: State, j: Journey) {

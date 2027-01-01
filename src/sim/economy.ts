@@ -1,12 +1,17 @@
-import { develop } from './development'
-import { survey, control, council, relation } from './frontiers'
-import { developed, milestone } from './age'
+import { expedition } from './lunar'
 import { clamp, dist, Random } from '../world/math'
+import { developed, milestone } from './age'
+import { audit, ledger, note } from './continuity'
+import { develop } from './development'
+import { control, council, relation, survey } from './frontiers'
 import type { Habitat } from './grid'
-import { seconds, type State } from './model'
+import { think } from './minds'
+import { type State, seconds } from './model'
+import { housing } from './projects'
 import { trail } from './regions'
 import { abandon, construct, found, relocate } from './settlements'
-import { crafts, goods, news, has, complete, population, type Society, type Good } from './society'
+import { complete, crafts, type Good, has, news, population, type Society } from './society'
+import { exchange } from './trade'
 
 function discover(s: State, g: Society, r: Random) {
   const knows = (k: (typeof crafts)[number]) => g.crafts.includes(k)
@@ -49,9 +54,18 @@ function gather(s: State, h: Habitat, g: Society, r: Random, workers: number) {
   }
   return (max - need) * 5 * (0.56 + 0.44 * g.water) * (g.stock.tools > 0 ? 1.12 : 1)
 }
+function storage(g: Society) {
+  return 62 + 112 * g.plots.filter((p) => p.kind === 'Granary' && complete(p)).length
+}
+function labour(s: State, g: Society) {
+  const pol = s.age.polities[g.id]
+  const atWar = s.age.pairs.some((q) => q.war && (q.a === g.id || q.b === g.id))
+  const drafted = atWar ? Math.max(pol.defense, Math.floor(g.adults * 0.18)) : 0
+  return Math.max(0, g.adults - drafted)
+}
 function demography(s: State, g: Society, r: Random, deficit: number) {
   const n = population(g)
-  const housed = g.plots.filter((p) => complete(p) && ['Hut', 'House'].includes(p.kind)).length * 10 + 12
+  const housed = housing(g)
   if (g.children && r.next() < g.children * 0.011) {
     g.children--
     g.adults++
@@ -75,7 +89,7 @@ function demography(s: State, g: Society, r: Random, deficit: number) {
   }
   if (
     population(g) &&
-    r.next() < deficit * 0.34 + (has(g, 'Camp') ? 0.004 : 0.012) + Math.max(0, n - 64) * 0.002
+    r.next() < deficit * 0.34 + (has(g, 'Camp') ? 0.004 : 0.012) + Math.max(0, n - housed) * 0.002
   ) {
     if (g.elders) g.elders--
     else if (g.children) g.children--
@@ -124,31 +138,55 @@ function work(s: State, h: Habitat, g: Society, r: Random) {
   const flood = climate.condition === 'Flooding' && h.map.basin(x, z) < 13
   const climateCost = (climate.condition === 'Heatwave' ? 0.21 : 0) + (flood ? 0.26 : 0)
   const fields = g.plots.filter((p) => p.kind === 'Field' && complete(p))
-  const available = g.adults
+  const available = labour(s, g)
   const farm = Math.min(fields.length * 3, Math.floor(available * 0.32))
   const collect = Math.min(
     available - farm,
     Math.ceil(available * (b.food < n ? 0.61 : b.food < n * 1.8 ? 0.4 : 0.24)),
   )
-  const build = g.route.length ? 0 : Math.floor((available - collect - farm) * 0.47)
+  const build = g.route.length ? 0 : Math.round((available - collect - farm) * 0.47)
   const supply = available - collect - farm - build
   g.tasks = [collect, supply, build, farm]
   g.priority = b.food < n ? 'Seeking food' : fields.length ? 'Tending fields' : 'Gathering materials'
-  let food = gather(s, h, g, r, collect)
+  // Reserve part of the gathering roster for independently routed agents.
+  const individual = Math.min(collect * 0.3, s.age.polities[g.id].people.length * 0.24)
+  let food = gather(s, h, g, r, collect - individual)
   const forest = clamp(h.map.wet(x, z) * 1.5 + 0.19)
+  const l = ledger(s, g),
+    pol = s.age.polities[g.id]
+  const stone = clamp(0.19 + 0.45 * h.map.slope(x + 6, z + 8) + 0.42 * (1 - forest))
+  const craft = has(g, 'Forge') && b.tools < 2
+  l.specialism = craft
+    ? 'Toolmaking'
+    : pol.fleet && pol.fish > 0 && g.water > 0.45 && (g.soil < 0.64 || b.food < n * 0.52)
+      ? 'Fishing'
+      : fields.length && g.soil * g.water > 0.62 && b.food < n * 1.3
+        ? 'Cultivation'
+        : stone > 0.42 || l.proposals[0]?.missing.includes('stone')
+          ? 'Quarrying'
+          : 'Forestry'
   const extraction = supply * 0.39 * s.config.resources * (has(g, 'Mill') ? 1.17 : 1)
-  b.wood = Math.min(86, b.wood + extraction * forest)
-  b.stone = Math.min(80, b.stone + extraction * (0.29 + h.map.slope(x + 6, z + 8)))
-  b.fibre = Math.min(64, b.fibre + extraction * (0.29 + forest * 0.34))
+  b.wood += Math.min(
+    Math.max(0, 86 - b.wood),
+    extraction * forest * (l.specialism === 'Forestry' ? 1.25 : 0.85),
+  )
+  b.stone += Math.min(
+    Math.max(0, 80 - b.stone),
+    extraction * stone * (l.specialism === 'Quarrying' ? 1.36 : 0.9),
+  )
+  b.fibre += Math.min(Math.max(0, 64 - b.fibre), extraction * (0.29 + forest * 0.34))
   if (g.crafts.includes('Toolmaking') && b.tools < 3 && b.wood >= 2 && b.stone >= 2 && supply) {
     b.stone -= 2
     b.wood -= 2
-    b.tools += has(g, 'Workshop') ? 3 : 1
+    b.tools += craft ? 4 : has(g, 'Workshop') ? 3 : 1
   }
   b.tools = Math.max(0, b.tools - available * 0.004)
   for (const p of fields) {
     p.crop +=
-      (clamp(g.water + (g.crafts.includes('Irrigation') ? 0.32 : 0.05) - climateCost) * g.soil * farm) /
+      (clamp(g.water + (g.crafts.includes('Irrigation') ? 0.32 : 0.05) - climateCost) *
+        g.soil *
+        farm *
+        (l.specialism === 'Cultivation' ? 1.13 : 1)) /
       (3 * fields.length)
     if (p.crop >= 14) {
       p.crop -= 14
@@ -166,16 +204,12 @@ function work(s: State, h: Habitat, g: Society, r: Random) {
   g.consumed += dinner
   const spoil = Math.max(
     b.food * (g.crafts.includes('Preservation') ? 0.001 : 0.005),
-    b.food - (has(g, 'Granary') ? 174 : 62),
+    b.food - storage(g),
   )
   b.food -= spoil
   g.spoiled += spoil
   const deficit = clamp(1 - dinner / need + Math.max(0, 0.33 - g.water) * 2 + (flood ? 0.45 : 0))
-  g.pressure = clamp(
-    g.pressure * 0.943 +
-      deficit * 0.094 +
-      Math.max(0, n - 54 - g.plots.filter((q) => ['House', 'Hut'].includes(q.kind)).length * 10) * 0.001,
-  )
+  g.pressure = clamp(g.pressure * 0.943 + deficit * 0.094 + clamp((n - housing(g) - 20) / n) * 0.041)
   g.cohesion = clamp(
     g.cohesion + 0.004 + (has(g, 'Hall') ? 0.004 : 0) - 0.027 * deficit - 0.003 * g.pressure,
   )
@@ -260,7 +294,12 @@ export function deliver(s: State, steps = 1) {
     if (load.index < load.path.length) return true
     const dest = c.societies.find((g) => g.id === load.to)!,
       source = c.societies.find((g) => g.id === load.from)!
+    const treaty = s.age.pairs.find(
+      (p) => p.a === Math.min(load.from, load.to) && p.b === Math.max(load.from, load.to),
+    )
+    const closed = treaty && ['War', 'Embargo', 'Separated'].includes(treaty.status)
     if (
+      !closed &&
       population(dest) &&
       (load.air
         ? has(dest, 'Airfield') && dist(dest, load.path.at(-1)!) < 68
@@ -280,7 +319,7 @@ export function deliver(s: State, steps = 1) {
       const link = c.links.find(
         (l) => l.a + l.b === dest.id + source.id && [dest.id, source.id].includes(l.a),
       )
-      if (link && ++link.trades === 1)
+      if (link && ++link.trades === 1) {
         news(
           s,
           dest,
@@ -290,7 +329,27 @@ export function deliver(s: State, steps = 1) {
           load.amount,
           source,
         )
-    } else source.stock[load.good] += load.amount
+        note(
+          s,
+          dest,
+          'trade',
+          'New imports from ' + source.name,
+          'Surplus available on an open route',
+          load.amount.toFixed(1) + ' ' + load.good + ' received',
+          s.serial,
+        )
+      }
+    } else {
+      source.stock[load.good] += load.amount
+      note(
+        s,
+        source,
+        'trade',
+        'Shipment returned',
+        closed ? treaty.status + ' closed the route' : 'Destination no longer accessible',
+        load.amount.toFixed(1) + ' ' + load.good + ' restored to stores',
+      )
+    }
     return false
   })
 }
@@ -333,8 +392,9 @@ function contact(s: State, h: Habitat, r: Random, years: number) {
       }
       council(s, link, r, years)
       if (link.trust < 0.31 || ['War', 'Embargo'].includes(relation(s, link).status)) {
-        a.pressure = clamp(a.pressure + 0.04)
-        b.pressure = clamp(b.pressure + 0.04)
+        const reliance = relation(s, link).dependence
+        for (const g of [a, b])
+          g.pressure = clamp(g.pressure + reliance * (g.stock.food < population(g) ? 0.062 : 0.008))
         continue
       }
       for (const [from, to] of [
@@ -374,18 +434,14 @@ function contact(s: State, h: Habitat, r: Random, years: number) {
           )
         }
         if (c.cargo.some((t) => t.from === from.id && t.to === to.id)) continue
-        const good = goods.find(
-          (k) =>
-            from.stock[k] > (k === 'food' ? population(from) * 1.3 : k === 'tools' ? 3 : 16) &&
-            from.stock[k] > to.stock[k] * 1.32 + 1,
-        )
-        if (good)
+        const quote = exchange(s, from, to, link.path.length)
+        if (quote)
           dispatch(
             s,
             from,
             to,
-            good,
-            Math.min(has(from, 'Market') ? 12 : 6, from.stock[good] * 0.2),
+            quote.good,
+            quote.amount,
             from === a
               ? link.path
               : link.sea
@@ -402,14 +458,29 @@ export function civilStep(s: State, h: Habitat, years = 1 / 360) {
   const detailed = years <= 1 / 360,
     due = Math.floor(s.tick / 300) !== Math.floor((s.tick - years * 21600) / 300)
   for (const g of c.societies.slice()) {
+    let fuel = 0
     if (detailed) work(s, h, g, r)
-    else aggregateWork(s, h, g, r, years)
-    if (detailed && !due) continue
-    const interval = detailed ? 5 / 360 : years
-    survey(s, h, g, r, interval)
-    develop(s, h, g, r, interval)
+    else fuel = aggregateWork(s, h, g, r, years) ?? 0
+    if (!detailed || due) {
+      const interval = detailed ? 5 / 360 : years
+      survey(s, h, g, r, interval)
+      develop(s, h, g, r, interval, fuel)
+    }
+    if (population(g)) think(s, h, g, years)
   }
-  if (!detailed || due) contact(s, h, r, detailed ? 5 / 360 : years)
+  if (!detailed || due) {
+    contact(s, h, r, detailed ? 5 / 360 : years)
+    expedition(s, detailed ? 5 / 360 : years)
+  }
+  for (const g of c.societies) {
+    // Reconcile the active roster after migration and combat.
+    let free = labour(s, g)
+    for (let i = 0; i < g.tasks.length; i++) {
+      g.tasks[i] = Math.min(g.tasks[i], free)
+      free -= g.tasks[i]
+    }
+    audit(s, g)
+  }
   if (
     !s.age.claims.length ||
     (Math.floor(s.tick / 3600) !== Math.floor((s.tick - years * 21600) / 3600) &&
@@ -451,34 +522,21 @@ function aggregateWork(s: State, h: Habitat, g: Society, r: Random, years: numbe
   const n = population(g)
   if (!n || g.route.length) return
   const periods = Math.max(0, years * 360 - 1)
-  const capacity =
-    18 +
-    Math.min(
-      170 + g.soil * 235,
-      g.plots.reduce(
-        (v, q) =>
-          v +
-          ((complete(q) || q.previous !== undefined) && ['House', 'Hut'].includes(q.kind)
-            ? 9 + Math.max(0, (q.design ?? 1) - 4) * 1.2
-            : 0),
-        0,
-      ),
-    ) +
-    p.colony.filter((q) => q.work >= 100).length * 18
+  const capacity = housing(g) + p.colony.filter((q) => q.work >= 100).length * 18
   const water = clamp(g.water + (g.crafts.includes('Irrigation') ? 0.14 : 0))
   const crops = g.plots.filter((q) => q.kind === 'Field' && complete(q)).length
   const harvest =
     crops * Math.min(1, g.tasks[3] / Math.max(1, crops * 3)) * water * g.soil * 2.35 * periods
-  const forage = Math.min(capacity, n * 0.77) * (0.071 + 0.052 * water) * periods * (0.7 + 0.3 * g.soil)
+  const forage =
+    Math.min(capacity, n * 0.77, g.tasks[0] * 3.5) *
+    (0.071 + 0.052 * water) *
+    periods *
+    (0.7 + 0.3 * g.soil)
   const output = harvest + forage
   const demand = n * periods * (g.crafts.includes('Fire') ? 0.082 : 0.093)
   const eaten = Math.min(demand, b.food + output),
     stock = b.food + output - eaten
-  const spoil = Math.max(
-    0,
-    stock - (has(g, 'Granary') ? 174 : 62),
-    stock * Math.min(0.68, periods * 0.001),
-  )
+  const spoil = Math.max(0, stock - storage(g), stock * Math.min(0.68, periods * 0.001))
   g.produced += output
   g.harvest += harvest
   g.consumed += eaten
@@ -489,9 +547,33 @@ function aggregateWork(s: State, h: Habitat, g: Society, r: Random, years: numbe
     g.pressure * 0.48 + 0.45 * short + 0.35 * clamp((n - capacity) / capacity) + 0.21 * (1 - water),
   )
   g.cohesion = clamp(g.cohesion + 0.13 * (0.61 - g.pressure) - short * 0.08, 0.08, 1)
-  const target = capacity * (0.54 + 0.32 * water + 0.26 * g.soil) * (1 - 0.61 * short)
+  // A maintained district expands toward its serviced land and housing.
+  // Shelter alone cannot support an ever-growing population.
+  const productivity = 0.48 + 0.38 * water + 0.26 * g.soil
+  const district =
+    100 +
+    g.soil * 120 +
+    g.plots.filter((q) => q.kind === 'Workshop' && complete(q)).length * 54 +
+    (has(g, 'Dynamo') ? 120 : 0) +
+    p.colony.length * 28
+  const target = Math.min(district, capacity) * productivity * (1 - 0.61 * short)
   const growth = clamp((target - n) / Math.max(target, 1), -0.8, 0.75) * (1 - Math.exp(-years * 0.57))
   const next = Math.max(0, Math.floor(n * (1 + growth) + r.next()))
+  if (next < n * 0.85)
+    note(
+      s,
+      g,
+      'decline',
+      'Cohort contraction · ' + (n - next) + ' net loss',
+      'Food gap ' +
+        Math.round(100 * short) +
+        '% · water ' +
+        Math.round(100 * water) +
+        '% · ' +
+        capacity +
+        ' housing places',
+      'Estimated sustainable population ' + Math.round(target) + ' · ' + next + ' residents',
+    )
   const turnover = Math.floor(
     Math.min(next, n) * years * (developed(s, g, 'Medicine') ? 0.22 : 0.28) + r.next(),
   )
@@ -512,17 +594,28 @@ function aggregateWork(s: State, h: Habitat, g: Society, r: Random, years: numbe
     )
     return
   }
-  b.wood = Math.min(86, b.wood + g.tasks[1] * periods * 0.12)
-  b.stone = Math.min(80, b.stone + g.tasks[1] * periods * 0.085)
-  b.fibre = Math.min(64, b.fibre + g.tasks[1] * periods * 0.075)
-  const build = Math.floor(g.adults * 0.18)
-  g.tasks = [
-    Math.floor(g.adults * 0.35),
-    g.adults - build - Math.floor(g.adults * 0.35) - Math.floor(g.adults * 0.23),
-    build,
-    Math.floor(g.adults * 0.23),
-  ]
+  const specialism = ledger(s, g).specialism
+  const materials = g.tasks[1] * periods * s.config.resources
+  const timber = materials * (specialism === 'Forestry' ? 0.17 : 0.105)
+  // Allocate fuel out of harvested flow before applying warehouse limits.
+  const allocated = has(g, 'Factory') ? Math.min(years * 14, timber) : 0
+  b.wood += Math.min(Math.max(0, 86 - b.wood), timber - allocated)
+  b.stone += Math.min(Math.max(0, 80 - b.stone), materials * (specialism === 'Quarrying' ? 0.13 : 0.068))
+  b.fibre += Math.min(Math.max(0, 64 - b.fibre), materials * 0.075)
+  const available = labour(s, g)
+  const build = Math.floor(available * 0.18),
+    farm = Math.min(crops * 3, Math.floor(available * 0.28))
+  const collect = Math.floor(available * (short > 0.1 ? 0.46 : 0.29))
+  g.tasks = [collect, available - build - collect - farm, build, farm]
   if (build) construct(s, h, g, r, Math.min(680, build * periods * 0.37))
-  if (g.pressure > 0.47 && g.adults > 34 && b.food > n * 0.55 && r.next() < Math.min(0.24, years * 0.1))
+  const crowded = (g.retrySite ?? 0) > s.tick && n > capacity * 0.93 && p.colony.length >= 2
+  const independence = crowded && p.government === 'Republic' && g.openness > 1 && !p.defense
+  if (
+    (g.pressure > 0.47 || independence) &&
+    g.adults > 34 &&
+    b.food > n * 0.55 &&
+    r.next() < Math.min(0.24, years * (independence ? 0.013 : 0.1))
+  )
     found(s, h, r, g.zone, g)
+  return allocated
 }

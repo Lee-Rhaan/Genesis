@@ -18,6 +18,20 @@ export function power(s: State, kind: string, id: number) {
       'Observer introduced an independent radio population on the outer world',
       u.inhabitants,
     )
+  } else if (kind === 'reserve') {
+    const l = a.lines.find((l) => l.id === id && l.family === 4 && !l.parent)
+    if (!l) return
+    l.protected = !l.protected
+    record(
+      s,
+      'intervention',
+      l.protected ? 'Reef protected' : 'Fishing reopened',
+      l.protected
+        ? 'Local fishing suspended and reef recovery assisted'
+        : 'Fisheries regain access to the regional school',
+      l.zone,
+      l,
+    )
   } else if (kind === 'detail') {
     a.detail = a.detail === 3 ? 5 : 3
     record(s, 'intervention', 'Citizen detail changed', 'Named roles per community', a.detail)

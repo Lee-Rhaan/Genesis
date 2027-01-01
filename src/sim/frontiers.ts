@@ -1,10 +1,11 @@
 import { clamp, dist, type Point, type Random } from '../world/math'
-import { type State, seconds } from './model'
-import type { Habitat } from './grid'
-import { has, news, population, type Society, type Contact } from './society'
 import { leader, lookup, milestone, type Treaty, YEAR } from './age'
+import { note } from './continuity'
 import { ideas } from './development'
+import type { Habitat } from './grid'
+import { type State, seconds } from './model'
 import { trail } from './regions'
+import { type Contact, costs, has, news, population, type Society } from './society'
 
 const ocean = (h: Habitat, i: number) => {
   if (i < 0 || i >= h.n * h.n) return false
@@ -171,6 +172,34 @@ export function survey(s: State, h: Habitat, g: Society, r: Random, years: numbe
   }
 }
 // Multi-source land flood fill. Per-site travel costs stop at disconnected slopes and water.
+// Only the political range changes between censuses. Cache the terrain flood
+// by root cell and Habitat, never by camera or society identity.
+const routes = new WeakMap<Habitat, Map<number, { cell: number; cost: number }[]>>()
+function reach(h: Habitat, root: Point) {
+  let cache = routes.get(h)
+  if (!cache) {
+    cache = new Map()
+    routes.set(h, cache)
+  }
+  const start = h.key(root)
+  const saved = cache.get(start)
+  if (saved) return saved
+  const cells = [{ cell: start, cost: 0 }],
+    seen = new Set([start])
+  for (let i = 0; i < cells.length && cells.length < 1250; i++) {
+    const { cell, cost } = cells[i]
+    for (const d of h.dirs) {
+      const next = cell + d
+      if (seen.has(next) || !h.pass.has(next) || !h.link(cell, next)) continue
+      seen.add(next)
+      const p = h.center(next)
+      cells.push({ cell: next, cost: cost + 1 + 1.4 * h.map.slope(p.x, p.z) })
+    }
+  }
+  if (cache.size >= 160) cache.delete(cache.keys().next().value!)
+  cache.set(start, cells)
+  return cells
+}
 export function control(s: State, h: Habitat) {
   const a = s.age,
     hold = new Map<number, number>(),
@@ -180,31 +209,18 @@ export function control(s: State, h: Habitat) {
     if (!population(g) || g.route.length) continue
     const p = a.polities[g.id]
     for (const root of [g, ...p.colony.filter((v) => v.work >= 100)]) {
-      const q = [h.key(root)],
-        cost = new Map([[q[0], 0]])
       const range =
         4 +
         Math.sqrt(population(g)) * 1.4 +
         (has(g, 'Hall') ? 4 : 0) +
         (p.adopted.includes('Law') ? 2 : 0)
-      for (let j = 0; j < q.length && j < 1250; j++) {
-        const k = q[j],
-          v = range - cost.get(k)!
+      for (const { cell: k, cost } of reach(h, root)) {
+        const v = range - cost
+        if (v < 0) continue
         if (hold.has(k) && hold.get(k) !== g.id) disputes.add(k)
         if (v > (force.get(k) ?? -1)) {
           hold.set(k, g.id)
           force.set(k, v)
-        }
-        if (v < 1) continue
-        for (const d of h.dirs) {
-          const l = k + d
-          if (cost.has(l) || !h.pass.has(l) || !h.link(k, l)) continue
-          const m = h.center(l),
-            c = cost.get(k)! + 1 + h.map.slope(m.x, m.z) * 1.4
-          if (c <= range) {
-            q.push(l)
-            cost.set(l, c)
-          }
         }
       }
     }
@@ -298,6 +314,27 @@ export function council(s: State, l: Contact, r: Random, years: number) {
       p.rivalry,
       b,
     )
+    if (['Alliance', 'Truce', 'War', 'Embargo'].includes(status)) {
+      for (const [actor, other] of [
+        [a, b],
+        [b, a],
+      ])
+        note(
+          s,
+          actor,
+          'conflict',
+          status + ' with ' + other.name,
+          reason,
+          status === 'Truce'
+            ? p.transfer + ' contested claims transferred'
+            : status === 'War'
+              ? 'Labour mobilised and trade suspended'
+              : status === 'Embargo'
+                ? 'Trade suspended'
+                : 'Mutual defence and research exchange',
+          s.serial,
+        )
+    }
   }
   const rivalry = clamp(
     (a.pressure + b.pressure) * 0.6 +
@@ -339,10 +376,21 @@ export function council(s: State, l: Contact, r: Random, years: number) {
       p.losses++
     }
     loser.cohesion = clamp(loser.cohesion - 0.06)
+    winner.cohesion = clamp(winner.cohesion - 0.012 * p.rounds)
     const damaged = loser.plots.find((q) => q.kind === 'Bastion' || q.kind === 'House')
     if (damaged) {
-      damaged.work = Math.max(0, damaged.work - 18)
-      damaged.damage = (damaged.damage ?? 0) + 18
+      const before = Math.min(costs[damaged.kind][3], damaged.work)
+      damaged.work = Math.max(0, before - 18)
+      damaged.damage = (damaged.damage ?? 0) + before - damaged.work
+      if (before === costs[damaged.kind][3])
+        note(
+          s,
+          loser,
+          'decline',
+          damaged.kind + ' damaged',
+          'Conflict with ' + winner.name + ' · round ' + p.rounds,
+          '18 work lost · repairs required',
+        )
     }
     if (p.rounds >= 6 || Math.min(left, right) < 1 || Math.min(a.cohesion, b.cohesion) < 0.32) {
       p.winner = winner.id

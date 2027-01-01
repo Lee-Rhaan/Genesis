@@ -72,6 +72,7 @@ export interface Animal extends Point {
   target: Point
   other: number
   memory: number
+  forage?: { cell: number; seen: number; expected: number; source: number }
   ready: number
   cool: number
   stuck: number
@@ -122,7 +123,7 @@ export interface Remains {
   cause: string
 }
 export interface State {
-  version: 4
+  version: 5
   age: import('./age').Age
   config: Config
   civic: Community

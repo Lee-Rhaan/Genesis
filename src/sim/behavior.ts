@@ -2,16 +2,70 @@ import { angle, clamp, dist, type Point, type Random } from '../world/math'
 import type { Habitat } from './grid'
 import { active, type Animal, type State, rules } from './model'
 
+// A Ridgehorn can remember one productive feeding site from the last day.
+// It learns by grazing or by watching a nearby herd mate feed. Reports cannot
+// propagate without a sighting, and walking back reveals any depletion.
+const horizon = rules.day / rules.dt
+export function validForage(f: NonNullable<Animal['forage']>, capacity: number, tick: number) {
+  return (
+    !!f &&
+    Number.isSafeInteger(f.cell) &&
+    f.cell >= 0 &&
+    f.cell < capacity &&
+    Number.isSafeInteger(f.seen) &&
+    f.seen >= 0 &&
+    f.seen <= tick &&
+    Number.isFinite(f.expected) &&
+    f.expected >= 0 &&
+    f.expected <= 1 &&
+    Number.isSafeInteger(f.source) &&
+    f.source > 0
+  )
+}
+
+function value(a: Animal, s: State) {
+  const f = a.forage
+  return f ? f.expected * clamp(1 - (s.tick - f.seen) / horizon) : 0
+}
+
+function notice(a: Animal, s: State, h: Habitat, key: number, source: number) {
+  if (!h.pass.has(key) || h.obstacles.has(key)) return
+  const amount = s.food[key]
+  if (amount < 0.04) {
+    if (a.forage?.cell === key) delete a.forage
+    return
+  }
+  // One additional eater at another animal's patch and uncertainty about
+  // their success make social information less reliable than direct feeding.
+  const observed = source === a.id ? amount : amount * (0.46 + 0.31 * a.genes.social)
+  const old = a.forage
+  if (old?.cell === key) {
+    old.expected = old.expected * 0.32 + observed * 0.68
+    old.seen = s.tick
+    old.source = source
+  } else if (observed > value(a, s)) a.forage = { cell: key, source, seen: s.tick, expected: observed }
+}
+
 export function decide(a: Animal, s: State, h: Habitat, r: Random) {
   const g = a.genes,
     pred = a.kind === 'Duskfang',
     key = h.key(a)
+  if (a.forage && (value(a, s) <= 0 || (a.forage.cell === key && s.food[key] < 0.04))) delete a.forage
+  if (!pred && a.action === 'Graze') notice(a, s, h, key, a.id)
   let danger: Animal | undefined, prey: Animal | undefined, mate: Animal | undefined
   let allies = 0,
     x = 0,
     z = 0
   h.near(a, (pred ? 29 : 18) * g.senses, (b, d) => {
     if (a.kind === b.kind) {
+      if (
+        !pred &&
+        b.action === 'Graze' &&
+        d < 11 * g.senses &&
+        h.key(b) !== key &&
+        h.walk((a.x + b.x) / 2, (a.z + b.z) / 2)
+      )
+        notice(a, s, h, h.key(b), b.id)
       if (d < 14) {
         x += b.x + Math.sin(b.heading) * 3
         z += b.z + Math.cos(b.heading) * 3
@@ -77,7 +131,17 @@ export function decide(a: Animal, s: State, h: Habitat, r: Random) {
       const candidate = key + Math.round(r.range(-3, 3)) + h.n * Math.round(r.range(-3, 3))
       if (s.food[candidate] > s.food[best]) best = candidate
     }
-    if (best !== key) return go('Seek food', h.center(best))
+    // Keep the same random search budget even with a remembered alternative.
+    // Do not query remote food here. An outdated belief can still cost a trip.
+    const patch = a.forage
+    if (patch && patch.cell !== key && !h.obstacles.has(patch.cell)) {
+      const travel = dist(a, h.center(patch.cell))
+      if (travel < 24 * g.senses && value(a, s) > s.food[best] + 0.009 * travel) best = patch.cell
+    }
+    if (best !== key) {
+      if (a.path.length && h.key(a.target) !== best) a.path = []
+      return go('Seek food', h.center(best))
+    }
   }
   if (
     s.config.planet &&
@@ -152,6 +216,7 @@ export function move(a: Animal, h: Habitat, r: Random) {
   if (a.stuck % 4 === 0) {
     a.path = h.path(a, a.action === 'Seek water' && a.memory >= 0 ? h.center(a.memory) : a.target)
     if (!a.path.length || a.stuck > 20) {
+      if (a.action === 'Seek food' && a.forage?.cell === h.key(a.target)) delete a.forage
       a.heading += r.range(1, 4)
       a.stuck = 0
       a.action = 'Explore'
