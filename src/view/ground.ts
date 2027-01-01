@@ -1,22 +1,22 @@
-import { population, complete } from '../sim/society'
-import { detail } from './detail'
 import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  DataTexture,
   DoubleSide,
+  LinearFilter,
+  LinearMipMapLinearFilter,
   Mesh,
   MeshLambertMaterial,
   RepeatWrapping,
-  DataTexture,
-  LinearFilter,
-  LinearMipMapLinearFilter,
   type Scene,
 } from 'three'
-import { clamp, Random, smooth } from '../world/math'
-import type { Island } from '../world/island'
-import type { State } from '../sim/model'
 import { cell } from '../sim/grid'
+import type { State } from '../sim/model'
+import { complete, population } from '../sim/society'
+import type { Island } from '../world/island'
+import { clamp, Random, smooth } from '../world/math'
+import { detail } from './detail'
 export const layers = [
   'Natural',
   'Elevation',
@@ -45,14 +45,14 @@ export function ground(map: Island, scene: Scene) {
     index = []
   const color = new Color(),
     rock = new Color(),
-    sediment = new Color(0xc2b7a2),
+    sediment = new Color(0xe1c8ab),
     mud = new Color(0x826043),
     r = new Random(map.seed)
   const sand = new Color(0xeac58e),
     snow = new Color(0xf6f5ef),
-    dry = new Color(0xcf9453),
-    light = new Color(0xb2ba60),
-    forest = new Color(0x316446)
+    dry = new Color(0xc69b64),
+    light = new Color(0xb2b767),
+    forest = new Color(0x39694c)
   for (let i = 0; i < n * n; i++) {
     const x = (i % n) - map.half,
       z = Math.floor(i / n) - map.half,
@@ -69,7 +69,7 @@ export function ground(map: Island, scene: Scene) {
       .lerp(forest, smooth(0.2, 0.92, wet + d * 0.17))
     color.lerp(mud, smooth(0.59, 0.97, wet) * smooth(3, 0, y - map.waters[i]))
     color.lerp(sand, smooth(2.7, 0.18, y - map.waters[i] + d * 0.67) * (map.waters[i] > 0.12 ? 0.24 : 1))
-    rock.set(0x484447).lerp(sediment, clamp(0.4 + d * 0.32 + fine * 0.16 + (y % 3) * 0.055))
+    rock.set(0x384252).lerp(sediment, clamp(0.27 + d * 0.43 + fine * 0.14 + (y % 5) * 0.049))
     color.lerp(rock, Math.max(smooth(0.37, 0.85, s + 0.25 * d + 0.1 * fine), smooth(26, 49, y)))
     color.lerp(snow, smooth(37, 51, y - s * 5 + d * 6 + 10 * (0.5 - map.temperature(x, z))))
     color.multiplyScalar(0.97 + 0.17 * fine + r.range(-0.066, 0.066) + 0.09 * d)
@@ -95,7 +95,7 @@ export function ground(map: Island, scene: Scene) {
         v,
         clamp(130 + 105 * map.noise(x / 8, z / 8), 0, 255),
         clamp(170 + 58 * map.noise(x / 12, z / 1.5) + r.range(-24, 24), 0, 255),
-        255,
+        clamp(255 - Math.abs(map.noise(x / 24, z / 14) + 0.33 * map.noise(x / 9, z / 8)) * 422, 0, 255),
       ],
       i,
     )
@@ -123,25 +123,38 @@ export function ground(map: Island, scene: Scene) {
         '#include <color_fragment>',
         `#include <color_fragment>
 
- vec3 normalGeo=normalize(abs(cross(dFdx(terrain),dFdy(terrain))));
+
+ vec3 slopeN=normalize(abs(cross(dFdx(terrain),dFdy(terrain))));
  vec2 p=terrain.xz+terrain.y*vec2(.26,.62);
- float cliff=smoothstep(.13,.52,1.-normalGeo.y);
- vec3 micro=texture2D(grain,p*.27).rgb;
- vec3 grainy=texture2D(grain,p*.066).rgb;
- vec2 face=vec2(dot(terrain.xz,vec2(.83,.53)),terrain.y+.17*terrain.x+.4*grainy.g);
- vec3 seam=texture2D(grain,face*vec2(.033,.021)).rgb;
- float beds=sin((face.y+3.2*seam.b+micro.r*.1)*5.3);
- float strata=1.-smoothstep(.005,.24+fwidth(beds),abs(beds));
- float fracture=(smoothstep(.41,.56,seam.g)*.31+.82)*(1.-.22*strata);
- float soilMix=smoothstep(.32,.76,grainy.g*.69+micro.g*.31);
- diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.17,1.04,.82),soilMix*(1.-cliff));
- float stone=fracture*mix(.64,1.21,seam.b)*(.55+.94*grainy.g);
- float grit=(micro.r-.855)*1.46+(grainy.r-.855)*1.08;
- diffuseColor.rgb*=mix(vec3(1.)+vec3(.22,.115,.01)*(grainy.g-.5),vec3(stone),cliff);
- diffuseColor.rgb*=max(.48,.99+grit);
- if(cameraPosition.y<-.08){
+ float cliff=smoothstep(.08,.42,1.-slopeN.y);
+ vec3 micro=texture2D(grain,p*.24).rgb;
+ vec4 grainy=texture2D(grain,p*.044);
+ // Horizontal erosion seams cut across a separate vertical fracture field.
+ // Project both faces and blend on slopes to avoid stretched texture streaks.
+ float level=terrain.y + .13*terrain.x + .11*terrain.z + grainy.g*.81;
+ vec2 layer=vec2(.026,.039);
+ vec4 ridgeX=texture2D(grain,vec2(terrain.z,level)*layer);
+ vec4 ridgeZ=texture2D(grain,vec2(terrain.x,level)*layer);
+ vec4 rock=mix(ridgeX,ridgeZ,smoothstep(-.44,.44,slopeN.z-slopeN.x));
+ float bands=(level*.83+rock.b*.58+grainy.r*2.5);
+ float fissure=abs(fract(bands*.46)-.5);
+ float blend=clamp(.5*fwidth(bands),.008,.32);
+ float shelf=smoothstep(.03,.082+blend,fissure);
+ float edge=(1.-smoothstep(.032,.133+blend,abs(fissure-.127)))*(1.-blend*3.);
+ float escarpment=.62+.28*rock.g+.27*grainy.g+.22*rock.b;
+ float fracture=(1.-.32*smoothstep(.45,.97,rock.a))*(1.-.29*smoothstep(.6,.98,grainy.a));
+ float bedrock=fracture*escarpment*(.61+.45*shelf+.23*edge);
+ vec3 deposit=mix(vec3(.68,.84,.95),vec3(1.36,1.12,.96),smoothstep(.21,.82,rock.g*.72+grainy.g*.28));
+ float soilMix=smoothstep(.29,.69,grainy.g*.69+micro.g*.31);
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.12,1.01,.72),soilMix*(1.-cliff));
+ float grit=(micro.r-.855)*1.59+(grainy.r-.855)*1.12;
+ diffuseColor.rgb*=mix(vec3(1.)+vec3(.34,.19,.10)*(grainy.g-.5),vec3(bedrock)*deposit,cliff);
+ diffuseColor.rgb*=max(.51,1.025+grit);
+ float skyShadow=texture2D(grain,terrain.xz*.0036+tide*vec2(.0011,.00035)).g;
+ diffuseColor.rgb*=.91+.17*smoothstep(.21,.67,skyShadow); if(cameraPosition.y<-.08){
  float ripple=sin(2.36*p.x+sin(3.1*p.y+tide*.53))+sin(2.57*p.y+sin(p.x*4.-tide*.47));
- diffuseColor.rgb=vec3(.14,.38,.41)*grainy.r*(.72+micro.g*.65+pow(max(0.,1.-abs(ripple)),6.)*.46);
+ float glimmer=pow(max(0.,1.-abs(ripple)),5.)*.54*exp(.12*min(0.,terrain.y));
+ diffuseColor.rgb=mix(vec3(.042,.18,.245),vec3(.28,.51,.42),grainy.g)*grainy.r*(.76+micro.g*.54+glimmer);
  }`,
       )
   }

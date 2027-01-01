@@ -43,7 +43,7 @@ const skyFragment =
 void main(){
  vec3 d=normalize(v);
  float y=max(d.y,.001),s=max(0.,dot(d,sun));
- vec3 zenith=mix(vec3(.012,.025,.092),vec3(.034,.265,.55),day);
+ vec3 zenith=mix(vec3(.012,.025,.092),vec3(.025,.21,.48),day);
  vec3 c=mix(haze,zenith,smoothstep(-.08,.61,y));
  c+=vec3(1.,.42,.13)*pow(s,5.)*gold*.85;
  if(day<.7){
@@ -58,8 +58,10 @@ void main(){
  float f=quality>.4?fbm(uv):noise(uv)*.69;
  float mask=smoothstep(.46,.68,f+.06*wet)*smoothstep(.02,.115,y);
  float light=clamp(.36+2.*(f-.52)+2.8*(f-fbm(uv+sun.xz*.22)),0.,1.);
- vec3 cloud=mix(vec3(.033,.054,.12),mix(vec3(.39,.57,.74),vec3(1.,1.,.94),light),day);
- c=mix(c,cloud+gold*vec3(.63,.18,.05),mask*.94);
+ vec3 cloud=mix(vec3(.033,.054,.12),mix(vec3(.36,.51,.69),vec3(1.,1.,.94),light),day);
+ float silver=smoothstep(.45,.56,f)*(1.-smoothstep(.56,.66,f))*smoothstep(.03,.19,y);
+ c=mix(c,cloud+gold*vec3(.63,.22,.075),mask*.88);
+ c+=vec3(1.,.78,.53)*silver*day*(.056+.22*pow(s,4.));
  }
  if(cameraPosition.y<-.08){
  float beam=sin(d.x*14.+sin(d.z*23.+t*.72)+t*.29);
@@ -90,18 +92,22 @@ void main(){
  vec3 n=normalize(vec3(.09*(f-.5)+atten*.11*(g-.5),1.,.13*(detail-.5)+.04*wave)*vec3(1.-.52*river,1.,1.-.52*river));
  float glint=max(dot(reflect(-eye,n),sun),.0);
  float d=max(.0,depth+.09*(f+g-1.)+.06*sin(k+depth*4.+p.x*.4));
- vec3 deep=mix(vec3(.009,.096,.18),vec3(.004,.034,.096),smoothstep(5.,30.,d));
- vec3 shelf=mix(vec3(.048,.46,.39),vec3(.009,.22,.29),smoothstep(.04,3.,d));
+ vec3 deep=mix(vec3(.006,.097,.154),vec3(.002,.027,.073),smoothstep(5.,28.,d));
+ vec3 shelf=mix(vec3(.052,.50,.42),vec3(.012,.245,.32),smoothstep(.04,2.8,d));
  vec3 c=mix(deep,shelf,exp(-.36*d));
- c=mix(c,mix(vec3(.12,.32,.205),vec3(.015,.119,.125),smoothstep(.0,1.9,d)),river);
+ c=mix(c,mix(vec3(.09,.34,.26),vec3(.017,.162,.19),smoothstep(.0,1.9,d)),river);
  c*=.91+.15*f+.11*detail;
  float fres=pow(1.-max(0.,dot(n,eye)),3.);
- c=mix(c,mix(vec3(.14,.47,.7),haze,.57),.075+.76*fres);
+ vec3 mirror=reflect(-eye,n);
+ float streak=sin(1.58*p.x+.7*p.y+wave*.68+g*2.+k*.8)*.5+.5;
+ vec3 sky=mix(haze,vec3(.046,.27,.53),smoothstep(.08,.72,mirror.y));
+ c=mix(c,sky,clamp(.075+.67*fres+.064*atten*streak,.0,.78));
+ c+=vec3(.099,.188,.164)*atten*max(0.,.87-d)*smoothstep(.68,.97,streak);
  float foam=(1.-smoothstep(.02,.31+fwidth(d),d+(.5-detail)*.29+.063*wave))*(1.-river*.88);
  foam+=.26*smoothstep(.82,1.,sin(d*9.-k*1.9+f*4.))*(1.-smoothstep(.1,1.2,d))*atten;
  c=mix(c,vec3(.87,.97,1.),foam*.75);
  c*=mix(vec3(.14,.22,.38),vec3(1.),day);
- c+=vec3(1.,.8,.55)*day*((.05+.38*atten)*pow(glint,58.+94.*atten)/(1.+14.*fwidth(glint))+.085*pow(glint,14.));
+ c+=vec3(1.,.8,.55)*day*((.037+.31*atten)*pow(glint,48.+81.*atten)/(1.+14.*fwidth(glint))+.085*pow(glint,14.));
  c=mix(c,haze,max(smoothstep(395.,820.,dis)*(1.-smoothstep(.085,.45,eye.y)),1.-exp(-dis*dis*.000004/(1.+max(0.,cameraPosition.y-28.)*.088))));
  gl_FragColor=vec4(c,clamp(.43+foam+d*.38,.42,1.));
  #include <colorspace_fragment>
@@ -113,8 +119,8 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
   scene.fog = fog
   scene.add(sun, ambient, sun.target)
   sun.castShadow = true
-  sun.shadow.bias = -0.00032
-  sun.shadow.normalBias = 0.032
+  sun.shadow.bias = -0.00015
+  sun.shadow.normalBias = 0.024
   renderer.shadowMap.type = PCFShadowMap
   const uniforms = {
     sun: { value: new Vector3() },
@@ -208,10 +214,10 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
       uniforms.gold.value = gold
       uniforms.t.value = t
       uniforms.wet.value = rain
-      fog.color.set(0x49618a).lerp(new Color(0xc1dae3), day).lerp(new Color(0xffac71), gold)
-      fog.density = (0.0048 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0088)
-      ambient.color.set(0x819edf).lerp(new Color(0xcddfff), day)
-      ambient.groundColor.set(0x908577)
+      fog.color.set(0x49618a).lerp(new Color(0xb9d8e9), day).lerp(new Color(0xffac71), gold)
+      fog.density = (0.0056 + gold * 0.0008 + rain * 0.00034) / (1 + Math.max(0, distance - 24) * 0.0088)
+      ambient.color.set(0x819edf).lerp(new Color(0xd6e9ff), day)
+      ambient.groundColor.set(0xb19e80)
       if (depth > 0.08) {
         fog.color.set(0x13536b)
         fog.density = 0.051 + Math.min(0.065, depth * 0.004)
@@ -228,7 +234,7 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
       sun.position.y = focus.y + Math.max(44, Math.abs(vec.y) * 250)
       sun.target.position.copy(focus)
       const cam = sun.shadow.camera,
-        size = distance > 95 ? 186 : distance > 28 ? 78 : 25
+        size = distance > 95 ? 165 : distance > 38 ? 74 : distance > 16 ? 36 : 15
       if (cam.top !== size || sun.shadow.mapSize.x !== resolution) {
         cam.top = cam.right = size
         cam.left = cam.bottom = -size

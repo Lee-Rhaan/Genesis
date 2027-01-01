@@ -1,4 +1,4 @@
-import { InstancedMesh, Object3D, PlaneGeometry, ShaderMaterial, type Scene } from 'three'
+import { InstancedMesh, Object3D, PlaneGeometry, type Scene, ShaderMaterial } from 'three'
 import type { Island } from '../world/island'
 import type { Creature } from './animal'
 // Soft occlusion at the feet, including on devices without directional shadows.
@@ -10,7 +10,7 @@ export class Contact {
       transparent: true,
       depthWrite: false,
       vertexShader: `varying vec2 v; void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 v;void main(){gl_FragColor=vec4(.043,.052,.044,.48*(1.-smoothstep(.0,1.,dot(v,v))));}`,
+      fragmentShader: `varying vec2 v;void main(){gl_FragColor=vec4(.043,.052,.044,.67*(1.-smoothstep(.03,.96,dot(v,v))));}`,
     }),
     512,
   )
@@ -22,10 +22,10 @@ export class Contact {
   reset() {
     this.mesh.count = 0
   }
-  shadow(map: Island, x: number, z: number, size: number) {
+  shadow(map: Island, x: number, z: number, size: number, lift = 0) {
     if (this.mesh.count >= 512) return
     const o = this.transform
-    o.position.set(x, map.height(x, z) + 0.055, z)
+    o.position.set(x, map.height(x, z) + 0.055 + lift, z)
     o.rotation.set(
       -Math.PI / 2 - Math.atan(map.height(x, z + 0.5) - map.height(x, z - 0.5)),
       0,

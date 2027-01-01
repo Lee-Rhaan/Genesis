@@ -68,7 +68,7 @@ try {
       .waitFor({ state: 'visible' })
   await page.goto(url)
   await check('enter')
-  assert.match(await page.locator('.identity .tag').first().innerText(), /III/)
+  assert.match(await page.locator('.identity .tag').first().innerText(), /IV/)
   assert.equal(
     await page.evaluate(() =>
       performance.getEntriesByType('resource').some((r) => r.name.includes('/review/')),
@@ -77,7 +77,7 @@ try {
   )
   if (process.env.GENESIS_URL) {
     mkdirSync('qa/v3', { recursive: true })
-    await page.screenshot({ path: 'qa/v3/published.jpg' })
+    await page.screenshot({ path: 'qa/v4/published.jpg' })
   }
   assert(await page.evaluate(() => !!document.querySelector('canvas').getContext('webgl2')))
   console.log(

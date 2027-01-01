@@ -1,66 +1,39 @@
 import {
+  type BufferGeometry,
+  CanvasTexture,
   Color,
   DoubleSide,
-  InstancedMesh,
-  MeshLambertMaterial,
-  MeshBasicMaterial,
-  Object3D,
   type Frustum,
-  type BufferGeometry,
-  type Scene,
-  Vector3,
+  InstancedMesh,
+  MeshBasicMaterial,
+  MeshLambertMaterial,
+  Object3D,
   PlaneGeometry,
-  SpriteMaterial,
+  type Scene,
   Sprite,
-  CanvasTexture,
+  SpriteMaterial,
+  Vector3,
 } from 'three'
-import { population, costs, type Society, type Plot } from '../sim/society'
+import { formation, freightId, scenes, shipment } from '../presentation/activity'
+import { readAgent } from '../sim/minds'
 import type { State } from '../sim/model'
+import { costs, type Plot, population, type Society } from '../sim/society'
+import { capability, electrified, phase, style } from '../sim/urban'
 import type { Island } from '../world/island'
-import { dist, clamp, type Point } from '../world/math'
-import { grain, settler } from './architecture'
+import { clamp, dist, type Point } from '../world/math'
+import { grain } from './architecture'
+import { architecture, designVariant, Fabric, scaleOf } from './fabric'
+import { facades } from './facades'
+import { fitted, fixture } from './fixtures'
+import { rocket, standard, track, wagon } from './freight'
+import { gesture, hand, type Intent, type Motion, motion, move } from './gesture'
+import { plane, vessel } from './landmarks'
+import { activity, network } from './paths'
+import { citizens, figureDepth, resident } from './resident'
+import { road } from './road'
 import { Shape } from './shape'
+import { axle, furnace, heraldry, insignia, rotor } from './works'
 
-import { network, activity } from './paths'
-import { electrified, capability, phase, style } from '../sim/urban'
-import { Fabric, architecture, scaleOf } from './fabric'
-import { formation, freightId, shipment, scenes } from '../presentation/activity'
-import { track, wagon, standard, rocket } from './freight'
-import { vessel, plane } from './landmarks'
-function citizens() {
-  const material = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
-  // Per-instance gait is stored in the otherwise unused homogeneous row.
-  material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <begin_vertex>',
-        `#include <begin_vertex>
-    float stride=instanceMatrix[0].w, lean=instanceMatrix[1].w;
-    float side=sign(position.x);
-    float action=instanceMatrix[2].w;
-    if(position.y<.57){
-      float reach=side*stride;
-      transformed.z+=reach*(.58-position.y)-smoothstep(.0,.36,-reach)*max(0.,.34-position.y)*.47;
-      transformed.y+=side*action*(1.-smoothstep(.16,.54,position.y));
-      transformed.y+=max(0.,side*stride)*.10;
-    }
-    if(position.y>.65) transformed.z+=(position.y-.65)*lean;
-    if(position.y>1.24)transformed.x+=.03*lean;
-    if(abs(position.x)>.216&&position.y>.7&&position.y<1.19){
-      transformed.z+=(1.16-position.y)*(lean-.8*side*stride);
-      transformed.y+=lean*.24;
-    }`,
-      )
-      .replace(
-        '#include <project_vertex>',
-        `
-    vec4 mvPosition=vec4((instanceMatrix*vec4(transformed,1.)).xyz,1.);
-    mvPosition=modelViewMatrix*mvPosition;
-    gl_Position=projectionMatrix*mvPosition;`,
-      )
-  }
-  return material
-}
 function firelight() {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 64
@@ -74,10 +47,17 @@ function firelight() {
   ctx.fillRect(0, 0, 64, 64)
   return new SpriteMaterial({ map: new CanvasTexture(canvas), transparent: true, depthWrite: false })
 }
+
 import type { Contact } from './contact'
 export function villages(scene: Scene, map: Island, contact: Contact) {
+  const depth = figureDepth()
   const mat = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
   const batches = new Map<string, InstancedMesh>()
+  let frame = 0,
+    lastTick = -1,
+    sampledAt = -1,
+    lastMotion = -1,
+    advancing = false
   const light = firelight(),
     lights: Sprite[] = []
   const dummy = new Object3D(),
@@ -97,6 +77,10 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     dispose() {
       light.map?.dispose()
       light.dispose()
+      depth.dispose()
+      unlit.dispose()
+      lit.dispose()
+      bodyMaterial.dispose()
       for (const v of lights) scene.remove(v)
     },
   }
@@ -110,8 +94,12 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     if (old) return old
     const mesh = new InstancedMesh(geo(), m, max)
     mesh.count = 0
-    mesh.castShadow = k !== 'trail' && k !== 'smoke' && k !== 'person'
-    mesh.receiveShadow = k !== 'person'
+    mesh.castShadow = k !== 'trail' && k !== 'smoke' && !k.startsWith('person')
+    if (k.startsWith('person') && !k.endsWith('-distant')) {
+      mesh.castShadow = true
+      mesh.customDepthMaterial = depth
+    }
+    mesh.receiveShadow = true
     mesh.frustumCulled = false
     mesh.userData.groups = []
     batches.set(k, mesh)
@@ -119,19 +107,8 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     return mesh
   }
   const darkness = { value: 0 }
-  const lit = mat.clone()
-  lit.onBeforeCompile = (shader) => {
-    shader.uniforms.dusk = darkness
-    shader.vertexShader =
-      'attribute float pane; varying float litPane;\n' +
-      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nlitPane=pane;')
-    shader.fragmentShader =
-      'uniform float dusk; varying float litPane;\n' +
-      shader.fragmentShader.replace(
-        '#include <opaque_fragment>',
-        'outgoingLight+=vec3(1.3,.81,.34)*dusk*max(litPane-.44,0.)*1.6;\n#include <opaque_fragment>',
-      )
-  }
+  const lit = facades(darkness),
+    unlit = facades({ value: 0 })
   const streetLight = batch('lamp', () => {
     const f = new Fabric()
     f.box(0, -0.28, 0, 0.085, 3.06, 0.085, 0x283942)
@@ -176,8 +153,27 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     f.box(0, 0.205, 0, 0.18, 0.055, 4, 0x44989e)
     return f.mesh()
   })
-  const folk = Array.from({ length: 16 }, (_, i) =>
-    batch('person' + i, () => settler(i % 4, Math.floor(i / 4)), citizens(), 96),
+  const bodyMaterial = citizens()
+  const walk = new Map<string, Motion>()
+  const hoe = batch('hoe', () => {
+    const h = new Fabric()
+    h.box(0, -0.78, 0, 0.047, 1.19, 0.047, 0x9e6736)
+    h.box(0, -0.806, 0.097, 0.15, 0.046, 0.23, 0x354151)
+    return h.mesh()
+  })
+  const rod = batch('rod', () =>
+    new Shape()
+      .sweep(
+        [
+          [0, -0.14, 0, 0.031],
+          [0, 0.9, 0, 0.022],
+          [0, 1.64, 0.08, 0.009],
+          [0, 1.93, 0.17, 0.004],
+        ],
+        0xa97739,
+        5,
+      )
+      .mesh(),
   )
   const rail = batch('rail', track, mat, 2400),
     train = batch('freight', () => wagon(true)),
@@ -206,12 +202,7 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
       )
       .mesh(),
   )
-  const trail = batch(
-    'trail',
-    () => new PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
-    new MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: -2 }),
-    4800,
-  )
+  const trail = batch('trail', () => new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), road(), 4800)
   const sack = batch('pack', () =>
     new Shape()
       .sweep(
@@ -288,6 +279,17 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     }
   }
   function draw(s: State, eye: Vector3, frustum: Frustum, t: number, day: number, layer: number) {
+    frame++
+    // Only interpolate the most recent ordinary step. Never extrapolate through a
+    // plan boundary, a travel interruption, a pause or a historical transition.
+    if (s.tick !== lastTick) {
+      advancing = s.tick === lastTick + 1
+      if (s.tick < lastTick || s.tick - lastTick > 90) walk.clear()
+      sampledAt = t
+      lastTick = s.tick
+    }
+    const poseTick = advancing && t > lastMotion ? s.tick - 1 + clamp((t - sampledAt) * 10) : s.tick
+    lastMotion = t
     for (const b of batches.values()) b.count = 0
     for (const l of lights) l.visible = false
     api.picks.clear()
@@ -297,12 +299,66 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
     api.objects.clear()
     api.unreachable = api.roadLength = 0
     darkness.value = clamp((0.72 - day) * 2.2)
+    if (walk.size > 512) walk.clear()
+    const actor = (
+      id: string,
+      seed: number,
+      variant: number,
+      age: number,
+      tint: Color,
+      size: number,
+      a: Intent,
+      owner: number,
+      lift = 0,
+      person?: number,
+    ) => {
+      const { x, z } = a
+      const y = map.height(x, z)
+      p.set(x, y + lift + size * 0.95, z)
+      const range = eye.distanceTo(p)
+      if (range > 130 || !frustum.containsPoint(p)) return
+      if (person) api.picks.set(person, p.clone())
+      const far = range > 33
+      const b = batch(
+        'person-' + age + '-' + variant + (far ? '-distant' : ''),
+        () => resident(variant, age, 96, far),
+        bodyMaterial,
+        96,
+      )
+      if (b.count >= b.instanceMatrix.count) return
+      const m = walk.get(id) ?? motion(a, t, seed)
+      walk.set(id, m)
+      move(m, a, t, seed, size)
+      const i = b.count
+      put(b, x, y + lift, z, m.yaw, size, size, size, owner)
+      b.setColorAt(i, tint)
+      gesture(b.geometry, i, m, map, y, size, seed)
+      api.people++
+      if (range < 65) {
+        contact.shadow(map, x, z, 0.64 * size, Math.max(lift, 0.058))
+        if (range < 16) contact.shadow(map, x, z, 0.29 * size, Math.max(lift, 0.056))
+      }
+      if (a.carrying) {
+        const h = hand(m, y + lift, size, true)
+        put(sack, h.x, h.y, h.z, m.yaw, size)
+      } else if (!far && a.working) {
+        const tool =
+          a.job === 'Build' ? mallet : a.job === 'Fish' ? rod : a.job === 'Farm' ? hoe : undefined
+        if (!tool || tool.count >= tool.instanceMatrix.count) return
+        const h = hand(m, y + lift, size)
+        put(tool, h.x, h.y, h.z, m.yaw, size)
+        const angle = m.right + m.flex + m.lean
+        dummy.rotateX(tool === mallet ? angle + 2.27 : tool === rod ? angle + 1.86 : angle - 0.19)
+        dummy.updateMatrix()
+        tool.setMatrixAt(tool.count - 1, dummy.matrix)
+      }
+    }
     const structure = (b: Plot, g?: Society, index = -1, door?: Point, grid = false, level = 0) => {
       const y = terrain(b)
       const distance = eye.distanceTo(p.set(b.x, y + 1, b.z))
       if (distance > 440) return
       const l = g ? (b.kind === 'Camp' ? level : style(s, g, b)) : 0
-      const v = ((index + 1) * 7 + (g?.id ?? 0) + Math.round(map.temperature(b.x, b.z) * 4)) % 3
+      const v = designVariant(b.kind, l, b.x, b.z, g?.id ?? 0)
       const rise = scaleOf(b.kind, l, v)
       if (
         !frustum.containsPoint(p) &&
@@ -328,21 +384,24 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         'Observatory',
         'Launchpad',
       ].includes(b.kind)
-      const powered = grid && !core && progress === 7
+      const facade = !core && progress === 7 && !(b.kind === 'Hut' && l < 2)
+      const powered = grid && facade
+      const variant = core && b.kind !== 'Market' && b.kind !== 'Camp' ? 0 : v
       const key = [
         b.kind,
         core && progress === 7 ? (b.kind === 'Camp' && l > 1 ? 2 : 0) : l,
-        core || far ? 0 : v,
+        variant,
         progress,
-        far && !core,
+        far && (!core || b.kind === 'Camp'),
         powered,
       ].join('-')
       const mesh = batch(
         key,
-        () => architecture(b.kind, l, core || far ? 0 : v, progress, far),
-        powered ? lit : mat,
+        () => architecture(b.kind, l, variant, progress, far),
+        powered ? lit : facade ? unlit : mat,
         128,
       )
+      mesh.userData.usedAt = frame
       const scale = b.kind === 'Temple' && progress === 7 ? 1.25 : 1
       put(mesh, b.x, y, b.z, yaw, scale, scale, scale, g?.id)
       mesh.setColorAt(
@@ -373,6 +432,44 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
           for (const side of [-1, 1])
             put(cornstalk, b.x + side * 1.83 * Math.cos(yaw), y, b.z - side * 1.83 * Math.sin(yaw), yaw)
       }
+      const polity = s.age.polities[g.id]
+      if (b.kind === 'Hall' && distance < 150) {
+        const mark = heraldry(polity.government)
+        const pennant = batch('hall-' + mark, () => insignia(new Fabric(), mark), mat, 96)
+        put(
+          pennant,
+          b.x - 0.17 * Math.sin(yaw),
+          y,
+          b.z - 0.17 * Math.cos(yaw),
+          0.38 + 0.086 * Math.sin(t * 1.45 + b.x),
+          1,
+          1,
+          1,
+          g.id,
+        )
+        pennant.setColorAt(pennant.count - 1, color.set(g.color).lerp(cream, 0.13))
+      }
+      if (distance < 63 && polity.experiment) {
+        for (const spec of polity.experiment.designs) {
+          if (!fitted(b.kind, progress, spec, s.tick)) continue
+          const equipment = batch(
+            'equipment-' + spec.material + spec.purpose,
+            () => fixture(spec),
+            mat,
+            64,
+          )
+          put(equipment, b.x, y, b.z, yaw, 1, 1, 1, g.id)
+        }
+      }
+      if (b.kind === 'Dynamo' && distance < 115) {
+        const wheel = batch('armature', () => rotor(new Fabric()))
+        put(wheel, b.x + Math.sin(yaw) * axle.z, y + axle.y, b.z + Math.cos(yaw) * axle.z, yaw)
+        if (grid && polity.power > 0) {
+          dummy.rotateZ(2.74 * t)
+          dummy.updateMatrix()
+          wheel.setMatrixAt(wheel.count - 1, dummy.matrix)
+        }
+      }
       if (distance > 150) return
       if (b.kind === 'Mill') {
         put(sails, b.x + Math.sin(yaw) * 1.95, y + 4.1, b.z + Math.cos(yaw) * 1.95, yaw)
@@ -381,14 +478,18 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         sails.setMatrixAt(sails.count - 1, dummy.matrix)
       }
       const flame = b.kind === 'Camp' && level < 2 && g.crafts.includes('Fire')
-      const burning = (b.kind === 'Factory' || b.kind === 'Forge') && g.stock.wood > 1 && g.tasks[1] > 0
-      if (flame || burning) {
-        const x = b.x + Math.sin(yaw) * (flame ? 2.18 : -0.8) + (burning ? 0.77 : 0),
-          z = b.z + Math.cos(yaw) * (flame ? 2.18 : -0.8)
+      const vent =
+        (b.kind === 'Forge' || b.kind === 'Factory') && g.stock.wood > 1 && g.tasks[1] > 0
+          ? furnace[b.kind]
+          : undefined
+      if (flame || vent) {
+        const source = vent ?? { x: 0, y: 1, z: 2.18 }
+        const x = b.x + Math.cos(yaw) * source.x + Math.sin(yaw) * source.z,
+          z = b.z - Math.sin(yaw) * source.x + Math.cos(yaw) * source.z
         if (flame) sprite(x, y + 0.62, z, 1.5 + 0.25 * Math.sin(t * 6))
         for (let j = 0; j < 7; j++) {
           const dy = (t + j * 0.71) % 5
-          put(smoke, x + 0.11 * dy * dy, y + (flame ? 1 : 6) + dy, z, dy, 0.24 + dy * 0.16)
+          put(smoke, x + 0.11 * dy * dy, y + source.y + dy, z, dy, 0.24 + dy * 0.16)
         }
       }
       if (!grid && day < 0.6 && g.crafts.includes('Fire') && b.kind !== 'Field' && index % 3 === 0)
@@ -404,9 +505,24 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
       if (port && civ.fleet) put(ship, port.x, Math.sin(t * 1.8) * 0.07, port.z, 0.75, 1, 1, 1, g.id)
       const scout = civ.scouts[Math.floor(civ.index)]
       if (scout && dist(eye, scout) < 112) {
-        put(folk[1], scout.x, terrain(scout), scout.z)
-        folk[1].setColorAt(folk[1].count - 1, color.set(g.color).lerp(cream, 0.65))
-        api.people++
+        const next = civ.scouts[Math.floor(civ.index) + 1] ?? g
+        actor(
+          'scout' + g.id,
+          g.id,
+          1,
+          1,
+          color.set(g.color).lerp(cream, 0.55),
+          1,
+          {
+            ...scout,
+            yaw: Math.atan2(next.x - scout.x, next.z - scout.z),
+            moving: true,
+            carrying: false,
+            working: false,
+            job: 'Scout',
+          },
+          g.id,
+        )
       }
       for (const o of civ.colony) {
         structure({ ...o, kind: 'House', crop: 0, visits: 0, work: (o.work * costs.House[3]) / 100 }, g)
@@ -442,72 +558,84 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         }
       }
       for (const [i, b] of g.plots.entries()) structure(b, g, i, net?.doors[i], grid, level)
-      if (d > 112) continue
-      const count = Math.min(n, d < 43 ? Math.min(28, 4 + g.plots.length * 2) : 10)
+      const count = Math.min(
+        n,
+        d < 43 ? Math.min(32, 5 + g.plots.length * 2) : d < 132 ? 12 : civ.people.length,
+      )
+      const wardrobe = level >= 7 ? 3 : level >= 6 ? 2 : level >= 3 ? 1 : 0
+      const occupied: Point[] = []
       for (let j = 0; j < count; j++) {
-        const person = civ.people[j],
-          coord = activity(g, net!, j, t, person?.job)
-        if (!coord) {
+        const person = civ.people[j]
+        let intent: Intent | undefined
+        if (person) {
+          const plan = readAgent(person, poseTick)
+          if (plan?.blocked) api.blocked++
+          intent = plan
+          // During relocation no job site exists. Keep the named member at the group.
+          if (!plan) {
+            const yaw = person.id * 2.39
+            intent = {
+              x: g.x + Math.sin(yaw) * 0.65,
+              z: g.z + Math.cos(yaw) * 0.65,
+              yaw,
+              moving: false,
+              carrying: false,
+              working: false,
+              job: 'Rest',
+            }
+          }
+        } else if (net) {
+          // Unnamed walkers illustrate assigned labour cohorts only. Never present one as a named plan.
+          const a = activity(g, net, j, t)
+          if (a?.blocked) api.blocked++
+          if (a)
+            intent = {
+              ...a,
+              moving: !a.rest && !a.work,
+              carrying: a.carry,
+              working: a.work || a.rest,
+              job: a.rest ? 'Rest' : a.job,
+            }
+        }
+        if (!intent || !map.habitable(intent.x, intent.z)) {
           api.blocked++
           continue
         }
-        const { x, z, rest, work, stride, yaw } = coord
-        if (coord.blocked) api.blocked++
-        if (!map.habitable(x, z)) {
-          api.blocked++
+        const here = intent
+        if (
+          !person &&
+          (occupied.some((b) => dist(b, here) < 0.78) || g.plots.some((b) => dist(b, here) < 2.55))
+        )
           continue
-        }
-        const y = map.height(x, z)
-        if (!frustum.containsPoint(p.set(x, y + 0.8, z))) continue
+        occupied.push(here)
         const size =
           person?.shape !== undefined
             ? 0.9 + person.shape * 0.22
             : j % 7 === 6
               ? 0.76
               : 0.98 + 0.05 * Math.sin(j)
-        const wardrobe = level >= 7 ? 3 : level >= 6 ? 2 : level >= 3 ? 1 : 0
-        const people = folk[wardrobe * 4 + (person?.hair ?? (j + g.id) % 4)]
-        contact.shadow(map, x, z, 0.51)
-        if (person) api.picks.set(person.id, p.clone())
-        put(people, x, y, z, yaw, size, rest ? size * 0.86 : size, size, g.id)
-        const i = people.count - 1,
-          m = people.instanceMatrix.array
-        m[i * 16 + 3] = stride
-        const arm = Math.sin(t * (3 + (j % 3)) + j)
-        const dx = 0.124 * Math.cos(yaw),
-          dz = 0.124 * Math.sin(yaw)
-        m[i * 16 + 11] = clamp(
-          (map.height(x + dx, z - dz) - map.height(x - dx, z + dz)) * 0.5,
-          -0.08,
-          0.08,
+        const r = level >= 7 ? 1.19 : level >= 3 ? 0.975 : 0.455
+        const onRoad = net?.edges.some(([a, b]) => {
+          const dx = b.x - a.x,
+            dz = b.z - a.z
+          const x = here.x - a.x,
+            z = here.z - a.z
+          if (x * x + z * z > 18) return false
+          const u = clamp((x * dx + z * dz) / (dx * dx + dz * dz))
+          return (x - dx * u) ** 2 + (z - dz * u) ** 2 < r * r
+        })
+        actor(
+          person ? 'named' + person.id : 'cohort' + g.id + ':' + j,
+          person?.id ?? j + g.id,
+          person?.hair ?? (j + g.id) % 4,
+          wardrobe,
+          color.set(g.color).lerp(cream, 0.42 + 0.21 * Math.cos(j + g.id)),
+          size,
+          intent,
+          g.id,
+          onRoad ? 0.074 : 0.015,
+          person?.id,
         )
-        m[i * 16 + 7] = coord.carry
-          ? 0.32
-          : work
-            ? coord.job === 'Farm'
-              ? 0.68 + 0.19 * arm
-              : coord.job === 'Build'
-                ? 0.35 + 0.28 * arm
-                : 0.15 + 0.1 * arm
-            : rest
-              ? 0.12 * Math.sin(t + j)
-              : 0.04
-        people.setColorAt(i, color.set(g.color).lerp(cream, 0.63 + 0.2 * Math.cos(j + g.id)))
-        if (coord.carry)
-          put(sack, x + Math.sin(yaw) * 0.36, y + size * 0.94, z + Math.cos(yaw) * 0.36, yaw, 1.22)
-        if (work && (coord.job === 'Build' || coord.job === 'Farm')) {
-          put(
-            mallet,
-            x + Math.sin(yaw) * 0.54 + dx * 2,
-            y + size * (0.87 + 0.19 * arm),
-            z + Math.cos(yaw) * 0.54 - dz * 2,
-            yaw,
-          )
-          dummy.rotateX(0.99 - 0.6 * arm)
-          dummy.updateMatrix()
-          mallet.setMatrixAt(mallet.count - 1, dummy.matrix)
-        }
-        api.people++
       }
     }
     const active = scenes(s)
@@ -560,21 +688,33 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
             const x = v.x + Math.cos(yaw) * column - Math.sin(yaw) * row,
               z = v.z - Math.sin(yaw) * column - Math.cos(yaw) * row
             if (!map.habitable(x, z)) continue
-            const b = folk[2],
-              y = map.height(x, z),
+            const y = map.height(x, z),
               pose = hit ? Math.max(0, Math.sin(t * 4.3 + j * 1.63 + side)) : 0
-            put(b, x, y, z, yaw + (retreat ? Math.PI : 0))
-            b.setColorAt(b.count - 1, color.set(g.color))
-            b.instanceMatrix.array[(b.count - 1) * 16 + 7] = pose * 0.46
-            b.instanceMatrix.array[(b.count - 1) * 16 + 3] = moving ? 0.5 * Math.sin(t * 5.7 + j) : 0
-            contact.shadow(map, x, z, 0.51)
+            actor(
+              'guard' + g.id + ':' + j,
+              j + side,
+              (g.id + j) % 4,
+              capability(s, g) >= 6 ? 2 : 1,
+              color.set(g.color),
+              1,
+              {
+                x,
+                z,
+                yaw: yaw + (retreat ? Math.PI : 0),
+                moving,
+                carrying: false,
+                working: hit,
+                job: 'Fight',
+              },
+              g.id,
+              0.044,
+            )
             const k = (0.36 + pose * 0.29) * (retreat ? -1 : 1)
             put(shield, x + k * Math.sin(yaw), y + 0.88 + 0.12 * pose, z + k * Math.cos(yaw), yaw)
             if (j === 0) {
               put(banner, x, y, z, yaw)
               banner.setColorAt(banner.count - 1, color.set(g.color))
             }
-            api.people++
           }
         }
       }
@@ -620,19 +760,52 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
         const dx = c.cart ? 1.84 : 0,
           px = x + Math.sin(yaw) * dx,
           pz = z + Math.cos(yaw) * dx
-        if (!c.cart) put(sack, x, y + 0.88, z, yaw, 1.5)
-        put(folk[1], px, map.height(px, pz), pz, yaw)
-        folk[1].instanceMatrix.array[(folk[1].count - 1) * 16 + 3] = Math.sin(t * 6) * 0.46
-        folk[1].setColorAt(folk[1].count - 1, cream)
-        api.people++
+        const travel = q.progress > 0.04 && q.progress < 0.96
+        actor(
+          freightId(c),
+          c.from,
+          1,
+          1,
+          cream,
+          1,
+          { x: px, z: pz, yaw, moving: travel, carrying: !c.cart, working: !travel, job: 'Supply' },
+          c.from,
+          0.074,
+        )
       }
     }
-    for (const b of batches.values()) {
+    for (const [key, b] of batches) {
       b.visible = b.count > 0
-      if (!b.visible) continue
+      if (!b.visible) {
+        // Retire obsolete construction stages after a grace period to avoid
+        // rebuilding at LOD boundaries. Shared materials remain in the scene.
+        if (frame % 90 === 0 && b.userData.usedAt !== undefined && frame - b.userData.usedAt > 360) {
+          scene.remove(b)
+          b.geometry.dispose()
+          b.dispose()
+          batches.delete(key)
+        }
+        continue
+      }
+      if (b.material === bodyMaterial) {
+        for (const name of ['legs', 'arms', 'spine']) {
+          const a = b.geometry.getAttribute(name)
+          if ('clearUpdateRanges' in a) {
+            a.clearUpdateRanges()
+            a.addUpdateRange(0, b.count * 4)
+          }
+          a.needsUpdate = true
+        }
+      }
+      b.instanceMatrix.clearUpdateRanges()
+      b.instanceMatrix.addUpdateRange(0, b.count * 16)
       b.instanceMatrix.needsUpdate = true
       b.boundingSphere = null
-      if (b.instanceColor) b.instanceColor.needsUpdate = true
+      if (b.instanceColor) {
+        b.instanceColor.clearUpdateRanges()
+        b.instanceColor.addUpdateRange(0, b.count * 3)
+        b.instanceColor.needsUpdate = true
+      }
     }
   }
   return api

@@ -1,8 +1,9 @@
 import { Vector3 } from 'three'
-import type { Structure } from '../sim/society'
-import { Shape } from './shape'
-import { landmark } from './landmarks'
 import { projects } from '../sim/age'
+import type { Structure } from '../sim/society'
+import { landmark } from './landmarks'
+import { Shape } from './shape'
+
 const timber = 0x76452d
 export function beam(s: Shape, a: number[], b: number[], w = 0.06, c = timber) {
   s.sweep(
@@ -15,7 +16,7 @@ export function beam(s: Shape, a: number[], b: number[], w = 0.06, c = timber) {
     6,
   )
 }
-export function building(kind: Structure) {
+export function building(kind: Structure, variant = 0, far = false) {
   if (projects[kind]) return landmark(kind)
   const s = new Shape()
   const camp = kind === 'Camp',
@@ -54,77 +55,137 @@ export function building(kind: Structure) {
     beam(s, [-1, 2.3, 0], [1, 2.3, 0], 0.09)
     return s.mesh(true)
   }
-  const large = kind === 'Hall' || kind === 'Market',
-    store = kind === 'Granary'
-  const h = camp ? 0.42 : large ? 2.6 : kind === 'Hut' ? 1.54 : 1.98
-  const w = camp ? 1.34 : large ? 1.98 : 1.55
-  const count = large ? 8 : 12
-  const roof =
-    kind === 'House' || large ? 0x9e4326 : kind === 'Workshop' ? 0x523e37 : camp ? 0xd5ab79 : 0xb97738
+  const h = camp ? 1.13 : 1.78
+  const accent = [0xa24832, 0x265e62, 0x964425][variant]
+  const cloth = [0xe1cf9f, 0xe3b668, 0xf2d5a8][variant]
+  const w = camp ? 1.41 : 1.56
+  const n = camp ? 12 : 16
+  const peak = h + (camp ? 1.13 : 1.36 + 0.16 * variant)
   s.sweep(
     [
-      [0, -0.94, 0, w * 1.11],
-      [0, 0.26, 0, w * 1.08],
-      [0, 0.36, 0, w],
-      [0, h, 0, w * 0.93],
+      [0, -0.84, 0, w * 1.09, undefined, 0x665447],
+      [0, 0.17, 0, w * 1.08, undefined, 0x836956],
+      [0, 0.23, 0, w, undefined, 0x725541],
+      [0, 0.29, 0, w, undefined, accent],
+      [0, 0.38, 0, w, undefined, accent],
+      [0, 0.41, 0, w],
+      [0, h - 0.23, 0, w * 0.96],
+      [0, h, 0, w * 0.96, undefined, 0x67422e],
     ],
-    camp ? 0xa68466 : 0xeaca90,
-    count,
-    0.025,
-    (i, j, _y, c) => {
-      if (i < 2) c.set(0x766459)
-      c.multiplyScalar(0.84 + 0.13 * Math.sin(j * 18) + i * 0.05)
-    },
+    cloth,
+    n,
+    0.013,
   )
-  const apex = h + (camp ? 2.07 : large ? 1.96 : 1.5)
+  const shade = camp ? cloth : [0xb57d3f, 0xbb924d, 0xad683b][variant]
   s.sweep(
     [
-      [0, h - 0.19, 0, w * 0.94],
-      [0, h - 0.25, 0, w + 0.37],
-      [0, h - 0.05, 0, w + 0.33],
-      [0, h + 0.32, 0, w * 0.83],
-      [0, apex - 0.16, 0, 0.24],
-      [0, apex, 0, 0.06],
+      [0, h - 0.11, 0, w * 0.95, undefined, 0x644835],
+      [0, h - 0.19, 0, w + 0.32, undefined, 0x68432a],
+      [0, h - 0.028, 0, w + 0.34, undefined, accent],
+      [0, h + 0.012, 0, w + 0.34],
+      [0, h + 0.31, 0, w * 0.84],
+      [0, peak - 0.19, 0, 0.33],
+      [0, peak - 0.15, 0, 0.34, undefined, accent],
+      [0, peak, 0, 0.19, undefined, accent],
+      [0, peak, 0, 0.05, undefined, 0x422817],
     ],
-    roof,
-    count * 2,
-    0.036,
-    (i, j, _y, c) => c.multiplyScalar((i === 0 ? 0.31 : i === 1 ? 0.61 : 1) + 0.16 * Math.cos(j * 2.8)),
+    shade,
+    far ? n : 2 * n,
+    0.024,
+    (i, k, _y, col) => col.multiplyScalar((i === 0 ? 0.6 : 1) + 0.17 * Math.cos(k * 2.42)),
   )
-  for (let i = 0; i < count; i++) {
-    const a = (i * Math.PI * 2) / count,
-      x = Math.sin(a) * w,
-      z = Math.cos(a) * w
-    beam(s, [x, -0.31, z], [x, h - 0.13, z], 0.081)
-    if (!camp && i % 2 === 0) beam(s, [x * 1.17, h - 0.11, z * 1.17], [0, apex, 0], 0.043, 0x95562e)
-  }
-  beam(s, [0, apex - 0.19, 0], [0, apex + 0.36, 0], 0.09)
-  const door = camp ? 1.31 : 1.48
-  s.sweep(
-    [
-      [0, 0.04, w + 0.02, 0.48, 0.17],
-      [0, door - 0.26, w + 0.02, 0.46, 0.19],
-      [0, door, w + 0.02, 0.28, 0.16],
-      [0, door + 0.07, w + 0.02, 0.02],
-    ],
-    0x362722,
-    9,
-  )
-  for (const sign of [-1, 1]) {
-    beam(s, [sign * 0.44, 0, w + 0.16], [sign * 0.37, door, w + 0.16], 0.068)
-    if (!camp) beam(s, [sign * w, 0.78, 0], [sign * w, 1.31, 0], 0.235, 0x402619)
-    if (store || kind === 'Market' || kind === 'Workshop')
+  if (!far) {
+    for (let i = 0; i < n; i++) {
+      const a = (i * Math.PI * 2) / n,
+        x = Math.sin(a),
+        z = Math.cos(a)
+      if (i === 0) continue
+      beam(s, [x * w, -0.24, z * w], [x * w * 0.97, h + 0.06, z * w * 0.97], 0.056)
+      if (camp || i % 2 === 0) {
+        beam(
+          s,
+          [x * (w + 0.27), h - 0.037, z * (w + 0.27)],
+          [x * w * 0.82, h + 0.37, z * w * 0.82],
+          0.021,
+          0xd8b372,
+        )
+        beam(s, [x * w * 0.82, h + 0.37, z * w * 0.82], [0, peak + 0.12, 0], 0.026, 0xcbac6d)
+      }
+      if (camp && i % 3 === 0) {
+        beam(s, [x * (w + 0.24), h - 0.05, z * (w + 0.24)], [x * 2.12, 0.031, z * 2.12], 0.018, 0xbda177)
+        beam(s, [x * 2.12, -0.21, z * 2.12], [x * 2.12, 0.2, z * 2.12], 0.064)
+      }
+    }
+    for (const side of [-1, 1]) {
+      const x = side * 1.21
       s.sweep(
         [
-          [sign * 0.86, -0.14, w, 0.29],
-          [sign * 0.86, 0.39, w, 0.38],
-          [sign * 0.86, 0.83, w, 0.18],
-          [sign * 0.86, 0.9, w, 0.01],
+          [x, -0.05, 1.17, 0.18],
+          [x, 0.22, 1.17, 0.245],
+          [x, 0.43, 1.17, 0.13],
+          [x, 0.51, 1.17, 0.1],
+          [x, 0.52, 1.17, 0.026, undefined, 0x372922],
         ],
-        0xa05837,
+        side > 0 ? 0xa45532 : 0x966a3b,
+        7,
       )
+    }
   }
-  beam(s, [-0.46, door, w + 0.15], [0.46, door, w + 0.15], 0.071)
+  beam(s, [0, peak - 0.17, 0], [0, peak + 0.22, 0], 0.067)
+  if (!far && !camp) {
+    for (const sign of [-1, 1]) {
+      s.sweep(
+        [
+          [sign * w, 0.81, 0, 0.24],
+          [sign * w, 1.2, 0, 0.21],
+          [sign * w, 1.34, 0, 0.01],
+        ],
+        0x493527,
+        8,
+      )
+    }
+  }
+  // Split drapery and awning extend from the frame to the approach path.
+  const V = (x: number, y: number, z: number) => new Vector3(x, y, z + w)
+  const door = camp ? 1.45 : 1.63
+  for (const side of [-1, 1]) {
+    const a = V(side * 0.52, 0.015, 0.12),
+      b = V(0, 0.015, 0.13),
+      c = V(0, door, 0.13),
+      d = V(side * 0.5, door, 0.12)
+    s.tri(a, b, c, 0x372624)
+    s.tri(d, a, c, 0x372624)
+    s.tri(V(side * 0.39, 0.02, 0.16), V(side * 0.55, 0.92, 0.18), V(0, door, 0.17), accent)
+    s.tri(V(side * 0.54, 0.9, 0.18), d, V(0, door, 0.17), accent)
+    beam(s, [side * 0.49, -0.18, w + 0.13], [side * 0.5, door + 0.06, w + 0.11], 0.055)
+    s.tri(
+      V(side * 0.61, door - 0.18, 0.39),
+      V(side * 0.57, door + 0.23, -0.69),
+      V(0, door + 0.28, 0.15),
+      shade,
+    )
+    s.tri(V(side * 0.61, door - 0.18, 0.39), V(0, door - 0.18, 0.39), V(0, door + 0.28, 0.15), shade)
+  }
+  beam(s, [-0.61, door - 0.17, w + 0.39], [0.61, door - 0.17, w + 0.39], 0.052)
+  if (camp && !far) {
+    for (let i = 0; i < 9; i++) {
+      const a = (i * 2 * Math.PI) / 9,
+        x = 0.39 * Math.cos(a),
+        z = 2.18 + 0.39 * Math.sin(a)
+      s.sweep(
+        [
+          [x, -0.08, z, 0.15],
+          [x, 0.13, z, 0.131],
+          [x, 0.17, z, 0.025],
+        ],
+        0x665953,
+        5,
+        0.16,
+      )
+    }
+    for (const d of [-1, 1])
+      beam(s, [0.21, 0.06, 2.18 + 0.21 * d], [-0.21, 0.17, 2.18 - 0.21 * d], 0.069, 0x573326)
+  }
   return s.mesh(true)
 }
 export function grain() {
@@ -150,168 +211,4 @@ export function grain() {
       )
     }
   return s.mesh().rotateY(Math.PI / 4)
-}
-export function settler(variant = 0, age = 0) {
-  const s = new Shape(),
-    skin = [0xe6a581, 0x9c6549, 0xcf8868, 0xb87f5d][variant]
-  for (const side of [-1, 1]) {
-    const x = side * 0.124
-    s.sweep(
-      [
-        [x, 0.01, 0.06, 0.094, 0.16],
-        [x, 0.065, 0.06, 0.095, 0.159],
-        [x, 0.12, 0.018, 0.082],
-        [x, 0.25, 0, 0.089],
-        [x, 0.37, 0.035, 0.077],
-        [x, 0.56, 0.012, 0.104],
-        [x, 0.72, 0, 0.099],
-      ],
-      age >= 2 ? 0x203954 : age ? 0x5b4643 : 0x442d29,
-      7,
-    )
-    s.sweep(
-      [
-        [side * 0.21, 1.12, 0, 0.084],
-        [side * 0.25, 1.05, 0.004, 0.085],
-        [side * 0.265, 0.94, -0.01, 0.064],
-        [side * 0.27, 0.897, 0.017, 0.066],
-        [side * 0.269, 0.81, 0.092, 0.052],
-        [side * 0.267, 0.773, 0.107, 0.055],
-        [side * 0.27, 0.726, 0.139, 0.031],
-      ],
-      skin,
-      8,
-      0,
-      (i, _k, _v, c) => {
-        if (i < 2 + age) c.set([0xa54c2f, 0x7b5b37, 0x264663, 0x315d82][age])
-      },
-    )
-  }
-  s.sweep(
-    [
-      [0, 0.49, 0, 0.26, 0.2],
-      [0, 0.56, 0, 0.263, 0.2],
-      [0, 0.76, 0, 0.193, 0.159],
-      [0, 0.825, 0, 0.184, 0.155],
-      [0, 0.84, 0, 0.17, 0.14],
-      [0, 1.08, 0, 0.246, 0.164],
-      [0, 1.17, 0, 0.186, 0.144],
-      [0, 1.21, 0, 0.09],
-    ],
-    [0xffe5be, 0xc6b088, 0x537392, 0xe8e6de][age],
-    10,
-    0,
-    (j, _k, _h, c) => {
-      if (j === 0 || j === 2 || j === 3) c.set(age >= 2 ? 0x183553 : 0x77452d)
-      else if (j === 5 || j === 6) c.set(age >= 2 ? 0x2b4857 : 0xb34d28)
-    },
-  )
-  s.sweep(
-    [
-      [0, 1.12, 0, 0.09],
-      [0, 1.22, 0.044, 0.105],
-      [0, 1.31, 0.02, 0.15, 0.152],
-      [0, 1.49, 0, 0.164],
-      [0, 1.56, 0, 0.07],
-    ],
-    skin,
-    10,
-  )
-  s.sweep(
-    [
-      [0, 1.33, -0.083, 0.141, 0.1],
-      [0, 1.45, -0.013, 0.18, 0.19],
-      [0, 1.55, 0, 0.146],
-      [0, 1.6, 0, 0.006],
-    ],
-    0x281c23,
-    11,
-  )
-  s.sweep(
-    [
-      [0, 1.51, -0.1, 0.06],
-      [0, 1.6, -0.11, 0.093],
-      [0, 1.69, -0.1, 0.009],
-    ],
-    0x32252b,
-  )
-  s.sweep(
-    [
-      [0, 1.422, 0, 0.184, 0.191],
-      [0, 1.464, 0, 0.181, 0.193],
-    ],
-    0xab512e,
-    12,
-  )
-  for (const sign of [-1, 1]) {
-    beam(s, [sign * 0.039, 1.392, 0.15], [sign * 0.106, 1.409, 0.125], 0.013, 0x311d1a)
-    beam(s, [sign * 0.149, 1.33, 0], [sign * 0.159, 1.378, 0.004], 0.032, skin)
-  }
-  beam(s, [-0.039, 1.275, 0.166], [0.039, 1.275, 0.166], 0.008, 0x5e322c)
-  for (const sign of [-1, 1])
-    beam(s, [sign * 0.066, 1.358, 0.16], [sign * 0.065, 1.393, 0.16], 0.018, 0x291c1c)
-  if (age >= 2) {
-    // Fitted coats, buckles and a peaked cap in industrial and electrical districts.
-    beam(s, [-0.14, 1.13, 0.11], [0, 0.85, 0.166], 0.017, 0xd8bc74)
-    beam(s, [0.14, 1.13, 0.11], [0, 0.85, 0.166], 0.017, 0xd8bc74)
-    for (let i = 0; i < 3; i++)
-      beam(s, [0, 0.88 + i * 0.078, 0.158], [0, 0.88 + i * 0.078, 0.174], 0.014, 0xffca6d)
-    s.sweep(
-      [
-        [0, 1.45, 0.05, 0.185, 0.226],
-        [0, 1.48, 0.05, 0.19, 0.245],
-        [0, 1.51, 0, 0.194],
-        [0, 1.64, 0, 0.16],
-        [0, 1.66, 0, 0.01],
-      ],
-      variant % 2 ? 0xdd903e : 0x305978,
-      10,
-    )
-  } else if (age === 1) {
-    s.sweep(
-      [
-        [0, 0.63, 0, 0.24],
-        [0, 0.78, 0, 0.214],
-        [0, 0.82, 0, 0.212],
-      ],
-      0x6c3923,
-    )
-    beam(s, [-0.17, 0.71, 0.124], [0.2, 1.14, 0.119], 0.037, 0x905432)
-  }
-  if (variant === 1 && age < 2)
-    s.sweep(
-      [
-        [0, 1.48, 0, 0.278],
-        [0, 1.54, 0, 0.26],
-        [0, 1.77, 0, 0.01],
-      ],
-      0xe2b655,
-      14,
-    )
-  if (variant === 2) {
-    s.sweep(
-      [
-        [0, 1.05, 0, 0.24],
-        [0, 1.15, 0, 0.255],
-        [0, 1.25, 0, 0.09],
-      ],
-      0x385968,
-    )
-    s.sweep(
-      [
-        [0, 1.19, 0.14, 0.02],
-        [0, 1.32, 0.1, 0.117],
-      ],
-      0x402425,
-    )
-  }
-  if (variant === 3 && age < 2)
-    s.sweep(
-      [
-        [0, 0.42, 0, 0.31],
-        [0, 0.89, 0, 0.19],
-      ],
-      0xa5532b,
-    )
-  return s.mesh()
 }

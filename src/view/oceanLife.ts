@@ -12,6 +12,52 @@ import type { Island } from '../world/island'
 import { Random, dist } from '../world/math'
 import type { State } from '../sim/model'
 
+// A flexible, fan-shaped mantle sweeps above the bottom. The shared vertex
+// program displaces the outer wing tips and trailing filament in motion.
+function skate() {
+  const s = new Shape()
+  s.sweep(
+    [
+      [0, 0.04, -1.5, 0.005],
+      [0, 0, -0.66, 0.038],
+      [0, 0, -0.36, 0.14, 0.052],
+      [0, 0, 0.12, 0.27, 0.115],
+      [0, 0.04, 0.44, 0.14, 0.07],
+      [0, 0.05, 0.55, 0.008],
+    ],
+    0x287b81,
+    12,
+  )
+  for (const sign of [-1, 1]) {
+    for (let i = 0; i < 12; i++) {
+      const vertex = (k: number, rear: boolean) => {
+        const u = k / 12
+        return new V(
+          sign * (0.04 + 0.95 * u),
+          0.025 + 0.075 * Math.sin(u * 3.8),
+          rear ? -0.57 + 0.58 * u - 0.07 * Math.sin(6 * u) : 0.5 - 0.49 * u + 0.06 * Math.sin(3.14 * u),
+        )
+      }
+      const a = vertex(i, true),
+        b = vertex(i, false),
+        c = vertex(i + 1, false),
+        d = vertex(i + 1, true)
+      const color = i > 9 ? 0xf6c984 : i === 6 ? 0x67edcc : 0x289597
+      s.tri(a, b, c, color)
+      s.tri(a, c, d, color)
+    }
+    s.sweep(
+      [
+        [sign * 0.12, 0.089, 0.19, 0.02],
+        [sign * 0.12, 0.11, 0.24, 0.055],
+        [sign * 0.12, 0.11, 0.31, 0.002],
+      ],
+      0x13283f,
+      7,
+    )
+  }
+  return s.mesh()
+}
 function form(kind: number) {
   const s = new Shape(),
     tint = [0x71e4d7, 0xfffcde, 0x6598b3, 0xfbc12c][kind]
@@ -123,10 +169,10 @@ export function ecosystems(scene: Scene, map: Island) {
  transformed.y+=.39*sin(phase*1.4)*max(0.,abs(position.x)-.4);`,
       )
   }
-  const forms = [0, 1, 2, 3, 4].map((i) => {
+  const forms = [0, 1, 2, 3, 4, 5].map((i) => {
     const b = new InstancedMesh(
-      i === 4 ? reef() : form(i),
-      i === 4 ? new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }) : material,
+      i === 5 ? reef() : i === 4 ? skate() : form(i),
+      i === 5 ? new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }) : material,
       192,
     )
     b.frustumCulled = false
@@ -144,7 +190,7 @@ export function ecosystems(scene: Scene, map: Island) {
     temp.rotation.y = heading
     temp.updateMatrix()
     b.setMatrixAt(b.count++, temp.matrix)
-    if (k === 4) b.setColorAt(b.count - 1, tint.setScalar(0.91 + 0.22 * Math.sin(x)))
+    if (k === 5) b.setColorAt(b.count - 1, tint.setScalar(0.91 + 0.22 * Math.sin(x)))
   }
   return {
     picks,
@@ -158,27 +204,39 @@ export function ecosystems(scene: Scene, map: Island) {
           sub = k % 2 === 0
         if (sub && eye.y > 8) continue
         const r = new Random(811 + l.id)
+        const cover =
+          s.age.lines.find((v) => v.zone === l.zone && v.family === 4 && !v.parent)?.reef ?? 0.68
         if (sub && eye.y < 0 && k === 0 && !l.parent)
-          for (let j = 0; j < 124; j++) {
+          for (let j = 0; j < 36 + 128 * cover; j++) {
             const x = l.x + r.range(-22, 22),
               z = l.z + r.range(-20, 20),
               h = map.height(x, z)
-            if (h < -1.7) put(4, x, h, z, r.range(0.21, 1.81), r.range(-3, 3))
+            if (h < -1.7) put(5, x, h, z, r.range(0.21, 1 + cover), r.range(-3, 3))
           }
-        for (let i = 0; i < Math.min(l.count, [29, 8, 2, 16][k]); i++) {
+        for (let i = 0; i < Math.min(l.count, [29, 8, 2, 16, 6][k]); i++) {
           const a =
-              l.speed * t * [0.31, 0.57, 0.23, 0.87][k] + i * (k === 2 ? 2.41 : 0.092) + l.id * 1.9,
-            radius = r.range(0.6, [3.95, 10, 6, 2.1][k]),
+              l.speed * t * [0.31, 0.57, 0.23, 0.87, 0.29][k] + i * (k >= 2 ? 2.41 : 0.092) + l.id * 1.9,
+            radius = r.range(0.6, [3.95, 10, 6, 2.1, 5.6][k]),
             x = l.x + radius * Math.sin(a),
             z = l.z + radius * Math.cos(a),
             floor = map.height(x, z),
-            y = sub
-              ? Math.max(floor + 0.59, -3.95 + r.range(-0.72, 1.25) + Math.sin(a * 3) * 0.32)
-              : k === 1
-                ? 7 + Math.sin(a) * 2
-                : floor + 0.8 + Math.sin(a) * 0.37
+            y =
+              k === 4
+                ? floor + 0.83 + Math.sin(a * 4) * 0.2
+                : sub
+                  ? Math.max(floor + 0.59, -3.95 + r.range(-0.72, 1.25) + Math.sin(a * 3) * 0.32)
+                  : k === 1
+                    ? 7 + Math.sin(a) * 2
+                    : floor + 0.8 + Math.sin(a) * 0.37
           if (sub && y > -0.6) continue
-          put(k, x, y, z, l.size * [0.71, 0.7, 2.15, 0.13][k] * r.range(0.83, 1.12), a + Math.PI * 0.5)
+          put(
+            k,
+            x,
+            y,
+            z,
+            l.size * [0.71, 0.7, 2.15, 0.13, 0.94][k] * r.range(0.83, 1.12),
+            a + Math.PI * 0.5,
+          )
           picks.set(l.id * 100 + i, new V(x, y, z))
         }
       }

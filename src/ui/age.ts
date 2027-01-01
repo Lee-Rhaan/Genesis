@@ -62,6 +62,8 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
       'Temple',
       'First flight',
       'First satellite',
+      'First lunar mission',
+      'First lunar landing',
       ...(a.universe.aliens ? ['First radio contact'] : []),
     ].filter((t) => !a.milestones.some((m) => m.title === t))
     return (
@@ -79,7 +81,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
       resolution(YEAR) +
       '</p>' +
       btn('leap', 'Advance world', 'Clock3', 'primary') +
-      '<p>Five rotating branch slots. Before jump always retains the latest starting point.</p>'
+      '<p>Five branch slots. Export or delete branches in Load World. Before jump always retains the latest starting point.</p>'
     )
   }
   if (menu === 'tree' || menu === 'line') {
@@ -100,6 +102,14 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
         bar('Thermal adaptation', l.heat) +
         bar('Local temperature', waterHeat(s, l)) +
         bar('Food', l.food) +
+        (l.family === 4 && !l.parent
+          ? bar('Reef cover', l.reef ?? 0) +
+            btn(
+              'power:reserve:' + l.id,
+              l.protected ? 'Reopen fishing' : 'Protect reef · suspend fishing',
+              'Droplets',
+            )
+          : '') +
         line('Size / speed', l.size.toFixed(2) + ' / ' + l.speed.toFixed(2)) +
         line('Isolation', l.isolation.toFixed(1) + ' y') +
         (l.parent
@@ -148,6 +158,28 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
         all.reduce((v, x) => v + x.orbit, 0),
       ) +
       line('Moon', u.moon) +
+      (u.site
+        ? line('Polar basin', u.site.latitude + '° N · ' + u.site.temperature + ' °C') +
+          line('Ice deposit', u.site.reserve + ' units') +
+          u.site.journeys
+            .map((m) =>
+              btn(
+                'legacy:' + m.owner,
+                m.origin +
+                  ' · ' +
+                  (m.report
+                    ? 'Survey received · ' + m.samples + ' samples'
+                    : m.arrival
+                      ? 'Waiting for signal'
+                      : m.launch
+                        ? 'Transit ' + Math.min(100, Math.floor((s.tick - m.launch) / 14.4)) + '%'
+                        : 'Assembly ' + Math.round(m.work * 100) + '%'),
+                'Orbit',
+              ),
+            )
+            .join('') +
+          '<details><summary>Lunar survey requirements</summary><p>Two relays, telemetry, computing, a library, a launchpad and 16 kW of delivered power. Communities under pressure defer investment. An uncrewed mission needs 110 funds available, 5 ore, 18 stone, 2 tools and adequate food. Successful analysis supports local research.</p></details>'
+        : '') +
       btn('overview', 'Observe planet', 'Globe2') +
       header('Outer world · ' + u.outer) +
       (u.aliens
