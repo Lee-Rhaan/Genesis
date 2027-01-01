@@ -60,7 +60,7 @@ export class View {
     readonly gpu: WebGLRenderer,
     s: State,
   ) {
-    this.map = new Island(s.seed)
+    this.map = new Island(s.seed,s.config)
     this.lens = new Lens(this.map)
     this.terrain = ground(this.map, this.scene)
   }

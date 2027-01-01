@@ -1,3 +1,4 @@
+import {Receiver,type Packet} from './sim/updates'
 import './ui/style.css'
 import './ui/home.css'
 import './ui/observation.css'
@@ -97,15 +98,16 @@ async function start(seed: number, load?: State, change?: Change) {
       fail(e.message)
       reject(e.message)
     }
-    worker.onmessage = ({ data }: MessageEvent<Snapshot>) => {
+    const receiver=new Receiver()
+    worker.onmessage = ({ data }: MessageEvent<Packet>) => {
       clearTimeout(timeout)
-      snap = data
+      snap = receiver.merge(data)
       post({ ack: true })
       resolve()
     }
     post({ seed, load, change, point: { x: 0, z: 0 } })
   })
-  if (!view || view.map.seed !== seed) {
+  if (!view || view.map.seed !== seed || JSON.stringify(view.map.config)!==JSON.stringify(snap.state.config)) {
     progress('Generating terrain')
     await repaint()
     view?.dispose()

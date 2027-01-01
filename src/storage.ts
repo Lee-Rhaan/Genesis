@@ -1,15 +1,37 @@
+import { classic } from './world/planet'
+import { community } from './sim/regions'
+import { costs, crafts, goods, type Plot } from './sim/society'
 import { activities, species, traits, type State } from './sim/model'
 import { Habitat } from './sim/grid'
 import { Island } from './world/island'
 export function validate(data: unknown): State {
-  const s = data as State
+  const raw = data as State
+  const s: State =
+    Number(raw?.version) === 1
+      ? { ...raw, version: 2, config: { ...classic }, civic: community(raw.seed, 1) }
+      : raw
   const require = (ok: boolean) => {
     if (!ok) throw Error('Invalid or incompatible Genesis save')
   }
   const number = (n: number, min = 0, max = 1) => Number.isFinite(n) && n >= min && n <= max
   const id = (n: number) => Number.isSafeInteger(n) && n >= 0
-  const point = (p: { x: number; z: number }) => number(p.x, -216, 216) && number(p.z, -216, 216)
-  require(s?.version === 1 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
+  const cfg = s?.config
+  require(
+    typeof cfg?.planet === 'boolean' &&
+      id(cfg.groups) &&
+      cfg.groups <= 8 &&
+      id(cfg.wildlife) &&
+      cfg.wildlife <= 200 &&
+      number(cfg.climate, -0.25, 0.25) &&
+      number(cfg.water, 0.6, 1.4) &&
+      number(cfg.resources, 0.5, 1.6) &&
+      number(cfg.spread, 0.85, 1.2) &&
+      id(cfg.islands) &&
+      cfg.islands <= 8,
+  )
+  const half = cfg.planet ? 360 : 216
+  const point = (p: { x: number; z: number }) => number(p.x, -half, half) && number(p.z, -half, half)
+  require(s?.version === 2 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
   require(
     [s.tick, s.nextId, s.serial, s.births, s.deaths, s.introduced, s.generation, s.interventions].every(
       id,
@@ -19,7 +41,7 @@ export function validate(data: unknown): State {
       number(s.weatherUntil, 0, 1e14) &&
       number(s.lastMigration, 0, 1e14),
   )
-  const h = new Habitat(new Island(s.seed))
+  const h = new Habitat(new Island(s.seed, cfg))
   require(
     Array.isArray(s.food) &&
       s.food.length === h.capacity.length &&
@@ -44,7 +66,7 @@ export function validate(data: unknown): State {
         activities.includes(a.action),
     )
     ids.add(a.id)
-    require(h.walk(a.x, a.z) && number(a.target.x, -350, 350) && number(a.target.z, -350, 350))
+    require(h.walk(a.x, a.z) && number(a.target.x, -550, 550) && number(a.target.z, -550, 550))
     require(
       traits.every((k) => number(a.genes[k], 0.67, 1.33)) &&
         [a.energy, a.health, a.hunger, a.thirst, a.fear].every((x) => number(x)),
@@ -99,6 +121,101 @@ export function validate(data: unknown): State {
           ),
       ),
   )
+  const c = s.civic
+  const ok = (x: number) => number(x, 0, 1e14)
+  const list = (xs: unknown[], limit: number) => Array.isArray(xs) && xs.length <= limit
+  const plot = (b: Plot) =>
+    point(b) && Object.hasOwn(costs, b.kind) && ok(b.work) && ok(b.crop) && ok(b.visits)
+  require(
+    [c.rng, c.founders, c.contacts, c.migrations, c.abandoned, c.exchanges].every(id) &&
+      list(c.societies, 16) &&
+      list(c.links, 120) &&
+      list(c.cargo, 240) &&
+      list(c.ruins, 120) &&
+      c.ruins.every(plot) &&
+      list(c.chronicle, 180),
+  )
+  require(
+    c.climates.length === (cfg.planet ? 3 : 1) &&
+      c.climates.every(
+        (v) =>
+          number(v.rain) &&
+          number(v.water) &&
+          number(v.heat, -1, 1) &&
+          ['Mild', 'Heatwave', 'Drought', 'Flooding'].includes(v.condition),
+      ),
+  )
+  const group = (n: number) => id(n) && n > 0 && n <= c.societies.length
+  for (const [i, g] of c.societies.entries()) {
+    require(
+      g.id === i + 1 &&
+        point(g) &&
+        g.zone === h.map.zone(g.x, g.z) &&
+        /^[A-Za-z]{2,20}$/.test(g.name) &&
+        /^[A-Za-z ]{2,60}$/.test(g.priority) &&
+        id(g.color) &&
+        g.color <= 0xffffff &&
+        typeof g.tracked === 'boolean',
+    )
+    require(
+      [g.children, g.adults, g.elders, g.births, g.deaths].every(id) &&
+        [
+          g.since,
+          g.arrived,
+          g.curiosity,
+          g.openness,
+          g.explored,
+          g.produced,
+          g.consumed,
+          g.spoiled,
+          g.harvest,
+        ].every(ok) &&
+        [g.water, g.cohesion, g.pressure, g.soil].every((v) => number(v)),
+    )
+    require(
+      goods.every((k) => ok(g.stock[k])) &&
+        g.tasks.length === 4 &&
+        g.tasks.every(id) &&
+        list(g.route, 2400) &&
+        g.route.every(point) &&
+        list(g.plots, 20) &&
+        g.plots.every(plot) &&
+        list(g.crafts, 7) &&
+        g.crafts.every((k) => crafts.includes(k)) &&
+        g.learning.length === 7 &&
+        g.learning.every(ok),
+    )
+  }
+  for (const l of c.links)
+    require(
+      group(l.a) &&
+        group(l.b) &&
+        ok(l.since) &&
+        number(l.trust) &&
+        id(l.trades) &&
+        list(l.path, 2400) &&
+        l.path.length > 0 &&
+        l.path.every(point),
+    )
+  for (const t of c.cargo)
+    require(
+      group(t.from) &&
+        group(t.to) &&
+        goods.includes(t.good) &&
+        ok(t.amount) &&
+        list(t.path, 2400) &&
+        t.path.every(point) &&
+        id(t.index) &&
+        t.index < t.path.length,
+    )
+  for (const f of c.chronicle)
+    require(
+      ok(f.day) &&
+        id(f.births) &&
+        id(f.deaths) &&
+        [f.people, f.production, f.houses].every((a) => list(a, 16) && a.every(ok)),
+    )
+  require(s.events.every((e) => !e.groups || (list(e.groups, 2) && e.groups.every(group))))
   return s
 }
 export interface Slot {

@@ -1,3 +1,5 @@
+import type { Config } from '../world/planet'
+import type { Community } from './society'
 import { clamp, type Point, type Random } from '../world/math'
 export const species = ['Ridgehorn', 'Duskfang'] as const
 export type Species = (typeof species)[number]
@@ -80,7 +82,20 @@ export interface Animal extends Point {
 export interface Entry extends Point {
   id: number
   time: number
-  category: 'ecology' | 'life' | 'climate' | 'intervention' | 'genetics'
+  category:
+    | 'ecology'
+    | 'life'
+    | 'climate'
+    | 'intervention'
+    | 'genetics'
+    | 'diplomacy'
+    | 'settlement'
+    | 'civilisation'
+    | 'migration'
+    | 'discovery'
+    | 'economy'
+    | 'extinction'
+  groups?: number[]
   severity: 'info' | 'warning' | 'critical'
   ids: number[]
   text: string
@@ -99,7 +114,9 @@ export interface Remains {
   cause: string
 }
 export interface State {
-  version: 1
+  version: 2
+  config: Config
+  civic: Community
   seed: number
   tick: number
   nextId: number

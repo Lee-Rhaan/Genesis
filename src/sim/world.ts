@@ -1,3 +1,7 @@
+import { classic, type Config } from '../world/planet'
+import { community, weather } from './regions'
+import { found } from './settlements'
+import { civilStep } from './economy'
 import { Island } from '../world/island'
 import { clamp, dist, type Point, Random } from '../world/math'
 import { decide, move } from './behavior'
@@ -19,13 +23,26 @@ export class World {
   readonly s: State
   readonly r: Random
   readonly ids = new Map<number, Animal>()
+  civicCost = 0
   readonly total: number
-  constructor(seed: number, saved?: State, founders = rules.founders) {
-    this.h = new Habitat(new Island(seed))
+  constructor(
+    seed: number,
+    saved?: State,
+    founders = rules.founders,
+    config: Config = saved?.config ?? classic,
+  ) {
+    if (!saved && config.wildlife !== 100)
+      founders = {
+        Duskfang: Math.round(config.wildlife * 0.12),
+        Ridgehorn: config.wildlife - Math.round(config.wildlife * 0.12),
+      }
+    this.h = new Habitat(new Island(seed, config))
     this.total = this.h.capacity.reduce((a, b) => a + b, 0)
     this.r = new Random(saved?.rng ?? seed + 47)
     this.s = saved ?? {
-      version: 1,
+      version: 2,
+      config,
+      civic: community(seed, config.planet ? 3 : 1),
       seed,
       tick: 0,
       nextId: 1,
@@ -54,11 +71,11 @@ export class World {
       return
     }
     for (const kind of species) {
-      let p = { x: 34, z: 90 }
+      let p = config.planet ? this.spawn() : { x: 34, z: 90 }
       for (let i = 0; i < founders[kind]; i++) {
         if ((i % 15 === 0 && i > 0) || (kind === 'Duskfang' && i % 2 === 0)) p = this.spawn()
         const a = this.add(kind, this.spawn(p, 13))
-        if (i === 0 && kind === 'Ridgehorn') {
+        if (!config.planet && i === 0 && kind === 'Ridgehorn') {
           a.x = 34
           a.z = 90
           a.heading = -1.95
@@ -68,6 +85,12 @@ export class World {
         }
       }
     }
+    const c = this.s.civic,
+      r = new Random(c.rng)
+    for (let i = 0; i < config.groups; i++) found(this.s, this.h, r, i % c.climates.length)
+    c.rng = r.state
+    if (config.planet && this.s.animals.length)
+      this.s.herd = { x: this.s.animals[0].x, z: this.s.animals[0].z }
     this.s.rng = this.r.state
     record(
       this.s,
@@ -236,10 +259,20 @@ export class World {
       dt = rules.dt
     s.tick++
     if (seconds(s) >= s.weatherUntil) this.weather(r.next(), r.range(65, 145))
+    if (s.tick % 60 === 0) {
+      if (s.config.planet || s.config.groups) weather(s, h)
+      if (s.civic.societies.length) {
+        const start = performance.now()
+        civilStep(s, h)
+        this.civicCost += performance.now() - start
+      }
+    }
     if (s.tick % 10 === 0) {
       for (const i of h.pass) {
         const cap = h.capacity[i]
-        s.food[i] = clamp(s.food[i] + cap * (s.rain * 0.021 - 0.0021), 0, cap)
+        const climate = s.config.planet ? s.civic.climates[h.regions[i]] : undefined
+        const rain = climate ? climate.rain * (0.46 + climate.water * 0.6) : s.rain
+        s.food[i] = clamp(s.food[i] + cap * (rain * 0.021 - 0.0021), 0, cap)
       }
     }
     h.rebuild(s.animals)
@@ -300,7 +333,11 @@ export class World {
         s.food[k] -= eaten
         a.hunger = Math.max(0, a.hunger - eaten)
       }
-      if (a.action === 'Drink' && h.drink(a)) a.thirst = Math.max(0, a.thirst - dt * 0.23)
+      if (a.action === 'Drink' && h.drink(a))
+        a.thirst = Math.max(
+          0,
+          a.thirst - dt * 0.23 * (s.config.planet ? 0.23 + s.civic.climates[h.regions[k]].water : 1),
+        )
       move(a, h, r)
     }
     if (this.ids.size !== s.animals.length) s.animals = s.animals.filter((a) => a.health > 0)
