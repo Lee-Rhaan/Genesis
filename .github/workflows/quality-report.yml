@@ -1,0 +1,20 @@
+name: Inspect public quality findings
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  report:
+    if: github.event.pull_request.number == 8
+    timeout-minutes: 2
+    runs-on: ubuntu-latest
+    steps:
+      - name: List published bugs and security findings from the last completed scan
+        run: |
+          curl --fail --silent --show-error --max-time 30 --get https://sonarcloud.io/api/issues/search \
+            --data-urlencode 'componentKeys=Lee-Rhaan_Genesis' \
+            --data-urlencode 'pullRequest=8' \
+            --data-urlencode 'resolved=false' \
+            --data-urlencode 'types=BUG,VULNERABILITY' \
+            --data-urlencode 'ps=500' |
+            jq -c '.total, (.issues[] | [.type, .severity, .rule, .component, .line, .message])'
