@@ -1,0 +1,106 @@
+.corner,
+.clock,
+.benchmark {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  zoom: var(--size);
+}
+.group,
+.benchmark,
+aside,
+#toast:not(:empty),
+#status:not(:empty) {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  box-shadow: 0 5px 25px #010d1940;
+  border-radius: 16px;
+  padding: 4px;
+}
+.top {
+  top: var(--top);
+}
+.bottom {
+  bottom: var(--bottom);
+}
+.left {
+  left: var(--left);
+}
+.right {
+  right: var(--right);
+}
+.clock,
+.benchmark {
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    600 14px Space,
+    sans-serif;
+  white-space: nowrap;
+}
+.brand {
+  letter-spacing: 0.19em;
+  font:
+    600 17px Space,
+    sans-serif;
+  padding-left: 6px;
+}
+.brand img {
+  width: 35px;
+}
+.brand svg,
+.reverse svg {
+  width: 15px;
+  color: var(--soft);
+}
+.reverse {
+  flex-direction: row-reverse;
+  color: var(--mint);
+}
+.tool {
+  width: 44px;
+  padding: 0;
+  position: relative;
+}
+.ping:after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: var(--mint);
+  border-radius: 100%;
+  width: 7px;
+  height: 7px;
+}
+.dock button {
+  font-size: 13px;
+  gap: 8px;
+}
+#location,
+#time {
+  padding: 0 11px;
+}
+#location {
+  font-size: 13px;
+  color: #f5f8fa;
+}
+#status:not(:empty),
+#toast:not(:empty) {
+  position: fixed;
+  top: calc(var(--top) + 64px);
+  left: var(--left);
+  font:
+    500 12px / 1.55 Space,
+    sans-serif;
+  padding: 8px 15px;
+  border-radius: 11px;
+  pointer-events: none;
+  white-space: pre-line;
+}
+#toast:not(:empty) {
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  font-size: 14px;
+  max-width: 90vw;
+}

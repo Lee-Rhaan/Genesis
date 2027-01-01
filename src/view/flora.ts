@@ -1,0 +1,314 @@
+import { canopy } from './canopy'
+import {
+  Color,
+  DoubleSide,
+  InstancedMesh,
+  MeshLambertMaterial,
+  Object3D,
+  type Scene,
+  Vector3,
+} from 'three'
+import type { Island } from '../world/island'
+import { Random } from '../world/math'
+import { Shape, type Ring } from './shape'
+import { cell } from '../sim/grid'
+import type { State } from '../sim/model'
+const bark = 0x62412b
+function plant(kind: string, r: Random, low: boolean) {
+  const s = new Shape(),
+    rand = r.range
+  function crown(x: number, y: number, z: number, w: number, h: number, c: number) {
+    s.sweep(
+      [
+        [x, y - h, z, 0.02],
+        [x, y - h * 0.53, z, w * 0.86],
+        [x, y, z, w],
+        [x + w * 0.09, y + h * 0.56, z, w * 0.76],
+        [x, y + h, z, 0.01],
+      ],
+      c,
+      low ? 5 : 9,
+      0.23,
+      (i, _j, _y, col) => col.multiplyScalar(0.45 + i * 0.23 + rand(-0.08, 0.08)),
+    )
+  }
+  if (kind === 'stone') {
+    crown(0, 0.12, 0, 1, rand(0.7, 1.5), r.next() > 0.4 ? 0x908678 : 0x676961)
+  } else if (kind === 'grass' || kind === 'reed' || kind === 'bloom') {
+    const reed = kind === 'reed',
+      flowers = kind === 'bloom'
+    const tip = reed ? 0xb2b746 : r.next() > 0.45 ? 0xd7de64 : 0xa9cc50
+    for (let i = 0; i < (flowers ? 5 : 16); i++) {
+      const x = rand(-0.45, 0.45),
+        z = rand(-0.42, 0.42),
+        y = rand(0.13, 0.42) * (reed ? 2.6 : 1),
+        v = new Vector3(x * 1.38, y, z * 1.4)
+      s.tri(
+        new Vector3(x - 0.031, -0.07, z + 0.024),
+        new Vector3(x + 0.031, -0.07, z - 0.024),
+        v,
+        0x47742c,
+        tip,
+      )
+      if (flowers || (reed && i % 3 === 0)) {
+        const c = reed ? 0x9b6530 : i % 2 ? 0xffbe24 : 0xfff5d8
+        s.sweep(
+          [
+            [v.x, y - 0.04, v.z, 0.008],
+            [v.x, y, v.z, reed ? 0.02 : 0.058],
+            [v.x, y + (reed ? 0.16 : 0.03), v.z, 0.012],
+          ],
+          c,
+          5,
+        )
+      }
+    }
+  } else if (kind === 'branch') {
+    s.sweep(
+      [
+        [-1, 0.03, 0, 0.11],
+        [0, 0.12, 0.06, 0.09],
+        [0.46, 0.07, -0.04, 0.06],
+        [1, 0.07, 0.2, 0.001],
+      ],
+      bark,
+      6,
+    )
+  } else if (kind === 'bush') {
+    for (let i = 0; i < 6; i++)
+      crown(
+        rand(-0.6, 0.6),
+        rand(0.27, 0.7),
+        rand(-0.54, 0.54),
+        rand(0.34, 0.63),
+        0.5,
+        i % 2 ? 0x658d26 : 0x42863a,
+      )
+  } else {
+    const pine = kind === 'pine',
+      dead = kind === 'dead',
+      flat = kind === 'acacia',
+      h = pine ? 8 : flat ? 4 : 5
+    const lean = pine ? rand(-0.3, 0.3) : rand(-0.94, 0.94)
+    s.sweep(
+      [
+        [0, -0.69, 0, 0.39],
+        [0, 0.3, 0, 0.27],
+        [lean * 0.34, h * 0.43, 0, 0.18],
+        [lean, h * 0.86, 0.2, 0.09],
+        [lean, h, 0, 0.01],
+      ],
+      bark,
+      low ? 4 : 7,
+      0.16,
+    )
+    if (pine) {
+      const count = low ? 3 : 8
+      for (let i = 0; i < count; i++) {
+        const y = (i / count) * 5 + 2.1,
+          w = (1 - i / count) * 1.6 + 0.43,
+          x = (lean * y) / h
+        const path: Ring[] = [
+          [x, y + 0.08, 0, 0.05],
+          [x, y, 0, w],
+          [x, y + 0.88, 0, w * 0.63],
+          [x, y + 2.3, 0, 0.008],
+        ]
+        s.sweep(path, i % 2 ? 0x246345 : 0x1c5941, low ? 6 : 12, 0.32, (j, k, _y, col) =>
+          col.multiplyScalar(0.51 + 0.32 * j + (k % 3) * 0.1 + i * 0.036),
+        )
+      }
+    } else {
+      for (let i = 0; i < (low ? 4 : 9); i++) {
+        const t = i * 2.4,
+          x = Math.cos(t) * rand(1, flat ? 3.7 : 2.44),
+          z = Math.sin(t) * rand(1, flat ? 3.7 : 2.44),
+          y = h + rand(-1.4, 0.63)
+        if (!low || dead)
+          s.sweep(
+            [
+              [lean * 0.35, h * 0.4, 0, 0.14],
+              [lean + x * 0.76, y - 0.77, z * 0.76, 0.09],
+              [lean + x, y + 0.26, z, 0.01],
+            ],
+            bark,
+            5,
+          )
+        if (dead) continue
+        const c = flat ? 0x92a32b : [0x55892e, 0x78a832, 0x34833e, 0x478630][i % 4]
+        crown(lean + x, y, z, flat ? 2.3 : 1.69, flat ? 0.76 : 1.68, c)
+        if (!low)
+          for (let j = 0; j < 3; j++)
+            crown(
+              lean + x + rand(-1.3, 1.3),
+              y + rand(-0.78, 0.94),
+              z + rand(-1.4, 1.4),
+              rand(0.59, 1.04),
+              flat ? 0.49 : 0.9,
+              c,
+            )
+      }
+    }
+  }
+  return s.mesh(kind === 'stone')
+}
+interface Instance {
+  x: number
+  y: number
+  z: number
+  size: number
+  rotation: number
+  tint: number
+  key: number
+}
+export function flora(
+  map: Island,
+  scene: Scene,
+  t: { value: number },
+  shade: (x: number, z: number, r: number) => void,
+) {
+  const mat = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide })
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.time = t
+    shader.vertexShader =
+      'uniform float time;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+ transformed.x+=sin(time*1.45+instanceMatrix[3].x*.69+position.y)*max(0.,position.y)*.021;`,
+      )
+  }
+  const r = new Random(map.seed + 32),
+    dummy = new Object3D(),
+    tint = new Color()
+  const groups = new Map<string, Instance[]>()
+  function add(name: string, x: number, z: number, size: number) {
+    if (['tree', 'acacia', 'pine', 'stone', 'bush'].includes(name))
+      shade(x, z, size * (name === 'stone' || name === 'bush' ? 1.45 : 4.85))
+    const group = name + ' ' + Math.floor(r.next() * (name === 'grass' ? 1 : 3))
+    let data = groups.get(group)
+    if (!data) {
+      data = []
+      groups.set(group, data)
+    }
+    data.push({
+      x,
+      y: map.height(x, z),
+      z,
+      rotation: r.next() * 6.28,
+      size,
+      tint: r.range(0.69, 1.3),
+      key: Math.floor((x + map.half) / cell) + (Math.floor((z + map.half) / cell) * map.half * 2) / cell,
+    })
+  }
+  for (const p of map.rocks) add('stone', p.x, p.z, r.range(0.67, 3.1))
+  for (let i = 0; i < 53000; i++) {
+    const x = r.range(-190, 190),
+      z = r.range(-175, 175),
+      h = map.height(x, z),
+      w = map.wet(x, z),
+      s = map.slope(x, z),
+      level = h - map.water(x, z)
+    if (level < -0.35 || h > 47) continue
+    if (s > 0.69 || level < 0.66) {
+      if (r.next() < 0.16) add('stone', x, z, r.range(0.25, 2.75))
+      else if (map.fresh(x, z) && s < 0.53) add('reed', x, z, r.range(0.64, 1.4))
+      continue
+    }
+    const meadow = Math.hypot(x - 34, z - 90) < 17
+    if (i < 11200 && !meadow && h > 3 && w + r.range(-0.16, 0.16) > 0.31) {
+      add(
+        r.next() < 0.045 ? 'dead' : h > 17 || w > 0.69 ? 'pine' : w < 0.42 ? 'acacia' : 'tree',
+        x,
+        z,
+        r.range(0.48, 1.46),
+      )
+    } else if (i < 15100 && w > 0.27 && !meadow)
+      add(r.next() < 0.1 ? 'branch' : 'bush', x, z, r.range(0.26, 0.85))
+    else if (w > 0.08 && level > 1.4) add(r.next() < 0.09 ? 'bloom' : 'grass', x, z, r.range(0.64, 1.58))
+  }
+  for (let i = 0; i < 1800; i++)
+    add(r.next() < 0.1 ? 'bloom' : 'grass', r.range(24, 44), r.range(79, 102), r.range(0.58, 1.21))
+  const batches: {
+    near: InstancedMesh
+    far: InstancedMesh | null
+    data: Instance[]
+    tree: boolean
+    grass: boolean
+    name: string
+  }[] = []
+  for (const [tag, data] of groups) {
+    const name = tag.split(' ')[0],
+      grass = ['reed', 'grass', 'bloom'].includes(name),
+      tree = ['tree', 'pine', 'acacia'].includes(name)
+    const near = new InstancedMesh(plant(name, r, false), mat, data.length)
+    scene.add(near)
+    near.receiveShadow = true
+    near.castShadow = !grass
+    near.frustumCulled = false
+    const card = tree ? canopy(name, Math.floor(r.next() * 2000)) : null
+    const far = card ? new InstancedMesh(card.g, card.mat, data.length) : null
+    if (far) {
+      scene.add(far)
+      far.frustumCulled = false
+      far.castShadow = false
+    }
+    batches.push({ data, near, far, grass, tree, name })
+  }
+  return (
+    eye: Vector3,
+    focus: Vector3,
+    density: number,
+    grassDensity: number,
+    range: number,
+    s: State,
+  ) => {
+    const vx = focus.x - eye.x,
+      vz = focus.z - eye.z,
+      vy = focus.y - eye.y,
+      span = vx * vx + vz * vz
+    for (const { near, far, data, tree, grass, name } of batches) {
+      near.count = 0
+      if (far) far.count = 0
+      const limit = data.length * (grass ? grassDensity : tree ? density : name === 'stone' ? 1 : 0.72)
+      for (let j = 0; j < limit; j++) {
+        const a = data[j],
+          ds = (eye.x - a.x) ** 2 + (eye.z - a.z) ** 2 + (eye.y - a.y) ** 2
+        if (
+          (name === 'stone' && a.y > 9 && ds > 7000) ||
+          ds > (grass ? 24 : tree || name === 'stone' ? 860 : 58) ** 2 * range * range ||
+          (ds > 5400 && name === 'stone' && a.size < 1.65) ||
+          (ds < 1.25 * 1.25 && !grass)
+        )
+          continue
+        if (!grass && ds < 56 ** 2) {
+          const f = Math.max(
+            0,
+            Math.min(0.97, ((a.x - eye.x) * vx + (a.z - eye.z) * vz) / Math.max(0.0001, span)),
+          )
+          const h = eye.y + vy * f - a.y
+          if (
+            h > -2 &&
+            h < (tree ? 9 : 2) * a.size &&
+            Math.hypot(a.x - eye.x - f * vx, a.z - eye.z - f * vz) <
+              (tree ? (name === 'acacia' ? 5.2 : 3.7) : 1.22) * a.size + 0.72
+          )
+            continue
+        }
+        const mesh = far && ds > (26 * range) ** 2 ? far : near
+        dummy.position.set(a.x, a.y - 0.03, a.z)
+        dummy.rotation.y = mesh === far ? Math.atan2(eye.x - a.x, eye.z - a.z) : a.rotation
+        const k = grass && name !== 'reed' ? Math.min(1, 0.22 + 1.8 * (s.food[a.key] || 0)) : 1
+        dummy.scale.setScalar(a.size * k)
+        dummy.updateMatrix()
+        mesh.setMatrixAt(mesh.count, dummy.matrix)
+        mesh.setColorAt(mesh.count++, tint.setRGB(a.tint, a.tint * 0.94 + 0.06, 0.91 * a.tint + 0.09))
+      }
+      for (const mesh of [near, far])
+        if (mesh) {
+          mesh.instanceMatrix.needsUpdate = true
+          if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+        }
+    }
+  }
+}

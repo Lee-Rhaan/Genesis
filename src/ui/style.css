@@ -1,0 +1,122 @@
+@font-face {
+  font-family: Manrope;
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Space;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+:root {
+  color-scheme: dark;
+  --mint: #83f5cc;
+  --amber: #ffbe55;
+  --ink: #081923;
+  --edge: rgba(205, 247, 255, 0.16);
+  --soft: #b9ced8;
+  --panel: rgba(10, 24, 35, 0.9);
+  --pad: clamp(12px, 2.2vh, 26px);
+  --size: 1;
+  --left: max(var(--pad), env(safe-area-inset-left));
+  --right: max(var(--pad), env(safe-area-inset-right));
+  --top: max(var(--pad), env(safe-area-inset-top));
+  --bottom: max(var(--pad), env(safe-area-inset-bottom));
+  font:
+    500 15px Manrope,
+    system-ui,
+    sans-serif;
+}
+body {
+  overflow: hidden;
+  user-select: none;
+  overscroll-behavior: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+}
+button,
+label,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 1px solid transparent;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 13px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 11px;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+  touch-action: manipulation;
+}
+button:hover,
+button:focus-visible {
+  background: #a8ebe324;
+  color: white;
+}
+button:active {
+  transform: scale(0.963);
+}
+button.primary {
+  background: var(--mint);
+  color: var(--ink);
+  font-weight: 800;
+  box-shadow: 0 3px 24px #4cf7cf18;
+}
+button.primary:hover {
+  background: #adffdf;
+}
+button.on {
+  color: var(--mint);
+  background: #58deb326;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+#loading {
+  z-index: 15;
+  font:
+    500 14px Manrope,
+    sans-serif;
+  color: var(--soft);
+}
+#loading h2 {
+  color: white;
+}
+#loading img {
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+#stage {
+  max-width: 80vw;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.55;
+  }
+}

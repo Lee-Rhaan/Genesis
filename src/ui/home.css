@@ -1,0 +1,140 @@
+.shade {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #031321fa -10%, #061929cf 18%, #0820337d 35%, #08192800 63%),
+    linear-gradient(0deg, #06142487, transparent 22%, transparent 81%, #0c24342b);
+  pointer-events: auto;
+}
+main {
+  position: fixed;
+  top: 48%;
+  left: max(7.2vw, var(--left));
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(24px, 5.6vh, 58px);
+  width: max-content;
+}
+.identity {
+  text-align: center;
+  text-shadow: 0 3px 26px #0622316e;
+}
+.identity img {
+  width: clamp(72px, 12vh, 126px);
+  filter: drop-shadow(0 5px 16px #06263655);
+}
+h1 {
+  font:
+    400 clamp(40px, 5vw, 84px) / 1.16 Space,
+    sans-serif;
+  letter-spacing: 0.169em;
+  margin: 0.06em -0.169em 0.22em 0;
+}
+.tag,
+small,
+h3 {
+  font:
+    600 11px Space,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--soft);
+}
+.tag {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: clamp(10px, 0.87vw, 15px);
+  letter-spacing: 0.26em;
+  color: #c3fff0;
+}
+.tag:before,
+.tag:after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: 11%;
+  background: #a5f3db88;
+}
+nav {
+  width: clamp(258px, 22vw, 354px);
+  display: grid;
+  gap: 11px;
+}
+nav > button {
+  justify-content: flex-start;
+  padding: 0 20px;
+  gap: 16px;
+  background: rgba(12, 31, 46, 0.64);
+  border: 1px solid #b0e6f339;
+  border-radius: 13px;
+  min-height: clamp(48px, 6.6vh, 62px);
+  font-size: clamp(15px, 1.12vw, 19px);
+}
+nav > button:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+  opacity: 0.76;
+}
+nav .row {
+  margin-top: 3px;
+}
+nav .row button {
+  font-size: 14px;
+  color: #f1f9fe;
+  gap: 9px;
+  padding: 0 6px;
+}
+nav .row button + button {
+  position: relative;
+}
+nav .row button + button:before {
+  content: "";
+  height: 19px;
+  width: 1px;
+  background: #cbeaff55;
+  position: absolute;
+  left: -6px;
+}
+footer {
+  position: fixed;
+  bottom: max(4vh, var(--bottom));
+  left: max(3vw, var(--left));
+  right: max(3vw, var(--right));
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-shadow: 0 1px 7px #001722;
+}
+.caption svg {
+  width: 27px;
+  height: 27px;
+  color: var(--mint);
+}
+.caption b {
+  font-size: 17px;
+  letter-spacing: 0.03em;
+}
+.caption small {
+  display: block;
+  color: #e0f3ff;
+  font-size: 10px;
+  margin-top: 2px;
+}
+nav .primary svg {
+  fill: currentColor;
+}

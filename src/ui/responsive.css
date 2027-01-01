@@ -1,0 +1,154 @@
+@media (max-width: 900px), (max-height: 500px) {
+  :root {
+    --pad: 9px;
+  }
+  .group {
+    padding: 2px;
+    border-radius: 13px;
+  }
+  .tool {
+    width: 41px;
+  }
+  .dock button {
+    padding: 0 9px;
+    flex-direction: column;
+    font-size: 10px;
+    gap: 2px;
+  }
+  .dock svg {
+    height: 19px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 29px;
+  }
+  .clock {
+    font-size: 13px;
+  }
+  #time {
+    padding: 0 5px;
+  }
+  #location {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  aside {
+    width: min(316px, 83vw);
+    top: var(--top);
+    max-height: calc(100dvh - var(--top) - var(--bottom));
+    padding: 0 14px 12px;
+  }
+  aside:not([data-full]) {
+    top: calc(var(--top) + 54px);
+    max-height: calc(100dvh - var(--top) - var(--bottom) - 110px);
+  }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  main {
+    top: 49%;
+    gap: clamp(10px, 4vh, 22px);
+    left: 6vw;
+  }
+  .identity img {
+    width: clamp(46px, 14vh, 72px);
+  }
+  h1 {
+    font-size: clamp(30px, 9.4vh, 50px);
+    margin: 0 -0.169em 0.14em 0;
+  }
+  .tag {
+    font-size: 9px;
+    letter-spacing: 0.21em;
+    gap: 10px;
+  }
+  nav {
+    width: clamp(220px, 29vw, 284px);
+    gap: 6px;
+  }
+  nav > button {
+    min-height: clamp(40px, 11vh, 50px);
+    font-size: 14px;
+  }
+  nav .row button {
+    font-size: 12px;
+    min-height: 38px;
+  }
+  nav svg {
+    width: 17px;
+  }
+  footer > small {
+    visibility: hidden;
+  }
+  .caption b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 670px) {
+  .brand strong,
+  .brand svg,
+  #location {
+    display: none;
+  }
+  .brand {
+    padding: 0 6px;
+  }
+  .dock button {
+    padding: 0 6px;
+  }
+  .clock button {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .clock {
+    left: 46%;
+  }
+  .benchmark {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .tool {
+    width: 38px;
+  }
+}
+@media (orientation: portrait) {
+  main {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .shade {
+    background: linear-gradient(0deg, #061321ee, #06182b8a 67%, #06182933);
+  }
+  aside,
+  aside:not([data-full]) {
+    width: calc(100vw - 2 * var(--pad));
+    max-height: 60dvh;
+    top: auto;
+    bottom: calc(var(--bottom) + 60px);
+    transform: none;
+  }
+  footer {
+    align-items: center;
+  }
+  .controls button {
+    width: 36px;
+  }
+  .dock button {
+    padding: 0 5px;
+  }
+  #location,
+  .brand strong {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading img,
+  aside,
+  button {
+    animation: none;
+    transition: none;
+  }
+}

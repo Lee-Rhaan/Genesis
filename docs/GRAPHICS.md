@@ -1,0 +1,11 @@
+# Rendering and assets
+
+The application requests WebGL 2 and reports a startup error when unavailable. Three.js supplies the camera, buffers, material lighting, shadow map and draw submission. Original GLSL produces the sky, sun, moon, stars, wind, terrain grain, ripples, water attenuation, near-shore foam and a view-dependent sun highlight. The water uses depth samples, approximate normals and a Fresnel term. It has no reflection camera, refraction pass or fluid solver. The inclined river shares surface motion with the ocean.
+
+Island constructs seeded, warped elevation fields with ridged peaks, moisture and slope, a freshwater basin and an outlet sloping to the sea. Regional height queries interpolate the same triangles used at close range. The terrain mesh blends colours, generated grain and height-dependent rock streaks. Distant geometry uses a three-metre stride with finer geometry near the camera and stitched edges. Aerial views can diverge slightly from the one-metre contact surface.
+
+Original tapered sweeps form branches, rocks, crowns, plants, horns, tails and animal bodies. Instanced vegetation uses moisture, elevation and slope. Near plants move with vertex wind. Distant tree silhouettes are rendered to local canvas textures by branch and canopy algorithms. Trees and bushes darken ground samples. Close camera rays suppress likely occluders. These choices trade exact shadowing, parallax and perfectly smooth transitions for a smaller draw budget.
+
+Creatures use lofted elliptical sections and indexed vertex deformation. Locomotion drives stride phases, individual offsets, vertical lift, body motion and neck and tail displacement. The body samples the fore and hind slope and feet query their own ground height. Selected individuals retain higher geometry density. A second detail level reduces tessellation and animation updates. Beyond 70 metres, two instanced silhouettes represent the population. Behaviour continues independently. Inspect walking, grazing, joints and foliage occlusion on a phone before judging quality.
+
+The orbital logo is original SVG. Inkscape rasterized its two installation icons. Fonts and Lucide icons are packaged with the build. No remote textures, models, sky panoramas or generative media are used.
