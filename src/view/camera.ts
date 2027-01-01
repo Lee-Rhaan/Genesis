@@ -159,7 +159,11 @@ export class Lens {
         this.dive = true
         this.caption = shoal.name + ' · ' + shoal.count + ' in local population'
       } else if ((this.interest === 'Conflict' || (all && this.shot % 7 === 1)) && route?.path.length) {
-        this.focus(route.path[Math.floor(route.path.length / 2)], 17, 0.39)
+        this.focus(
+          route.path[battle?.front ?? Math.floor(route.path.length / 2)] ?? route.path[0],
+          19,
+          0.45,
+        )
         this.caption = 'Disputed route · ' + battle!.rounds + ' rounds'
       } else if (this.shot % 8 === 4 && port) {
         this.focus(port, 15, 0.3)

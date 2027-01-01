@@ -74,6 +74,7 @@ export function ageMenu(s: State, menu: string, id: number, selected: number) {
       '<label>Stop at<select id="stopAt"><option value="">End of jump</option>' +
       stop.map((v) => '<option>' + v + '</option>').join('') +
       '</select></label>' +
+      '<label>Visual time-lapse<input type="checkbox" id="film"></label>' +
       '<label>Keep a separate branch<input id="fork" type="checkbox" checked></label><p id="model">' +
       resolution(YEAR) +
       '</p>' +

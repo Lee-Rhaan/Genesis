@@ -132,6 +132,25 @@ export function architecture(kind: Structure, l: number, v: number, step: number
     (kind === 'Hut' && l < 2)
   )
     return building(kind)
+  if (kind === 'Airfield') {
+    // The aircraft follows the actual site centreline. The control cabin
+    // belongs to the edge of the pad, clear of the departure position.
+    s.box(0, -0.79, 0, 5.18, 0.93, 5.48, stone)
+    s.box(0, 0.14, 0, 4.94, 0.08, 5.34, charcoal)
+    for (let j = -2; j <= 2; j++) s.box(0, 0.22, j, 0.08, 0.014, 0.55, trim)
+    for (const d of [-1, 1])
+      for (let j = -2; j <= 2; j++) s.box(d * 2.31, 0.22, j, 0.11, 0.094, 0.1, bronze)
+    s.box(2.02, 0.16, -1.68, 0.67, 1.77, 0.93, trim)
+    s.box(2.02, 1.93, -1.68, 1.05, 0.68, 1.37, glass)
+    s.box(2.02, 2.61, -1.68, 1.19, 0.16, 1.55, charcoal)
+    s.box(2.02, 2.77, -1.68, 0.05, 1.18, 0.05, bronze)
+    const geom = s.mesh()
+    geom.setAttribute(
+      'pane',
+      new Float32BufferAttribute(new Float32Array(geom.attributes.position.count), 1),
+    )
+    return geom
+  }
   if (kind === 'Market') {
     s.box(0, -0.68, 0, 3.9, 0.85, 3.8, stone)
     for (const side of [-1, 1]) {
@@ -161,7 +180,7 @@ export function architecture(kind: Structure, l: number, v: number, step: number
     return s.mesh()
   }
   const plant = ['Factory', 'Forge', 'Dynamo'].includes(kind)
-  const transit = kind === 'Airfield' || kind === 'Station'
+  const transit = kind === 'Station'
   const floors = storeys(kind, l, v),
     w = 1.5 + 0.09 * v,
     d = 1.61,
@@ -261,11 +280,6 @@ export function architecture(kind: Structure, l: number, v: number, step: number
     } else if (modern || transit) {
       s.box(0.52, h + 0.17, 0, 1.3, 0.52, 1.55, 0xaebfc2)
       s.box(-0.95, h + 0.17, 0.35, 0.56, 0.27, 0.86, charcoal)
-      if (kind === 'Airfield') {
-        s.box(0, h + 0.2, 0, 0.78, 2.56, 0.8, trim)
-        s.box(0, h + 2.47, 0, 1.46, 0.68, 1.35, glass)
-        s.box(0, h + 3.15, 0, 1.73, 0.12, 1.61, charcoal)
-      }
     } else for (const x of [-1, 1]) s.box(x * w * 0.87, h + 0.15, 0, 0.23, 0.42, 3.15, wall)
     if (civic || l === 3 || transit) {
       for (let i = -1.5; i <= 1.5; i++) s.box(i, 0.28, d + 0.31, 0.15, 1.95, 0.15, trim)

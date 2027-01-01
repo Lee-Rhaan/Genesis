@@ -606,10 +606,10 @@ export function villages(scene: Scene, map: Island, contact: Contact) {
       const q = shipment(c, s.tick),
         { x, z, yaw } = q
       if (dist(q, eye) > 260) continue
-      const y = c.air ? terrain(q) + 0.45 + q.lift : c.sea ? 0.09 : terrain(q)
+      const y = c.air ? terrain(q) + 0.87 + q.lift : c.sea ? 0.09 : terrain(q)
       api.objects.set(freightId(c), new Vector3(x, y + 0.73, z))
       if (c.air) {
-        put(aircraft, x, y, z, yaw, 1.6)
+        put(aircraft, x, y, z, yaw, 1.05 + 0.55 * clamp(q.lift / 12))
         dummy.rotateX(-Math.cos(q.progress * Math.PI) * 0.17)
         dummy.updateMatrix()
         aircraft.setMatrixAt(aircraft.count - 1, dummy.matrix)

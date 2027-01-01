@@ -186,3 +186,127 @@ it('edits only forage within the brush and persists the thermal intervention', (
   expect(w.s.age.climateBias).toBe(0.08)
   expect(w.s.interventions).toBe(2)
 }, 30000)
+
+import { capability, phase, renewal, electrified } from '../src/sim/urban'
+import { architecture } from '../src/view/fabric'
+import { era } from '../src/ui/civil'
+import { streets, activity } from '../src/view/paths'
+import { shipment, formation } from '../src/presentation/activity'
+import { reconstruction, sampleFrame } from '../src/presentation/replay'
+import { deliver, dispatch } from '../src/sim/economy'
+import { costs, type Plot, type Structure } from '../src/sim/society'
+import type { Island } from '../src/world/island'
+const plot = (kind: Structure, x = 0, z = 0): Plot => ({
+  kind,
+  x,
+  z,
+  crop: 0,
+  visits: 0,
+  work: costs[kind][3],
+  design: 1,
+})
+it('gates electricity on generation, implementation and delivered power, and charges for rebuilding', () => {
+  const { s, a } = contacts(),
+    p = s.age.polities[a.id]
+  p.power = 22000
+  p.orbit = 1
+  p.adopted = ['Steam', 'Electricity', 'Computing']
+  expect(electrified(s, a)).toBe(false)
+  expect(era(s)).toBe('First journeys')
+  a.plots = [plot('Hut'), plot('Factory'), plot('Library')]
+  expect(capability(s, a)).toBe(6)
+  a.plots.push(plot('Dynamo'))
+  a.adults = 120
+  expect(capability(s, a)).toBe(8)
+  expect(era(s)).toBe('Electric societies')
+  a.stock.food = 120
+  a.water = 0.7
+  expect(renewal(s, a, 5)).toBeUndefined()
+  Object.assign(a.stock, { wood: 54, stone: 90, fibre: 15 })
+  const house = renewal(s, a, 5)!
+  expect(house).toMatchObject({ previous: 1, design: 8, renewals: 1, work: 0 })
+  expect(a.stock.stone).toBe(63)
+  expect(phase(house)).toBe(0)
+  expect(era(s)).toBe('Electric societies')
+  p.power = 300
+  expect(electrified(s, a)).toBe(false)
+})
+it('changes topology for construction and skyline rather than scaling the same mesh', () => {
+  const count = new Set<number>()
+  for (let i = 0; i <= 7; i++) {
+    const mesh = architecture('House', 8, 1, i, false)
+    count.add(mesh.attributes.position.count)
+    expect(mesh.attributes.position.array.every(Number.isFinite)).toBe(true)
+    mesh.dispose()
+  }
+  expect(count.size).toBeGreaterThanOrEqual(7)
+  const old = architecture('Hut', 1, 0, 7, false),
+    modern = architecture('House', 8, 1, 7, false)
+  old.computeBoundingBox()
+  modern.computeBoundingBox()
+  expect(modern.boundingBox!.max.y).toBeGreaterThan(2 * old.boundingBox!.max.y)
+  expect(modern.attributes.pane.array.some((n) => n > 0.52)).toBe(true)
+})
+it('routes active workers to an unfinished lot on connected dry streets', () => {
+  const { a } = contacts()
+  a.x = a.z = 0
+  a.plots = [plot('Camp'), plot('Granary', 7.4), { ...plot('House', 15), work: 21 }]
+  a.tasks = [3, 4, 5, 0]
+  const map = { height: () => 0, habitable: () => true } as unknown as Island
+  const net = streets(map, a)
+  expect(net.blocked).toBe(0)
+  expect(net.route(1, 2).length).toBeGreaterThan(1)
+  const cycle = Array.from(
+    { length: 24 * net.route(1, 2).length + 80 },
+    (_, i) => activity(a, net, 0, i * 0.25, 'Builder')!,
+  )
+  expect(cycle.every((k) => k.job === 'Build' && k.target === 2 && Number.isFinite(k.x + k.z))).toBe(
+    true,
+  )
+  expect(cycle.some((k) => k.work) && cycle.some((k) => k.carry) && cycle.some((k) => k.rest)).toBe(true)
+})
+it('requires two working stations, moves freight on its path, and conserves cargo', () => {
+  const { s, a, b } = contacts()
+  for (const g of [a, b]) s.age.polities[g.id].adopted.push('Rail')
+  a.plots.push(plot('Station'))
+  const path = Array.from({ length: 15 }, (_, i) => ({ x: b.x + i - 14, z: b.z }))
+  const stock = b.stock.food
+  dispatch(s, a, b, 'food', 1, path)
+  expect(s.civic.cargo[0].rail).toBe(false)
+  deliver(s, 20)
+  b.plots.push(plot('Station'))
+  dispatch(s, a, b, 'food', 3, path)
+  const c = s.civic.cargo[0]
+  expect(c.rail).toBe(true)
+  expect(shipment(c, 32).x).toBeGreaterThan(path[0].x)
+  deliver(s, 2)
+  expect(c.index).toBe(10)
+  expect(b.stock.food).toBe(stock + 1)
+  deliver(s)
+  expect(b.stock.food).toBe(stock + 4)
+  expect(s.civic.cargo).toHaveLength(0)
+})
+it('reconstructs recorded geography without rewriting the active world or inventing a legacy route', () => {
+  const { s, a, b, l } = contacts()
+  const c = { a: a.id, b: b.id, x: a.x, z: a.z, losses: 7, winner: b.id, start: 30, end: 950 }
+  s.age.conflicts.push(c)
+  expect(reconstruction(s, 0, 0.2)).toBeUndefined()
+  Object.assign(c, { road: l.path, front: 1 })
+  const before = JSON.stringify(s)
+  expect(reconstruction(s, 0, 0.46)?.where.stage).toBe('Engagement')
+  expect(reconstruction(s, 0, 0.91)?.where.stage).toBe('Withdrawal')
+  expect(formation(l.path, 1, 90).stage).toBe('Muster')
+  expect(JSON.stringify(s)).toBe(before)
+  expect(sampleFrame(0, 100000, 0)).toBe(0)
+  expect(sampleFrame(0, 100000, 100000)).toBe(32)
+})
+it('migrates a version three state once and preserves the original export', () => {
+  const original = structuredClone(fixture)
+  Object.assign(original, { version: 3 })
+  const next = validate(original)
+  expect(next.version).toBe(4)
+  expect(original.version).toBe(3)
+  expect(next.age.stats).toEqual(original.age.stats)
+  expect(next.serial).toBe(original.serial + 1)
+  expect(validate(JSON.parse(JSON.stringify(next)))).toEqual(next)
+}, 30000)

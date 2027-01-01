@@ -1,3 +1,4 @@
+import { reconstruction } from '../presentation/replay'
 import { desk } from './desk'
 import { hex, creation, feed, journal, overview } from './civil'
 import type { Slot } from '../storage'
@@ -139,10 +140,34 @@ export function menuContents(
           btn('leapMenu', 'Jump', 'Clock3') +
           btn('records', 'Records', 'History') +
           '</div>' +
+          btn('archive', 'Recorded conflicts', 'Video') +
           journal(s) +
           btn('intelligence', 'Global timeline', 'Activity') +
           header('Wildlife') +
           history(s)
+        break
+      case 'archive':
+        title = 'Battle archive'
+        body =
+          '<p>Approximate formations on present terrain. Older records retain summaries only.</p>' +
+          s.age.conflicts
+            .slice(0, 24)
+            .map((c, i) => {
+              const clip = reconstruction(s, i, 0)
+              const names = [c.a, c.b]
+                .map((n) => s.civic.societies.find((g) => g.id === n)?.name ?? '#' + n)
+                .join(' × ')
+              return (
+                '<div class="treaty">' +
+                line(names, 'Y' + (1 + Math.floor(c.start / 21600))) +
+                line('Losses', c.losses) +
+                (clip
+                  ? btn('replay:' + i, 'Replay route', 'Play')
+                  : btn('battle:' + i, 'Location', 'MapPin')) +
+                '</div>'
+              )
+            })
+            .join('')
         break
       case 'Intervene':
         title = 'Powers'

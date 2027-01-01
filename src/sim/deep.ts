@@ -28,6 +28,7 @@ export function digest(s: State) {
 }
 export type Digest = ReturnType<typeof digest>
 export interface Journey {
+  visual?: boolean
   before: Digest
   target: number
   stop: string

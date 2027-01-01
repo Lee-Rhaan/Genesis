@@ -2,7 +2,7 @@
 <body style="margin:0;background:#101923;color:white">
 <canvas id="planet" style="display:block;width:100vw;height:100dvh;touch-action:none"></canvas>
 <div id="names"></div><div id="story"></div><div id="dispatch"></div><div id="hud"></div><aside id="panel" hidden></aside><div id="status"></div><div id="toast" role="status"></div>
-<div id="loading" style="position:fixed;inset:0;display:grid;place-content:center;background:#101923;text-align:center"><img width="72" style="margin:auto" src="./mark.svg" alt=""><h2 style="letter-spacing:.28em;font:600 21px system-ui">GENESIS</h2><div id="stage">Initialising engine</div></div>
+<div id="loading" style="position:fixed;inset:0;display:grid;place-content:var(--loading-place,center);background:var(--loading-background,#101923);text-align:center"><img width="72" style="margin:auto" src="./mark.svg" alt=""><h2 style="letter-spacing:.28em;font:600 21px system-ui">GENESIS</h2><div id="stage">Initialising engine</div></div>
 <script type="module" src="/src/main.ts"></script>
 <script>
   // This must work even when a branch publish or stale HTML leaves no runnable bundle.

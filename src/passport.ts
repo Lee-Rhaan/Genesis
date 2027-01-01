@@ -126,6 +126,7 @@ export async function travel(
   speed: number,
   box: HTMLElement,
   fork: boolean,
+  show?: (frame: State) => void,
 ) {
   if (s.tick === job.before.tick && job.kind !== 'While you were away') {
     await storage('put', 'Before jump', s)
@@ -171,9 +172,23 @@ export async function travel(
         '% · ' +
         (((m.tick - s.tick) * 100) / Math.max(1, m.elapsed)).toFixed(1) +
         '×'
+      if (done) return
       const snapshot = m.state
+      if (snapshot && m.frame) {
+        try {
+          show?.(snapshot)
+        } catch (e) {
+          failure(e)
+          return
+        }
+        // Back pressure limits the number of full snapshots awaiting the render thread.
+        if (!m.done)
+          setTimeout(() => {
+            if (!done) worker.postMessage(null)
+          }, 360)
+      }
       if (snapshot && m.done) finish(snapshot, m.elapsed, false)
-      else if (snapshot)
+      else if (snapshot && m.save)
         writes = writes
           .then(async () => {
             await save(snapshot)

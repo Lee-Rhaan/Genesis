@@ -129,7 +129,7 @@ try {
   const start = (await slot('Autosave')).state
   assert.equal(start.version, 4)
   assert(start.tick >= legacy.tick)
-  assert.equal(start.age.stats.wars, 0)
+  assert.equal(start.age.stats.wars, legacy.age?.stats.wars ?? 0)
   console.log('v' + legacy.version + ' backup export equal, migrated at', legacy.tick, 'now', start.tick)
   const second = await context.newPage()
   await second.goto(url)
@@ -189,7 +189,16 @@ try {
   await click('speed')
   await click('leapMenu')
   await click('span:1')
+  if (process.argv.includes('--film')) {
+    await page.locator('#film').check()
+    await page.screenshot({ path: 'qa/v3/after/jump.jpg' })
+  }
   await click('leap')
+  if (process.argv.includes('--film')) {
+    await page.locator('#loading.film progress').waitFor()
+    await page.waitForTimeout(2700)
+    await page.screenshot({ path: 'qa/v3/after/lapse.jpg' })
+  }
   await page.locator('aside').filter({ hasText: 'Jump through time' }).waitFor()
   await page.waitForSelector('#loading', { state: 'hidden' })
   const before = await slot('Before jump'),
@@ -197,6 +206,13 @@ try {
   assert.equal(after.state.tick - before.state.tick, 21600)
   assert.deepEqual((await slot(key)).state, legacy)
   console.log('Completed one-year worker jump', before.state.tick, after.state.tick)
+  if (process.argv.includes('--film')) {
+    await click('compareView')
+    await show('returnLive')
+    await page.screenshot({ path: 'qa/v3/after/compare.jpg' })
+    await click('returnLive')
+    assert.equal((await slot('Autosave')).state.tick, after.tick)
+  }
   assert.deepEqual(errors, [])
 } catch (e) {
   console.error(

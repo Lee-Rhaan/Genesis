@@ -1,3 +1,4 @@
+import { reconstruction } from './presentation/replay'
 import { claim, checkpoint, protect, returnJob, travel, compare } from './passport'
 import { journey, type Journey } from './sim/deep'
 import { type Checkpoint, resolution } from './sim/passage'
@@ -86,21 +87,55 @@ async function advance(job: Journey, fork = false) {
   }
   busy = true
   const original = snap.state
+  const shot = checkpointView()
+  if (job.visual) {
+    overlay.replaceChildren()
+    panel.hidden = true
+    $('names').replaceChildren()
+    $('dispatch').replaceChildren()
+    $('loading').classList.add('film')
+    view.lens.stop()
+    view.lens.offsetX = view.lens.offsetY = 0
+  }
   post({ speed: 0 })
   $('loading').style.display = 'grid'
   progress('Saving a recovery copy')
   try {
     await memoryWrite
-    const result = await travel(original, job, q, speed, $('stage'), fork)
+    const preview = (s: State) => {
+      view.lastPaint = -1
+      time += 0.34
+      view.draw(s, q, 0.34, time, 5, false, 15, true)
+    }
+    const result = await travel(original, job, q, speed, $('stage'), fork, preview)
+    $('loading').classList.remove('film')
     if (!result.cancelled) summary = compare(result.state, job, result.elapsed)
     await persist('Autosave', result.state, checkpoint(result.state, q, speed), true)
     await start(result.state.seed, result.state)
+    if (!result.cancelled && job.kind !== 'While you were away') {
+      view.subject = shot.subject
+      Object.assign(view.lens, shot.position)
+      view.draw(result.state, q, 0.01, time, 0, false, undefined, true)
+      const largest = [...result.state.civic.societies]
+        .sort((a, b) => population(b) - population(a))
+        .slice(0, 3)
+      summary =
+        btn('compareView', 'Compare this view', 'ScanEye') +
+        btn('archive', 'Battle archive', 'History') +
+        summary +
+        largest
+          .map((g) => btn('society:' + g.id, g.name + ' · ' + g.plots.length + ' plots', 'Building2'))
+          .join('')
+      beforeJump = original
+    }
     if (!result.cancelled) open('passage')
     else notify('Advancement cancelled')
   } catch (e) {
     busy = false
     $('loading').style.display = 'none'
     post({ speed: document.hidden ? 0 : speed })
+    $('loading').classList.remove('film')
+    drawHUD()
     notify('Advancement stopped. ' + String(e))
   }
 }
@@ -145,6 +180,7 @@ function setSpeed(n: number) {
 }
 async function start(seed: number, load?: State, change?: Change, config: Config = dawn) {
   busy = true
+  beforeJump = undefined
   nav.length = 0
   watching = undefined
   announcements.clear()
@@ -248,6 +284,7 @@ async function start(seed: number, load?: State, change?: Change, config: Config
 function drawHUD() {
   if (busy || !view) return
   const s = snap.state
+  lastStatic = ''
   overlay.innerHTML = benchmark
     ? `<div class="benchmark"><span>${scenes[benchmark.index] || 'Benchmark'}</span><progress max="${benchmark.duration}" value="${benchmark.elapsed}"></progress>${Math.floor(benchmark.elapsed)} / ${benchmark.duration} s${btn('stop', 'Stop')}</div>`
     : isHome
@@ -482,6 +519,23 @@ async function action(key: string) {
   )
     remember()
   switch (cmd) {
+    case 'compareView':
+    case 'replay': {
+      if (cmd === 'compareView' && !beforeJump) break
+      if (cmd === 'replay' && !reconstruction(s, id, 0)) break
+      stopWatch()
+      const shot = checkpointView()
+      playback = { index: cmd === 'replay' ? id : -1, elapsed: 0, shot, rate: speed }
+      view.lens.stop()
+      view.layer = 0
+      setSpeed(0)
+      open('')
+      overlay.replaceChildren()
+      break
+    }
+    case 'returnLive':
+      endPlayback()
+      break
     case 'previous': {
       const prev = nav.pop()
       if (!prev) {
@@ -646,7 +700,10 @@ async function action(key: string) {
         )
       )
         await advance(
-          journey(s, years * YEAR, 'Jump through time', stop),
+          {
+            ...journey(s, years * YEAR, 'Jump through time', stop),
+            visual: ($('film') as HTMLInputElement).checked,
+          },
           ($('fork') as HTMLInputElement).checked,
         )
       break
@@ -1016,6 +1073,7 @@ document.addEventListener('click', (e) => {
 window.onkeydown = (e) => {
   if (
     isHome ||
+    playback ||
     busy ||
     benchmark ||
     e.target instanceof HTMLInputElement ||
@@ -1040,7 +1098,7 @@ controls(
   canvas,
   () => view.lens,
   (x, y, focus, context) => {
-    if (benchmark || isHome || busy) return
+    if (benchmark || isHome || busy || playback) return
     view.lens.director = false
     if (menu === 'Intervene' && !view.lens.space) {
       const hit = view.pick(x, y)
@@ -1231,9 +1289,103 @@ function events() {
     : ''
   if (box.innerHTML !== next) box.innerHTML = next
 }
+let beforeJump: State | undefined
+let playback:
+  | { index: number; elapsed: number; shot: ReturnType<typeof checkpointView>; rate: number }
+  | undefined
+function endPlayback() {
+  if (!playback) return
+  const { shot, rate } = playback
+  playback = undefined
+  $('dispatch').replaceChildren()
+  Object.assign(view.lens, shot.position)
+  view.layer = shot.layer
+  view.lastPaint = -1
+  setSpeed(rate)
+  open(shot.menu)
+}
+function review(dt: number) {
+  if (!playback) return
+  playback.elapsed += dt
+  const elapsed = playback.elapsed,
+    index = playback.index
+  const u = Math.min(1, elapsed / 12)
+  const clip = index < 0 ? undefined : reconstruction(snap.state, index, u)
+  const v = clip?.state ?? (elapsed % 8 < 4 ? beforeJump : snap.state)
+  if (elapsed > 16 || !v) {
+    endPlayback()
+    return
+  }
+  const l = view.lens
+  if (clip)
+    l.focus(
+      clip.where.center,
+      Math.max(17, Math.hypot(clip.where.a.x - clip.where.b.x, clip.where.a.z - clip.where.b.z) * 1.2),
+      0.61,
+      0.63,
+    )
+  view.draw(v, q, dt, time, clip ? 1 : 0, false, 15, true)
+  $('names').replaceChildren()
+  const card = $('dispatch')
+  if (!card.querySelector('button'))
+    card.innerHTML = '<small></small><b></b>' + btn('returnLive', 'Back to live', 'ArrowLeft')
+  card.querySelector('small')!.textContent = clip
+    ? 'Route reconstruction · ' + clip.where.stage
+    : elapsed % 8 < 4
+      ? 'Before jump'
+      : 'After jump'
+  card.querySelector('b')!.textContent = clip
+    ? clip.summary
+    : dateAt(seconds(v)) + ' · daylight comparison'
+}
+let lastStatic = ''
+function staticKey() {
+  const l = view.lens
+  return [
+    snap.state.tick,
+    snap.state.serial,
+    view.layer,
+    view.selected,
+    view.subject,
+    l.offsetX,
+    l.offsetY,
+    l.elevation,
+    l.dive,
+    view.brush.visible,
+    view.radius,
+    hidden,
+    menu,
+  ].join('/')
+}
 function frame(now: number) {
   requestAnimationFrame(frame)
   if (busy || manual || document.hidden || now - last < 1000 / q.target - 1) return
+  // Pausing also freezes water and foliage. Avoid resubmitting an identical
+  // static scene, but keep menus responsive and preserve moving camera gestures.
+  const l = view.lens,
+    a = l.anchor,
+    c = l.current
+  if (
+    !speed &&
+    !benchmark &&
+    !isHome &&
+    !playback &&
+    !watching &&
+    !resizePending &&
+    !l.director &&
+    !l.orbit &&
+    !l.space &&
+    Math.abs(a.x - c.x) +
+      Math.abs(a.z - c.z) +
+      Math.abs(a.d - c.d) +
+      Math.abs(a.tilt - c.tilt) +
+      Math.abs(Math.sin((a.yaw - c.yaw) / 2)) <
+      0.002 &&
+    lastStatic === staticKey() &&
+    view.lastPaint === view.layer
+  )
+    return
+  lastStatic = !speed && !playback ? staticKey() : ''
   const ms = now - last,
     dt = Math.min(0.16, ms / 1000)
   last = now
@@ -1243,6 +1395,10 @@ function frame(now: number) {
   if (auto.frame(ms, time, q) || resizePending) {
     view.resize(q)
     resizePending = false
+  }
+  if (playback) {
+    review(dt)
+    return
   }
   if (watching) followScene()
   view.draw(snap.state, q, dt, time, isHome ? 0 : speed, isHome, light)

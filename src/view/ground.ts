@@ -133,8 +133,8 @@ export function ground(map: Island, scene: Scene) {
  float beds=sin((face.y+3.2*seam.b+micro.r*.1)*5.3);
  float strata=1.-smoothstep(.005,.24+fwidth(beds),abs(beds));
  float fracture=(smoothstep(.41,.56,seam.g)*.31+.82)*(1.-.22*strata);
- float patch=smoothstep(.32,.76,grainy.g*.69+micro.g*.31);
- diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.17,1.04,.82),patch*(1.-cliff));
+ float soilMix=smoothstep(.32,.76,grainy.g*.69+micro.g*.31);
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.17,1.04,.82),soilMix*(1.-cliff));
  float stone=fracture*mix(.64,1.21,seam.b)*(.55+.94*grainy.g);
  float grit=(micro.r-.855)*1.46+(grainy.r-.855)*1.08;
  diffuseColor.rgb*=mix(vec3(1.)+vec3(.22,.115,.01)*(grainy.g-.5),vec3(stone),cliff);

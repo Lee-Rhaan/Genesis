@@ -43,23 +43,34 @@ export function streets(map: Island, g: Society) {
       prev.set(origin + i, -1)
       break
     }
-  for (let i = 0; i < queue.length; i++) {
-    const k = queue[i],
-      a = graph.get(k)!
-    for (const off of [1, -1, 256, -256]) {
-      const n = k + off,
-        b = graph.get(n)
-      if (
-        !b ||
-        prev.has(n) ||
-        Math.abs(map.height(a.x, a.z) - map.height(b.x, b.z)) > 0.78 ||
-        !map.habitable((a.x + b.x) / 2, (a.z + b.z) / 2)
-      )
-        continue
-      prev.set(n, k)
-      queue.push(n)
+  // Keep orthogonal city blocks where possible. A second pass can cross
+  // diagonal gaps between two valleys when the grade and clearances permit it.
+  const direct = [1, -1, 256, -256]
+  const diagonal = [...direct, 255, -255, 257, -257]
+  for (const steps of [direct, diagonal])
+    for (let i = 0; i < queue.length; i++) {
+      const k = queue[i],
+        a = graph.get(k)!
+      for (const off of steps) {
+        const n = k + off,
+          b = graph.get(n)
+        const cross = Math.abs(off) === 255 || Math.abs(off) === 257
+        if (
+          cross &&
+          (occupied.has(k + Math.sign(off) * 256) || occupied.has(k + off - Math.sign(off) * 256))
+        )
+          continue
+        if (
+          !b ||
+          prev.has(n) ||
+          Math.abs(map.height(a.x, a.z) - map.height(b.x, b.z)) > (cross ? 1.08 : 0.78) ||
+          !map.habitable((a.x + b.x) / 2, (a.z + b.z) / 2)
+        )
+          continue
+        prev.set(n, k)
+        queue.push(n)
+      }
     }
-  }
   const edges: [Point, Point][] = [],
     seen = new Set<number>()
   function connect(i: number, j: number) {
