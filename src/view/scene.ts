@@ -75,6 +75,7 @@ export class View {
   lastPaint = -1
   lastTime = -1
   frustum = new Frustum()
+  private projection = new Matrix4()
   constructor(
     readonly gpu: WebGLRenderer,
     s: State,
@@ -142,7 +143,6 @@ export class View {
     }
     const eye = camera.position
     this.sky.uniforms.quality.value = Number(q.water)
-    this.terrain.lod(lens.current.d, lens.center)
     this.terrain.tide.value = t
     this.sky.update(light, t, s.rain, lens.center, lens.current.d, q.shadowSize, -eye.y)
     if (q.shadows !== gpu.shadowMap.enabled) {
@@ -152,8 +152,9 @@ export class View {
       })
     }
     this.frustum.setFromProjectionMatrix(
-      new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+      this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
     )
+    this.terrain.lod(lens.current.d, lens.center, this.frustum, q.shadows, eye.y < 0)
     gpu.shadowMap.autoUpdate = false
     gpu.shadowMap.needsUpdate = q.shadows && (snap || this.frame % 2 === 0 || lens.current.d < 25)
     if (t - this.lastBatch > 0.31 || snap) {

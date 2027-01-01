@@ -65,10 +65,10 @@ let suspended: Checkpoint | undefined,
   summary = '',
   writable = false
 let memoryWrite = Promise.resolve()
-function persist(key: string, state: State, clock?: Checkpoint) {
+function persist(key: string, state: State, clock?: Checkpoint, commit = false) {
   if (!writable) return Promise.reject(Error('Local storage unavailable. Export your save.'))
   const next = memoryWrite.then(async () => {
-    await storage('put', key, state, clock)
+    await storage(commit ? 'commit' : 'put', key, state, clock)
   })
   memoryWrite = next.catch(() => {})
   return next
@@ -88,7 +88,7 @@ async function advance(job: Journey, fork = false) {
     await memoryWrite
     const result = await travel(original, job, q, speed, $('stage'), fork)
     if (!result.cancelled) summary = compare(result.state, job, result.elapsed)
-    await persist('Autosave', result.state, checkpoint(result.state, q, speed))
+    await persist('Autosave', result.state, checkpoint(result.state, q, speed), true)
     await start(result.state.seed, result.state)
     if (!result.cancelled) open('passage')
     else notify('Advancement cancelled')
@@ -135,8 +135,7 @@ const post = (cmd: Command) => worker.postMessage(cmd)
 function setSpeed(n: number) {
   if (n) resume = n
   speed = n
-  backgroundSave()
-  post({ speed: isHome || document.hidden ? 0 : speed })
+  post({ speed: isHome || document.hidden ? 0 : speed, commitRate: true })
   drawHUD()
 }
 async function start(seed: number, load?: State, change?: Change, config: Config = dawn) {
@@ -164,6 +163,8 @@ async function start(seed: number, load?: State, change?: Change, config: Config
       clearTimeout(timeout)
       snap = receiver.merge(data)
       post({ ack: true })
+      // Save the worker's final paused frame, including ticks already in transit.
+      if (data.committedRate === speed) backgroundSave()
       resolve()
     }
     post({ seed, load, change, config, point: { x: 0, z: 0 } })
@@ -379,7 +380,7 @@ async function replace(
   isHome = false
   speed = pace
   await start(seed, state, reset ? 'Reset' : undefined, config)
-  if (writable) await save('Autosave')
+  if (writable) await persist('Autosave', snap.state, checkpoint(snap.state, q, speed), true)
 }
 function inspectId(id: number, focus = true) {
   selected = view.selected = id
@@ -421,7 +422,6 @@ async function action(key: string) {
         drawHUD()
       } else {
         setSpeed(speed)
-        backgroundSave()
       }
       break
     case 'home':
@@ -1073,7 +1073,9 @@ async function boot() {
   try {
     slots = await storage('list')
     // Only an active timeline can own elapsed time or an interrupted journey.
-    slots.sort((a, b) => Number(b.key === 'Autosave') - Number(a.key === 'Autosave'))
+    const priority = (slot: Slot) =>
+      slot.key === 'Active journey' ? 2 : slot.key === 'Autosave' ? 1 : 0
+    slots.sort((a, b) => priority(b) - priority(a))
     if (writable)
       try {
         for (const slot of slots) await protect(slot)

@@ -340,7 +340,14 @@ export function develop(s: State, h: Habitat, g: Society, r: Random, years: numb
     }
   }
   if (p.adopted.includes('Fishing') && p.coast.length && g.tasks[0]) {
-    const catchSize = catchFish(s, g.zone, Math.floor(years * g.tasks[0] * 2 + r.next()))
+    // A scarce school is harder to locate. At epoch scale, settle a representative
+    // season of catch, like other discrete expeditions. Never guarantee a survivor.
+    const biomass = a.lines.reduce(
+      (sum, l) => sum + (l.family === 0 && l.zone === g.zone ? l.count : 0),
+      0,
+    )
+    const effort = Math.min(years, 1) * g.tasks[0] * (b.food < n * 0.6 ? 1.4 : 0.41)
+    const catchSize = catchFish(s, g.zone, Math.floor(effort * clamp(biomass / 540) + r.next()))
     p.fish += catchSize
     b.food += catchSize * 2
     g.produced += catchSize * 2

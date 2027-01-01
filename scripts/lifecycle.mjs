@@ -6,7 +6,10 @@ import { preview } from 'vite'
 const legacy = JSON.parse(readFileSync(process.argv[2] ?? 'qa/two/year13.json', 'utf8'))
 const server = process.env.GENESIS_URL
   ? null
-  : await preview({ preview: { host: '127.0.0.1', port: 4192, strictPort: true } })
+  : await preview({
+      build: { outDir: process.env.GENESIS_DIST ?? 'dist' },
+      preview: { host: '127.0.0.1', port: 4192, strictPort: true },
+    })
 const url = process.env.GENESIS_URL || 'http://127.0.0.1:4192/Genesis/'
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || '/usr/bin/chromium',
@@ -49,22 +52,16 @@ const slot = (key) =>
       }),
     key,
   )
-const waitClock = async (speed, pending = false) =>
-  page.waitForFunction(
-    async ([speed, pending]) =>
-      new Promise((resolve) => {
-        const req = indexedDB.open('genesis-worlds')
-        req.onsuccess = () => {
-          const db = req.result,
-            get = db.transaction('worlds').objectStore('worlds').get('Autosave')
-          get.onsuccess = () => {
-            db.close()
-            resolve(get.result?.clock?.speed === speed && !!get.result.clock.pending === pending)
-          }
-        }
-      }),
-    [speed, pending],
-  )
+// Poll committed values from Node. Never treat a pending IDB promise as a match.
+async function waitClock(speed, pending = false) {
+  const deadline = Date.now() + 120000
+  while (Date.now() < deadline) {
+    const rec = await slot(pending ? 'Active journey' : 'Autosave')
+    if (rec?.clock?.speed === speed && !!rec.clock.pending === pending) return
+    await page.waitForTimeout(100)
+  }
+  throw Error('Timed out waiting for a durable ' + speed + '× checkpoint, pending = ' + pending)
+}
 const visibility = (hidden, elapsed = 0) =>
   page.evaluate(
     ([hidden, elapsed]) => {
@@ -171,10 +168,12 @@ try {
     await click('leap')
     console.log('Waiting for checkpoint')
     await waitClock(0, true)
+    assert((await slot('Active journey'))?.clock.pending)
     console.log('Checkpoint committed')
     await page.reload()
+    assert((await slot('Active journey'))?.clock.pending)
     await click('enter')
-    console.log('Restored home', (await slot('Autosave')).clock)
+    console.log('Restored home')
     await page.waitForTimeout(500)
     console.log((await page.locator('body').innerText()).slice(0, 270))
     await page
@@ -184,6 +183,7 @@ try {
     await page.locator('#stage button').evaluate((el) => el.click())
     await waitClock(0)
     await page.waitForSelector('#loading', { state: 'hidden' })
+    assert.equal(await slot('Active journey'), undefined)
     console.log('Pending jump restored on reload and cancelled')
   }
   await click('speed')

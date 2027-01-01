@@ -15,7 +15,9 @@ for (const seed of process.argv.length > 2
     s = w.s,
     c = s.civic,
     a = s.age
-  let war = false
+  let war = false,
+    temple = false,
+    air = false
   for (const year of [1, 5, 13, 50, 100, 500, 1000, ...(seed === 7421 ? [1000001] : [])]) {
     const target = (year - 1) * YEAR
     while (s.tick < target) {
@@ -33,6 +35,18 @@ for (const seed of process.argv.length > 2
         assert(goods.every((k) => Number.isFinite(g.stock[k]) && g.stock[k] >= -1e-7))
         const p = a.polities[g.id]
         assert(Math.abs(p.generated - p.lost - p.used - p.stored) < 0.1)
+      }
+      if (
+        seed === 7421 &&
+        !temple &&
+        c.societies[0].plots.some((v) => v.kind === 'Temple' && v.work > 110)
+      ) {
+        writeFileSync('qa/two/temple.json', JSON.stringify(s))
+        temple = true
+      }
+      if (!air && c.cargo.some((l) => l.air)) {
+        writeFileSync('qa/two/air' + seed + '.json', JSON.stringify(s))
+        air = true
       }
       if (!war && a.pairs.some((l) => l.war)) {
         writeFileSync('qa/two/war' + seed + '.json', JSON.stringify(s))
@@ -54,6 +68,9 @@ for (const seed of process.argv.length > 2
         a.polities[g.id].adopted.length,
       ]),
       moves: c.migrations,
+      abandonments: c.abandoned,
+      foodUsed: Math.round(c.societies.reduce((v, g) => v + g.consumed, 0)),
+      fish: a.lines.filter((l) => l.family === 0).reduce((v, l) => v + l.count, 0),
       deliveries: c.exchanges,
       contacts: c.contacts,
       food: Math.round(c.societies.reduce((v, g) => v + g.produced, 0)),

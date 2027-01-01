@@ -134,7 +134,7 @@ export async function travel(
   if (job.kind === 'While you were away' && s.tick === job.before.tick)
     await storage('put', 'Before catch-up', s)
   const save = (state: State) =>
-    storage('put', 'Autosave', state, checkpoint(state, q, speed, Date.now(), job))
+    storage('put', 'Active journey', state, checkpoint(state, q, speed, Date.now(), job))
   await save(s)
   return new Promise<{ state: State; elapsed: number; cancelled: boolean }>((resolve, reject) => {
     const worker =

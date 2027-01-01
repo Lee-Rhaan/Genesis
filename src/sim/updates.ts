@@ -7,6 +7,7 @@ export interface Metrics {
   civicMs: number
 }
 export interface Packet extends Metrics {
+  committedRate?: number
   state: Partial<State>
   cells?: Uint32Array
   stock?: Float64Array

@@ -12,6 +12,7 @@ export interface Command {
   config?: Config
   watch?: number
   speed?: number
+  commitRate?: boolean
   track?: number
   change?: Change
   radius?: number
@@ -36,7 +37,7 @@ let world: World,
 import { block } from './deep'
 let credit = 0
 const clock = new Clock()
-function send(force = false) {
+function send(force = false, committedRate?: number) {
   const frame = publisher.pack(force)
   // Sample the JSON-equivalent payload once per timing window, plus transferred binary.
   if (!snapshotBytes) {
@@ -47,7 +48,7 @@ function send(force = false) {
       (cells?.byteLength ?? 0)
   }
   postMessage(
-    { ...frame, ms, tps, snapshotBytes, civicMs },
+    { ...frame, committedRate, ms, tps, snapshotBytes, civicMs },
     { transfer: frame.stock ? [frame.stock.buffer] : [] },
   )
   waiting = true
@@ -78,7 +79,7 @@ self.onmessage = ({ data: c }: MessageEvent<Command>) => {
     if (a) a.tracked = !a.tracked
   }
   if (c.change && c.point) world.intervene(c.change, c.point, c.radius)
-  send(!!c.change || !!c.watch || !!c.power)
+  send(!!c.change || !!c.watch || !!c.power, c.commitRate ? speed : undefined)
 }
 setInterval(() => {
   if (!world) return

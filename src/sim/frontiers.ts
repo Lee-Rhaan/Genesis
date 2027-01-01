@@ -32,7 +32,25 @@ function course(h: Habitat, g: Society) {
   }
   return []
 }
+// A coast pair is immutable for the lifetime of this terrain. Cache failed
+// passages as well as successes, so a landlocked bay never floods the grid every step.
+const passages = new WeakMap<Habitat, Map<number, Point[]>>()
 export function seaRoute(h: Habitat, from: Point, to: Point) {
+  let cache = passages.get(h)
+  if (!cache) {
+    cache = new Map()
+    passages.set(h, cache)
+  }
+  const key = h.key(from) * h.n * h.n + h.key(to)
+  let path = cache.get(key)
+  if (!path) {
+    path = findPassage(h, from, to)
+    if (cache.size >= 128) cache.delete(cache.keys().next().value!)
+    cache.set(key, path)
+  }
+  return path.slice()
+}
+function findPassage(h: Habitat, from: Point, to: Point) {
   const start = h.key(from),
     end = h.key(to)
   if (!ocean(h, start) || !ocean(h, end)) return []

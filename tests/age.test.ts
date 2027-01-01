@@ -169,3 +169,17 @@ it('records aid and mediation but keeps observer bookmarks neutral', () => {
   expect(p.trustA).toBeGreaterThan(0.48)
   expect(a.stock.food).toBe(stock + 45)
 })
+
+it('edits only forage within the brush and persists the thermal intervention', () => {
+  const w = new World(7421, structuredClone(fixture))
+  const h = w.h,
+    a = h.center(h.land[0])
+  const far = h.land.find((k) => Math.hypot(a.x - h.center(k).x, a.z - h.center(k).z) > 30)!
+  const before = w.s.food[far]
+  w.intervene('Strip forage', a, 9)
+  expect(w.s.food[h.key(a)]).toBe(0)
+  expect(w.s.food[far]).toBe(before)
+  w.intervene('Warming', a)
+  expect(w.s.age.climateBias).toBe(0.08)
+  expect(w.s.interventions).toBe(2)
+}, 30000)

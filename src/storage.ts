@@ -393,7 +393,7 @@ export interface Slot {
   state: State
 }
 export async function storage(
-  action: 'list' | 'put' | 'remove' | 'protect',
+  action: 'list' | 'put' | 'remove' | 'protect' | 'commit',
   key = '',
   state?: State,
   clock?: Checkpoint,
@@ -415,7 +415,9 @@ export async function storage(
         if (!check.result) store.add({ key, date: 0, state })
       }
     }
-    if (action === 'put' && state) {
+    // A stale lifecycle write cannot discard an interrupted journey.
+    if (action === 'commit') store.delete('Active journey')
+    if ((action === 'put' || action === 'commit') && state) {
       const get = store.get(key)
       get.onsuccess = () => {
         if (get.result && ['Manual', 'Autosave'].includes(key) && !get.result.clock?.pending)
