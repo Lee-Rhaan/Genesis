@@ -1,5 +1,7 @@
 # Validation
 
+The [Rebirth validation procedure](REBIRTH_VALIDATION.md) covers learning, contacts, year-scale comparisons, legacy imports, mobile screenshots, offline packaging and browser recovery. Long runs stay out of the deployment workflow.
+
 ## Phase 2 release exercises
 
 - `node --import tsx scripts/history.ts` checks three seven-day detailed runs and writes the early 7421 render fixtures. `node --import tsx scripts/ages.ts` runs the longer demographic and evolutionary experiments and writes later snapshots. See [checkpoint results](LONG_RUN_TESTS.md).

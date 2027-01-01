@@ -1,5 +1,7 @@
 # Performance and evidence
 
+Rebirth retains adaptive resolution, pooled residents, shared geometry and worker scheduling. The search limit is 32 symbolic states. A weakly held read-only terrain survey may avoid repeated validation work. See [current measurements](REBIRTH_VALIDATION.md). The S26 Ultra targets remain unverified.
+
 ## Phase 2 development measurements
 
 [Browser report](validation/phase2-benchmark.json) from a 72-second quick route on Linux Headless Chromium 156 with software ANGLE SwiftShader. The viewport was 844 × 390 with the Custom preset, internal 447 × 206 and shadows off. This preliminary run under concurrent test load collected 68 frames over 73.57 s, averaging 0.92 FPS with 0.20 FPS for the slowest 1%, 450 ms median and 4,066.5 ms p95. The last sample reported 47 calls, 221,856 triangles, 25 visible people, 8 buildings, 180 land animals, 209,160 payload bytes and 66.34 ticks/s. No context losses or exceptions were recorded. Too few frames and too much contention for a thermal conclusion. The 30 and 60 FPS targets remain unverified.

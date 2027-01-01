@@ -1,5 +1,4 @@
 import type { Frustum } from 'three'
-import { canopy } from './canopy'
 import {
   Color,
   DoubleSide,
@@ -9,11 +8,13 @@ import {
   type Scene,
   Vector3,
 } from 'three'
-import type { Island } from '../world/island'
-import { Random } from '../world/math'
-import { Shape, type Ring } from './shape'
 import { cell } from '../sim/grid'
 import type { State } from '../sim/model'
+import type { Island } from '../world/island'
+import { Random } from '../world/math'
+import { canopy } from './canopy'
+import { type Ring, Shape } from './shape'
+
 const bark = 0x62412b
 function plant(kind: string, r: Random, low: boolean) {
   const s = new Shape(),
@@ -60,22 +61,43 @@ function plant(kind: string, r: Random, low: boolean) {
       6,
       0.13,
     )
+    if (!low)
+      for (const sign of [-1, 1]) {
+        const x = sign * 0.63,
+          y = sign > 0 ? h * 0.83 : h * 0.47,
+          z = sign * 0.44
+        s.sweep(
+          [
+            [x, -0.44, z, 0.58, 0.35],
+            [x, 0.12, z, 0.61, 0.47],
+            [x + 0.14, y, z + 0.22, 0.44, 0.32],
+            [x + 0.12, y + 0.05, z + 0.22, 0.01],
+          ],
+          sign > 0 ? 0x8d857e : 0x716864,
+          5,
+          0.082,
+          (i, _j, _y, col) => col.multiplyScalar(0.64 + i * 0.18),
+        )
+      }
   } else if (kind === 'grass' || kind === 'reed' || kind === 'bloom') {
     const reed = kind === 'reed',
       flowers = kind === 'bloom'
-    const tip = reed ? 0xb2b746 : r.next() > 0.45 ? 0xd7de64 : 0xa9cc50
+    const tip = reed ? 0xc0c868 : r.next() > 0.45 ? 0xd7cf88 : 0xbecd72
     for (let i = 0; i < (flowers ? 5 : 16); i++) {
       const x = rand(-0.45, 0.45),
         z = rand(-0.42, 0.42),
         y = rand(0.13, 0.42) * (reed ? 2.6 : 1),
         v = new Vector3(x * 1.38, y, z * 1.4)
-      s.tri(
-        new Vector3(x - 0.031, -0.07, z + 0.024),
-        new Vector3(x + 0.031, -0.07, z - 0.024),
-        v,
-        0x47742c,
-        tip,
-      )
+      const width = reed ? 0.042 : 0.019
+      const dx = width * Math.cos(i * 2.39),
+        dz = width * Math.sin(i * 2.39)
+      const a = new Vector3(x - dx, -0.125, z - dz),
+        b = new Vector3(x + dx, -0.125, z + dz)
+      const u = new Vector3(x * 1.13 - dx * 0.67, y * 0.68, z * 1.07 - dz * 0.67)
+      const w = new Vector3(x * 1.13 + dx * 0.67, y * 0.68, z * 1.07 + dz * 0.67)
+      s.tri(a, b, w, 0x39592c, 0x8f9c42)
+      s.tri(a, w, u, 0x718942, 0x8f9c42)
+      s.tri(u, w, v, 0x8f9c42, tip)
       if (flowers || (reed && i % 3 === 0)) {
         const c = reed ? 0x9b6530 : i % 2 ? 0xffbe24 : 0xfff5d8
         s.sweep(
@@ -128,6 +150,22 @@ function plant(kind: string, r: Random, low: boolean) {
       low ? 4 : 7,
       0.16,
     )
+    if (!low && !pine) {
+      for (let i = 0; i < 5; i++) {
+        const u = Math.cos(i * 2.39 + h),
+          v = Math.sin(i * 2.39 + h)
+        s.sweep(
+          [
+            [lean * 0.08, 0.92, 0, 0.17],
+            [u * 0.33, 0.049, v * 0.33, 0.112],
+            [u * 0.8, -0.184, v * 0.8, 0.03],
+          ],
+          0x634739,
+          5,
+          0.09,
+        )
+      }
+    }
     if (kind === 'palm') {
       for (let i = 0; i < 13; i++) {
         const a = i * 2.4,
@@ -186,7 +224,7 @@ function plant(kind: string, r: Random, low: boolean) {
               5,
             )
           }
-        const c = flat ? 0x92a32b : [0x557736, 0x849c3d, 0x39715a, 0x497837][i % 4]
+        const c = flat ? 0xa1ae55 : [0x648143, 0x889d4f, 0x42755e, 0x49794b][i % 4]
         crown(
           lean + x,
           y,
@@ -201,13 +239,14 @@ function plant(kind: string, r: Random, low: boolean) {
           const lx = lean + x + d * Math.cos(a),
             lz = z + d * Math.sin(a)
           const ly = y + rand(-0.91, 1.32) * (flat ? 0.52 : 1)
-          s.tri(
-            new Vector3(lx - 0.25, ly - 0.27, lz + 0.18),
-            new Vector3(lx + 0.35, ly - 0.22, lz - 0.25),
-            new Vector3(lx, ly + 0.48, lz + 0.25),
-            c,
-            0x90b953,
-          )
+          const f = Math.sin(a),
+            q = Math.cos(a)
+          const tip = new Vector3(lx + q * 0.31, ly + 0.092, lz + f * 0.31)
+          const l = new Vector3(lx + f * 0.19, ly + 0.163, lz - q * 0.19)
+          const m = new Vector3(lx - f * 0.19, ly - 0.054, lz + q * 0.19)
+          const b = new Vector3(lx - q * 0.29, ly - 0.18, lz - f * 0.29)
+          s.tri(b, l, m, c)
+          s.tri(l, m, tip, c, 0xb8c774)
         }
         if (!low)
           for (let j = 0; j < 3; j++)
@@ -247,7 +286,13 @@ export function flora(
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
- transformed.x+=sin(time*1.45+instanceMatrix[3].x*.69+position.y)*max(0.,position.y)*.021;`,
+ float wind=time*1.38+instanceMatrix[3].x*.69+instanceMatrix[3].z*.418;
+ float height=max(0.,position.y);
+ float leaf=step(color.r*.89,color.g);
+ transformed.x+=leaf*height*(.018*sin(wind+height)+.009*sin(wind*2.63+position.z*5.));
+ transformed.z+=leaf*.009*height*sin(wind*1.33+position.x);
+ vColor.rgb*=.86+.19*clamp((position.y+.23)*.31,0.,1.);
+ vColor.rgb+=leaf*color.rgb*max(0.,normal.y)*.091;`,
       )
   }
   const r = new Random(map.seed + 32),
@@ -396,7 +441,7 @@ export function flora(
         const a = data[j],
           ds = (eye.x - a.x) ** 2 + (eye.z - a.z) ** 2 + (eye.y - a.y) ** 2
         if (
-          (name === 'stone' && a.y > 9 && ds > 7000) ||
+          (name === 'stone' && a.y > 9 && ds > (a.size > 2.05 ? 78000 : 7400)) ||
           ds > (grass ? 24 : tree || name === 'stone' ? 860 : 58) ** 2 * range * range ||
           (ds > 5400 && name === 'stone' && a.size < 1.65) ||
           (ds < 1.25 * 1.25 && !grass)
@@ -437,14 +482,19 @@ export function flora(
         dummy.position.set(a.x, a.y - 0.03, a.z)
         dummy.rotation.y = mesh === far ? Math.atan2(eye.x - a.x, eye.z - a.z) : a.rotation
         const k = grass && name !== 'reed' ? Math.min(1, 0.22 + 1.8 * (s.food[a.key] || 0)) : 1
-        dummy.scale.set(a.size * k, a.size * k * (tree ? 0.74 + 0.42 * a.tint : 1), a.size * k)
+        const crag = name === 'stone' && a.y > 9
+        dummy.scale.set(
+          a.size * k * (crag ? 1.37 : 1),
+          a.size * k * (tree ? 0.74 + 0.42 * a.tint : crag ? 1.41 : 1),
+          a.size * k,
+        )
         dummy.updateMatrix()
         mesh.setMatrixAt(mesh.count, dummy.matrix)
         const rust = name === 'tree' ? autumn * (0.54 + 0.38 * Math.sin(a.x)) : 0
         mesh.setColorAt(
           mesh.count++,
           tint.setRGB(
-            a.tint * (1 + 1.8 * rust),
+            a.tint * (1 + 1.8 * rust + (tree ? 0.19 * Math.cos(a.x * 0.29) : 0)),
             (a.tint * 0.94 + 0.06) * (1 - 0.55 * rust),
             (0.91 * a.tint + 0.09) * (1 - 0.55 * rust),
           ),

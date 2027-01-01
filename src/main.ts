@@ -1,14 +1,18 @@
+import { comparison, lab } from './ui/lab'
+import { visited, results } from './ui/finder'
+import { findPerson } from './ui/inspector'
+import { readAgent } from './sim/minds'
 import { reconstruction } from './presentation/replay'
 import { claim, checkpoint, protect, returnJob, travel, compare } from './passport'
 import { journey, type Journey } from './sim/deep'
-import { type Checkpoint, resolution } from './sim/passage'
+import { anchor, type Checkpoint, resolution } from './sim/passage'
 import { YEAR } from './sim/age'
 import { markers } from './ui/markers'
 import { scenes as activities, type Scene } from './presentation/activity'
 import { tool } from './ui/html'
 import { style } from './sim/urban'
 import { scaleOf } from './view/fabric'
-import { era, worldName } from './ui/civil'
+import { era, worldName, people, living } from './ui/civil'
 import { dateAt, importance, population } from './sim/society'
 import { dawn, classic, type Config } from './world/planet'
 import { Receiver, type Packet } from './sim/updates'
@@ -19,6 +23,7 @@ import './ui/panels.css'
 import './ui/responsive.css'
 import './ui/planet.css'
 import './ui/visible.css'
+import './ui/rebirth.css'
 import { DEFAULT } from './world/island'
 import type { Point } from './world/math'
 import { type Change, seconds, type State, stamp } from './sim/model'
@@ -79,28 +84,66 @@ function persist(key: string, state: State, clock?: Checkpoint, commit = false) 
   memoryWrite = next.catch(() => {})
   return next
 }
-async function advance(job: Journey, fork = false) {
+// Acknowledge the worker's authoritative state after every queued intervention and tick.
+let sequence = 0
+const fences = new Map<number, (s: State) => void>()
+function freezeWorld() {
+  const fence = ++sequence
+  return new Promise<State>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      fences.delete(fence)
+      reject(Error('Could not checkpoint the simulation'))
+    }, 15000)
+    fences.set(fence, (state) => {
+      clearTimeout(timer)
+      fences.delete(fence)
+      resolve(state)
+    })
+    post({ speed: 0, fence })
+  })
+}
+async function advance(job: Journey, fork = false, pending = false) {
   if (busy || benchmark) return
   if (!writable) {
     notify('A writable backup is required for advancement. Try a secure browser tab.')
     return
   }
   busy = true
-  const original = snap.state
   const shot = checkpointView()
   if (job.visual) {
     overlay.replaceChildren()
     panel.hidden = true
+    $('ia').hidden = true
     $('names').replaceChildren()
     $('dispatch').replaceChildren()
     $('loading').classList.add('film')
     view.lens.stop()
     view.lens.offsetX = view.lens.offsetY = 0
   }
-  post({ speed: 0 })
   $('loading').style.display = 'grid'
   progress('Saving a recovery copy')
   try {
+    const original = await freezeWorld()
+    job = anchor(original, job, pending)
+    let prior: State | undefined = original
+    if (pending && original.tick > job.before.tick) {
+      const key = job.kind === 'While you were away' ? 'Before catch-up' : 'Before jump'
+      const saved = (await storage('list')).find((slot) => slot.key === key)
+      prior = undefined
+      if (saved && saved.state.tick === job.before.tick && saved.state.seed === original.seed) {
+        try {
+          prior = validate(saved.state)
+        } catch {
+          notify('The earlier view could not be restored')
+        }
+      }
+    }
+    if (original.tick >= job.target) {
+      $('loading').classList.remove('film')
+      await persist('Autosave', original, checkpoint(original, q, speed), true)
+      await start(original.seed, original)
+      return
+    }
     await memoryWrite
     const preview = (s: State) => {
       view.lastPaint = -1
@@ -109,7 +152,7 @@ async function advance(job: Journey, fork = false) {
     }
     const result = await travel(original, job, q, speed, $('stage'), fork, preview)
     $('loading').classList.remove('film')
-    if (!result.cancelled) summary = compare(result.state, job, result.elapsed)
+    if (!result.cancelled) summary = compare(result.state, job, result.elapsed, original.tick)
     await persist('Autosave', result.state, checkpoint(result.state, q, speed), true)
     await start(result.state.seed, result.state)
     if (!result.cancelled && job.kind !== 'While you were away') {
@@ -120,16 +163,18 @@ async function advance(job: Journey, fork = false) {
         .sort((a, b) => population(b) - population(a))
         .slice(0, 3)
       summary =
-        btn('compareView', 'Compare this view', 'ScanEye') +
+        (prior ? btn('compareView', 'Compare this view', 'ScanEye') : '') +
         btn('archive', 'Battle archive', 'History') +
         summary +
         largest
           .map((g) => btn('society:' + g.id, g.name + ' · ' + g.plots.length + ' plots', 'Building2'))
           .join('')
-      beforeJump = original
     }
-    if (!result.cancelled) open('passage')
-    else notify('Advancement cancelled')
+    if (!result.cancelled) {
+      beforeJump = prior
+      if (prior) summary = btn('difference', 'What changed?', 'GitBranch', 'primary') + summary
+      open('passage')
+    } else notify('Advancement cancelled')
   } catch (e) {
     busy = false
     $('loading').style.display = 'none'
@@ -141,7 +186,7 @@ async function advance(job: Journey, fork = false) {
 }
 async function recover(c: Checkpoint) {
   const task = returnJob(snap.state, c)
-  if (task) await advance(task)
+  if (task) await advance(task, false, !!c.pending)
   else {
     post({ speed })
     backgroundSave()
@@ -198,7 +243,9 @@ async function start(seed: number, load?: State, change?: Change, config: Config
       () => reject(Error('Simulation startup timed out. Try reloading.')),
       60000,
     )
+    const owner = worker
     worker.onerror = (e) => {
+      if (worker !== owner) return
       clearTimeout(timeout)
       fail(e.message)
       reject(e.message)
@@ -206,7 +253,9 @@ async function start(seed: number, load?: State, change?: Change, config: Config
     const receiver = new Receiver()
     worker.onmessage = ({ data }: MessageEvent<Packet>) => {
       clearTimeout(timeout)
+      if (worker !== owner) return
       snap = receiver.merge(data)
+      if (data.fence) fences.get(data.fence)?.(snap.state)
       post({ ack: true })
       // Save the worker's final paused frame, including ticks already in transit.
       if (data.committedRate === speed) backgroundSave()
@@ -288,7 +337,7 @@ function drawHUD() {
   overlay.innerHTML = benchmark
     ? `<div class="benchmark"><span>${scenes[benchmark.index] || 'Benchmark'}</span><progress max="${benchmark.duration}" value="${benchmark.elapsed}"></progress>${Math.floor(benchmark.elapsed)} / ${benchmark.duration} s${btn('stop', 'Stop')}</div>`
     : isHome
-      ? home(s.seed, started, worldName(s), s.config.groups)
+      ? home(s.seed, started, worldName(s), living(s).length, people(s), dateAt(seconds(s)))
       : hud(
           speed,
           hidden,
@@ -334,7 +383,8 @@ ${snap.ms.toFixed(2)} ms/tick · ${(snap.tps / 10).toFixed(1)}×`
       : ''
 }
 function checkpointView() {
-  const { anchor, dive, space, longitude, latitude, globeScale } = view.lens
+  const { anchor, dive, space, longitude, latitude, globeScale, citizen, elevation, follow, watched } =
+    view.lens
   return {
     menu,
     subject: view.subject,
@@ -342,7 +392,18 @@ function checkpointView() {
     layer: view.layer,
     point,
     selected,
-    position: { anchor: { ...anchor }, dive, space, longitude, latitude, globeScale },
+    position: {
+      anchor: { ...anchor },
+      dive,
+      space,
+      longitude,
+      latitude,
+      globeScale,
+      citizen,
+      elevation,
+      follow,
+      watched,
+    },
   }
 }
 const nav: ReturnType<typeof checkpointView>[] = []
@@ -350,6 +411,14 @@ function remember() {
   if (nav.length >= 20) nav.shift()
   nav.push(checkpointView())
 }
+let findCategory = 0
+function refreshResults() {
+  if (!$('hits')) return
+  $('hits').innerHTML = results(snap.state, ($('query') as HTMLInputElement).value, findCategory)
+}
+panel.addEventListener('input', (e) => {
+  if (e.target === $('query')) refreshResults()
+})
 function open(name: string) {
   if (name === 'intelligence' && menu !== name) lastSeen = seen
   menu = name
@@ -384,6 +453,16 @@ function drawPanel() {
     'data-full',
     isHome ||
       [
+        'prototypes',
+        'agenda',
+        'legacy',
+        'cause',
+        'identity',
+        'beliefs',
+        'event',
+        'find',
+        'experiments',
+        'difference',
         'civs',
         'regions',
         'ledger',
@@ -421,21 +500,26 @@ function drawPanel() {
       ].includes(menu),
   )
   patchPanel(
-    menu === 'passage'
-      ? '<div class="row"><b>Timeline report</b>' + btn('close', 'Close', 'X') + '</div>' + summary
-      : menuContents(menu, {
-          view,
-          q,
-          point,
-          speed,
-          slots,
-          snap,
-          report,
-          selected,
-          filter,
-          last: lastSeen,
-        }),
+    menu === 'experiments'
+      ? lab(snap.state, slots, beforeJump)
+      : menu === 'difference' && beforeJump
+        ? comparison(beforeJump, snap.state)
+        : menu === 'passage'
+          ? '<div class="row"><b>Timeline report</b>' + btn('close', 'Close', 'X') + '</div>' + summary
+          : menuContents(menu, {
+              view,
+              q,
+              point,
+              speed,
+              slots,
+              snap,
+              report,
+              selected,
+              filter,
+              last: lastSeen,
+            }),
   )
+  if (menu === 'find') refreshResults()
   panel.scrollTop = scroll
   if (!isHome) {
     const rect = panel.getBoundingClientRect()
@@ -486,6 +570,14 @@ async function action(key: string) {
     s = snap.state
   if (
     [
+      'find',
+      'prototypes',
+      'agenda',
+      'legacy',
+      'cause',
+      'experiments',
+      'difference',
+      'region',
       'plot',
       'society',
       'relations',
@@ -518,13 +610,52 @@ async function action(key: string) {
     ].includes(cmd)
   )
     remember()
+  visited(s, key)
   switch (cmd) {
+    case 'find':
+      findCategory = 0
+      open(cmd)
+      break
+    case 'choose':
+      findCategory = id
+      refreshResults()
+      panel.scrollTop = 0
+      break
+    case 'prototypes':
+    case 'agenda':
+    case 'legacy':
+    case 'cause': {
+      view.subject = id
+      if (cmd === 'cause') {
+        view.item = Number(key.split(':')[2])
+        const e = s.age.polities[id]?.ledger?.entries.find((e) => e.id === view.item)
+        if (e) {
+          l.stop()
+          l.focus(e, 44, 0.5)
+        }
+      }
+      open(cmd)
+      break
+    }
+    case 'experiments':
+      slots = await storage('list')
+      open(cmd)
+      break
+    case 'difference':
+      if (arg) beforeJump = validate(slots[id].state)
+      if (beforeJump) open(cmd)
+      break
+    case 'compareTown':
     case 'compareView':
     case 'replay': {
-      if (cmd === 'compareView' && !beforeJump) break
+      if (cmd !== 'replay' && !beforeJump) break
       if (cmd === 'replay' && !reconstruction(s, id, 0)) break
       stopWatch()
       const shot = checkpointView()
+      if (cmd === 'compareTown') {
+        const g = s.civic.societies.find((g) => g.id === id)
+        if (g) l.focus(g, 78, 0.62, 0.43)
+      }
       playback = { index: cmd === 'replay' ? id : -1, elapsed: 0, shot, rate: speed }
       view.lens.stop()
       view.layer = 0
@@ -619,8 +750,26 @@ async function action(key: string) {
       view.subject = id || 0
       open(cmd)
       break
+    case 'identity':
+    case 'beliefs':
+    case 'followPerson':
+    case 'person': {
+      const c = findPerson(s, id)
+      view.item = id
+      if (c && (cmd === 'person' || cmd === 'followPerson')) {
+        const pos = readAgent(c, s.tick)
+        view.subject = c.home
+        if (pos) {
+          stopWatch()
+          l.stop()
+          l.frameCitizen(s, c.id, pos)
+          view.layer = view.selected = 0
+        }
+      }
+      open(cmd === 'followPerson' ? '' : cmd)
+      break
+    }
     case 'line':
-    case 'person':
       view.item = id
       open(cmd)
       break
@@ -661,8 +810,7 @@ async function action(key: string) {
       }
       view.item = life.id
       l.stop()
-      l.focus(life, life.family === 1 ? 22 : 8, 0.12, 0)
-      l.dive = life.family === 0 || life.family === 2
+      l.habitat(life)
       view.layer = 0
       open('')
       break
@@ -675,6 +823,7 @@ async function action(key: string) {
     case 'interest':
       l.stop()
       l.interest = arg
+      l.shot = l.lastGroup = 0
       l.director = true
       l.nextCut = 0
       open('')
@@ -713,7 +862,26 @@ async function action(key: string) {
       $('model').textContent = resolution(id * YEAR)
       break
     case 'fork':
-      await persist('Branch ' + (1 + (Math.floor(Date.now() / 1000) % 5)), s)
+      if (!writable) throw Error('Local storage unavailable')
+      slots = await storage('list')
+      {
+        const available = [1, 2, 3, 4, 5]
+          .map((i) => 'Branch ' + i)
+          .find((k) => !slots.some((v) => v.key === k))
+        if (!available) {
+          notify('All five branches are in use. Export and delete one in Load World.')
+          break
+        }
+        const world = await freezeWorld()
+        try {
+          await persist(available, world)
+          beforeJump = world
+        } finally {
+          post({ speed: document.hidden ? 0 : speed })
+        }
+        slots = await storage('list')
+        open('experiments')
+      }
       notify('Separate timeline saved in Load World')
       break
     case 'original':
@@ -797,9 +965,12 @@ async function action(key: string) {
       open('')
       break
     case 'director': {
+      stopWatch()
+      banner = undefined
       const enabled = !l.director
       l.stop()
       l.director = enabled
+      l.shot = l.lastGroup = 0
       l.nextCut = 0
       open('')
       break
@@ -849,11 +1020,8 @@ async function action(key: string) {
     case 'event': {
       const event = s.events.find((e) => e.id === id)
       if (event) {
-        if (event.groups?.length) {
-          view.subject = event.groups[0]
-          open('society')
-        } else if (event.ids[0]) inspectId(event.ids[0], false)
-        else open('')
+        view.item = id
+        open('event')
         l.stop()
         l.focus(event, 40, 0.48)
       }
@@ -1086,6 +1254,10 @@ window.onkeydown = (e) => {
     e.preventDefault()
     setSpeed(speed ? 0 : resume)
   }
+  if (e.key === '/') {
+    e.preventDefault()
+    void action('find').then(() => $('query')?.focus())
+  }
   if (e.key === 'h') void action('hide')
   if (e.key === 'q' || e.key === 'e') l.rotate(e.key === 'q' ? -0.21 : 0.21, 0)
   if (['a', 'd', 's', 'w'].includes(e.key))
@@ -1161,8 +1333,15 @@ function backgroundSave() {
 setInterval(backgroundSave, 30000)
 function hiddenPage() {
   if (!worker || busy || isHome || benchmark || suspended || !started) return
-  post({ speed: 0 })
-  suspended = checkpoint(snap.state, q, speed)
+  const stamp = checkpoint(snap.state, q, speed)
+  suspended = stamp
+  // Write immediately in case Android discards the tab, then include any in-flight ticks.
+  void freezeWorld()
+    .then((state) => {
+      if (writable && stamp === suspended && state.tick >= stamp.tick)
+        return persist('Autosave', state, { ...stamp, tick: state.tick })
+    })
+    .catch(() => notify('Last checkpoint retained'))
   if (writable)
     persist('Autosave', snap.state, suspended).catch(() => notify('Could not save on suspend'))
 }
@@ -1340,8 +1519,8 @@ function review(dt: number) {
   card.querySelector('small')!.textContent = clip
     ? 'Route reconstruction · ' + clip.where.stage
     : elapsed % 8 < 4
-      ? 'Before jump'
-      : 'After jump'
+      ? 'Reference world'
+      : 'Current world'
   card.querySelector('b')!.textContent = clip
     ? clip.summary
     : dateAt(seconds(v)) + ' · daylight comparison'
@@ -1428,6 +1607,11 @@ function frame(now: number) {
       events()
       if (
         [
+          'prototypes',
+          'agenda',
+          'legacy',
+          'identity',
+          'beliefs',
           'live',
           'civs',
           'ledger',

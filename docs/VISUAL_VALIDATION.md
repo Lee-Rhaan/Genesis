@@ -1,5 +1,7 @@
 # Phase 2 visual review
 
+For the current build see [Rebirth evidence](REBIRTH_VALIDATION.md) and [the standalone gallery](https://lee-rhaan.github.io/Genesis/rebirth/). Earlier phase images remain in /Genesis/review/.
+
 ## Matched cameras
 
 [Before and after](validation/phase2-comparison.jpg) shows Selene on d3c7361 at left, then the Phase 2 renderer at right. [Additional gameplay](validation/phase2-scenes.jpg) covers scenes added in this release. All are browser captures from Three.js. The comparison uses the same seed 7421, 1024 × 576 viewport, 85% resolution, 0.68 range, 0.82 trees and 0.74 grass. No shadow maps or antialiasing in these captures. The browser used WebGL 2 through Linux Chromium with SwiftShader. The controls were also examined at 844 × 390. Text remains at viewport resolution. This offers software rendering evidence only.

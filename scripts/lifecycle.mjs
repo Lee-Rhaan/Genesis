@@ -127,7 +127,7 @@ try {
   await click('pause')
   await waitClock(0)
   const start = (await slot('Autosave')).state
-  assert.equal(start.version, 4)
+  assert.equal(start.version, 5)
   assert(start.tick >= legacy.tick)
   assert.equal(start.age.stats.wars, legacy.age?.stats.wars ?? 0)
   console.log('v' + legacy.version + ' backup export equal, migrated at', legacy.tick, 'now', start.tick)
@@ -165,11 +165,18 @@ try {
     await click('speed')
     await click('leapMenu')
     await click('span:1000')
+    // Sample real worker frames to keep even a fast machine interruptible.
+    await page.locator('#film').check()
     await click('leap')
     console.log('Waiting for checkpoint')
     await waitClock(0, true)
-    assert((await slot('Active journey'))?.clock.pending)
-    console.log('Checkpoint committed')
+    const request = (await slot('Active journey')).clock.pending
+    assert(request)
+    const deadline = Date.now() + 65000
+    while ((await slot('Active journey'))?.state.tick === request.before.tick && Date.now() < deadline)
+      await page.waitForTimeout(500)
+    assert((await slot('Active journey')).state.tick > request.before.tick)
+    console.log('Checkpoint advanced', request.before.tick, request.target)
     await page.reload()
     assert((await slot('Active journey'))?.clock.pending)
     await click('enter')
@@ -180,6 +187,10 @@ try {
       .locator('#stage button')
       .filter({ hasText: 'Cancel advancement' })
       .waitFor({ timeout: 22000 })
+    const cursor = await slot('Active journey')
+    assert.equal(cursor.clock.pending.target, request.target)
+    assert.equal(cursor.clock.pending.before.tick, request.before.tick)
+    assert.equal((await slot('Before jump')).state.tick, request.before.tick)
     await page.locator('#stage button').evaluate((el) => el.click())
     await waitClock(0)
     await page.waitForSelector('#loading', { state: 'hidden' })
@@ -191,13 +202,13 @@ try {
   await click('span:1')
   if (process.argv.includes('--film')) {
     await page.locator('#film').check()
-    await page.screenshot({ path: 'qa/v3/after/jump.jpg' })
+    await page.screenshot({ path: 'qa/v4/after/jump.jpg' })
   }
   await click('leap')
   if (process.argv.includes('--film')) {
     await page.locator('#loading.film progress').waitFor()
     await page.waitForTimeout(2700)
-    await page.screenshot({ path: 'qa/v3/after/lapse.jpg' })
+    await page.screenshot({ path: 'qa/v4/after/lapse.jpg' })
   }
   await page.locator('aside').filter({ hasText: 'Jump through time' }).waitFor()
   await page.waitForSelector('#loading', { state: 'hidden' })
@@ -207,9 +218,13 @@ try {
   assert.deepEqual((await slot(key)).state, legacy)
   console.log('Completed one-year worker jump', before.state.tick, after.state.tick)
   if (process.argv.includes('--film')) {
+    await click('difference')
+    await show('compareTown:1')
+    await page.screenshot({ path: 'qa/v4/after/difference.jpg' })
+    await click('previous')
     await click('compareView')
     await show('returnLive')
-    await page.screenshot({ path: 'qa/v3/after/compare.jpg' })
+    await page.screenshot({ path: 'qa/v4/after/compare.jpg' })
     await click('returnLive')
     assert.equal((await slot('Autosave')).state.tick, after.state.tick)
   }

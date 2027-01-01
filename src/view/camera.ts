@@ -1,6 +1,7 @@
+import { readAgent } from '../sim/minds'
 import { scaleOf } from './fabric'
 import { phase, style } from '../sim/urban'
-import { importance, population, stage } from '../sim/society'
+import { Documentary } from '../presentation/documentary'
 import { coordinates, groundPoint } from '../world/planet'
 import { PerspectiveCamera, Vector3 } from 'three'
 import type { Island } from '../world/island'
@@ -25,6 +26,7 @@ export class Lens {
   longitude = -1.19
   latitude = 0.39
   globeScale = 1
+  citizen = 0
   watched = 0
   shot = 0
   caption = ''
@@ -43,6 +45,7 @@ export class Lens {
   herd = false
   orbit = false
   interest = 'All'
+  documentary = new Documentary()
   director = false
   nextCut = 0
   sensitivity = 1
@@ -50,8 +53,10 @@ export class Lens {
   constructor(readonly map: Island) {}
   stop() {
     this.elevation = 0
+    this.citizen = 0
     this.watched = 0
     this.follow = 0
+    this.documentary.reset()
     this.director = false
     this.herd = false
     this.orbit = false
@@ -63,6 +68,35 @@ export class Lens {
       this.current = { x: p.x, z: p.z, d: 525, yaw, tilt: 1.42 }
     }
     this.anchor = { x: p.x, z: p.z, d, tilt, yaw }
+  }
+  // Look in from the open water. A fixed shore-facing boom can surface or
+  // clip the shelf. Select an unobstructed line of sight to the real habitat.
+  habitat(p: Point & { family: number }) {
+    this.elevation = 0
+    if (p.family % 2) {
+      this.focus(p, p.family === 1 ? 22 : 8, 0.12, 0)
+      return
+    }
+    const bottom = this.map.height(p.x, p.z)
+    const target = p.family === 4 ? bottom + 0.94 : Math.max(bottom + 0.8, -3.74)
+    let yaw = 0,
+      best = -Infinity
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8
+      let clearance = 0
+      for (let d = 1; d <= 9; d++) {
+        const floor = this.map.height(p.x + Math.sin(a) * d, p.z + Math.cos(a) * d)
+        const gap = target + d * 0.21 - floor
+        clearance += Math.min(2, gap) - Math.max(0, 0.9 - gap) * 18
+      }
+      if (clearance > best) {
+        yaw = a
+        best = clearance
+      }
+    }
+    this.focus(p, 7.8, 0.21, yaw)
+    this.dive = true
+    this.elevation = target - Math.max(-5.4, bottom) - 1
   }
   overview() {
     this.stop()
@@ -107,6 +141,36 @@ export class Lens {
     }
     this.anchor.d = clamp(this.anchor.d * Math.exp(v * this.sensitivity), 2.7, 540)
   }
+  // Score sightlines to the subject, preferring a side profile with a visible worksite.
+  frameCitizen(s: State, id: number, p: Point & { yaw: number }, distance = 6.2) {
+    const sites = s.civic.societies
+      .filter((g) => dist(g, p) < 170)
+      .flatMap((g) => g.plots.filter((b) => dist(p, b) < distance + 4 && phase(b) > 1))
+    let best = Infinity,
+      yaw = p.yaw + 1.28
+    for (let i = 0; i < 16; i++) {
+      const angle = p.yaw + (i * Math.PI) / 8,
+        dx = Math.sin(angle),
+        dz = Math.cos(angle)
+      let cost = Math.abs(Math.cos(angle - p.yaw) - 0.32) * 1.6
+      for (const b of sites) {
+        const bx = b.x - p.x,
+          bz = b.z - p.z
+        const t = clamp(dx * bx + dz * bz, 0, distance)
+        const gap = Math.hypot(bx - t * dx, bz - t * dz)
+        cost += Math.max(0, (b.kind === 'Field' ? 1.3 : 2.92) - gap) * (t > 0 ? 7 : 0)
+      }
+      const x = p.x + dx * distance,
+        z = p.z + dz * distance
+      cost += Math.max(0, this.map.height(x, z) - this.map.height(p.x, p.z) - 1) * 4
+      if (cost < best) {
+        best = cost
+        yaw = angle
+      }
+    }
+    this.focus(p, distance, best > 4 ? 0.48 : 0.23, yaw)
+    this.citizen = id
+  }
   track(s: State, id: number, herd = false) {
     const a = s.animals.find((a) => a.id === id)
     if (a) {
@@ -129,70 +193,7 @@ export class Lens {
         0.365,
         0.38 + (this.reduced ? 0 : Math.sin(t * 0.079) * 0.048),
       )
-    } else if (this.director && this.nextCut < t) {
-      const groups = s.civic.societies.filter((g) => population(g))
-      const event = s.events
-        .filter((e) => e.id > this.lastEvent && (e.groups || e.category === 'climate'))
-        .sort((a, b) => importance(b) - importance(a))[0]
-      const a = s.animals.find((a) => a.action === 'Pursue') ?? s.animals[this.shot % s.animals.length]
-      const g =
-        groups.find((g) => g.id === event?.groups?.[0] && g.id !== this.lastGroup) ??
-        groups[this.shot % groups.length]
-      this.follow = 0
-      this.watched = 0
-      this.caption = ''
-      const lines = s.age.lines.filter((l) => l.family % 2 === 0 && l.count),
-        shoal = lines[this.shot % lines.length]
-      const battle = s.age.pairs.find((p) => p.war)
-      const route = battle && s.civic.links.find((l) => l.a === battle.a && l.b === battle.b)
-      const port = g && s.age.polities[g.id].fleet ? s.age.polities[g.id].coast.at(-1) : undefined
-      const all = this.interest === 'All'
-      if (this.interest === 'Space' && this.map.atlas) {
-        this.globe(groups[this.shot % groups.length] ?? this.map.lake)
-        this.director = true
-        this.caption = Object.values(s.age.polities).reduce((n, p) => n + p.orbit, 0) + ' orbital relays'
-      } else if (this.interest === 'Wildlife' && a) {
-        this.track(s, a.id, this.shot % 2 === 0)
-        this.caption = a.kind + ' · ' + a.action
-      } else if ((this.interest === 'Oceans' || (all && this.shot % 9 === 2)) && shoal) {
-        this.focus(shoal, 8, 0.12, 0)
-        this.dive = true
-        this.caption = shoal.name + ' · ' + shoal.count + ' in local population'
-      } else if ((this.interest === 'Conflict' || (all && this.shot % 7 === 1)) && route?.path.length) {
-        this.focus(
-          route.path[battle?.front ?? Math.floor(route.path.length / 2)] ?? route.path[0],
-          19,
-          0.45,
-        )
-        this.caption = 'Disputed route · ' + battle!.rounds + ' rounds'
-      } else if (this.shot % 8 === 4 && port) {
-        this.focus(port, 15, 0.3)
-        this.caption = g.name + ' · sailing vessel'
-      } else if (all && this.shot % 7 === 5 && this.map.atlas) {
-        this.globe(g ?? this.map.lake)
-        this.director = true
-      } else if ((all && this.shot % 7 === 3 && a) || (!g && a)) {
-        this.track(s, a.id, true)
-        this.caption = a.kind + ' · ' + a.action
-      } else if (this.shot % 7 === 6 || !g) {
-        this.focus(this.map.atlas?.continents[this.shot % 3].lake ?? this.map.lake, 189, 0.56)
-        this.caption = 'Regional survey'
-      } else if (this.shot % 7 === 4 && s.civic.cargo.length) {
-        const load = s.civic.cargo[0]
-        this.focus(load.path[load.index], 34, 0.64)
-        this.caption = 'Trade · ' + load.good
-      } else {
-        this.lastGroup = g.id
-        this.watched = g.id
-        this.focus(g, this.shot % 2 ? 38 : 25, 0.49)
-        if (event?.groups?.includes(g.id)) {
-          this.caption = event.text
-          this.lastEvent = event.id
-        } else this.caption = g.name + ' · ' + stage(g) + ' · ' + population(g) + ' people'
-      }
-      this.shot++
-      this.nextCut = t + 16
-    }
+    } else if (this.director) this.documentary.update(s, this, t)
     if (this.space) {
       if (this.director || this.orbit) this.longitude += dt * 0.084
       return
@@ -203,6 +204,17 @@ export class Lens {
         this.anchor.x = g.x
         this.anchor.z = g.z
       }
+    }
+    if (this.citizen) {
+      const p = Object.values(s.age.polities).find((p) => p.people.some((c) => c.id === this.citizen))
+      const c = p?.people.find((c) => c.id === this.citizen)
+      const pos = c && readAgent(c, s.tick)
+      if (c && pos) {
+        this.anchor.x = pos.x
+        this.anchor.z = pos.z
+        this.caption =
+          (this.director ? p?.ledger?.specialism + '  /  ' : '') + c.name + ' · ' + pos.activity
+      } else if (!c) this.citizen = 0
     }
     if (this.follow) {
       const a = s.animals.find((a) => a.id === this.follow)
@@ -234,12 +246,13 @@ export class Lens {
       this.center.y + c.d * Math.sin(c.tilt),
       c.z + span * Math.cos(c.yaw),
     )
-    p.y = Math.max(level(p.x, p.z) + 0.52, p.y)
-    const base = this.center.y - (c.d < 14 ? 0.91 : 0)
+    const floor = this.dive ? (x: number, z: number) => this.map.height(x, z) : level
+    p.y = Math.max(floor(p.x, p.z) + 0.52, p.y)
+    const base = this.center.y - (c.d < 14 && !this.dive ? 0.91 : 0)
     if (c.d < 128)
       for (let j = 1; j <= 8; j++) {
         const u = j / 9
-        p.y = Math.max(p.y, base + (level(mix(c.x, p.x, u), mix(c.z, p.z, u)) + 0.14 - base) / u)
+        p.y = Math.max(p.y, base + (floor(mix(c.x, p.x, u), mix(c.z, p.z, u)) + 0.14 - base) / u)
       }
     if (!this.dive && c.d < 85) {
       for (const g of s.civic.societies) {

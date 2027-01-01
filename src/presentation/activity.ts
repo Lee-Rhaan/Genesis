@@ -90,6 +90,21 @@ export function scenes(s: State) {
     const p = s.age.polities[g.id]
     if (!p) continue
     const pad = g.plots.find((b) => b.kind === 'Launchpad')
+    const m = s.age.universe.site?.journeys.find((x) => x.owner === g.id)
+    if (m && pad && m.launch !== undefined && s.tick - m.launch < 360) {
+      const progress = clamp((s.tick - m.launch) / 360)
+      out.unshift({
+        ...pad,
+        key: 'lunar:' + g.id + ':' + m.launch,
+        kind: 'Launch',
+        title: g.name + ' · ' + s.age.universe.moon + ' polar lander',
+        owner: g.id,
+        progress,
+        lift: 5 + progress * progress * 156,
+        distance: 26 + progress * 35,
+        detail: 'Polar survey · lifting off from ' + g.name,
+      })
+    }
     if (pad && p.launched !== undefined && s.tick - p.launched < 360) {
       const u = clamp((s.tick - p.launched) / 360)
       out.unshift({

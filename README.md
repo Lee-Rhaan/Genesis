@@ -1,6 +1,8 @@
 # Genesis
 
-**The Visual Civilisation Engine · Phase 3** is a browser simulation of small societies sharing a changing ecosystem. On Selene six independent founder bands seek water, construct shelters, discover skills and sometimes exchange goods or disappear. The world keeps moving as you look around.
+[Play Genesis](https://lee-rhaan.github.io/Genesis/) · [View recordings and screenshots](https://lee-rhaan.github.io/Genesis/rebirth/) · [Phase 4 acceptance](docs/PHASE_4_STATUS.md) · [Measured runs](docs/REBIRTH_VALIDATION.md)
+
+**Genesis Rebirth · Phase 4** is a browser simulation of small societies sharing a changing ecosystem. On Selene six independent founder bands seek water, construct shelters, discover skills and sometimes exchange goods or disappear. The world keeps moving as you look around.
 
 [Phase 3 register](docs/PHASE_3_STATUS.md) · [Visual review](https://lee-rhaan.github.io/Genesis/review/) · [Architecture](docs/ARCHITECTURAL_PROGRESSION.md) · [Live events](docs/OBSERVABLE_EVENTS.md) · [Touch guide](docs/MOBILE_UX.md) · [Test evidence](docs/VISUAL_ACCEPTANCE.md)
 
@@ -10,15 +12,23 @@
 
 The public site uses the validated Vite artifact deployed by GitHub Actions on main. If the branch source is also enabled, visitors may briefly see an update message during release. The application runs locally in a WebGL 2 browser. No account, API, remote assets or ongoing connection are needed after loading.
 
+## Follow a decision
+
+Open Civilisations, pick a society and tap the named worker below Council. Follow their route, switch from Plan to Learning and inspect the returns they remember. Try removing forage near a gathering site. A failed trip can change the next choice. The search lens finds people by role, as well as places, sites, species, ideas, trips and events.
+
+Open Council to inspect competing public projects. Continuity compares working infrastructure against the highest recorded capability. Select a change to read the evidence and visit the location. In Powers, Timeline lab lets you preserve a branch before changing conditions. The same seed can follow a different path.
+
+[Planning and learning](docs/AGENTS_INTELLIGENCE.md) · [Civic decisions](docs/CONTINUITY.md) · [Local inventions](docs/MATERIAL_EXPERIMENTS.md) · [Rendering](docs/REBIRTH_RENDERING.md)
+
 ## Observe
 
-Choose Enter Living Planet for the recommended 5× start. If a saved world opens, choose Create World to start Selene. Select Classic Aurelia and Primordial ecosystem for the original wildlife island. Primordial has no intelligent founders. Dawn of Intelligence introduces them explicitly. Drag to pan, pinch to zoom and slide two fingers vertically or twist to change the angle. Tap land or an animal to inspect, double tap to focus, or hold for more controls. On desktop use the wheel, right drag, WASD, Q/E, Space and H. The globe returns to orbit on Selene. Drag to rotate and tap to descend. Pick a population marker or use Civilisations to find a society, visit its settlement, view its chronicle or inspect wildlife. Try 20× for a nine-second day when your device keeps up. The video camera enters Director Mode.
+Choose Enter world for the recommended 5× start. If a saved world opens, choose New world to start Selene. Select Classic Aurelia and Primordial ecosystem for the original wildlife island. Primordial has no intelligent founders. Dawn of Intelligence introduces them explicitly. Drag to pan, pinch to zoom and slide two fingers vertically or twist to change the angle. Tap land or an animal to inspect, double tap to focus, or hold for more controls. On desktop use the wheel, right drag, WASD, Q/E, Space and H. The globe returns to orbit on Selene. Drag to rotate and tap to descend. Pick a population marker or use Civilisations to find a society, visit its settlement, view its chronicle or inspect wildlife. Try 20× for a nine-second day when your device keeps up. The video camera enters Director Mode.
 
 The clock controls pause and speed. Atlas colours the landscape using measured data. History plots the population and trait samples. World Intelligence opens through the pulse icon. Powers changes actual conditions. Choose a community to send aid or mediate a dispute. Explore and Civilisations link to ecology, societies and related views. Tap the name of a speaker in a society profile to meet the council. The logo opens world management. Export important worlds before clearing browser data or changing browsers. Save files carry the simulation state. Display settings stay local. On Continue, the browser can calculate missing time from a checkpoint. Pause first to hold a world still. Settings controls the rate and cap. Open the speed selector for 240× demographic steps or Jump through time. Leave the branch checkbox on to keep a separate copy. See [background recovery](docs/BACKGROUND_PROGRESSION.md).
 
 Open the radio to watch construction, freight, scouting, combat and relay commissioning. In Civilisations, use Infrastructure to visit a building and Technology to see what is missing. Try a visual time-lapse with a town in view. Compare this view shows the sampled change at matching daylight. Recorded battle routes are approximate reconstructions on the present landscape.
 
-Old saves migrate locally to version 4. In Load World use the download icon beside Original to export a pre-upgrade save. Keep an external export before experimenting on a cherished world. The recovery and branch slots rotate.
+Old saves migrate locally to version 5. In Load World use the download icon beside Original to export a pre-upgrade save. Keep an external export before experimenting on a cherished world. The latest recovery points rotate. The five named branches remain until explicitly deleted.
 
 ## Test on a phone
 

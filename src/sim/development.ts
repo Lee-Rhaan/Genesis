@@ -1,11 +1,13 @@
-import { type State, seconds } from './model'
-import type { Habitat } from './grid'
-import { has, news, population, type Society, type Structure } from './society'
-import { leader, remember, notable, YEAR, milestone, type Polity } from './age'
-import { clamp, type Random, dist } from '../world/math'
+import { experiment } from './experiments'
+import { clamp, dist, type Random } from '../world/math'
+import { leader, milestone, notable, type Polity, remember, YEAR } from './age'
 import { catchFish } from './biosphere'
+import { ledger, note } from './continuity'
+import type { Habitat } from './grid'
+import { type State, seconds } from './model'
 import { trail } from './regions'
 import { viable } from './settlements'
+import { has, news, population, type Society, type Structure } from './society'
 
 type Idea = [string, string[], number, Structure?, number?]
 // Practice, working facility and minimum delivered power are separate gates.
@@ -39,6 +41,7 @@ export function manage(s: State, g: Society, r: Random, years: number) {
   for (const c of [...p.people].reverse()) {
     if ((s.tick - c.born) / YEAR > 2.3 + c.empathy || p.people.length > n) {
       c.died = s.tick
+      if (!c.tracked) delete c.mind
       a.past.unshift(c)
       p.people.splice(p.people.indexOf(c), 1)
       if (a.past.length > 240)
@@ -77,6 +80,15 @@ export function manage(s: State, g: Society, r: Random, years: number) {
       p.government + ' · cohesion ' + Math.round(g.cohesion * 100) + '%',
       p.legitimacy,
     )
+    note(
+      s,
+      g,
+      'leadership',
+      regime + ' formed',
+      p.government + ' · cohesion ' + Math.round(100 * g.cohesion) + '%',
+      Math.round(100 * p.legitimacy) + '% legitimacy',
+      s.serial,
+    )
     p.government = regime
   }
   if (!leader(p) || (p.legitimacy < 0.32 && p.people.length > 1 && r.next() < years)) {
@@ -99,6 +111,15 @@ export function manage(s: State, g: Society, r: Random, years: number) {
       next.name + ' took office',
       reason + ' · ' + regime + ' · ' + Math.round(p.legitimacy * 100) + '% support',
       next.id,
+    )
+    note(
+      s,
+      g,
+      'leadership',
+      next.name + ' took office',
+      reason + ' · ' + regime,
+      Math.round(100 * p.legitimacy) + '% support · ' + next.job,
+      s.serial,
     )
   }
   for (const c of p.people) {
@@ -188,6 +209,15 @@ function learn(s: State, g: Society, p: Polity, r: Random, years: number) {
       'Trials complete · 4 timber and half a tool unit invested',
       cost,
     )
+    note(
+      s,
+      g,
+      'adoption',
+      k + ' adopted',
+      chief.name + ' led trials · ' + Math.round(p.practice[i]) + ' practice',
+      '4 timber and half a tool unit invested',
+      s.serial,
+    )
   }
 }
 function developFrontier(s: State, g: Society, p: Polity, h: Habitat, r: Random, years: number) {
@@ -241,13 +271,13 @@ function developFrontier(s: State, g: Society, p: Polity, h: Habitat, r: Random,
     }
   }
 }
-export function industry(s: State, g: Society, p: Polity, years: number) {
+export function industry(s: State, g: Society, p: Polity, years: number, allocated = 0) {
   const a = s.age,
     n = population(g),
     b = g.stock
   const wind = has(g, 'Mill') ? 2400 * (0.75 + s.rain * 0.4) : 0
-  const fuel = has(g, 'Factory') ? Math.min(b.wood, years * 14) : 0
-  b.wood -= fuel
+  const fuel = has(g, 'Factory') ? Math.min(allocated + b.wood, years * 14) : 0
+  b.wood = Math.max(0, b.wood - Math.max(0, fuel - allocated))
   const watts = g.adults * 72 + wind + (fuel * 1340) / years
   const supply = watts * years,
     loss = supply * (has(g, 'Dynamo') ? 0.1 : 0.26),
@@ -316,7 +346,7 @@ export function industry(s: State, g: Society, p: Polity, years: number) {
     }
   }
 }
-export function develop(s: State, h: Habitat, g: Society, r: Random, years: number) {
+export function develop(s: State, h: Habitat, g: Society, r: Random, years: number, allocated = 0) {
   const a = s.age,
     p = a.polities[g.id],
     n = population(g)
@@ -333,7 +363,7 @@ export function develop(s: State, h: Habitat, g: Society, r: Random, years: numb
   p.folklore += g.cohesion * years * (has(g, 'Temple') ? 2 : 1)
   if (has(g, 'Temple')) g.cohesion = clamp(g.cohesion + 0.065 * years)
   if (has(g, 'Forge')) {
-    const mined = Math.min(b.stone, years * g.tasks[1] * 0.9)
+    const mined = Math.min(b.stone, Math.max(0, 60 - p.ore), years * g.tasks[1] * 0.9)
     p.ore = Math.min(60, p.ore + mined)
     b.stone -= mined
     if (p.ore >= 2 && b.tools < 2) {
@@ -348,13 +378,18 @@ export function develop(s: State, h: Habitat, g: Society, r: Random, years: numb
       (sum, l) => sum + (l.family === 0 && l.zone === g.zone ? l.count : 0),
       0,
     )
-    const effort = Math.min(years, 1) * g.tasks[0] * (b.food < n * 0.6 ? 1.4 : 0.41)
+    const effort =
+      Math.min(years, 1) *
+      g.tasks[0] *
+      (ledger(s, g).specialism === 'Fishing' ? 1.25 : 1) *
+      (b.food < n * 0.6 ? 1.4 : 0.41)
     const catchSize = catchFish(s, g.zone, Math.floor(effort * clamp(biomass / 540) + r.next()))
     p.fish += catchSize
     b.food += catchSize * 2
     g.produced += catchSize * 2
   }
-  industry(s, g, p, years)
+  industry(s, g, p, years, allocated)
+  experiment(s, g, p, years)
   learn(s, g, p, r, years)
   developFrontier(s, g, p, h, r, years)
 }

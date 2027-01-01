@@ -1,4 +1,12 @@
-# Phase 2 runtime
+# Rebirth runtime
+
+The simulation worker owns the clock, habitat, state, plans and economy. A separate jump worker consumes a cloned checkpoint. Worker fences preserve authoritative ordering across pause, branching, catch-up and background snapshots. Version 5 imports clone legacy saves. The validator may weakly reuse its last read-only terrain survey. A matching configuration and seed are required.
+
+Local opportunities feed a bounded search in decisions.ts. minds.ts owns the route, work result and feedback. streets.ts supplies the same navigation to the renderer. projects.ts ranks construction, trade.ts protects material reserves, experiments.ts consumes resources, continuity.ts audits capability and lunar.ts processes expeditions. The worker publishes these fields alongside the existing snapshots. No camera call can spend a resource or select an economic action.
+
+The view evaluates poses, district variants, tides and shots on the current state. The inspector reads actual plans or clearly reports unavailable history. See [intelligence](AGENTS_INTELLIGENCE.md), [rendering](REBIRTH_RENDERING.md) and [background recovery](BACKGROUND_PROGRESSION.md).
+
+## Phase 2 runtime archive
 
 The Three.js WebGL 2 view consumes ordered worker updates. Biology and civic state live in World. Camera, projected figures and cached work routes cannot write into demographic state. Acknowledged packets bound queued updates. Resources use transferred buffers. The age and civic registries update at the community cadence. These are still sizeable structured clones. See [performance](PERFORMANCE.md).
 

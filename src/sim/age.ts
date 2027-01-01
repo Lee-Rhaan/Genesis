@@ -1,3 +1,6 @@
+import type { Experiment } from './experiments'
+import type { Mind } from './minds'
+import type { Ledger } from './continuity'
 import { Random, type Point, clamp } from '../world/math'
 import { seconds, type State } from './model'
 import { population, type Society, type Structure } from './society'
@@ -5,6 +8,7 @@ import { population, type Society, type Structure } from './society'
 export const YEAR = 21600
 export const jobs = ['Speaker', 'Builder', 'Naturalist', 'Merchant', 'Navigator', 'Farmer'] as const
 export interface Person {
+  mind?: Mind
   id: number
   name: string
   parent: number
@@ -30,6 +34,8 @@ export interface Province extends Point {
   since: number
 }
 export interface Polity {
+  experiment?: Experiment
+  ledger?: Ledger
   launched?: number
   id: number
   parent: number
@@ -105,6 +111,8 @@ export interface Lineage extends Point {
   count: number
   generation: number
   depth: number
+  reef?: number
+  protected?: boolean
 }
 export type Milestone = { title: string; tick: number; group: number; value: number }
 export type Age = ReturnType<typeof eraState>
@@ -115,7 +123,15 @@ export function eraState(seed: number) {
     next: 1,
     nextPerson: 1,
     polities: {} as Record<number, Polity>,
-    archive: [] as { id: number; name: string; since: number; end: number }[],
+    archive: [] as {
+      id: number
+      name: string
+      since: number
+      end: number
+      peak?: number
+      knowledge?: string[]
+      people?: number
+    }[],
     retiredBirths: 0,
     retiredDeaths: 0,
     retiredFood: 0,
@@ -141,10 +157,12 @@ export function eraState(seed: number) {
     climateBias: 0,
     geology: 0,
     cycles: 0,
+    historicalEpoch: undefined as number | undefined,
     detail: 3,
     universe: {
       star: 'Eidon',
       moon: 'Ia',
+      site: undefined as ReturnType<typeof import('./lunar').satellite>|undefined,
       outer: 'Neris',
       aliens: false,
       inhabitants: 0,
@@ -217,9 +235,9 @@ export function charter(s: State, g: Society, parent?: Society) {
     seat: 0,
     government: 'Elders',
     legitimacy: g.cohesion,
-    practice: [],
+    practice: origin ? [...origin.practice] : [],
     concepts: origin ? [...origin.concepts] : [],
-    adopted: [],
+    adopted: origin ? [...origin.adopted] : [],
     research: -1,
     treasury: 0,
     price: 1,
@@ -260,11 +278,24 @@ export function compact(s: State) {
     a = s.age
   if (c.societies.length < 24) return
   const i = c.societies.findIndex(
-    (g) => !population(g) && !g.tracked && !c.cargo.some((t) => t.from === g.id || t.to === g.id),
+    (g) =>
+      !population(g) &&
+      !g.tracked &&
+      !a.polities[g.id]?.people.some((person) => person.tracked) &&
+      !c.cargo.some((t) => t.from === g.id || t.to === g.id),
   )
   if (i < 0) return
   const [g] = c.societies.splice(i, 1)
-  a.archive.unshift({ id: g.id, name: g.name, since: g.since, end: seconds(s) })
+  const retired = a.polities[g.id]
+  a.archive.unshift({
+    id: g.id,
+    name: g.name,
+    since: g.since,
+    end: seconds(s),
+    peak: retired.ledger?.peak,
+    knowledge: retired.ledger?.known ?? [...g.crafts, ...retired.adopted],
+    people: retired.ledger?.peakPopulation,
+  })
   a.archive.length = Math.min(a.archive.length, 128)
   a.retiredBirths += g.births
   a.retiredDeaths += g.deaths

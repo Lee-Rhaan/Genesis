@@ -1,3 +1,4 @@
+import { lead, entry } from './inspector'
 import type { State } from '../sim/model'
 import {
   has,
@@ -97,12 +98,19 @@ export function desk(menu: string, s: State, v: View) {
       (list.length
         ? list.map(sceneRow).join('')
         : '<p>No expeditions, projects or battles in progress.</p>') +
+      lead(s) +
       btn('intelligence', 'Past events', 'History')
     )
   }
   if (menu === 'tracked')
     return (
       head('Following') +
+      Object.values(s.age.polities)
+        .flatMap((p) => p.people)
+        .concat(s.age.past)
+        .filter((c) => c.tracked)
+        .map((c) => entry('person:' + c.id, c.name, c.died ? 'Archive' : (c.mind?.activity ?? c.job)))
+        .join('') +
       living(s)
         .filter((g) => g.tracked)
         .map(groupRow)
@@ -128,6 +136,8 @@ export function desk(menu: string, s: State, v: View) {
     const groups = living(s)
     return (
       head('Explore') +
+      lead(s) +
+      row(btn('find', 'Search', 'Search'), btn('tracked', 'Favourites', 'Star')) +
       row(
         btn('live', 'Live events', 'Radio', 'primary'),
         btn('director', v.lens.director ? 'Stop film' : 'Director', 'Video'),
@@ -202,6 +212,8 @@ export function desk(menu: string, s: State, v: View) {
         btn('followGroup:' + id, 'Follow', 'ScanEye'),
         tool('watch:' + id, g.tracked ? 'Untrack' : 'Track', 'Star', g.tracked ? 'on' : ''),
       ) +
+      row(btn('agenda:' + id, 'Council', 'Brain'), btn('legacy:' + id, 'Continuity', 'History')) +
+      lead(s, id) +
       (g.pressure > 0.38 ? bar('Pressure', g.pressure, true) : '') +
       (active >= 0
         ? btn(
@@ -258,6 +270,8 @@ export function desk(menu: string, s: State, v: View) {
       title +
       line('Trials', ideas[p.research]?.[0] ?? 'None') +
       line('Relays', p.orbit) +
+      btn('prototypes:' + g.id, 'Local inventions', 'FlaskConical') +
+      btn('cosmos', 'Orbital projects', 'Orbit') +
       '<p>' +
       g.crafts.join(' · ') +
       '</p>' +

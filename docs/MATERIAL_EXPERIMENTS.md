@@ -1,0 +1,13 @@
+# Local inventions
+
+Check a civilisation’s project bids for its latest material trial. The trial identifies the lead worker, site, resource spent, demand at that moment, measured game score and acceptance threshold. Retained designs show actual output across completed batches and a route to the appropriate building when it exists.
+
+## Production rules
+
+- `src/sim/experiments.ts` evaluates demands after the ordinary industrial budget. A society needs local labour, a named worker, toolmaking and an operating facility. Only materials at full storage qualify. One batch consumes one unit of timber, stone, fibre or ore, including failed trials. Normal storage limits are 86, 80, 64 and 60 units respectively.
+- A workshop can laminate wood, grind stone or braid fibre. Smelting allows a forge to fire stone or temper iron. A factory requires steam and at least 4,000 W delivered to press timber, stone or fibre or roll steel. Demand for cutters rises as tools fall below six units. Braces require unfinished work and builders. Water gates require irrigation knowledge, farm workers, a growing field and actual access to water.
+- Hardness, tensile strength and sealing have different weights for each purpose. The lead worker’s skills, curiosity about alternatives and actual plant influence the choice. A seeded trial measures the selected combination with bounded variation of ±0.13. Tools must reach 0.67, braces 0.62 and gates 0.60. A replacement must also improve the retained score by more than 0.035. All values are stylised game parameters.
+- Adoption produces the first usable batch and writes an event and ledger entry. Further batches require staffing, stock, demand and the same operating site. Reuse takes the measured score and multiplies by 0.63 for tools, 4 for construction work or 1.6 for growth of the selected crop. Harvesting and project completion still belong to the existing economy.
+- A society keeps its best process for each purpose, the latest trial, a labour allowance and an independent random stream. After the first batch, each supply worker contributes 0.57 of a batch per year, capped at one available batch. One representative batch can run per economic update even in deep time. This bounds work during long jumps and compresses industrial output. The model has a finite set of combinations and does not invent unrestricted technologies.
+
+Run `npx --no-install vitest run tests/experiments.test.ts` to verify eligibility, material debit, failed trials, repeat production, deterministic continuation, and changing demand between active construction and irrigation.

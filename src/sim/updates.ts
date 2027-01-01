@@ -7,6 +7,7 @@ export interface Metrics {
   civicMs: number
 }
 export interface Packet extends Metrics {
+  fence?: number
   committedRate?: number
   state: Partial<State>
   cells?: Uint32Array
@@ -44,7 +45,7 @@ export class Publisher {
       }
     }
     if (initial || this.serial !== s.serial) frame.state.events = events
-    if (advance(150)) frame.state.samples = samples
+    if (force || advance(150)) frame.state.samples = samples
     if (force || advance(60)) {
       frame.state.civic = civic
       frame.state.age = age

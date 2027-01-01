@@ -45,7 +45,7 @@ it('preserves v1 Aurelia without adding societies or changing ecology', () => {
   delete raw.civic
   delete raw.config
   const saved = validate(raw)
-  expect(saved.version).toBe(4)
+  expect(saved.version).toBe(5)
   expect(saved.events[0].category).toBe('rules')
   old.s.events = saved.events.slice()
   old.s.serial = saved.serial

@@ -218,7 +218,7 @@ export function feed(s: State, filter: string, last = 0, group = 0) {
       '</small><b>' +
       escapeHTML(e.text) +
       '</b>' +
-      escapeHTML(e.cause) +
+      'Why did this happen? ›' +
       '</span></button>',
   )
   return (

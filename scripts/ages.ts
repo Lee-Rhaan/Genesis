@@ -67,6 +67,10 @@ for (const seed of process.argv.length > 2
           ship,
           rail,
           cart: c.cargo.some((t) => t.cart),
+          surveyor: a.universe.site?.journeys.some((m) => m.launch === s.tick),
+          prototype: c.societies.some((g) =>
+            a.polities[g.id].experiment?.designs.some((d) => d.batches),
+          ),
           launch: c.societies.some((g) => a.polities[g.id].launched === s.tick),
           engage: a.pairs.some((p) => p.war && p.rounds > 0),
         })) {
@@ -133,6 +137,11 @@ for (const seed of process.argv.length > 2
         g.plots.filter(complete).length,
         a.polities[g.id].adopted.length,
       ]),
+      lunar: a.universe.site?.journeys.map((m) => [m.origin, m.start, m.launch, m.arrival, m.samples]),
+      inventions: c.societies.map((g) =>
+        a.polities[g.id].experiment?.designs.map((d) => [d.name, d.batches, Math.round(d.output)]),
+      ),
+      plans: c.societies.map((g) => a.polities[g.id].people.map((c) => c.mind?.job)),
       moves: c.migrations,
       abandonments: c.abandoned,
       foodUsed: Math.round(c.societies.reduce((v, g) => v + g.consumed, 0)),

@@ -58,6 +58,12 @@ export function inspect(s: State, a: Animal, following: boolean, lineage = false
               ? 'Dry season'
               : 'Low',
     ) +
+    (a.forage && !grave && s.tick - a.forage.seen < 1800
+      ? line(
+          'Forage memory',
+          a.forage.source === a.id ? 'Grazed here' : 'Observed Ridgehorn #' + a.forage.source,
+        )
+      : '') +
     bar('Health', a.health) +
     bar('Energy', a.energy) +
     bar('Hunger', a.hunger, true) +

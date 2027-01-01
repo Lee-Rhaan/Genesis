@@ -1,3 +1,8 @@
+import { validSatellite } from './sim/lunar'
+import { validExperiment } from './sim/experiments'
+import { validLedger, initialiseLedger } from './sim/continuity'
+import { validForage } from './sim/behavior'
+import { validMind } from './sim/minds'
 import { capability } from './sim/urban'
 import { charter, eraState } from './sim/age'
 import { ideas } from './sim/development'
@@ -9,14 +14,26 @@ import { costs, crafts, goods, type Plot } from './sim/society'
 import { activities, species, traits, type State } from './sim/model'
 import { Habitat } from './sim/grid'
 import { Island } from './world/island'
+// The validator only reads geography. Reuse the last survey when comparing or
+// importing related branches, without keeping a second permanent world alive.
+let survey: { key: string; ref: WeakRef<Habitat> } | undefined
+function geography(seed: number, config: State['config']) {
+  const key = JSON.stringify([seed, config])
+  const cached = survey?.key === key && survey.ref.deref()
+  if (cached) return cached
+  const terrain = new Habitat(new Island(seed, { ...config }))
+  if (typeof WeakRef === 'function') survey = { key, ref: new WeakRef(terrain) }
+  return terrain
+}
+
 export function validate(data: unknown): State {
   const raw = data as State
   const v = Number(raw?.version)
   const s: State =
     v === 1 || v === 2
-      ? { ...structuredClone(raw), version: 4, age: eraState(raw.seed) }
-      : v === 3
-        ? { ...structuredClone(raw), version: 4 }
+      ? { ...structuredClone(raw), version: 5, age: eraState(raw.seed) }
+      : v === 3 || v === 4
+        ? { ...structuredClone(raw), version: 5 }
         : raw
   if (v === 1) {
     s.config = { ...classic }
@@ -44,7 +61,7 @@ export function validate(data: unknown): State {
   )
   const half = cfg.planet ? 360 : 216
   const point = (p: { x: number; z: number }) => number(p.x, -half, half) && number(p.z, -half, half)
-  require(s?.version === 4 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
+  require(s?.version === 5 && id(s.seed) && s.seed <= 4294967295 && id(s.rng) && s.rng <= 4294967295)
   require(
     [s.tick, s.nextId, s.serial, s.births, s.deaths, s.introduced, s.generation, s.interventions].every(
       id,
@@ -54,7 +71,7 @@ export function validate(data: unknown): State {
       number(s.weatherUntil, 0, 1e14) &&
       number(s.lastMigration, 0, 1e14),
   )
-  const h = new Habitat(new Island(s.seed, cfg))
+  const h = geography(s.seed, cfg)
   require(
     Array.isArray(s.food) &&
       s.food.length === h.capacity.length &&
@@ -89,7 +106,8 @@ export function validate(data: unknown): State {
         [a.children, a.generation, a.other, a.stuck].every(id),
     )
     require(
-      Number.isInteger(a.memory) &&
+      (a.forage === undefined || validForage(a.forage, h.capacity.length, s.tick)) &&
+        Number.isInteger(a.memory) &&
         a.memory >= -1 &&
         a.memory < h.capacity.length &&
         a.parents.length <= 2 &&
@@ -202,7 +220,7 @@ export function validate(data: unknown): State {
         g.tasks.every(id) &&
         list(g.route, 2400) &&
         g.route.every(point) &&
-        list(g.plots, 180) &&
+        list(g.plots, 256) &&
         (g.retrySite === undefined || id(g.retrySite)) &&
         g.plots.every(plot) &&
         list(g.crafts, 7) &&
@@ -281,7 +299,9 @@ export function validate(data: unknown): State {
   for (const g of c.societies) {
     const p = a.polities[g.id]
     require(
-      (p.launched === undefined || id(p.launched)) &&
+      (p.experiment === undefined || validExperiment(p.experiment)) &&
+        (p.ledger === undefined || validLedger(p.ledger)) &&
+        (p.launched === undefined || id(p.launched)) &&
         p.id === g.id &&
         list(p.people, 6) &&
         list(p.colony, 4) &&
@@ -325,7 +345,8 @@ export function validate(data: unknown): State {
     )
     for (const person of [...p.people])
       require(
-        id(person.id) &&
+        (person.mind === undefined || validMind(person.mind)) &&
+          id(person.id) &&
           id(person.hair) &&
           person.hair < 4 &&
           id(person.home) &&
@@ -346,7 +367,9 @@ export function validate(data: unknown): State {
         id(l.count) &&
         id(l.id) &&
         id(l.family) &&
-        l.family < 4 &&
+        l.family < 5 &&
+        (l.reef === undefined || number(l.reef)) &&
+        (l.protected === undefined || typeof l.protected === 'boolean') &&
         id(l.zone) &&
         l.zone < c.climates.length &&
         [l.heat, l.size, l.speed, l.food, l.generation, l.isolation].every(ok),
@@ -362,7 +385,15 @@ export function validate(data: unknown): State {
         [t.trustA, t.trustB, t.grievance, t.rivalry].every((n) => number(n)),
     ),
   )
-  require(!!a.stats && !!a.universe && id(a.detail) && a.detail <= 6 && ok(a.cycles) && ok(a.geology))
+  require(
+    !!a.stats &&
+      !!a.universe &&
+      id(a.detail) &&
+      a.detail <= 6 &&
+      ok(a.cycles) &&
+      (a.historicalEpoch === undefined || (id(a.historicalEpoch) && a.historicalEpoch <= s.tick)) &&
+      ok(a.geology),
+  )
   function safe(value: unknown, depth: number): boolean {
     if (depth > 12) return false
     if (typeof value === 'string') return value.length < 512 && !/[<>]/.test(value)
@@ -371,6 +402,7 @@ export function validate(data: unknown): State {
     return true
   }
   require(safe(a, 0))
+  if (a.universe.site !== undefined) require(validSatellite(a.universe.site, s))
   const template = eraState(s.seed)
   a.climateBias ??= 0
   require(number(a.climateBias, -0.32, 0.32))
@@ -383,7 +415,13 @@ export function validate(data: unknown): State {
       number(a.yearClimate, -1, 1),
   )
   for (const k of Object.keys(template.stats) as (keyof typeof a.stats)[]) require(id(a.stats[k]))
-  for (const entry of a.past) require(id(entry.id) && id(entry.home) && list(entry.memories, 6))
+  for (const entry of a.past)
+    require(
+      (entry.mind === undefined || validMind(entry.mind)) &&
+        id(entry.id) &&
+        id(entry.home) &&
+        list(entry.memories, 6),
+    )
   for (const item of a.conflicts)
     require(
       point(item) &&
@@ -417,6 +455,17 @@ export function validate(data: unknown): State {
         'rules',
         'Visible World introduced',
         'Existing architecture inferred from working facilities. Historic build dates unknown.',
+        v,
+      )
+  }
+  if (v < 5) {
+    for (const g of c.societies) initialiseLedger(s, g)
+    if (v === 4)
+      record(
+        s,
+        'rules',
+        'Rebirth introduced',
+        'History begins with the surviving buildings, residents and knowledge in this save. New plans start here.',
         v,
       )
   }

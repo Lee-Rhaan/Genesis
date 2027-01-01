@@ -1,5 +1,7 @@
 # Phase 2 graphics
 
+For Phase 4 use [the rendering guide](REBIRTH_RENDERING.md) and [matched captures](https://lee-rhaan.github.io/Genesis/rebirth/). Materials, district silhouettes, local workers and underwater framing changed. The terrain height contract remains compatible with earlier worlds.
+
 Retain Three.js, WebGL 2, the Selene map and the original Aurelia terrain. New geometry includes stepped temples, masonry towers, industrial stacks, observatory domes, launchpads, sails, flight silhouettes and working roles with headwear and proportion variation. Visible labour uses cached paths to entrances. Body stride is tied to walk distance. Activity pauses and contact shadows reduce apparent floating. Some poses, shadows and obstruction cases remain approximate. Maritime and airborne shipments use simulated path indices. The underwater view adds depth haze, moving highlights, procedural flora and animated instanced schools. Orbital relays correspond to actual counts and night emission uses powered plot locations. See [visual review](VISUAL_VALIDATION.md).
 
 Terrain draw indices now skip whole off-camera tiles. Both regional grid sizes divide into 36-metre tiles. Height extrema define conservative bounds and adjacent tiles share their edge vertices. Keep this divisibility or add explicit partial-tile handling when introducing other region sizes.

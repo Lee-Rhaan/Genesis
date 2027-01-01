@@ -1,3 +1,5 @@
+import { finderShell } from './finder'
+import { inspector } from './inspector'
 import { reconstruction } from '../presentation/replay'
 import { desk } from './desk'
 import { hex, creation, feed, journal, overview } from './civil'
@@ -33,7 +35,8 @@ export function menuContents(
 ) {
   const s = snap.state,
     l = view.lens
-  const sheet = desk(menu, s, view)
+  if (menu === 'find') return finderShell()
+  const sheet = inspector(menu, s, view.subject, view.item) ?? desk(menu, s, view)
   if (sheet !== undefined) return sheet
   let title = menu,
     body = ''
@@ -57,10 +60,11 @@ export function menuContents(
   } else
     switch (menu) {
       case 'world':
-        title = 'Worlds · III'
+        title = 'Worlds · IV'
         body =
           line('Seed', s.seed) +
           line('Status', s.interventions ? s.interventions + ' interventions' : 'Untouched World') +
+          btn('experiments', 'Compare timelines', 'GitBranch') +
           btn('save', 'Save World', 'Save', 'primary') +
           btn('load', 'Load World', 'FolderOpen') +
           btn('export', 'Export save', 'Download') +
@@ -189,6 +193,21 @@ export function menuContents(
           '</div>' +
           btn('power:detail', 'Citizen detail · ' + s.age.detail + ' roles', 'Users') +
           '</details><details class="treaty"><summary>Resources & wildlife</summary>' +
+          header('Reef reserves') +
+          s.age.lines
+            .filter((l) => l.family === 4 && !l.parent)
+            .map((l) =>
+              btn(
+                'line:' + l.id,
+                'Veilskate · ' +
+                  (l.protected ? 'protected' : 'open') +
+                  ' · ' +
+                  Math.round((l.reef ?? 0) * 100) +
+                  '% cover',
+                'Droplets',
+              ),
+            )
+            .join('') +
           header('Brush at camera centre') +
           '<div class="row">' +
           [9, 22, 48]
@@ -201,7 +220,7 @@ export function menuContents(
           btn('change:Ridgehorn', '4 Ridgehorn', 'Plus') +
           btn('change:Duskfang', '4 Duskfang', 'Plus') +
           '</details><details class="treaty"><summary>Time & experiments</summary>' +
-          btn('fork', 'Branch timeline', 'Save') +
+          btn('experiments', 'Timeline lab', 'GitBranch') +
           btn('leapMenu', 'Jump through time', 'Clock3') +
           speedRow(speed) +
           btn('reset', 'Reset world', 'RotateCcw', 'warn') +
@@ -249,7 +268,17 @@ export function menuContents(
           btn('dive', 'Dive to a school', 'Droplets') +
           header('Documentary subjects') +
           '<div class="clans">' +
-          ['All', 'Oceans', 'People', 'Wildlife', 'Conflict', 'Space']
+          [
+            'All',
+            'Oceans',
+            'People',
+            'Wildlife',
+            'Conflict',
+            'Space',
+            'Freight',
+            'Construction',
+            'Tracked',
+          ]
             .map((v) => btn('interest:' + v, v, undefined, l.interest === v ? 'on' : ''))
             .join('') +
           '</div>' +

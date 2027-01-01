@@ -1,20 +1,12 @@
-import { lot, capability, renewal, homes } from './urban'
-import { charter, compact, projects, developed, milestone } from './age'
 import { clamp, dist, type Point, type Random } from '../world/math'
+import { charter, compact, milestone } from './age'
+import { ledger, note } from './continuity'
 import type { Habitat } from './grid'
-import { seconds, type State } from './model'
+import { type State, seconds } from './model'
+import { housing, proposals } from './projects'
 import { trail } from './regions'
-import {
-  complete,
-  costs,
-  crafts,
-  goods,
-  has,
-  news,
-  population,
-  type Society,
-  type Structure,
-} from './society'
+import { complete, costs, crafts, goods, has, news, population, type Society } from './society'
+import { capability, homes, lot, renewal } from './urban'
 
 export function viable(h: Habitat, p: Point, tolerance = 0.75) {
   const { x, z } = p,
@@ -48,6 +40,19 @@ function choose(s: State, h: Habitat, r: Random, zone: number, away?: Society) {
     let separation = 120
     for (const g of s.civic.societies) if (population(g)) separation = Math.min(separation, dist(g, p))
     if (separation < 34 || s.civic.ruins.some((b) => dist(b, p) < 13)) continue
+    // Mature districts can extend well beyond their centre. A camp on an
+    // occupied peripheral lot could never place its first structure.
+    if (
+      s.civic.societies.some((other) => {
+        const incoming = other.route.at(-1)
+        return (
+          (incoming && dist(incoming, p) < 13) ||
+          other.plots.some((b) => dist(b, p) < 9) ||
+          s.age.polities[other.id]?.colony.some((b) => dist(b, p) < 9)
+        )
+      })
+    )
+      continue
     const water = map.basin(x, z),
       c = s.civic.climates[zone]
     // Prefer connected valleys over isolated shelves.
@@ -150,6 +155,7 @@ export function found(s: State, h: Habitat, r: Random, zone: number, parent?: So
   } else c.founders += population(g)
   c.societies.push(g)
   charter(s, g, parent)
+  const l = ledger(s, g)
   news(
     s,
     g,
@@ -159,8 +165,54 @@ export function found(s: State, h: Habitat, r: Random, zone: number, parent?: So
     population(g),
     parent,
   )
+  if (parent) {
+    note(
+      s,
+      parent,
+      'split',
+      'Separated from ' + g.name,
+      'Pressure ' +
+        Math.round(parent.pressure * 100) +
+        '% · ' +
+        parent.plots.length +
+        ' occupied or reserved plots',
+      g.adults + ' adults and 24% of reserves departed',
+      s.serial,
+    )
+    note(
+      s,
+      g,
+      'split',
+      'New community from ' + parent.name,
+      g.adults + ' settlers inherited ' + l.known.length + ' techniques',
+      'No infrastructure moved · ' + g.stock.food.toFixed(1) + ' food carried',
+      s.serial,
+    )
+  }
 }
 export function abandon(s: State, g: Society) {
+  const l = ledger(s, g),
+    pol = s.age.polities[g.id]
+  const loss =
+    g.plots.filter(complete).length +
+    ' occupied sites · ' +
+    pol.colony.length +
+    ' outposts · ' +
+    pol.fleet +
+    ' ships'
+  const reason = population(g)
+    ? 'Relocation · pressure ' +
+      Math.round(g.pressure * 100) +
+      '% · water ' +
+      Math.round(g.water * 100) +
+      '% · ' +
+      g.stock.food.toFixed(1) +
+      ' food'
+    : 'No surviving members · ' + g.deaths + ' deaths'
+  l.blocked = l.selected = ''
+  l.proposals = []
+  g.retrySite = 0
+  const event = s.serial
   if (g.plots.length) {
     s.civic.ruins.push(...g.plots.filter(complete).map((p) => ({ ...p, abandoned: s.tick })))
     s.civic.ruins = s.civic.ruins.slice(-120)
@@ -175,8 +227,18 @@ export function abandon(s: State, g: Society) {
     )
     g.plots = []
   }
-  const pol = s.age.polities[g.id]
+  note(
+    s,
+    g,
+    'decline',
+    'Abandonment',
+    reason,
+    loss + ' left behind · ' + l.known.length + ' techniques recorded',
+    s.serial > event ? s.serial : undefined,
+  )
   pol.colony = []
+  pol.power = 0
+  pol.defense = 0
   pol.fleet = 0
   pol.coast = []
   pol.scouts = []
@@ -184,7 +246,10 @@ export function abandon(s: State, g: Society) {
   for (const l of s.age.pairs)
     if (l.a === g.id || l.b === g.id) {
       l.war = 0
+      l.transfer = 0
       l.status = 'Separated'
+      l.journal.unshift('Site abandoned · contact lost at tick ' + s.tick)
+      l.journal.length = Math.min(8, l.journal.length)
     }
   s.civic.links = s.civic.links.filter((l) => l.a !== g.id && l.b !== g.id)
 }
@@ -221,7 +286,7 @@ function reachable(h: Habitat, g: Society) {
   if (cached) return cached
   const seen = new Set([k])
   for (const cell of seen) {
-    if (seen.size >= 2400) break
+    if (seen.size >= 4200) break
     for (const d of h.dirs) {
       const q = cell + d
       if (!seen.has(q) && h.pass.has(q) && h.link(cell, q)) seen.add(q)
@@ -232,46 +297,170 @@ function reachable(h: Habitat, g: Society) {
   return seen
 }
 function plan(s: State, h: Habitat, g: Society) {
-  const n = population(g)
-  const knows = (c: (typeof crafts)[number]) => g.crafts.includes(c)
-  const count = (k: Structure) => g.plots.filter((p) => p.kind === k).length
-  if (g.water < 0.14 || g.pressure > 0.62) return
-  let kind: Structure
-  if (!has(g, 'Camp')) kind = 'Camp'
-  else if (!has(g, 'Hut')) kind = 'Hut'
-  else if (knows('Agriculture') && g.soil > 0.39 && count('Field') < Math.min(4, Math.ceil(n / 28)))
-    kind = 'Field'
-  else if (knows('Joinery') && !has(g, 'Granary')) kind = 'Granary'
-  else if (knows('Toolmaking') && !has(g, 'Workshop')) kind = 'Workshop'
-  else if (knows('Masonry') && !has(g, 'Well') && g.soil > 0.35) kind = 'Well'
-  else if (knows('Masonry') && n >= 32 && !has(g, 'Hall')) kind = 'Hall'
-  else if (
-    has(g, 'Hall') &&
-    s.civic.links.some((l) => (l.a === g.id || l.b === g.id) && l.trades > 0) &&
-    !has(g, 'Market')
-  )
-    kind = 'Market'
-  else if (count('Hut') + count('House') < Math.min(3, Math.ceil(n / 8)))
-    kind = knows('Joinery') ? 'House' : 'Hut'
-  else {
-    const project = (Object.keys(projects) as Structure[]).find(
-      (k) => developed(s, g, projects[k]!) && !has(g, k),
-    )
-    if (project) kind = project
-    else if (count('House') < Math.ceil(n / 11)) kind = 'House'
-    else if (n > 115 && count('Workshop') < Math.ceil(n / 115)) kind = 'Workshop'
-    else if (n > 150 && count('Market') < Math.ceil(n / 150) && has(g, 'Hall')) kind = 'Market'
-    else return
+  const l = ledger(s, g)
+  l.selected = ''
+  if (g.water < 0.14 || g.pressure > 0.62) {
+    l.blocked =
+      'Unsafe to expand · water ' +
+      Math.round(g.water * 100) +
+      '% · pressure ' +
+      Math.round(g.pressure * 100) +
+      '%'
+    return
   }
-  if (g.plots.length >= 180 || (g.retrySite ?? 0) > s.tick) return
+  if (g.plots.length >= 256) {
+    l.blocked = 'District capacity reached'
+    return
+  }
+  if ((g.retrySite ?? 0) > s.tick) return
+  const candidates = proposals(s, g)
+  const choice = candidates.find((q) => !q.missing)
+  if (!choice) return
+  let { kind } = choice
+
+  const taken: Point[] = [...s.civic.ruins]
+  for (const other of s.civic.societies) {
+    taken.push(...other.plots, ...s.age.polities[other.id].colony)
+    const arrived = other.route.at(-1)
+    if (arrived) taken.push(arrived)
+    else if (other !== g && !other.plots.length && population(other)) taken.push(other)
+  }
+  const fit = (p: Point) => reachable(h, g).has(h.key(p)) && viable(h, p)
+  let site = lot(g, kind, h.map, taken, fit)
+  if (!site && kind === 'Field') {
+    const backup = candidates.find((q) => !q.missing && q.kind !== 'Field')
+    if (backup) {
+      l.blocked = 'Field needs a fertile site'
+      kind = backup.kind
+      site = lot(g, kind, h.map, taken, fit)
+    }
+  }
+  // When the original district fills, a council can fund smaller staggered
+  // parcels. New streets require labour, construction supplies and a viable
+  // approach. Building up the public reserve competes with trade and wages.
+  const pol = s.age.polities[g.id]
+  let works = 0,
+    labourTools = 0,
+    streetCost = 0,
+    recourse = ''
+  if (!site && g.crafts.includes('Masonry') && pol.adopted.includes('Cartage') && has(g, 'Hut')) {
+    const communal = !has(g, 'Market')
+    const tools = communal ? 1.5 : 0.5
+    const viablePlans = candidates.filter((q) => !q.missing)
+    // Try the highest-ranked affordable project, then a non-field
+    // alternative where soil fertility alone prevented cultivation.
+    for (const proposal of viablePlans) {
+      const [wood, stone, fibre] = costs[proposal.kind]
+      const needs =
+        wood + 6 > g.stock.wood ||
+        stone + 2 > g.stock.stone ||
+        fibre + 3 > g.stock.fibre ||
+        g.stock.tools < tools
+      if (needs) {
+        if (!recourse)
+          recourse =
+            proposal.kind +
+            ' infill needs ' +
+            (wood + 6) +
+            ' timber, ' +
+            (stone + 2) +
+            ' stone, ' +
+            (fibre + 3) +
+            ' fibre and ' +
+            tools +
+            ' tools'
+        continue
+      }
+      const candidate = lot(g, proposal.kind, h.map, taken, fit, true)
+      if (!candidate) {
+        if (proposal.kind === 'Field') continue
+        break
+      }
+      const price = communal ? 0 : Math.ceil(25 + dist(g, candidate) * 2.4 + g.plots.length * 1.35)
+      if (pol.treasury < price) {
+        recourse =
+          proposal.kind +
+          ' street needs ' +
+          price +
+          ' public funds · ' +
+          Math.floor(pol.treasury) +
+          ' held'
+        break
+      }
+      streetCost = price
+      works = 11
+      labourTools = tools
+      kind = proposal.kind
+      site = candidate
+      break
+    }
+  }
+  let replace = -1
+  if (!site) {
+    // Landlocked towns can invest in infill when existing homes and serviced
+    // outposts can rehouse the occupants. Never consume a monument or the first hut.
+    const expansion = candidates.find(
+      (q) =>
+        !q.missing &&
+        !['House', 'Hut', 'Field', 'Granary', 'Camp'].includes(q.kind) &&
+        !g.plots.some((b) => b.kind === q.kind),
+    )
+    const index = g.plots.findIndex((b) => b.kind === 'House' && complete(b))
+    const beds = housing(g) + 18 * s.age.polities[g.id].colony.filter((q) => q.work >= 100).length
+    const displaced = 9 + Math.max(0, (g.plots[index]?.design ?? 1) - 3) * 4
+    if (index >= 0 && expansion && beds - displaced >= population(g)) {
+      const old = g.plots[index]
+      replace = index
+      kind = expansion.kind
+      site = { x: old.x, z: old.z }
+      note(
+        s,
+        g,
+        'renewal',
+        'House converted to ' + kind,
+        'No vacant serviced sites · ' + beds + ' housing places',
+        displaced + ' places retired · ' + population(g) + ' residents rehoused locally',
+      )
+    } else if (expansion && g.crafts.includes('Masonry')) {
+      // Concentrate production on the remaining serviced sites. Retain a
+      // working example of every essential service. Retiring duplicates
+      // lowers storage or productive capacity in the same economic model.
+      const duplicate = g.plots.findIndex(
+        (b) =>
+          ['Workshop', 'Market'].includes(b.kind) &&
+          g.plots.filter((q) => q.kind === b.kind && complete(q)).length >= 2,
+      )
+      if (duplicate >= 0) {
+        replace = duplicate
+        const old = g.plots[replace]
+        site = { x: old.x, z: old.z }
+        kind = expansion.kind
+        note(
+          s,
+          g,
+          'renewal',
+          old.kind + ' converted to ' + kind,
+          'No vacant serviced sites',
+          'Trade and production concentrated at remaining sites',
+        )
+      }
+    }
+  }
+  if (!site) {
+    l.blocked = recourse || kind + ' needs viable land with street access'
+    l.selected = ''
+    g.retrySite = s.tick + 21600 * 3
+    return
+  }
   const [wood, stone, fibre] = costs[kind],
     stock = g.stock
-  if (stock.wood < wood || stock.stone < stone || stock.fibre < fibre) return
-  const taken = [...s.civic.ruins, ...s.civic.societies.flatMap((g) => g.plots)]
-  const site = lot(g, kind, h.map, taken, (p) => reachable(h, g).has(h.key(p)) && viable(h, p))
-  if (!site) {
-    g.retrySite = s.tick + 21600 * 5
-    return
+  l.selected = kind
+  if (works) {
+    stock.wood -= 6
+    stock.stone -= 2
+    stock.fibre -= 3
+    stock.tools -= labourTools
+    pol.treasury -= streetCost
   }
   stock.wood -= wood
   stock.stone -= stone
@@ -284,9 +473,38 @@ function plan(s: State, h: Habitat, g: Society) {
     visits: 0,
     design: capability(s, g),
     started: s.tick,
-    invested: wood + stone + fibre,
+    invested: wood + stone + fibre + works,
   }
-  g.plots.push(plot)
+  const investment = Math.min(pol.treasury, pol.legitimacy * plot.invested! * 0.08)
+  pol.treasury -= investment
+  plot.work = Math.min(costs[kind][3] * 0.12, investment * 2)
+  note(
+    s,
+    g,
+    'project',
+    kind + (works ? ' infill commissioned' : ' commissioned'),
+    (works ? 'District full · ' : '') + candidates.find((q) => q.kind === kind)!.reason,
+    plot.invested +
+      ' materials · ' +
+      (streetCost + investment).toFixed(1) +
+      ' public funds · ' +
+      (works ? labourTools + ' tools · ' : '') +
+      g.tasks[2] +
+      ' builders',
+  )
+  if (works) {
+    news(
+      s,
+      g,
+      'settlement',
+      'New street for ' + kind,
+      'No vacant primary sites · 11 materials and ' + labourTools + ' tools invested in access',
+      streetCost,
+    )
+    l.entries[0].event = s.serial
+  }
+  if (replace >= 0) g.plots[replace] = plot
+  else g.plots.push(plot)
   return plot
 }
 export function construct(s: State, h: Habitat, g: Society, _r: Random, builders: number) {
@@ -300,9 +518,35 @@ export function construct(s: State, h: Habitat, g: Society, _r: Random, builders
     plan(s, h, g) ??
     renewal(s, g, builders)
   if (!plot) return
+  const l = ledger(s, g)
+  l.selected = plot.kind
+  if (!unfinished && plot.previous !== undefined) {
+    l.selected = 'Renew ' + plot.kind
+    l.blocked = ''
+    note(
+      s,
+      g,
+      'renewal',
+      plot.kind + ' renewal',
+      'Existing design ' + plot.previous + ' · capability ' + target,
+      'Lot retained · ' + plot.invested + ' lifetime materials',
+    )
+  }
   g.priority = 'Building ' + plot.kind.toLowerCase()
   plot.work += builders * (g.stock.tools > 0 ? 1.3 : 1)
+  const before = s.serial
   if (complete(plot)) {
+    l.selected = ''
+    const repair = !!plot.damage
+    note(
+      s,
+      g,
+      'completion',
+      plot.kind + (repair ? ' repaired' : ' completed'),
+      costs[plot.kind][3] + ' work · ' + g.tasks[2] + ' builders',
+      g.plots.filter(complete).length + ' completed structures',
+    )
+    plot.work = costs[plot.kind][3]
     s.age.stats.construction++
     plot.finished = s.tick
     if (plot.damage) plot.damage = 0
@@ -344,4 +588,6 @@ export function construct(s: State, h: Habitat, g: Society, _r: Random, builders
       population(g) + ' inhabitants · ' + costs[plot.kind][3] + ' construction work',
       g.plots.length,
     )
+  if (s.serial > before && l.entries[0]?.kind === 'completion' && l.entries[0].tick === s.tick)
+    l.entries[0].event = s.serial
 }

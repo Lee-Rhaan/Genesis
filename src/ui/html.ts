@@ -1,6 +1,16 @@
 import {
   Building2,
   Star,
+  Search,
+  Brain,
+  Route,
+  ArrowRight,
+  Compass,
+  GitBranch,
+  BookOpen,
+  FlaskConical,
+  Flag,
+  ChevronsRight,
   Truck,
   Anchor,
   Radio,
@@ -57,6 +67,16 @@ import {
 const icons = {
   Building2,
   Star,
+  Search,
+  Brain,
+  Route,
+  ArrowRight,
+  Compass,
+  GitBranch,
+  BookOpen,
+  FlaskConical,
+  Flag,
+  ChevronsRight,
   Truck,
   Anchor,
   Radio,
@@ -144,12 +164,24 @@ export const speedRow = (speed: number) =>
   speeds.map((n) => btn('speed:' + n, n ? n + '×' : 'Ⅱ', undefined, n === speed ? 'on' : '')).join('') +
   '</div>'
 export const brand = '<img src="./mark.svg" alt=""><strong>GENESIS</strong>'
-export function home(seed: number, resume: boolean, name: string, groups: number) {
-  return `<div class="shade"></div><main>
- <div class="identity"><img src="./mark.svg" alt=""><h1>GENESIS</h1><div class="tag">The living planet · III</div></div>
- <nav>${btn('enter', resume ? 'Continue' : 'Enter Living Planet', 'Play', 'primary')}${btn('create', 'Create World', 'Plus')}${btn('load', 'Load World', 'FolderOpen')}
- <div class="row">${btn('settings', 'Settings', 'Settings')}${btn('benchmark', 'Benchmark', 'Gauge')}</div></nav>
- </main><footer><small>PHASE 3 &nbsp; / &nbsp; VISIBLE WORLD</small><div class="caption">${icon('Globe2')}<div><b>${name}</b><small>${groups ? 'Dawn of Intelligence' : 'Primordial ecosystem'} · ${seed}</small></div></div></footer>`
+export function home(
+  seed: number,
+  resume: boolean,
+  name: string,
+  groups: number,
+  people: number,
+  date: string,
+) {
+  return `<div class="shade"></div>
+ <main class="launch">
+ <div class="identity"><div class="tag"><img src="./mark.svg" alt=""> Rebirth &nbsp;/&nbsp; IV</div><h1>GENESIS</h1></div>
+ <nav>
+ <div class="worldline"><b>${name}</b><span>${resume ? date : groups ? 'Dawn of Intelligence' : 'Primordial ecosystem'}</span></div>
+ <button class="primary" data-do="enter">${icon('Play')}<span>${resume ? 'Continue' : 'Enter world'}</span>${icon('ArrowRight')}</button>
+ <div class="row choose">${btn('create', 'New world', 'Plus')}${btn('load', 'Load', 'FolderOpen')}</div>
+ <div class="row utility">${btn('settings', 'Settings', 'Settings')}${btn('benchmark', 'Benchmark', 'Gauge')}</div>
+ </nav></main>
+ <div class="signal"><span>${icon('Orbit')} ${name} &nbsp;/&nbsp; ${seed}</span><small>${groups ? people.toLocaleString('en') + ' people &nbsp; · &nbsp; ' + groups + ' societies' : 'Wild ecosystem'}</small></div>`
 }
 export function hud(
   speed: number,
@@ -163,7 +195,7 @@ export function hud(
     return '<div class="corner right bottom">' + tool('hide', 'Show interface', 'Eye') + '</div>'
   return `<div class="corner top left group"><button data-do="world" aria-label="World menu" class="brand">${brand.replace('GENESIS', name)}${icon('ChevronDown')}</button></div>
  <div class="group clock top">${tool('pause', speed ? 'Pause' : 'Play', speed ? 'Pause' : 'Play')}<div class="calendar"><small id="period"></small><span id="time"></span></div>${btn('speed', speed + '×', 'ChevronDown', 'reverse')}${tool('leapMenu', 'Jump through time', 'Clock3')}</div>
- <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('live', 'Live world', 'Radio')}${tool('tracked', 'Tracked', 'Star')}${tool('settings', 'Settings', 'Settings')}</div>
+ <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('live', 'Live world', 'Radio')}${tool('find', 'Search world', 'Search')}${tool('settings', 'Settings', 'Settings')}</div>
  <div class="corner left bottom group dock">${(['Observe', 'civs', 'Layers', 'Intervene', 'History'] as const).map((name, i) => btn(name, ['Explore', 'Civilisations', 'Atlas', 'Powers', 'History'][i], (['ScanEye', 'Building2', 'Layers', 'Sparkles', 'History'] as const)[i], mode === name ? 'on' : '')).join('')}</div>
  <div class="corner bottom right group controls"><span id="location"></span>${tool('director', 'Director Mode', 'Video', director ? 'on' : '')}${tool('overview', 'World overview', 'Globe2')}${tool('camera', 'Camera controls', 'Focus')}${document.fullscreenEnabled ? tool('full', 'Fullscreen', 'Maximize') : ''}</div>`
 }
