@@ -176,7 +176,7 @@ export function journal(s: State, home: boolean, resident?: Person) {
     block(
       r.experiment || 'World record',
       dateAt(s.tick / 10),
-      s.interventions ? s.interventions + ' interventions' : 'Untouched world',
+      s.interventions ? s.interventions + (s.interventions === 1 ? ' intervention' : ' interventions') : 'Untouched world',
     ) +
     (home
       ? ''

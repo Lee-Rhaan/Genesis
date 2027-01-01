@@ -314,11 +314,12 @@ export function cast(
       const leg = m?.ops[m.step]
       const target = m?.path.at(-1) ?? m?.destination ?? g
       const yaw = dist(target, at) > 2 ? Math.atan2(target.x - at.x, target.z - at.z) : at.yaw
-      if (kind === 'Flight' && leg === 'travel' && m && !f.body && dist(at, target) > 2 && !manual) {
+      if (kind === 'Flight' && !manual) {
+        if (leg !== 'travel' || !m || f.body || dist(at, target) <= 2) return false
         // The worker can still perform the destination action when this leg
         // ends. Do not discard the plan or award the cargo on takeoff.
         const remaining = m.lengths[m.step] - Math.max(0, s.tick - m.since)
-        if (remaining <= 60 || !h.walk(target.x, target.z)) return false
+        if (remaining <= 60 || !safe(h, s, target, scaleOfPerson(c))) return false
         duration = Math.max(60, Math.min(180, 60 * Math.floor(remaining / 120)))
         landing = { x: target.x, z: target.z }
         m.since = s.tick
@@ -334,7 +335,7 @@ export function cast(
       if (!pilot) f.origin = from
       f.body = {
         ...(kind === 'Teleportation' ? dest : from),
-        lift: kind === 'Teleportation' ? 0 : kind === 'Flight' ? 4.3 : 2,
+        lift: kind === 'Teleportation' || landing ? 0 : kind === 'Flight' ? 4.3 : 2,
         yaw,
         moving: kind === 'Flight',
       }

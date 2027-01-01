@@ -53764,7 +53764,7 @@
   "persistence": "Retain the selected person and experiment settings so the observation can be checked again after reload.",
   "tests": [
    "tests/ascension.test.ts#possession steers",
-   "scripts/ascension-play.mjs#release"
+   "scripts/ascension-play.mjs#releaseControl"
   ],
   "visual": [
    "public/ascension/media/guide.jpg",
@@ -53772,7 +53772,7 @@
   ],
   "implementation": [
    "src/sim/miracles.ts#function control",
-   "src/ui/studio.ts#case 'release'"
+   "src/ui/studio.ts#case 'releaseControl'"
   ],
   "status": "Verified",
   "remaining": "",

@@ -319,3 +319,30 @@ it('keeps the possession commands disjoint from time, live-event and benchmark r
   expect(local).toContain('stride')
   expect(local.filter((x) => globals.has(x))).toEqual([])
 })
+
+it('chooses a real flight, takes off from ground level, lands and banks only the food actually brought home', () => {
+  const w = new World(7421, structuredClone(source.s))
+  const { s } = w,
+    c = s.age.polities[1].people[0]
+  s.age.realm.magic = true
+  bestow(c, 'Flight')
+  while (s.tick < 60) w.step()
+  const a = c.gift!.active!
+  expect(a.landing).toBeDefined()
+  expect(c.gift!.body!.lift).toBe(0)
+  const halfway = (a.start + a.end) / 2
+  while (s.tick < halfway) w.step()
+  expect(c.gift!.body!.lift).toBeCloseTo(7.5)
+  const restored = new World(s.seed, validate(JSON.parse(JSON.stringify(s))))
+  const resident = actor(restored.s, c.id)!
+  while (restored.s.tick < a.end) restored.step()
+  expect(resident.gift!.body).toBeUndefined()
+  expect(resident.mind!.cargo).toBe(0)
+  expect(resident.mind!.ops[resident.mind!.step]).toBe('collect')
+  while (restored.s.tick < a.end + 60) restored.step()
+  const cargo = resident.mind!.cargo
+  expect(cargo).toBeGreaterThan(0)
+  while (restored.s.tick < 420 && !resident.mind!.delivered) restored.step()
+  expect(resident.mind!.delivered).toBe(cargo)
+  expect(resident.mind!.cargo).toBe(0)
+}, 30000)

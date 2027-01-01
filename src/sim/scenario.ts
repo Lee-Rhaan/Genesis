@@ -370,9 +370,11 @@ export function airborne(w: World) {
       if (!a || !f?.origin || !b || a.kind !== 'Flight') continue
       const t = Math.min(1, (s.tick - a.start) / (a.end - a.start))
       if (a.landing) {
-        b.x = f.origin.x + (a.landing.x - f.origin.x) * t
-        b.z = f.origin.z + (a.landing.z - f.origin.z) * t
-        b.lift = 4.3 * (1 - t) + Math.sin(t * Math.PI) * 5
+        // Ease into the journey from ground height and settle at the job site.
+        const u = t * t * (3 - 2 * t)
+        b.x = f.origin.x + (a.landing.x - f.origin.x) * u
+        b.z = f.origin.z + (a.landing.z - f.origin.z) * u
+        b.lift = 7.5 * Math.sin(Math.PI * t) ** 2
         continue
       }
       const d = 16 * Math.sin(Math.PI * t),

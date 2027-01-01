@@ -20,6 +20,17 @@ export function activeForm(c: Person, tick: number): Form {
 }
 export function kinPose(mark: LifeMark, burial = false): Intent {
   const { moving } = mark
+  if (mark.kind === 'Partner' && mark.action === 'Wedding gathering')
+    return {
+      x: mark.x,
+      z: mark.z,
+      yaw: mark.heading,
+      moving: false,
+      working: true,
+      carrying: false,
+      job: 'Vows',
+      vow: mark.progress,
+    }
   const job =
     mark.kind === 'Partner' && (mark.action.startsWith('Welcome ') || mark.action.includes('care'))
       ? 'Care'

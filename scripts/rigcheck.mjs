@@ -51,16 +51,27 @@ try {
     )
   for (const key of list) {
     if (!/^[\w-]+$/.test(key)) throw Error('Unknown subject')
-    const frames = key === 'duel' ? 30 : ['sequence', 'procession', 'eclipse'].includes(key) ? 40 : 1
+    const frames =
+      key === 'wedding'
+        ? 4
+        : key === 'duel'
+          ? 30
+          : ['sequence', 'procession', 'eclipse'].includes(key)
+            ? 40
+            : 1
     const preset = { flight: 11, sequence: 11, giant: 3, encounter: 19 }[key]
     const battle = key === 'engage' || key === 'duel'
     const saved = key === 'procession' ? 'funeral' : key === 'eclipse' ? 'spirit' : key
     const path = battle ? 'qa/two/engage.json' : 'qa/v5/' + saved + '.json'
     const state = preset ?? JSON.parse(readFileSync(path, 'utf8'))
     const household =
-      !preset && !battle && !key.startsWith('myth-')
-        ? JSON.parse(readFileSync('qa/v5/household.json', 'utf8'))[saved]?.group
-        : 0
+      key === 'wedding'
+        ? Object.values(state.age.polities).find(
+            (p) => p.kin?.ceremony?.activity === 'Wedding gathering',
+          ).id
+        : !preset && !battle && !key.startsWith('myth-')
+          ? JSON.parse(readFileSync('qa/v5/household.json', 'utf8'))[saved]?.group
+          : 0
     await page.evaluate((s) => window.start(s), state)
     for (let i = 0; i < frames; i++) {
       const { data, ...metrics } = await page.evaluate(

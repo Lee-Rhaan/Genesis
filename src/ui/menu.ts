@@ -63,7 +63,7 @@ export function menuContents(
         title = 'Worlds · V'
         body =
           line('Seed', s.seed) +
-          line('Status', s.interventions ? s.interventions + ' interventions' : 'Untouched World') +
+          line('Status', s.interventions ? s.interventions + (s.interventions === 1 ? ' intervention' : ' interventions') : 'Untouched World') +
           btn('journal','Discovery journal','BookOpen') + btn('lab','Experiment Lab','FlaskConical') +btn('experiments', 'Compare timelines', 'GitBranch') +
           btn('save', 'Save World', 'Save', 'primary') +
           btn('load', 'Load World', 'FolderOpen') +

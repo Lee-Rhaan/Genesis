@@ -480,11 +480,11 @@ function patchPanel(markup: string) {
   while (panel.childElementCount > children.length) panel.lastElementChild!.remove()
   for (const [i, node] of children.entries()) {
     const old = panel.children[i]
+    // Align user-owned state before comparing. Recreating open disclosures
+    // on each HUD refresh loses draft inputs, focus and in-progress touch.
+    if (old instanceof HTMLDetailsElement && node instanceof HTMLDetailsElement) node.open = old.open
     if (!old) panel.append(node)
-    else if (!old.isEqualNode(node)) {
-      if (old instanceof HTMLDetailsElement && node instanceof HTMLDetailsElement) node.open = old.open
-      old.replaceWith(node)
-    }
+    else if (!old.isEqualNode(node)) old.replaceWith(node)
   }
 }
 function drawPanel() {

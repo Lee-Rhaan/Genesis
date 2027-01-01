@@ -2,10 +2,10 @@ import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
-const url = 'http://127.0.0.1:5183/Genesis/',
+const url = 'http://127.0.0.1:5185/Genesis/',
   dir = 'qa/v5/play/'
 mkdirSync(dir, { recursive: true })
-const server = await preview({ preview: { host: '127.0.0.1', port: 5183, strictPort: true } })
+const server = await preview({ preview: { host: '127.0.0.1', port: 5185, strictPort: true } })
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || '/usr/bin/chromium',
   args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
@@ -64,6 +64,7 @@ try {
   await p
     .locator('[data-parameter=objective]')
     .selectOption({ label: 'Survive with immortality · years' })
+  await p.locator('[data-parameter=target]').scrollIntoViewIfNeeded()
   await shot('target')
   await tap('beginStory')
   await get('edit:2').waitFor()
@@ -74,10 +75,18 @@ try {
   await tap('journal')
   const reached = p.locator('summary').filter({ hasText: 'Reached' })
   await reached.first().tap()
+  await get('removeGoal:0').scrollIntoViewIfNeeded()
   await shot('journal')
   assert.match(await p.locator('#panel').innerText(), /1 \/ 1/)
   await tap('removeGoal:0')
   await reached.first().waitFor({ state: 'detached' })
+  const toggle = p.locator('summary').filter({ hasText: 'Set an observation goal' })
+  await toggle.tap()
+  const draft = p.locator('#panel [data-parameter=target]')
+  await draft.fill('321')
+  await p.waitForTimeout(2350)
+  assert.equal(await draft.inputValue(), '321')
+  assert.ok(await draft.isVisible())
   assert.deepEqual(errors, [])
   console.log('Custom target reached and removed')
 } finally {

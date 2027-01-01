@@ -12,6 +12,7 @@ export interface Intent {
   working: boolean
   job: string
   airborne?: boolean
+  vow?: number
 }
 export interface Motion {
   t: number
@@ -181,6 +182,21 @@ export function move(m: Motion, a: Intent, t: number, seed: number, size: number
         lean = 0.129
         nod = 0.28 + 0.042 * wave
         break
+      case 'Vows': {
+        // One exchange, timed by the recorded ceremony. The two adults
+        // answer one another, then reach forward together and celebrate.
+        const phase = a.vow ?? 0
+        const bow = Math.sin(Math.PI * clamp((phase - (a.yaw > 0 ? 0.03 : 0.19)) / 0.21))
+        const reach = Math.sin(Math.PI * clamp((phase - 0.34) / 0.44))
+        const cheer = Math.sin(Math.PI * clamp((phase - 0.72) / 0.28))
+        lean = 0.31 * bow + 0.071 * reach
+        nod = 0.28 * bow - 0.11 * cheer + 0.035 * cycle
+        right = left = -0.42 - 0.86 * reach - 0.38 * cheer
+        curl = flex = -1.55 + 1.26 * reach
+        openLeft = openRight = 0.061 + 1.29 * cheer
+        squeeze = 0.175 * (1 - reach) * (1 - cheer)
+        break
+      }
       case 'Partner':
       case 'Celebrate':
         nod = -0.116
