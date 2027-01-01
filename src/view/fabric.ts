@@ -71,7 +71,7 @@ function storeys(k: Structure, l: number, v: number) {
             ? 2 + (v % 2)
             : l === 7
               ? 3 + v
-              : 5 + v * 2,
+              : 4 + v * 3,
   )
 }
 function scaffold(level: number, v: number, k: Structure, step: number) {

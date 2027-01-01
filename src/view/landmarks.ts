@@ -34,10 +34,6 @@ export function landmark(kind: Structure) {
     tower(5.24, 0.91, 0.18, 0.01, gold)
   } else if (kind === 'Launchpad') {
     tower(0.23, 0.38, 2, 1.94, slate)
-    for (const x of [-0.65, 0.65]) tower(0.68, 2.9, 0.27, 0.11, 0xc45332, x)
-    tower(0.55, 5.7, 0.51, 0.42, 0xeeeeeb)
-    tower(5.24, 0.49, 0.46, 0.45, slate)
-    tower(6.25, 1.85, 0.426, 0.01, gold)
     tower(0.26, 6.68, 0.33, 0.21, basalt, -1.32, 0, 4)
     for (let j = 0; j < 7; j++) tower(0.74 + j, 0.12, 0.51, 0.51, 0xb75336, -1.32, 0, 4)
   } else {
