@@ -1,9 +1,14 @@
-import {Receiver,type Packet} from './sim/updates'
+import { markers } from './ui/markers'
+import { worldName } from './ui/civil'
+import { dateAt, importance, population } from './sim/society'
+import { dawn, classic, type Config } from './world/planet'
+import { Receiver, type Packet } from './sim/updates'
 import './ui/style.css'
 import './ui/home.css'
 import './ui/observation.css'
 import './ui/panels.css'
 import './ui/responsive.css'
+import './ui/planet.css'
 import { DEFAULT } from './world/island'
 import type { Point } from './world/math'
 import { type Change, seconds, type State, stamp } from './sim/model'
@@ -48,6 +53,8 @@ const q: Settings = { ...defaults, reduced: matchMedia('(prefers-reduced-motion:
 try {
   Object.assign(q, JSON.parse(localStorage.getItem('genesis-settings') || '{}'))
 } catch {}
+if (q.mode === 'Low') q.mode = 'Performance'
+if (q.mode === 'Medium') q.mode = 'Balanced'
 const auto = new Auto()
 let view: View, gpu: ReturnType<typeof renderer>, worker: Worker, snap: Snapshot
 let isHome = true,
@@ -58,7 +65,9 @@ let isHome = true,
   resizePending = false,
   speed = 1,
   resume = 1,
-  seen = 0
+  seen = 0,
+  lastSeen = 0,
+  filter = 'major'
 let menu = '',
   slots: Slot[] = [],
   selected = 0,
@@ -78,7 +87,7 @@ function setSpeed(n: number) {
   post({ speed: isHome || document.hidden ? 0 : speed })
   drawHUD()
 }
-async function start(seed: number, load?: State, change?: Change) {
+async function start(seed: number, load?: State, change?: Change, config: Config = dawn) {
   busy = true
   manual = false
   $('loading').style.display = 'grid'
@@ -98,16 +107,20 @@ async function start(seed: number, load?: State, change?: Change) {
       fail(e.message)
       reject(e.message)
     }
-    const receiver=new Receiver()
+    const receiver = new Receiver()
     worker.onmessage = ({ data }: MessageEvent<Packet>) => {
       clearTimeout(timeout)
       snap = receiver.merge(data)
       post({ ack: true })
       resolve()
     }
-    post({ seed, load, change, point: { x: 0, z: 0 } })
+    post({ seed, load, change, config, point: { x: 0, z: 0 } })
   })
-  if (!view || view.map.seed !== seed || JSON.stringify(view.map.config)!==JSON.stringify(snap.state.config)) {
+  if (
+    !view ||
+    view.map.seed !== seed ||
+    JSON.stringify(view.map.config) !== JSON.stringify(snap.state.config)
+  ) {
     progress('Generating terrain')
     await repaint()
     view?.dispose()
@@ -124,12 +137,22 @@ async function start(seed: number, load?: State, change?: Change) {
     view.lastPaint = -1
   }
   view.lens.overview()
+  view.subject = 0
+  if (view.map.atlas) {
+    const first = snap.state.civic.societies.find((g) => population(g))
+    if (isHome) {
+      view.lens.longitude = -0.44
+      view.lens.latitude = 0.22
+    } else if (!benchmark) view.lens.focus(first ?? view.map.lake, first ? 83 : 259, 0.61, 0.27)
+  }
+  $('names').replaceChildren()
+  view.lens.shot = view.lens.lastEvent = 0
   view.farPoints.clear()
   view.selected = selected = 0
   view.layer = 0
   view.lastBatch = -1
   view.resize(q)
-  seen = 0
+  lastSeen = seen = 0
   hidden = false
   menu = ''
   progress('Preparing shaders')
@@ -165,13 +188,14 @@ function drawHUD() {
   overlay.innerHTML = benchmark
     ? `<div class="benchmark"><span>${scenes[benchmark.index] || 'Benchmark'}</span><progress max="${benchmark.duration}" value="${benchmark.elapsed}"></progress>${Math.floor(benchmark.elapsed)} / ${benchmark.duration} s${btn('stop', 'Stop')}</div>`
     : isHome
-      ? home(s.seed, started)
+      ? home(s.seed, started, worldName(s), s.config.groups)
       : hud(
           speed,
           hidden,
           menu === 'Layers' || menu === 'History' || menu === 'Intervene' ? menu : 'Observe',
           view.lens.director,
-          s.serial > seen,
+          s.events.some((e) => e.id > seen && importance(e) >= 2),
+          worldName(s),
         )
   updateHUD()
   drawPanel()
@@ -180,16 +204,24 @@ function updateHUD() {
   const s = snap.state
   if ($('time'))
     $('time').textContent =
-      stamp(seconds(s)) +
-      (speed > 1 && snap.tps < speed * 9 ? ' · ' + (snap.tps / 10).toFixed(1) + '×' : '')
+      (s.config.groups || s.config.planet
+        ? dateAt(seconds(s)) + (innerWidth >= 720 ? ' · ' + stamp(seconds(s)).slice(-5) : '')
+        : stamp(seconds(s))) +
+      (speed > 1 && snap.tps < speed * 9 && innerWidth > 680
+        ? ' · ' + (snap.tps / 10).toFixed(1) + '×'
+        : '')
   if ($('location'))
-    $('location').textContent = view.lens.director
-      ? 'Director'
-      : view.lens.follow
-        ? 'Following #' + view.lens.follow
-        : view.lens.current.d > 200
-          ? 'Island overview'
-          : view.map.biome(view.lens.center.x, view.lens.center.z)
+    $('location').textContent = view.lens.space
+      ? 'Planetary orbit'
+      : view.lens.director
+        ? 'Director'
+        : view.lens.follow
+          ? 'Following #' + view.lens.follow
+          : view.lens.current.d > 200
+            ? s.config.planet
+              ? 'Continent'
+              : 'Island overview'
+            : view.map.biome(view.lens.center.x, view.lens.center.z)
   $('status').textContent =
     q.diagnostics && !hidden
       ? `WebGL 2 · ${fps.toFixed(1)} fps · ${gpu.domElement.width}×${gpu.domElement.height}
@@ -198,6 +230,7 @@ ${snap.ms.toFixed(2)} ms/tick · ${(snap.tps / 10).toFixed(1)}×`
       : ''
 }
 function open(name: string) {
+  if (name === 'intelligence' && menu !== name) lastSeen = seen
   menu = name
   drawHUD()
   panel.scrollTop = 0
@@ -238,21 +271,34 @@ function drawPanel() {
         'Intervene',
         'Layers',
         'Observe',
+        'society',
+        'chronicle',
+        'settlement',
+        'speed',
+        'site',
       ].includes(menu),
   )
-  patchPanel(menuContents(menu, { view, q, point, speed, slots, snap, report, selected }))
+  patchPanel(
+    menuContents(menu, { view, q, point, speed, slots, snap, report, selected, filter, last: lastSeen }),
+  )
   panel.scrollTop = scroll
 }
 async function save(key: string) {
   if (benchmark || busy || !started) return
   await storage('put', key, snap.state)
 }
-async function replace(seed: number, state?: State, reset = false) {
+async function replace(
+  seed: number,
+  state?: State,
+  reset = false,
+  config: Config = state?.config ?? dawn,
+  pace = 1,
+) {
   if (started) await save('Recovery')
   started = true
   isHome = false
-  speed = 1
-  await start(seed, state, reset ? 'Reset' : undefined)
+  speed = pace
+  await start(seed, state, reset ? 'Reset' : undefined, config)
   await save('Autosave')
 }
 function inspectId(id: number, focus = true) {
@@ -278,14 +324,21 @@ async function action(key: string) {
     s = snap.state
   switch (cmd) {
     case 'enter':
+      if (!started && s.config.groups) speed = 5
       started = true
       isHome = false
       l.overview()
+      if (view.map.atlas) {
+        const g = s.civic.societies.find((g) => population(g))
+        l.focus(g ?? view.map.lake, g ? 83 : 267, 0.61, 0.27)
+      }
       open('')
       setSpeed(speed)
       break
     case 'home':
       await save('Autosave')
+      view.layer = 0
+      view.lens.globeScale = 1
       isHome = true
       l.stop()
       post({ speed: 0 })
@@ -305,6 +358,48 @@ async function action(key: string) {
         open('')
       }
       break
+    case 'filter':
+      filter = arg
+      drawPanel()
+      break
+    case 'region': {
+      const region = view.map.atlas?.continents[id]
+      l.stop()
+      l.focus(region ?? view.map.lake, 322, 0.9, 0.1)
+      open('')
+      break
+    }
+    case 'society':
+    case 'chronicle':
+    case 'settlement':
+    case 'watch':
+    case 'territory':
+    case 'visit':
+    case 'followGroup': {
+      const g = s.civic.societies[id - 1]
+      if (!g) break
+      view.subject = id
+      if (cmd === 'watch') {
+        post({ watch: id })
+        break
+      }
+      if (cmd === 'chronicle' || cmd === 'settlement') {
+        open(cmd)
+        break
+      }
+      view.layer = cmd === 'territory' ? 12 : 0
+      view.selected = 0
+      l.stop()
+      l.focus(
+        g,
+        cmd === 'territory' ? 146 : cmd === 'society' ? 47 : 27,
+        cmd === 'territory' ? 1.12 : 0.52,
+        0.33,
+      )
+      if (cmd === 'followGroup') l.watched = id
+      open(cmd === 'society' ? cmd : '')
+      break
+    }
     case 'overview':
       l.overview()
       view.selected = 0
@@ -355,7 +450,10 @@ async function action(key: string) {
     case 'event': {
       const event = s.events.find((e) => e.id === id)
       if (event) {
-        if (event.ids[0]) inspectId(event.ids[0], false)
+        if (event.groups?.length) {
+          view.subject = event.groups[0]
+          open('society')
+        } else if (event.ids[0]) inspectId(event.ids[0], false)
         else open('')
         l.stop()
         l.focus(event, 40, 0.48)
@@ -395,13 +493,14 @@ async function action(key: string) {
     }
     case 'reset':
       if (confirm('Reset this world? A Recovery save will be kept.'))
-        await replace(s.seed, undefined, true)
+        await replace(s.seed, undefined, true, s.config)
       break
     case 'defaultSeed':
+      panel.replaceChildren()
+      drawPanel()
+      break
     case 'shuffle':
-      ;($('seed') as HTMLInputElement).value = String(
-        cmd === 'shuffle' ? crypto.getRandomValues(new Uint32Array(1))[0] : DEFAULT,
-      )
+      ;($('seed') as HTMLInputElement).value = String(crypto.getRandomValues(new Uint32Array(1))[0])
       break
     case 'new': {
       const seed = ($('seed') as HTMLInputElement).valueAsNumber
@@ -409,7 +508,21 @@ async function action(key: string) {
         notify('Enter a whole number from 0 to 4294967295')
         break
       }
-      await replace(seed)
+      const value = (key: string) => Number(($(key) as HTMLSelectElement).value)
+      const config = {
+        ...(value('planet') ? dawn : classic),
+        groups: value('founding') * value('groups'),
+        wildlife: value('wildlife'),
+        resources: value('resources'),
+      }
+      if (config.planet)
+        Object.assign(config, {
+          spread: value('spread'),
+          islands: value('islands'),
+          climate: value('climate'),
+          water: value('water'),
+        })
+      await replace(seed, undefined, false, config, value('pace'))
       break
     }
     case 'save':
@@ -515,6 +628,12 @@ function applySettings() {
 panel.onchange = (e) => {
   const input = e.target as HTMLInputElement,
     k = input.dataset.setting as keyof Settings
+  if (menu === 'create') {
+    if (input.id === 'planet') ($('founding') as HTMLSelectElement).value = input.value
+    for (const id of ['climate', 'spread', 'islands', 'water'])
+      ($(id) as HTMLSelectElement).disabled = ($('planet') as HTMLSelectElement).value === '0'
+    ;($('groups') as HTMLSelectElement).disabled = ($('founding') as HTMLSelectElement).value === '0'
+  }
   if (!k) return
   if (k === 'mode') {
     q.mode = input.value
@@ -568,7 +687,29 @@ controls(
     } else if (hit.point) {
       view.selected = 0
       point = { x: hit.point.x, z: hit.point.z }
-      if (focus) {
+      if (view.lens.space) {
+        view.lens.stop()
+        view.lens.focus(point, 218, 0.82, 0.1)
+        open('')
+      } else if (
+        snap.state.civic.societies.some(
+          (g) =>
+            population(g) &&
+            Math.hypot(point.x - g.x, point.z - g.z) < (view.lens.current.d < 100 ? 15 : 9),
+        )
+      ) {
+        const group = snap.state.civic.societies.find(
+          (g) => population(g) && Math.hypot(point.x - g.x, point.z - g.z) < 15,
+        )!
+        if (focus) {
+          view.lens.stop()
+          view.lens.focus(point, 7, 0.21)
+          open('')
+        } else {
+          view.subject = group.id
+          open('settlement')
+        }
+      } else if (focus) {
         view.lens.stop()
         view.lens.focus(point, 18, 0.47)
         open('')
@@ -609,6 +750,7 @@ function frame(now: number) {
     resizePending = false
   }
   view.draw(snap.state, q, dt, time, isHome ? 0 : speed, isHome, light)
+  markers(view, snap.state, !hidden && !benchmark && !isHome)
   frames++
   if (now - lastHUD > 680) {
     fps = (frames * 1000) / (now - lastHUD)
@@ -624,11 +766,28 @@ function frame(now: number) {
     } else {
       updateHUD()
       if (
-        ['animal', 'History', 'intelligence', 'site', 'Intervene'].includes(menu) &&
+        [
+          'animal',
+          'History',
+          'intelligence',
+          'site',
+          'Intervene',
+          'Observe',
+          'society',
+          'settlement',
+          'chronicle',
+          'speed',
+        ].includes(menu) &&
         !panel.matches(':active')
       )
         drawPanel()
-      if (snap.state.serial > seen)
+      if (
+        snap.state.events.some(
+          (e) =>
+            e.id > seen &&
+            (importance(e) >= 2 || e.groups?.some((id) => snap.state.civic.societies[id - 1].tracked)),
+        )
+      )
         overlay.querySelector('[data-do=intelligence]')?.classList.add('ping')
     }
   }
@@ -667,12 +826,14 @@ async function boot() {
           return snap.state
         },
         q,
+        start,
         action,
         open,
         inspectId,
         draw(h?: number) {
           manual = true
           view.draw(snap.state, q, 0.1, time, 1, isHome, h, true)
+          markers(view, snap.state, !hidden && !isHome)
           updateHUD()
         },
         freeze() {

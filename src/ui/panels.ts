@@ -1,7 +1,7 @@
 import { type Animal, seconds, species, stamp, type State, traits } from '../sim/model'
 import type { Report } from '../benchmark'
 import { type Settings, tiers } from '../view/quality'
-import { bar, btn, escapeHTML, icon, line, tool } from './html'
+import { bar, btn, escapeHTML, line, tool } from './html'
 export const head = (name: string) => `<header><h2>${name}</h2>${tool('close', 'Close', 'X')}</header>`
 export const header = (name: string) => '<h3>' + name + '</h3>'
 export const number = (n: number) => n.toFixed(2)
@@ -79,7 +79,7 @@ export function history(s: State) {
   const last = s.samples.at(-1)!,
     first = s.samples[0]
   return (
-    line('Living population', s.animals.length) +
+    line('Wildlife population', s.animals.length) +
     `<svg class="plot" viewBox="0 0 280 100">${plot}</svg><div class="line dates">${stamp(first.time)}<span>${stamp(seconds(s))}</span></div>` +
     line('<i>●</i> Ridgehorn', counts[0]) +
     line('<em>●</em> Duskfang', counts[1]) +
@@ -111,20 +111,6 @@ export function history(s: State) {
       .slice(0, 8)
       .map((d) =>
         btn('inspect:' + d.animal.id, d.animal.kind + ' #' + d.animal.id + ' · ' + escapeHTML(d.cause)),
-      )
-      .join('')
-  )
-}
-export function intelligence(s: State) {
-  return (
-    line('Population', s.animals.length) +
-    line('Rainfall index', Math.round(s.rain * 100) + '%') +
-    line('Forage', Math.round(s.samples.at(-1)!.food * 100) + '%') +
-    header('Event timeline') +
-    s.events
-      .map(
-        (e) =>
-          `<button class="event" data-do="event:${e.id}">${icon(e.severity === 'critical' || e.severity === 'warning' ? 'TriangleAlert' : e.category === 'genetics' ? 'Dna' : e.category === 'climate' ? 'CloudRain' : 'Activity')}<span><small>${stamp(e.time)} · ${escapeHTML(e.category)}</small><b>${escapeHTML(e.text)}</b>${escapeHTML(e.cause)}</span></button>`,
       )
       .join('')
   )
@@ -179,6 +165,11 @@ export function results(r: Report) {
     btn('copy', 'Copy results', 'Clipboard') +
     '</div>' +
     line('Visible / alive', r.visible + ' / ' + r.animals) +
+    line('Societies / settlements', r.societies + ' / ' + r.settlements) +
+    line('Visible people / buildings', r.visibleInhabitants + ' / ' + r.buildings) +
+    line('Civic work per tick', r.civicMsPerTick.toFixed(3) + ' ms') +
+    line('Snapshot sample', number(r.snapshotBytes / 1024) + ' KiB') +
+    line('Days per second', r.daysPerSecond.toFixed(3)) +
     line('Draw calls', r.drawCalls) +
     line('Triangles', r.triangles) +
     line('Simulation tick', n(r.tickMs) + ' ms') +

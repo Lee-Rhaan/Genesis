@@ -68,26 +68,26 @@ const oceanFragment =
   common +
   noise +
   `
-varying float depth;
+varying float depth,freshLevel;
 void main(){
  vec3 eye=cameraPosition-v;
  float dis=length(eye);eye/=dis;
  vec2 p=v.xz;
  float k=t*mix(.68,1.65,wet);
 
- float river=smoothstep(.02,.55,v.y);
+ float river=smoothstep(.05,.64,freshLevel);
  p.y-=river*k*.83;
  float atten=1.-smoothstep(38.,210.,dis);
  float f=noise(p*vec2(.141,.25)+vec2(k*.12,-k*.31));
  float g=noise(p*vec2(.58,1.04)+vec2(-k*.29,k*.24));
- float wave=sin(p.x*.46+p.y*1.2+k*1.24+f*4.);
+ float wave=sin(p.x*.46+p.y*1.2+k*1.24+f*4.)*(.22+.78*atten);
  float small=quality>.45?noise(p*vec2(1.4,4.)+vec2(k,k*1.8)):g;
  float detail=mix(.5,small,atten);
  vec3 n=normalize(vec3(.09*(f-.5)+atten*.11*(g-.5),1.,.13*(detail-.5)+.04*wave)*vec3(1.-.52*river,1.,1.-.52*river));
  float glint=max(dot(reflect(-eye,n),sun),.0);
  float d=max(.0,depth+.09*(f+g-1.)+.06*sin(k+depth*4.+p.x*.4));
- vec3 deep=vec3(.006,.061,.144);
- vec3 shelf=mix(vec3(.06,.54,.46),vec3(.009,.22,.29),smoothstep(.04,3.,d));
+ vec3 deep=vec3(.003,.052,.157);
+ vec3 shelf=mix(vec3(.046,.62,.49),vec3(.009,.22,.29),smoothstep(.04,3.,d));
  vec3 c=mix(deep,shelf,exp(-.36*d));
  c=mix(c,mix(vec3(.12,.32,.205),vec3(.015,.119,.125),smoothstep(.0,1.9,d)),river);
  c*=.91+.15*f+.11*detail;
@@ -97,8 +97,8 @@ void main(){
  foam+=.26*smoothstep(.82,1.,sin(d*9.-k*1.9+f*4.))*(1.-smoothstep(.1,1.2,d))*atten;
  c=mix(c,vec3(.87,.97,1.),foam*.75);
  c*=mix(vec3(.14,.22,.38),vec3(1.),day);
- c+=vec3(1.,.8,.55)*day*((.13+.56*atten)*pow(glint,74.+152.*atten)+.085*pow(glint,14.));
- c=mix(c,haze,max(smoothstep(395.,820.,dis)*(1.-smoothstep(.085,.45,eye.y)),1.-exp(-dis*dis*.000006/(1.+max(0.,cameraPosition.y-28.)*.088))));
+ c+=vec3(1.,.8,.55)*day*((.062+.56*atten)*pow(glint,74.+152.*atten)+.085*pow(glint,14.));
+ c=mix(c,haze,max(smoothstep(395.,820.,dis)*(1.-smoothstep(.085,.45,eye.y)),1.-exp(-dis*dis*.000004/(1.+max(0.,cameraPosition.y-28.)*.088))));
  gl_FragColor=vec4(c,clamp(.43+foam+d*.38,.42,1.));
  #include <colorspace_fragment>
 }`
@@ -139,27 +139,33 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
   const geo = new BufferGeometry(),
     pos = [],
     depth = [],
+    fresh: number[] = [],
     index = []
-  const n = map.n
+  // Store only the samples used by the three-metre water lattice.
+  const n = (map.n - 1) / 3 + 1
   for (let j = 0; j < n * n; j++) {
     const x = j % n,
-      z = Math.floor(j / n)
+      z = Math.floor(j / n),
+      k = (x + z * map.n) * 3
+    const edge = !x || !z || x === n - 1 || z === n - 1
+    const level = edge
+      ? 0
+      : map.atlas
+        ? map.waters[k]
+        : map.waters[k] * smooth(30, 7, map.basin(x * 3 - map.half, z * 3 - map.half))
     pos.push(
-      x === 0 ? -1000 : x === n - 1 ? 1000 : x - map.half,
-      map.waters[j],
-      z === 0 ? -1000 : z === n - 1 ? 1000 : z - map.half,
+      !x ? -1000 : x === n - 1 ? 1000 : x * 3 - map.half,
+      edge ? 0 : map.waters[k],
+      !z ? -1000 : z === n - 1 ? 1000 : z * 3 - map.half,
     )
-    depth.push(x === 0 || z === 0 || x === n - 1 || z === n - 1 ? 24 : map.waters[j] - map.heights[j])
-    if (
-      x &&
-      z &&
-      !(x % 3 || z % 3) &&
-      Math.max(depth[j], depth[j - 3], depth[j - n * 3], depth[j - n * 3 - 3]) > -2.5
-    )
-      index.push(j - n * 3 - 3, j - 3, j - n * 3, j - n * 3, j - 3, j)
+    fresh.push(level)
+    depth.push(edge ? 24 : map.waters[k] - map.heights[k])
+    if (x && z && Math.max(depth[j], depth[j - 1], depth[j - n], depth[j - n - 1]) > -2.5)
+      index.push(j - n - 1, j - 1, j - n, j - n, j - 1, j)
   }
   geo.setIndex(index)
   geo.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3))
+  geo.setAttribute('flow', new BufferAttribute(new Float32Array(fresh), 1))
   geo.setAttribute('level', new BufferAttribute(new Float32Array(depth), 1))
   scene.add(
     new Mesh(
@@ -170,8 +176,8 @@ export function atmosphere(renderer: WebGLRenderer, scene: Scene, map: Island) {
         vertexShader:
           common +
           `
- attribute float level;varying float depth;
- void main(){v=position;v.y+=min(1.,max(0.,level))*.047*(sin(t+v.z*1.4)+cos(v.x+t*.81));depth=level;
+ attribute float level,flow;varying float depth,freshLevel;
+ void main(){v=position;freshLevel=flow;v.y+=min(1.,max(0.,level))*.047*(sin(t+v.z*1.4)+cos(v.x+t*.81));depth=level;
  gl_Position=projectionMatrix*viewMatrix*vec4(v,1.);}`,
         fragmentShader: oceanFragment,
       }),

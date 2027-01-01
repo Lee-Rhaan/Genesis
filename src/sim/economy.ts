@@ -180,7 +180,14 @@ function work(s: State, h: Habitat, g: Society, r: Random) {
   discover(s, g, r)
   construct(s, h, g, r, build)
   g.explored = Math.min(92, g.explored + g.openness * (0.24 + supply * 0.09))
-  for (const p of g.plots) p.visits = Math.min(100, p.visits + 1)
+  for (const p of g.plots) {
+    const visits = !complete(p)
+      ? build
+      : p.kind === 'Field'
+        ? farm
+        : Math.floor((supply + collect) / Math.max(1, g.plots.length))
+    p.visits = Math.min(100, p.visits + visits)
+  }
 }
 export function dispatch(
   s: State,
@@ -212,7 +219,7 @@ export function deliver(s: State) {
           s,
           dest,
           'economy',
-          'First trade with ' + source.name,
+          'Trade route to ' + source.name,
           load.amount.toFixed(1) + ' ' + load.good + ' delivered',
           load.amount,
           source,
@@ -248,12 +255,17 @@ function contact(s: State, h: Habitat, r: Random) {
           path,
         }
         c.links.push(link)
-        c.contacts++
+        const key = a.id * 32 + b.id
+        const first = !c.knownPairs.includes(key)
+        if (first) {
+          c.contacts++
+          c.knownPairs.push(key)
+        }
         news(
           s,
           a,
           'diplomacy',
-          'First contact with ' + b.name,
+          (first ? 'First contact with ' : 'Contact renewed with ') + b.name,
           'Scouts connected over ' + path.length + ' traversable cells',
           path.length,
           b,

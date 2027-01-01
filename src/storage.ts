@@ -124,6 +124,7 @@ export function validate(data: unknown): State {
   const c = s.civic
   const ok = (x: number) => number(x, 0, 1e14)
   const list = (xs: unknown[], limit: number) => Array.isArray(xs) && xs.length <= limit
+  require(list(c.knownPairs, 120) && c.knownPairs.every(id))
   const plot = (b: Plot) =>
     point(b) && Object.hasOwn(costs, b.kind) && ok(b.work) && ok(b.crop) && ok(b.visits)
   require(

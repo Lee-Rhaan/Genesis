@@ -1,3 +1,4 @@
+import { population, radius, complete } from '../sim/society'
 import { detail } from './detail'
 import {
   BufferAttribute,
@@ -23,7 +24,17 @@ export const layers = [
   'Forage',
   'Population',
   'Predators',
-  'Movement',
+  'Wildlife trails',
+  'Temperature',
+  'Rainfall',
+  'Fertility',
+  'Freshwater',
+  'People',
+  'Territories',
+  'Settlements',
+  'Trade',
+  'Knowledge',
+  'Migration',
 ]
 export function ground(map: Island, scene: Scene) {
   const n = map.n,
@@ -138,7 +149,7 @@ export function ground(map: Island, scene: Scene) {
       for (let j = Math.floor(z - r); j <= z + r; j++)
         for (let i = Math.floor(x - r); i <= x + r; i++) {
           const k = ((j + map.half) * n + i + map.half) * 3
-          const f = 1 - 0.59 * smooth(r, 0, Math.hypot(i - x, j - z))
+          const f = 1 - 0.27 * smooth(r, 0, Math.hypot(i - x, j - z))
           for (let c = 0; c < 3; c++) colors[k + c] *= f
         }
     },
@@ -152,7 +163,7 @@ export function ground(map: Island, scene: Scene) {
       }
       if (layer === 6) for (let i = 0; i < recent.length; i++) recent[i] *= 0.95
       else recent.fill(0)
-      if (layer >= 4)
+      if (layer >= 4 && layer <= 6)
         for (const a of s.animals) {
           if (layer === 5 && a.kind !== 'Duskfang') continue
           const j = Math.round(a.x) + map.half + (Math.round(a.z) + map.half) * n,
@@ -161,18 +172,58 @@ export function ground(map: Island, scene: Scene) {
             for (let x = -m; x <= m; x++)
               recent[j + z * n + x] += Math.max(0, 1 - Math.hypot(x, z) / m) * (layer === 4 ? 0.28 : 1)
         }
+      if (layer >= 11) {
+        function signal(x: number, z: number, r: number, v: number) {
+          const x0 = Math.round(x) + map.half,
+            z0 = Math.round(z) + map.half
+          for (let dz = -r; dz <= r; dz++)
+            for (let dx = -r; dx <= r; dx++) {
+              const j = x0 + dx + (z0 + dz) * n
+              if (dx * dx + dz * dz > r * r || map.heights[j] < map.waters[j]) continue
+              if (layer === 12) recent[j] = v
+              else recent[j] = Math.max(recent[j], v * (1 - Math.sqrt(dx * dx + dz * dz) / r))
+            }
+        }
+        for (const g of s.civic.societies) {
+          if (!population(g)) continue
+          if (layer === 11) signal(g.x, g.z, 35, population(g) / 40)
+          if (layer === 12) signal(g.x, g.z, Math.floor(radius(g)), g.color)
+          if (layer === 13) for (const b of g.plots) if (complete(b)) signal(b.x, b.z, 11, 1)
+          if (layer === 15) signal(g.x, g.z, 39, g.crafts.length / 7)
+          if (layer === 16) for (const p of g.route) signal(p.x, p.z, 8, 1)
+        }
+        if (layer === 14)
+          for (const l of s.civic.links) if (l.trades) for (const p of l.path) signal(p.x, p.z, 7, 1)
+        if (layer === 16)
+          for (const e of s.events) if (e.category === 'migration') signal(e.x, e.z, 12, 0.7)
+      }
       const teal = new Color(0x1bd8b7),
         warm = new Color(0xffb836)
       for (let i = 0; i < n * n; i++) {
         const k = Math.floor((i % n) / cell) + (Math.floor(i / n / cell) * (n - 1)) / cell
+        const x = (i % n) - map.half,
+          z = Math.floor(i / n) - map.half
+        const region = s.civic.climates[map.zones[i]]
+        if (layer === 12 && recent[i]) {
+          color.setHex(recent[i]).toArray(attr.array, i * 3)
+          continue
+        }
         const val =
-          layer === 1
-            ? clamp(map.heights[i] / 58)
-            : layer === 2
-              ? map.moisture[i]
-              : layer === 3
-                ? s.food[k] || 0
-                : recent[i]
+          layer === 7
+            ? map.temperature(x, z) + region.heat
+            : layer === 8
+              ? region.rain
+              : layer === 9
+                ? map.fertility(x, z)
+                : layer === 10
+                  ? clamp(1 - map.basin(x, z) / 48) * region.water
+                  : layer === 1
+                    ? clamp(map.heights[i] / 58)
+                    : layer === 2
+                      ? map.moisture[i]
+                      : layer === 3
+                        ? s.food[k] || 0
+                        : recent[i]
         color
           .set(0x162951)
           .lerp(teal, clamp(val * 2))

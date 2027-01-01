@@ -122,23 +122,30 @@ export const line = (name: string, value: string | number) =>
 export const bar = (name: string, n: number, reverse = false) =>
   line(name, Math.round(n * 100) + '%') +
   `<div class="bar"><i style="width:${n * 100}%;background:${(reverse ? 1 - n : n) < 0.25 ? 'var(--amber)' : 'var(--mint)'}"></i></div>`
-export const speeds = [0, 1, 2, 5, 10, 20]
+export const speeds = [0, 1, 2, 5, 10, 20, 50, 80]
 export const speedRow = (speed: number) =>
-  '<div class="row">' +
+  '<div class="row rates">' +
   speeds.map((n) => btn('speed:' + n, n ? n + '×' : 'Ⅱ', undefined, n === speed ? 'on' : '')).join('') +
   '</div>'
 export const brand = '<img src="./mark.svg" alt=""><strong>GENESIS</strong>'
-export function home(seed: number, resume: boolean) {
+export function home(seed: number, resume: boolean, name: string, groups: number) {
   return `<div class="shade"></div><main>
- <div class="identity"><img src="./mark.svg" alt=""><h1>GENESIS</h1><div class="tag">Planetary evolution</div></div>
- <nav>${btn('enter', resume ? 'Continue' : 'Enter World', 'Play', 'primary')}${btn('create', 'Create World', 'Plus')}${btn('load', 'Load World', 'FolderOpen')}
+ <div class="identity"><img src="./mark.svg" alt=""><h1>GENESIS</h1><div class="tag">The living planet</div></div>
+ <nav>${btn('enter', resume ? 'Continue' : 'Enter Living Planet', 'Play', 'primary')}${btn('create', 'Create World', 'Plus')}${btn('load', 'Load World', 'FolderOpen')}
  <div class="row">${btn('settings', 'Settings', 'Settings')}${btn('benchmark', 'Benchmark', 'Gauge')}</div></nav>
- </main><footer><small>PHASE 0 &nbsp; / &nbsp; v0.1.0</small><div class="caption">${icon('Globe2')}<div><b>${seed === 7421 ? 'Aurelia' : 'World ' + seed}</b><small>SEED &nbsp; ${seed}</small></div></div></footer>`
+ </main><footer><small>PHASE 1 &nbsp; / &nbsp; THE LIVING PLANET</small><div class="caption">${icon('Globe2')}<div><b>${name}</b><small>${groups ? 'Dawn of Intelligence' : 'Primordial ecosystem'} · ${seed}</small></div></div></footer>`
 }
-export function hud(speed: number, hidden: boolean, mode: string, director: boolean, unread: boolean) {
+export function hud(
+  speed: number,
+  hidden: boolean,
+  mode: string,
+  director: boolean,
+  unread: boolean,
+  name: string,
+) {
   if (hidden)
     return '<div class="corner right bottom">' + tool('hide', 'Show interface', 'Eye') + '</div>'
-  return `<div class="corner top left group"><button data-do="world" aria-label="World menu" class="brand">${brand}${icon('ChevronDown')}</button></div>
+  return `<div class="corner top left group"><button data-do="world" aria-label="World menu" class="brand">${brand.replace('GENESIS', name)}${icon('ChevronDown')}</button></div>
  <div class="group clock top">${tool('pause', speed ? 'Pause' : 'Play', speed ? 'Pause' : 'Play')}<span id="time"></span>${btn('speed', speed + '×', 'ChevronDown', 'reverse')}</div>
  <div class="corner top right group">${tool('intelligence', 'World Intelligence', 'Activity', unread ? 'ping' : '')}${tool('settings', 'Settings', 'Settings')}</div>
  <div class="corner left bottom group dock">${(['Observe', 'Layers', 'History', 'Intervene'] as const).map((name, i) => btn(name, name, (['ScanEye', 'Layers', 'History', 'Sparkles'] as const)[i], mode === name ? 'on' : '')).join('')}</div>

@@ -105,6 +105,7 @@ export interface Community {
   chronicle: Chronicle[]
   founders: number
   contacts: number
+  knownPairs: number[]
   migrations: number
   abandoned: number
   exchanges: number

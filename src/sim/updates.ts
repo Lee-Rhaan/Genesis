@@ -36,7 +36,7 @@ export class Publisher {
       frame.state.food = food
       frame.state.dead = dead
     } else {
-      if (force || advance(10)) frame.stock = Float64Array.from(this.cells, (k) => food[k])
+      if (force || advance(1)) frame.stock = Float64Array.from(this.cells, (k) => food[k])
       if (this.deaths !== s.deaths) {
         frame.retained = dead.map((d) => d.animal.id)
         frame.newDeaths = dead.slice(0, s.deaths - this.deaths)

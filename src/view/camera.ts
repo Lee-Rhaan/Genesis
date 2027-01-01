@@ -1,3 +1,5 @@
+import { importance, population, stage } from '../sim/society'
+import { coordinates, groundPoint } from '../world/planet'
 import { PerspectiveCamera, Vector3 } from 'three'
 import type { Island } from '../world/island'
 import { angle, clamp, dist, mix, type Point } from '../world/math'
@@ -13,6 +15,23 @@ export class Lens {
   center = new Vector3()
   anchor = { x: 0, z: 0, d: 340, tilt: 0.87, yaw: 0 }
   current = { ...this.anchor }
+  space = false
+  longitude = -1.19
+  latitude = 0.39
+  globeScale = 1
+  watched = 0
+  shot = 0
+  caption = ''
+  lastEvent = 0
+  lastGroup = 0
+  globe(p: Point = this.center) {
+    this.stop()
+    this.space = true
+    this.globeScale = 1
+    const a = coordinates(p.x, p.z, this.map.half)
+    this.longitude = a.longitude
+    this.latitude = a.latitude
+  }
   follow = 0
   herd = false
   orbit = false
@@ -22,20 +41,31 @@ export class Lens {
   reduced = false
   constructor(readonly map: Island) {}
   stop() {
+    this.watched = 0
     this.follow = 0
     this.director = false
     this.herd = false
     this.orbit = false
   }
   focus(p: Point, d = 8, tilt = 0.18, yaw = this.anchor.yaw) {
+    if (this.space) {
+      this.space = false
+      this.current = { x: p.x, z: p.z, d: 525, yaw, tilt: 1.42 }
+    }
     this.anchor = { x: p.x, z: p.z, d, tilt, yaw }
   }
   overview() {
     this.stop()
+    if (this.map.atlas) return this.globe()
     this.focus({ x: 0, z: 0 }, Math.min(525, 454 / Math.min(1, this.camera.aspect)), 0.982, 0.1)
   }
   pan(dx: number, dy: number) {
     this.stop()
+    if (this.space) {
+      this.longitude -= (dx * 2.9) / innerHeight
+      this.latitude = clamp(this.latitude + (dy * 2.9) / innerHeight, -1.52, 1.52)
+      return
+    }
     const a = this.anchor,
       c = Math.cos(a.yaw),
       s = Math.sin(a.yaw),
@@ -46,11 +76,25 @@ export class Lens {
   rotate(dx: number, dy: number) {
     this.director = false
     this.orbit = false
+    if (this.space) {
+      this.pan(dx * 160, dy * 160)
+      return
+    }
     this.anchor.yaw -= dx * this.sensitivity
     this.anchor.tilt += dy * this.sensitivity
   }
   zoom(v: number) {
     this.director = false
+    if (this.space) {
+      this.globeScale = clamp(this.globeScale * Math.exp(-v), 0.78, 2.2)
+      if (this.globeScale > 1.74)
+        this.focus(groundPoint(angle(this.longitude), this.latitude, this.map.half), 340, 0.97, 0)
+      return
+    }
+    if (this.map.atlas && this.anchor.d * Math.exp(v) > 540) {
+      this.globe()
+      return
+    }
     this.anchor.d = clamp(this.anchor.d * Math.exp(v * this.sensitivity), 2.7, 540)
   }
   track(s: State, id: number, herd = false) {
@@ -62,6 +106,10 @@ export class Lens {
     }
   }
   update(s: State, dt: number, t: number, home = false, snap = false) {
+    if (home && this.map.atlas) {
+      this.space = true
+      return
+    }
     if (home) {
       const wide = clamp(this.camera.aspect, 1, 2.25)
       this.focus(
@@ -71,19 +119,52 @@ export class Lens {
         0.38 + (this.reduced ? 0 : Math.sin(t * 0.079) * 0.048),
       )
     } else if (this.director && this.nextCut < t) {
-      const event = s.events.find((e) => e.time > s.tick * 0.1 - 14 && e.ids.length)
-      const target =
-        s.animals.find((a) => a.action === 'Pursue') ??
-        s.animals.find((a) => a.id === event?.ids[0]) ??
-        s.animals[Math.floor(t * 7) % s.animals.length]
-      if (target)
-        this.track(
-          s,
-          target.id,
-          target.action === 'Herd' || (target.kind === 'Ridgehorn' && t % 30 > 15),
-        )
-      else this.focus(this.map.lake, 125, 0.57)
+      const groups = s.civic.societies.filter((g) => population(g))
+      const event = s.events
+        .filter((e) => e.id > this.lastEvent && (e.groups || e.category === 'climate'))
+        .sort((a, b) => importance(b) - importance(a))[0]
+      const a = s.animals.find((a) => a.action === 'Pursue') ?? s.animals[this.shot % s.animals.length]
+      const g =
+        groups.find((g) => g.id === event?.groups?.[0] && g.id !== this.lastGroup) ??
+        groups[this.shot % groups.length]
+      this.follow = 0
+      this.watched = 0
+      this.caption = ''
+      if (this.shot % 7 === 5 && this.map.atlas) {
+        this.globe(g ?? this.map.lake)
+        this.director = true
+      } else if ((this.shot % 7 === 3 && a) || (!g && a)) {
+        this.track(s, a.id, true)
+        this.caption = a.kind + ' · ' + a.action
+      } else if (this.shot % 7 === 6 || !g) {
+        this.focus(this.map.atlas?.continents[this.shot % 3].lake ?? this.map.lake, 189, 0.56)
+        this.caption = 'Regional survey'
+      } else if (this.shot % 7 === 4 && s.civic.cargo.length) {
+        const load = s.civic.cargo[0]
+        this.focus(load.path[load.index], 34, 0.64)
+        this.caption = 'Trade · ' + load.good
+      } else {
+        this.lastGroup = g.id
+        this.watched = g.id
+        this.focus(g, this.shot % 2 ? 38 : 25, 0.49)
+        if (event?.groups?.includes(g.id)) {
+          this.caption = event.text
+          this.lastEvent = event.id
+        } else this.caption = g.name + ' · ' + stage(g) + ' · ' + population(g) + ' people'
+      }
+      this.shot++
       this.nextCut = t + 16
+    }
+    if (this.space) {
+      if (this.director || this.orbit) this.longitude += dt * 0.084
+      return
+    }
+    if (this.watched) {
+      const g = s.civic.societies[this.watched - 1]
+      if (g) {
+        this.anchor.x = g.x
+        this.anchor.z = g.z
+      }
     }
     if (this.follow) {
       const a = s.animals.find((a) => a.id === this.follow)

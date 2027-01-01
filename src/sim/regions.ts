@@ -15,6 +15,7 @@ export function community(seed: number, count: number): Community {
     chronicle: [],
     founders: 0,
     contacts: 0,
+    knownPairs: [],
     migrations: 0,
     abandoned: 0,
     exchanges: 0,

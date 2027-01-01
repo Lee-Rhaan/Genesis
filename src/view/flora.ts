@@ -1,3 +1,4 @@
+import type { Frustum } from 'three'
 import { canopy } from './canopy'
 import {
   Color,
@@ -329,7 +330,10 @@ export function flora(
     grassDensity: number,
     range: number,
     s: State,
+    frustum: Frustum,
   ) => {
+    const here = new Vector3()
+    const clearings = s.civic.societies.filter((g) => g.children + g.adults + g.elders)
     const vx = focus.x - eye.x,
       vz = focus.z - eye.z,
       vy = focus.y - eye.y,
@@ -348,6 +352,22 @@ export function flora(
           (ds < 1.25 * 1.25 && !grass)
         )
           continue
+        here.set(a.x, a.y + (tree ? 4 : 0), a.z)
+        if (
+          frustum.planes.some(
+            (plane) => plane.distanceToPoint(here) < -Math.max(10, Math.sqrt(ds) * 0.24),
+          )
+        )
+          continue
+        if (
+          clearings.some((g) => {
+            const d = (a.x - g.x) ** 2 + (a.z - g.z) ** 2
+            if (d > 900) return false
+            if (d < (grass ? 5 : 99)) return true
+            return g.plots.some((b) => (b.x - a.x) ** 2 + (b.z - a.z) ** 2 < (tree ? 48 : 7))
+          })
+        )
+          continue
         if (!grass && ds < 56 ** 2) {
           const f = Math.max(
             0,
@@ -356,13 +376,13 @@ export function flora(
           const h = eye.y + vy * f - a.y
           if (
             h > -2 &&
-            h < (tree ? 9 : 2) * a.size &&
+            h < (tree ? 12 : 2) * a.size &&
             Math.hypot(a.x - eye.x - f * vx, a.z - eye.z - f * vz) <
-              (tree ? (name === 'acacia' ? 5.2 : 3.7) : 1.22) * a.size + 0.72
+              (tree ? (name === 'acacia' ? 5.8 : 4.6) : 1.22) * a.size + 0.72
           )
             continue
         }
-        const mesh = far && ds > (26 * range) ** 2 ? far : near
+        const mesh = far && ds > (22 * range) ** 2 ? far : near
         dummy.position.set(a.x, a.y - 0.03, a.z)
         dummy.rotation.y = mesh === far ? Math.atan2(eye.x - a.x, eye.z - a.z) : a.rotation
         const k = grass && name !== 'reed' ? Math.min(1, 0.22 + 1.8 * (s.food[a.key] || 0)) : 1
@@ -373,6 +393,10 @@ export function flora(
       }
       for (const mesh of [near, far])
         if (mesh) {
+          mesh.visible = mesh.count > 0
+          if (!mesh.visible) continue
+          mesh.instanceMatrix.clearUpdateRanges()
+          mesh.instanceMatrix.addUpdateRange(0, mesh.count * 16)
           mesh.instanceMatrix.needsUpdate = true
           if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
         }

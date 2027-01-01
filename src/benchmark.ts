@@ -1,15 +1,17 @@
+import { population, has } from './sim/society'
 import type { View } from './view/scene'
 import type { Snapshot } from './sim/worker'
 import type { Settings } from './view/quality'
 export const scenes = [
-  'Island survey',
-  'Forest canopy',
-  'Shoreline',
-  'Ridgehorn herd',
-  'Duskfang',
-  'Ground level',
-  'Sunset',
-  '10× simulation',
+  'Planetary orbit',
+  'Continent',
+  'Canopy',
+  'Coastal water',
+  'Wildlife',
+  'Settlement growth',
+  'People at work',
+  'Village after dusk',
+  'Historical time',
 ]
 export function summarize(frames: number[]) {
   const sorted = [...frames].sort((a, b) => a - b)
@@ -42,6 +44,17 @@ export function diagnostics(v: View, s: Snapshot, q: Settings, losses: number, e
     visible: v.visible,
     drawCalls: info.calls,
     triangles: info.triangles,
+    societies: s.state.civic.societies.filter((g) => population(g)).length,
+    regionalPopulations: s.state.civic.climates.map((_, i) =>
+      s.state.civic.societies.filter((g) => g.zone === i).reduce((a, g) => a + population(g), 0),
+    ),
+    settlements: s.state.civic.societies.filter((g) => has(g, 'Hut')).length,
+    visibleInhabitants: v.towns.people,
+    buildings: v.towns.buildings,
+    snapshotBytes: s.snapshotBytes,
+    civicMsPerTick: s.civicMs,
+    otherMsPerTick: Math.max(0, s.ms - s.civicMs),
+    daysPerSecond: s.tps / 1800,
     tickMs: s.ms,
     ticksPerSecond: s.tps,
     effectiveSpeed: s.tps / 10,
@@ -62,24 +75,28 @@ export class Benchmark {
   run(dt: number, v: View, s: Snapshot, speed: (n: number) => void) {
     this.frames.push(dt)
     this.elapsed += dt / 1000
-    const i = Math.floor(Math.min(this.duration - 0.01, this.elapsed) / 9) % 8
+    const i = Math.floor(Math.min(this.duration - 0.01, this.elapsed) / 8) % scenes.length
     const l = v.lens
     if (this.index !== i) {
       this.index = i
       this.route.push(scenes[i])
       l.stop()
-      speed(i === 7 ? 10 : 1)
+      speed(i === 8 ? 80 : i === 6 ? 1 : i === 7 ? 5 : 20)
       const a = s.state.animals
       const herd = a.find((b) => b.kind === 'Ridgehorn')
-      const hunter = a.find((b) => b.action === 'Pursue') ?? a.find((b) => b.kind === 'Duskfang')
-      if (i === 1) l.focus({ x: 83, z: -28 }, 39, 0.48)
-      else if (i === 2) l.focus({ x: -68, z: 123 }, 65, 0.36)
-      else if ((i === 3 || i === 5) && herd) l.track(s.state, herd.id, i === 3)
-      else if (i === 4 && hunter) l.track(s.state, hunter.id)
-      else if (i === 6) l.focus({ x: -22, z: 160 }, 118, 0.098, -1.14)
+      const g = s.state.civic.societies
+        .filter((g) => population(g))
+        .sort((a, b) => b.plots.length - a.plots.length)[0]
+      const land = v.map.atlas?.continents[0]
+      if (i === 0) l.globe(land ?? v.map.lake)
+      else if (i === 1) l.focus(land ?? v.map.lake, 339, 0.83, 0.11)
+      else if (i === 2) l.focus({ x: -103, z: -113 }, 37, 0.4)
+      else if (i === 3) l.focus({ x: -234, z: -31 }, 91, 0.34, -0.7)
+      else if (i === 4 && herd) l.track(s.state, herd.id, true)
+      else if (g) l.focus(g, i === 6 ? 12 : 39, i === 6 ? 0.18 : 0.59, 0.23)
       else l.overview()
       l.orbit = true
     }
-    return i === 6 ? 17.65 : undefined
+    return i === 7 ? 21 : i === 5 ? 17.15 : undefined
   }
 }
